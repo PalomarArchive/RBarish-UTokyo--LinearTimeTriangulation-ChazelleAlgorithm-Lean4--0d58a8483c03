@@ -1,0 +1,2 @@
+$ lake env lean Checks/SpecIdentity.lean
+Spec/Challenge identity check PASSED: 207 constants of Chazelle.Spec, 208 of Challenge (the extra one is the sorried target), closure of Chazelle.LinearTimeTriangulation: 8861 constants, all equal

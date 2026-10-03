@@ -1,0 +1,21 @@
+$ selftest
+.lake/verification/ValidationSelfTest.lean:5:0: error: Chazelle.linear_time_triangulation has type
+  Chazelle.LinearTimeTriangulation
+but the organizer expects
+  True
+.lake/verification/ValidationSelfTest.lean:6:0: error: Chazelle.linear_time_triangulation has type
+  Chazelle.LinearTimeTriangulation
+but the organizer expects
+  ∃ prog C K,
+    0 < C ∧
+      0 < K ∧
+        ∀ (P : Chazelle.Polygon),
+          P.Simple → ∃ out, Chazelle.RunsWithin prog P (K * (P.n + 1)) (C * (P.n + 1)) out ∧ P.Triangulates out
+.lake/verification/ValidationSelfTest.lean:9:0: error: Chazelle.linear_time_triangulation is declared in some (Solution), expected Challenge
+.lake/verification/ValidationSelfTest.lean:10:0: error: Chazelle.step is noncomputable
+.lake/verification/ValidationSelfTest.lean:14:0: error: selfTestUsesAx depends on the forbidden axiom selfTestAx (all axioms: [selfTestAx])
+.lake/verification/ValidationSelfTest.lean:15:0: error: selfTestAx depends on the forbidden axiom selfTestAx (all axioms: [selfTestAx])
+.lake/verification/ValidationSelfTest.lean:16:15: warning: declaration uses `sorry`
+.lake/verification/ValidationSelfTest.lean:17:0: error: selfTestSorry depends on the forbidden axiom sorryAx (all axioms: [sorryAx])
+VALIDATED computable definition Chazelle.initConfig (module Chazelle.Spec); axioms [propext, Classical.choice, Quot.sound]
+errors: 7 (expected 7); validated: 1 (expected 1)

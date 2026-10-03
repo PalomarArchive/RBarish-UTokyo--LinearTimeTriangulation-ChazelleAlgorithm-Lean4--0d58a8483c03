@@ -1,0 +1,199 @@
+$ lake env lean Validation.lean
+VALIDATED theorem (imported, proof not loaded) Chazelle.linear_time_triangulation (module Solution); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Core.linearTimeTriangulation (module Chazelle.Core.MainTheorem); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED statement closure of Chazelle.linear_time_triangulation: 1820 constants; the 65 Chazelle.* constants all come from Chazelle.Spec: [Chazelle.AtHalt,
+ Chazelle.Config,
+ Chazelle.Instr,
+ Chazelle.IsBoundedSet,
+ Chazelle.LinearTimeTriangulation,
+ Chazelle.Point,
+ Chazelle.Polygon,
+ Chazelle.Program,
+ Chazelle.RunsWithin,
+ Chazelle.WordsBounded,
+ Chazelle.det,
+ Chazelle.initConfig,
+ Chazelle.run,
+ Chazelle.segment,
+ Chazelle.step,
+ Chazelle.upd,
+ Chazelle.Config.mk,
+ Chazelle.Config.nmem,
+ Chazelle.Config.nreg,
+ Chazelle.Config.output,
+ Chazelle.Config.pc,
+ Chazelle.Config.rmem,
+ Chazelle.Config.rreg,
+ Chazelle.Instr.addN,
+ Chazelle.Instr.addR,
+ Chazelle.Instr.brLtN,
+ Chazelle.Instr.brLtR,
+ Chazelle.Instr.casesOn,
+ Chazelle.Instr.constN,
+ Chazelle.Instr.constR,
+ Chazelle.Instr.copyN,
+ Chazelle.Instr.copyR,
+ Chazelle.Instr.divR,
+ Chazelle.Instr.emit,
+ Chazelle.Instr.halt,
+ Chazelle.Instr.inputSize,
+ Chazelle.Instr.jump,
+ Chazelle.Instr.loadN,
+ Chazelle.Instr.loadR,
+ Chazelle.Instr.mulR,
+ Chazelle.Instr.readX,
+ Chazelle.Instr.readY,
+ Chazelle.Instr.rec,
+ Chazelle.Instr.storeN,
+ Chazelle.Instr.storeR,
+ Chazelle.Instr.subN,
+ Chazelle.Instr.subR,
+ Chazelle.Polygon.Simple,
+ Chazelle.Polygon.Triangle,
+ Chazelle.Polygon.Triangulates,
+ Chazelle.Polygon.boundary,
+ Chazelle.Polygon.commonEndpoints,
+ Chazelle.Polygon.edge,
+ Chazelle.Polygon.filled,
+ Chazelle.Polygon.mk,
+ Chazelle.Polygon.n,
+ Chazelle.Polygon.triSet,
+ Chazelle.Polygon.triVertices,
+ Chazelle.Polygon.validTriangle,
+ Chazelle.Polygon.vertices,
+ Chazelle.Polygon.vtx,
+ Chazelle.run._f,
+ Chazelle.run.match_1,
+ Chazelle.step.match_1,
+ Chazelle.step.match_3]
+VALIDATED computable definition Chazelle.Hardening.Program.chazelleProgram (module Chazelle.Hardening.Program.Defs); axioms [propext]
+VALIDATED computable definition Chazelle.Hardening.Program.chazelleC (module Chazelle.Hardening.Program.Defs); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Hardening.Program.chazelleK (module Chazelle.Hardening.Program.Defs); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Hardening.Program.chazelleStmt (module Chazelle.Hardening.Program.Defs); axioms [propext]
+VALIDATED computable definition Chazelle.Hardening.Program.chazelleT (module Chazelle.Hardening.Program.Defs); axioms []
+VALIDATED computable definition Chazelle.Hardening.Program.guard (module Chazelle.Hardening.Program.Guard); axioms [propext]
+VALIDATED computable definition Chazelle.Machine.Stmt.compile (module Chazelle.Machine.Structured); axioms []
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleProgram_eq (module Chazelle.Hardening.Program.Defs); axioms [propext]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleProgram_length (module Chazelle.Hardening.Program.Length); axioms [propext, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleC_pos (module Chazelle.Hardening.Program.Correct); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleK_pos (module Chazelle.Hardening.Program.Correct); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleProgram_correct (module Chazelle.Hardening.Program.Correct); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.linear_time_triangulation_named (module Chazelle.Hardening.Program.Correct); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleProgram_safe (module Chazelle.Hardening.Program.Correct); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleProgram_wellFormed (module Chazelle.Hardening.Program.Correct); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.filled'_eq_filled (module Chazelle.Hardening.Geometry.Interior); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.mem_filled_iff_interiorRegion (module Chazelle.Hardening.Geometry.Interior); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.interiorRegion_eq (module Chazelle.Hardening.Geometry.Interior); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.isBoundedSet_iff_isBounded (module Chazelle.Hardening.Geometry.Interior); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.trav_nat_add_smul (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.trav_periodic (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.range_trav (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_iff_injOn (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_iff_injOn_Icc (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_iff_injective_travCircle (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_homeomorph_boundary (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_boundary_homeomorph_circle (module Chazelle.Hardening.Geometry.Traversal); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_components (module Chazelle.Hardening.Geometry.Adequacy); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_components_encard (module Chazelle.Hardening.Geometry.Adequacy); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_card_connectedComponents (module Chazelle.Hardening.Geometry.Adequacy); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_interior_filled_nonempty (module Chazelle.Hardening.Geometry.Adequacy); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.isCompact_filled' (module Chazelle.Hardening.Geometry.Adequacy); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_frontier_filled (module Chazelle.Hardening.Geometry.Adequacy); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.simple_closure_interior_filled (module Chazelle.Hardening.Geometry.Adequacy); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.triangulates_iff_triangulatesAll (module Chazelle.Hardening.Combinatorics.UsesAll); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.usesAllVertices_of_triangulates (module Chazelle.Hardening.Combinatorics.UsesAll); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.count_cycleEdge (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.count_of_not_mem_cycleEdges (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.card_interiorSides (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.card_sides (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.usedVertices_eq (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.euler_characteristic (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.boundary_sides_eq (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.union_boundary_sides (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.dualGraph_connected (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.card_edgeSet_dualGraph (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Combinatorics.dualGraph_isTree (module Chazelle.Hardening.Combinatorics.Incidence); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_perm_iff (module Chazelle.Hardening.Invariance.Transport); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_triPerm_iff (module Chazelle.Hardening.Invariance.Transport); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.simple_shiftPoly_iff (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_shiftPoly (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_shiftPoly_iff_of_lt (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_shiftPoly_iff (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_of_triangulates_shiftPoly (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_reversePoly (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_of_triangulates_reversePoly (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.simple_reversePoly_iff (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_reversePoly_iff (module Chazelle.Hardening.Invariance.Shift); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.simple_mapPoly_iff (module Chazelle.Hardening.Invariance.Affine); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.triangulates_mapPoly_iff (module Chazelle.Hardening.Invariance.Affine); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.filled_mapPoly (module Chazelle.Hardening.Invariance.Affine); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.exists_simple_polygon (module Chazelle.Hardening.Invariance.Nonvacuity); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.exists_simple_polygon_triangulates (module Chazelle.Hardening.Invariance.Nonvacuity); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.parabolaPoly_simple (module Chazelle.Hardening.Invariance.Nonvacuity); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Invariance.parabolaPoly_integer (module Chazelle.Hardening.Invariance.Nonvacuity); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exTriangle_simple (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exTriangle_triangulates (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exArrowhead_simple (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exArrowhead_triangulates (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exLShape_simple (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exLShape_triangulates (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exCollinear_straight (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exCollinear_simple (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exCollinear_triangulates (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exLShapeRev_simple (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exLShapeRev_triangulates (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exLShapeShift_simple (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exLShapeShift_triangulates (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exAffineImage_simple (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exAffineImage_triangulates (module Chazelle.Hardening.Examples.Positive); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exBowTie_not_simple (module Chazelle.Hardening.Examples.Negative); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exPinched_not_simple (module Chazelle.Hardening.Examples.Negative); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exSpike_not_simple (module Chazelle.Hardening.Examples.Negative); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exTouching_not_simple (module Chazelle.Hardening.Examples.Negative); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Examples.exDigon_not_simple (module Chazelle.Hardening.Examples.Negative); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.step_eq_cont? (module Chazelle.Hardening.Machine.Outcome); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.runsWithin_iff_succeedsWithin₂ (module Chazelle.Hardening.Machine.Outcome); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.stepG_eq_step₂ (module Chazelle.Hardening.Machine.Guarded); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.safeRun_iff (module Chazelle.Hardening.Machine.Guarded); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.wellFormed_run_pc_lt (module Chazelle.Hardening.Machine.Guarded); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Hardening.wellFormed (module Chazelle.Hardening.Machine.Guarded); axioms [propext]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.runsWithin_iff_trace (module Chazelle.Hardening.Machine.Trace); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.run_deterministic (module Chazelle.Hardening.Machine.Trace); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.RunsExactly.unique (module Chazelle.Hardening.Machine.Trace); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.IsTrace.unique (module Chazelle.Hardening.Machine.Trace); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.runsWithin_mono (module Chazelle.Hardening.Machine.Trace); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.RunsWithin.n_sub_one_le (module Chazelle.Hardening.Machine.Trace); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.RunsWithin.mem_zero_of_lt (module Chazelle.Hardening.Machine.Resources); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.RunsWithin.size_le (module Chazelle.Hardening.Machine.Resources); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Hardening.Rational.qexec (module Chazelle.Hardening.Rational.Interp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Hardening.Rational.qexecW (module Chazelle.Hardening.Rational.Words); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Hardening.Rational.checkRunsWithin (module Chazelle.Hardening.Rational.Words); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.qexec_eq_some_iff (module Chazelle.Hardening.Rational.Interp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.qexec_eq_none_iff (module Chazelle.Hardening.Rational.Interp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.step_toConfig (module Chazelle.Hardening.Rational.Interp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.run_toConfig (module Chazelle.Hardening.Rational.Interp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.runsWithin_iff_qexecW (module Chazelle.Hardening.Rational.Words); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.checkRunsWithin_iff (module Chazelle.Hardening.Rational.Words); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Hardening.Rational.qexecStmtG (module Chazelle.Hardening.Rational.StmtInterp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.qexecStmtG_runsWithin (module Chazelle.Hardening.Rational.StmtInterp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.qexecStmt_runsWithin (module Chazelle.Hardening.Rational.StmtInterp); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.chazelle_runsWithin_of_qexecStmtG (module Chazelle.Hardening.Rational.ChazelleRun); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.chazelle_meetsSpec (module Chazelle.Hardening.Rational.ChazelleCertified); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.chazelle_safe_of_runsWithin (module Chazelle.Hardening.Rational.ChazelleCertified); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.chazelle_qexecStmtG_triangulates (module Chazelle.Hardening.Rational.ChazelleCertified); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Rational.runsWithin_output_unique (module Chazelle.Hardening.Rational.Certified); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleC_log_bounds (module Chazelle.Hardening.Constants.Bounds); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleK_log_bounds (module Chazelle.Hardening.Constants.Bounds); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.two_pow_two_pow_31_lt_chazelleC (module Chazelle.Hardening.Constants.Bounds); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleC_lt_two_pow_two_pow_32 (module Chazelle.Hardening.Constants.Bounds); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.two_pow_two_pow_31_lt_chazelleK (module Chazelle.Hardening.Constants.Bounds); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Hardening.Program.chazelleK_lt_two_pow_two_pow_32 (module Chazelle.Hardening.Constants.Bounds); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Refinement.hookReg (module Chazelle.Refinement.Hook); axioms []
+VALIDATED computable definition Chazelle.Refinement.hook (module Chazelle.Refinement.Hook); axioms []
+VALIDATED computable definition Chazelle.Machine.Stmt.fill (module Chazelle.Refinement.Hook); axioms [propext]
+VALIDATED computable definition Chazelle.Refinement.chazelleStmtH (module Chazelle.Refinement.Template); axioms [propext]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Refinement.chazelleStmtH_fill (module Chazelle.Refinement.Template); axioms [propext]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Refinement.exec_fill_iff (module Chazelle.Refinement.Hook); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Refinement.ExecH.det (module Chazelle.Refinement.HookDet); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED computable definition Chazelle.Config.atPc (module Chazelle.Refinement.Final); axioms [propext, Classical.choice, Quot.sound]
+VALIDATED theorem (imported, proof not loaded) Chazelle.Refinement.chazelleProgram_refines (module Chazelle.Refinement.Final); axioms [propext, Classical.choice, Quot.sound]

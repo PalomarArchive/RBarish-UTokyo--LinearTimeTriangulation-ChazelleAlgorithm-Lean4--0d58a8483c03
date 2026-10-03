@@ -1,0 +1,65 @@
+PROGRAM mountainProgram (64 instructions)
+0: inputSize n3
+1: constN n4 1
+2: constN n7 2
+3: constN n9 0
+4: storeN [n9] n9
+5: storeN [n4] n4
+6: copyN n1 n7
+7: copyN n2 n7
+8: subN n10 n3 n4
+9: readX r1 n10
+10: readY r2 n10
+11: readX r3 n9
+12: readY r4 n9
+13: readX r5 n4
+14: readY r6 n4
+15: constR r12 0
+16: subR r8 r3 r1
+17: subR r9 r6 r2
+18: mulR r8 r8 r9
+19: subR r9 r5 r1
+20: subR r7 r4 r2
+21: mulR r9 r9 r7
+22: subR r7 r8 r9
+23: brLtR r12 r7 26
+24: constR r10 -1
+25: jump 27
+26: constR r10 1
+27: brLtN n2 n3 29
+28: jump 63
+29: constN n8 1
+30: brLtN n9 n8 32
+31: jump 59
+32: brLtN n1 n7 57
+33: subN n10 n1 n4
+34: loadN n5 [n10]
+35: subN n10 n1 n7
+36: loadN n6 [n10]
+37: readX r1 n6
+38: readY r2 n6
+39: readX r3 n5
+40: readY r4 n5
+41: readX r5 n2
+42: readY r6 n2
+43: subR r8 r3 r1
+44: subR r9 r6 r2
+45: mulR r8 r8 r9
+46: subR r9 r5 r1
+47: subR r7 r4 r2
+48: mulR r9 r9 r7
+49: subR r7 r8 r9
+50: mulR r11 r10 r7
+51: brLtR r12 r11 54
+52: constN n8 0
+53: jump 56
+54: emit n6 n5 n2
+55: subN n1 n1 n4
+56: jump 58
+57: constN n8 0
+58: jump 30
+59: storeN [n1] n2
+60: addN n1 n1 n4
+61: addN n2 n2 n4
+62: jump 27
+63: halt

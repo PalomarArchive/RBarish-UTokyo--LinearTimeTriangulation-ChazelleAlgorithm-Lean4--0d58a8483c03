@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 with Palomar's rules (PalomarPolicy 96b034c, PalomarSubmission 65f0154).
+version: "v0.4"
+
+project:
+  name: "ChazelleTriangulation"
+  description: >-
+    A Lean 4 / Mathlib proof of Chazelle's theorem that every simple polygon
+    can be triangulated in linear time (B. Chazelle, Triangulating a simple
+    polygon in linear time, Discrete & Computational Geometry 6 (1991),
+    485-524, Theorem 4.3).  The theorem is stated for an explicit exact real
+    RAM: there are one fixed program and constants C, K > 0 such that on every
+    simple polygon with n vertices the run, with natural-number words at most
+    K(n+1), halts within C(n+1) steps and outputs a conforming triangulation
+    with exactly n - 2 triangles on the input vertices.  No general-position
+    assumption is made.  The proof formalizes Chazelle's algorithm: visibility
+    maps of polygonal chains, merging with conformality restoration and
+    granularity enforcement, ray-shooting and arc-cutting oracles built with
+    planar separators, the up phase and the down phase, and the final stage
+    from the visibility map to the triangulation.  The program is also given
+    by name with explicit (very large) constants, and a merge-level refinement
+    theorem shows that its run follows an abstract model of the algorithm
+    written from the paper.
+  authors:
+    - "Robert D. Barish"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Robert D. Barish"
+
+# repository: omitted — this repository is the substantive development.
+
+classification:
+  arxiv: [cs.CG]
+  msc2020: [68U05, 68Q25, 68W40, 52B55]
+
+sources:
+  - title: "Triangulating a simple polygon in linear time"
+    authors:
+      - "Bernard Chazelle"
+    type: paper
+    id: "doi:10.1007/BF02574703"
+    location: "Discrete & Computational Geometry 6(3) (1991), 485-524"
+    relationship: formalizes
+    note: >-
+      The target is the triangulation conclusion of Theorem 4.3 (p. 521), for a
+      closed simple polygon, on an explicit exact real RAM; it is proved.  The
+      proof follows the paper's algorithm (sections 2-4), with a subchain
+      model (a box with a vertical slit) in place of the paper's spherical
+      plane and documented deviations where the paper is informal
+      (docs/hardening/refinement-design.md section 7).  Paper-to-Lean map:
+      docs/paper-lemma-map.md.
+    author_endorsement: not-contacted
+  - title: "Triangulating a simple polygon in linear time"
+    authors:
+      - "Bernard Chazelle"
+    type: paper
+    id: "doi:10.1109/FSCS.1990.89541"
+    location: "Proceedings of the 31st Annual Symposium on Foundations of Computer Science (FOCS 1990), 220-230"
+    relationship: background
+    note: "Conference version of the journal paper; page and lemma numbers follow the journal version."
+  - title: "Triangulation and shape-complexity"
+    authors:
+      - "Bernard Chazelle"
+      - "Janet Incerpi"
+    type: paper
+    id: "doi:10.1145/357337.357340"
+    location: "ACM Transactions on Graphics 3 (1984), 135-152"
+    relationship: background
+    note: >-
+      Reference [6] of the paper, cited for deriving a triangulation from the
+      visibility map in linear time (the final stage).  The final stage here
+      follows the standard trapezoid-diagonal and monotone-mountain route.
+  - title: "Triangulating simple polygons and equivalent problems"
+    authors:
+      - "Alain Fournier"
+      - "Delfin Y. Montuno"
+    type: paper
+    location: "ACM Transactions on Graphics 3 (1984), 153-174"
+    relationship: background
+    note: "Reference [11] of the paper, cited with [6] for the final stage (see above)."
+  - title: "Simulation of simplicity: a technique to cope with degenerate cases in geometric algorithms"
+    authors:
+      - "Herbert Edelsbrunner"
+      - "Ernst Peter Mücke"
+    type: paper
+    location: "Proceedings of the 4th Annual Symposium on Computational Geometry (SoCG 1988), 118-133"
+    relationship: background
+    note: >-
+      Reference [10] of the paper (with [31], C. K. Yap, SoCG 1988), cited to
+      remove the assumption that no two vertices share a y-coordinate.  Not
+      formalized and not used: the formalization proves its geometric lemmas for
+      all degenerate inputs directly and breaks height ties with the (y, x)
+      lexicographic order (an infinitesimal shear that is never computed).
+
+# No systematic literature search for earlier formalizations has been made;
+# none is known to the authors, and novelty is therefore unknown.
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized and proved: the specification (simple polygons with all
+    degeneracies, filled region, conforming triangulations, an exact real RAM
+    with bounded natural words and unit cost per instruction) and the main
+    theorem Chazelle.linear_time_triangulation, whose proof formalizes
+    Chazelle's linear-time algorithm as a verified RAM program with explicit
+    cost bounds.  Also proved: the program given by name
+    (Chazelle.Hardening.Program.chazelleProgram) with explicit constants and
+    certified bounds on their size; safety of every run on a valid input; a
+    merge-level refinement theorem
+    (Chazelle.Refinement.chazelleProgram_refines) relating the run to an
+    abstract model of the algorithm; and companion theorems about the
+    specification (docs/hardening/acceptance-manifest.md).  Scope of the
+    refinement theorem: the named program runs the down phase's level
+    recursion only for n >= 2^30 + 2, so below that size the down phase
+    performs no merge; the main theorem holds for every n.  The constants of
+    the proof are astronomically large (about 6.5 * 10^8 decimal digits) and
+    bound the proof, not the program's observed cost.  The visibility-map
+    conclusion of Theorem 4.3 is not part of the target.
+  # Excludes Challenge.lean's deliberate sorry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["<model identifiers>"]  # to be filled in by the author
+      framework: "Claude (Anthropic) AI coding agents"
+      tool_setup: >-
+        AI coding agents (Claude, by Anthropic), directed by the human author,
+        designed the specification and wrote the Lean definitions, statements
+        and proofs, the RAM programs, the verification scripts and the
+        documentation.  Two stages: an earlier stage, with partial involvement
+        of an additional Claude model, produced the initial body of the
+        development (127 modules, about 61,000 lines: the specification, and
+        the Jordan-curve, chain-model, visibility, mountain, ear-clipping and
+        separator libraries); all later work, the whole of the recorded git
+        history, was done by a single Claude model.  Tools: Lean v4.35.0-rc2
+        and Lake, Mathlib, the toolchain's lake comparator, leanexport,
+        nanoda, con-ron, leanchecker, lean4lean and con-leche.  No human has
+        reviewed the proofs line by line; correctness rests on the Lean kernel
+        and the independent kernel replays.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Human role: the author set the task and its direction; AI agents did the
+    design, formalization and verification work.  Verification records:
+    docs/verification/, docs/hardening/trust-statement.md.
+
+fidelity:
+  divergences: >-
+    The Challenge is deliberately stronger than the paper's Theorem 4.3: it
+    admits every degeneracy (equal heights, horizontal edges, collinear
+    vertices), whereas the paper assumes distinct y-coordinates and appeals to
+    symbolic perturbation; it bounds every natural-number word by K(n+1) at
+    every step (the paper does not discuss word size); its machine has a
+    minimal instruction set (no natural multiplication or division, no
+    conversion between naturals and reals, no floor, hashing or geometric
+    primitive); it treats the closed polygon directly (the paper punctures it
+    without details); and it requires the triangles themselves, with exact
+    count, coverage, disjoint interiors and conformity.  It is narrower in one
+    announced respect: it states only the triangulation conclusion, not the
+    visibility-map conclusion of Theorem 4.3.  In the proof development the
+    paper's spherical plane is replaced by a bounded box with a vertical slit,
+    and symbolic perturbation by the (y, x) lexicographic order.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "independent AI statement review; no human reviewer yet"
+  notes: >-
+    The Challenge statement and its definitions were audited for fidelity to
+    Theorem 4.3 by an independent AI review (verdict: accept with advisory
+    documentation changes, all applied; docs/fidelity-review.md); the
+    Challenge was then frozen.  No human mathematical review has been
+    performed yet.  The proof is machine-checked by the Lean kernel and
+    replayed with independent kernels; the comparator accepts the Solution
+    (docs/verification/, docs/hardening/trust-statement.md).
+
+alignment:
+  namespace: "Chazelle"
+  statements:
+    - source: "Chazelle 1991, Theorem 4.3 (p. 521), triangulation conclusion"
+      lean: "Chazelle.linear_time_triangulation"
+      module: "Solution"
+      status: proved
+      note: >-
+        Statement Chazelle.LinearTimeTriangulation (Challenge.lean, generated
+        from Chazelle/Spec.lean); proof Chazelle.Core.linearTimeTriangulation
+        (Chazelle/Core/MainTheorem.lean).
+    - source: "Chazelle 1991, Theorem 4.3, with the program and constants named"
+      lean: "Chazelle.Hardening.Program.chazelleProgram_correct"
+      module: "Chazelle.Hardening.Program.Correct"
+      status: proved
+      note: >-
+        The witnesses chazelleProgram, chazelleC, chazelleK are explicit
+        computable definitions; their size is bounded by
+        Chazelle.Hardening.Program.chazelleC_log_bounds and
+        chazelleK_log_bounds.
+    - source: "Chazelle 1991, §§3-4: the algorithm (merges of Lemma 3.5, Lemmas 4.1 and 4.2)"
+      lean: "Chazelle.Refinement.chazelleProgram_refines"
+      module: "Chazelle.Refinement.Final"
+      status: proved
+      note: >-
+        Merge-level refinement of the named program by an abstract model of
+        the algorithm; the down phase recurses only for n >= 2^30 + 2
+        (docs/hardening/refinement-design.md).
+    - source: "Supporting result: polygonal Jordan curve theorem (the paper uses the Jordan theorem on the sphere, p. 489)"
+      lean: "Chazelle.Jordan.two_components"
+      module: "Chazelle.Jordan.Jordan"
+      status: proved
+      note: "With Chazelle.Jordan.mem_filled_iff: off the boundary, filled iff odd crossing parity."
+    - source: "Chazelle 1991, Lemma 2.1 (p. 492), Euclidean form"
+      lean: "Chazelle.Chain.chord_separates"
+      module: "Chazelle.Chain.Separation"
+      status: proved
+      note: "In the subchain (box and slit) model."
+    - source: "Chazelle 1991, Lemma 2.2 (p. 494), tree part"
+      lean: "Chazelle.Chain.dual_isTree"
+      module: "Chazelle.Chain.DualTree"
+      status: proved
+      note: "In the subchain (box and slit) model."
+
+acknowledgements: >-
+  Mathlib and the Lean community; the Lean toolchain's lake comparator and the
+  independent kernels nanoda, con-ron, lean4lean and con-leche used for replay.

@@ -1,0 +1,148 @@
+PROGRAM earClipProgram (147 instructions)
+0: inputSize n3
+1: constN n4 1
+2: constN n11 3
+3: constN n12 0
+4: constR r16 1
+5: constR r21 2
+6: divR r16 r16 r21
+7: brLtN n12 n3 9
+8: jump 17
+9: addN n13 n12 n4
+10: brLtN n13 n3 14
+11: constN n13 0
+12: storeN [n12] n13
+13: jump 15
+14: storeN [n12] n13
+15: addN n12 n12 n4
+16: jump 7
+17: constN n1 0
+18: copyN n2 n3
+19: brLtN n11 n2 21
+20: jump 143
+21: loadN n5 [n1]
+22: loadN n6 [n5]
+23: readX r0 n1
+24: readY r1 n1
+25: readX r2 n5
+26: readY r3 n5
+27: readX r4 n6
+28: readY r5 n6
+29: constR r9 0
+30: constN n0 0
+31: constN n9 0
+32: subR r7 r2 r0
+33: subR r8 r5 r1
+34: mulR r7 r7 r8
+35: subR r8 r4 r0
+36: subR r6 r3 r1
+37: mulR r8 r8 r6
+38: subR r6 r7 r8
+39: brLtR r6 r9 44
+40: brLtR r9 r6 42
+41: jump 43
+42: constN n9 1
+43: jump 45
+44: constN n9 1
+45: brLtN n9 n4 136
+46: constN n0 0
+47: loadN n7 [n6]
+48: constN n8 3
+49: brLtN n8 n2 51
+50: jump 91
+51: readX r10 n7
+52: readY r11 n7
+53: constN n9 0
+54: subR r7 r2 r10
+55: subR r8 r5 r11
+56: mulR r7 r7 r8
+57: subR r8 r4 r10
+58: subR r15 r3 r11
+59: mulR r8 r8 r15
+60: subR r15 r7 r8
+61: mulR r14 r6 r15
+62: brLtR r14 r9 85
+63: subR r7 r10 r0
+64: subR r8 r5 r1
+65: mulR r7 r7 r8
+66: subR r8 r4 r0
+67: subR r15 r11 r1
+68: mulR r8 r8 r15
+69: subR r15 r7 r8
+70: mulR r14 r6 r15
+71: brLtR r14 r9 84
+72: subR r7 r2 r0
+73: subR r8 r11 r1
+74: mulR r7 r7 r8
+75: subR r8 r10 r0
+76: subR r15 r3 r1
+77: mulR r8 r8 r15
+78: subR r15 r7 r8
+79: mulR r14 r6 r15
+80: brLtR r14 r9 83
+81: constN n9 1
+82: jump 83
+83: jump 84
+84: jump 85
+85: brLtN n9 n4 88
+86: constN n0 1
+87: jump 88
+88: loadN n7 [n7]
+89: addN n8 n8 n4
+90: jump 49
+91: brLtN n0 n4 94
+92: constN n0 0
+93: jump 135
+94: addR r12 r0 r4
+95: mulR r12 r12 r16
+96: addR r13 r1 r5
+97: mulR r13 r13 r16
+98: constN n0 0
+99: copyN n7 n1
+100: constN n8 0
+101: brLtN n8 n2 103
+102: jump 135
+103: readX r17 n7
+104: readY r18 n7
+105: loadN n10 [n7]
+106: readX r19 n10
+107: readY r20 n10
+108: brLtR r12 r17 121
+109: brLtR r12 r19 111
+110: jump 120
+111: subR r7 r13 r18
+112: subR r8 r19 r17
+113: mulR r7 r7 r8
+114: subR r8 r20 r18
+115: subR r21 r12 r17
+116: mulR r8 r8 r21
+117: brLtR r7 r8 119
+118: jump 120
+119: subN n0 n4 n0
+120: jump 132
+121: brLtR r12 r19 132
+122: subR r7 r13 r20
+123: subR r8 r17 r19
+124: mulR r7 r7 r8
+125: subR r8 r18 r20
+126: subR r21 r12 r19
+127: mulR r8 r8 r21
+128: brLtR r7 r8 130
+129: jump 131
+130: subN n0 n4 n0
+131: jump 132
+132: copyN n7 n10
+133: addN n8 n8 n4
+134: jump 101
+135: jump 136
+136: brLtN n0 n4 141
+137: emit n1 n5 n6
+138: storeN [n1] n6
+139: subN n2 n2 n4
+140: jump 142
+141: copyN n1 n5
+142: jump 19
+143: loadN n5 [n1]
+144: loadN n6 [n5]
+145: emit n1 n5 n6
+146: halt

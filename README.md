@@ -15,7 +15,7 @@ Anthropic) under the author's direction; see `formalization.yaml` (`automation`,
 (`Solution.lean`; the proof is `Chazelle.Core.linearTimeTriangulation` in
 `Chazelle/Core/MainTheorem.lean`).  The statement is in [`Challenge.lean`](Challenge.lean), a
 generated copy of the specification [`Chazelle/Spec.lean`](Chazelle/Spec.lean) (Mathlib imports
-only).  In words: there are one fixed program for an exact real RAM and constants `C, K > 0`
+only).  In words: there is one fixed program for an exact real RAM and constants `C, K > 0`
 such that, for every simple polygon with `n` vertices, the run of the program on the polygon —
 with every natural-number word at most `K(n+1)` at every step — halts within `C(n+1)` steps and
 outputs a triangulation: exactly `n − 2` nondegenerate triangles on the input vertices that
@@ -42,14 +42,18 @@ They are bounds of the proof, not the program's real cost: runs on small test po
 simple polygon, the run of `chazelleProgram` is, merge by merge and in order, a run of an
 abstract model `Alg` of Chazelle's algorithm written from the paper (Lemma 3.5 merges, the up
 phase of Lemma 4.1, the down phase of Lemma 4.2), and that its output triangulates the polygon.
-Design, statement and reader's guide:
+That `Alg` is faithful to the paper is not machine-checked: it is about 900 lines of definitions
+for a reader to compare with the paper, and its known deviations from the paper are listed.
+Design, statement, deviations and reader's guide:
 [`docs/hardening/refinement-design.md`](docs/hardening/refinement-design.md).
 
 **Scope caveat.** The named program runs the level recursion of the down phase only when
 `n ≥ 2^30 + 2`; below that size the down phase goes straight to its base case and performs no
 merge.  So for every polygon with fewer than `2^30 + 2` vertices the refinement theorem's
 down-phase content is empty and all observed merges are up-phase merges (review finding R1,
-[`docs/hardening/refinement-alg-review.md`](docs/hardening/refinement-alg-review.md)).  The
+[`docs/hardening/refinement-alg-review.md`](docs/hardening/refinement-alg-review.md)).  In the
+same way, the linear bound absorbs every polygon below that size into the constant: there the
+direct base case is not linear-time, and its cost bound is what makes the constants so large.  The
 main theorem is unaffected: it holds for every `n`.
 
 **Companion theorems** (hardening, namespace `Chazelle.Hardening`): an explicit interior region
@@ -65,7 +69,8 @@ covers it: [`docs/hardening/acceptance-manifest.md`](docs/hardening/acceptance-m
 * **Axioms:** only `propext`, `Classical.choice` and `Quot.sound`.  No `sorry` outside the
   Challenge's deliberate hole, no custom axiom, no `native_decide`, no `implemented_by`.
 * **What a reader must check by hand:** the specification `Chazelle/Spec.lean` (≈ 330 lines)
-  and the Mathlib notions it uses, and the expected types written in `Validation.lean`.
+  and the Mathlib notions it uses, and the expected types written in `Validation.lean`.  For
+  the refinement theorem, also the abstract model `Chazelle/Refinement/Alg/` against the paper.
 * **Checkers** (all bundled with the pinned toolchain): the Lean kernel; `lake comparator`
   (Palomar's judge, with nanoda and con-ron); independent replays of the exported closure with
   nanoda, `leanchecker`, con-ron and, with `--paranoid`, `leanchecker-paranoid`, lean4lean and
@@ -92,7 +97,10 @@ lake build                            # default targets: Chazelle, Challenge, So
 lake build Validation                 # the organizer-side checks (fails unless all pass)
 ```
 
-The one expected warning is `declaration uses 'sorry'` for `Challenge.lean` (by design).
+A build from scratch takes several hours on a 4-core machine, and some modules need up to about
+10 GB of memory.  The build prints many linter and deprecation warnings (unused `simp`
+arguments, deprecated lemma names); the only `sorry` warning is the one for `Challenge.lean`,
+by design.
 
 The acceptance procedure is [`scripts/validate.sh`](scripts/validate.sh) (`--help` lists the
 steps): pins, the generator check, Palomar's source rules, the build, the Spec/Challenge
@@ -180,8 +188,11 @@ instruction, including every input read and the final `halt`, costs one step
 - Where the paper is informal the proof departs from it: a box with a vertical slit replaces the
   spherical plane ([`docs/design-subchain-model.md`](docs/design-subchain-model.md)); the
   deviations of the algorithm are listed in `docs/hardening/refinement-design.md` §7.
-- No systematic search for earlier formalizations of this theorem has been made; novelty is
-  unknown.  Authorship, the production process and the review status are recorded in
+- Prior formal work: a web search (arXiv, the Isabelle Archive of Formal Proofs, Lean sources)
+  found no earlier formalization of a linear-time polygon triangulation.  Related mechanized
+  work covers naive and Delaunay triangulation in Coq (Bertot; Dufourd–Bertot, ITP 2010) and a
+  specified triangulation algorithm in Isabelle/HOL.  No systematic literature review has been
+  made.  Authorship, the production process and the review status are recorded in
   `formalization.yaml` (`project`, `automation`, `review`).
 
 ## Licence

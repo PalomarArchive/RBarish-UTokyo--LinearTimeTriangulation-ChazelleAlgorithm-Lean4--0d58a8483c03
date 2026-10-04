@@ -92,8 +92,10 @@ sources:
       all degenerate inputs directly and breaks height ties with the (y, x)
       lexicographic order (an infinitesimal shear that is never computed).
 
-# No systematic literature search for earlier formalizations has been made;
-# none is known to the authors, and novelty is therefore unknown.
+# A web search (arXiv, the Isabelle Archive of Formal Proofs, Lean sources) found no
+# earlier formalization of a linear-time polygon triangulation; related mechanized work
+# covers naive and Delaunay triangulation (Coq) and a specified triangulation algorithm
+# (Isabelle/HOL).  No systematic literature review has been made.
 related_formalizations: []
 
 status:

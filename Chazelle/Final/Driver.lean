@@ -104,7 +104,7 @@ theorem finalStage : Core.FinalStageSpec := by
   have hw₁ : WordsBounded W c₁ := by rw [hc₁]; assumption
   have r1 : ∀ r, r ≠ 200 → r ≠ 201 → r ≠ 202 → r ≠ 252 → r ≠ 253 → c₁.nreg r = c.nreg r := by
     intro r a b d e f; rw [hc₁]; config_simp
-    simp only [Machine.upd_apply, a, b, d, e, f, if_false]
+    simp only [Machine.upd_apply, a, b, d, e, f, ite_false]
   have c200 : c₁.nreg 200 = A := by rw [hc₁]; config_simp; exact hA'
   have c201 : c₁.nreg 201 = A + 2 * M := by
     rw [hc₁]; config_simp; rw [hA', h9991, h9993]; ring

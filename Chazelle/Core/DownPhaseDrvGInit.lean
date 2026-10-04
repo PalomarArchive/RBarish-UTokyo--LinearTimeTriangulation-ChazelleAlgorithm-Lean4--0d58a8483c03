@@ -103,7 +103,7 @@ theorem rgInit1_exec (c : Config) (hw : WordsBounded W c) {HB NP T Hl : ℕ}
     exec_block
     all_goals try (config_simp; (try simp only [h00, h01, h03, hHl]); omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
-      rfl⟩ <;> config_simp <;> (try simp only [h00, h01, h03, hHl]) <;> (try omega)
+      rfl⟩ <;> config_simp <;> (try simp only [h00, h01, h03, hHl])
   exact ⟨c', k, ex, hk, ⟨h40, h41, h42, h43, h44, h45, h46⟩, a00, a01, a03, a04, a07, a30, a31,
     a20, a21, a22, a23, a24, aA, hm, exec_frameM ex (by decide),
     funext fun r => exec_frameM2 ex (BN := Bi1) (BR := fun _ => false) (by decide) r rfl⟩

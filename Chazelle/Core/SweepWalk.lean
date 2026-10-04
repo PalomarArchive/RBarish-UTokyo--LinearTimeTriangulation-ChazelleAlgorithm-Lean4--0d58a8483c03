@@ -27,11 +27,11 @@ open WalkEmbed
 namespace Sweep
 
 /-- Offsets of a key moved back by `s`. -/
-theorem off_sub {n g k y s : ℝ} (hg0 : 0 ≤ g) (hgn : g < n) (hk0 : 0 ≤ k) (hkn : k < n)
+theorem off_sub {n g k y s : ℝ} (hg0 : 0 ≤ g) (hgn : g < n) (_hk0 : 0 ≤ k) (_hkn : k < n)
     (hy : y = k - s ∨ y = k - s + n) (hy0 : 0 ≤ y) (hyn : y < n) (hs : 0 < s)
     (hso : s < off n g k) : off n g y = off n g k - s := by
   unfold off at *
-  rcases hy with rfl | rfl <;> split_ifs at * <;> first | linarith | (exfalso; linarith)
+  rcases hy with rfl | rfl <;> split_ifs at * <;> first | linarith
 
 /-- **The positions just before the next cut key face the current region**: if `x₀` (non-cut,
 inside a walk edge) faces `G` and no cut lies strictly between `x₀` and the key `K` (in offsets
@@ -163,7 +163,7 @@ theorem cand_of_side (hP : J.P.Simple) {Q : Polygon}
     {S₂ : Set (Set Point)} (hS₂ : (chainModel J.right).ChordFamily Q S₂)
     (hF : (chainModel J.whole).ChordFamily Q (F₂plus J S₂)) {G L : Set Point}
     (hG : G ∈ (chainModel J.whole).regions (F₂plus J S₂))
-    (hL : L ∈ (chainModel J.right).regions S₂) (hvalid : Valid J S₂ G L)
+    (_hL : L ∈ (chainModel J.right).regions S₂) (hvalid : Valid J S₂ G L)
     (hlab : ∃ V₀ ∈ (chainModel J.right).regions S₂, RLabel J S₂ G V₀)
     {h : Set Point} (hh : h ∈ F₂plus J S₂) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (hS : SideOf (chainModel J.whole) σ h G) {pB : ℕ} {tB : ℝ}

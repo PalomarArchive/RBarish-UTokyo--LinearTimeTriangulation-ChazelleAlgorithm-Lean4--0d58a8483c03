@@ -28,13 +28,13 @@ def lexLe (m : ℕ → ℕ) (B1 B2 K a b : ℕ) : Bool :=
 theorem lexLe_total (m : ℕ → ℕ) (B1 B2 K a b : ℕ) :
     (lexLe m B1 B2 K a b || lexLe m B1 B2 K b a) = true := by
   unfold lexLe
-  split_ifs <;> simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.true_or, Bool.or_true,
-    Bool.false_or, Bool.or_false] <;> omega
+  split_ifs <;> simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.or_true,
+    Bool.or_false] <;> omega
 
 theorem lexLe_trans (m : ℕ → ℕ) (B1 B2 K a b c : ℕ) (h1 : lexLe m B1 B2 K a b = true)
     (h2 : lexLe m B1 B2 K b c = true) : lexLe m B1 B2 K a c = true := by
   unfold lexLe at *
-  split_ifs at h1 h2 ⊢ <;> simp only [decide_eq_true_eq, Bool.false_eq_true] at h1 h2 ⊢ <;> omega
+  split_ifs at h1 h2 ⊢ <;> simp only [decide_eq_true_eq] at h1 h2 ⊢ <;> omega
 
 /-- **The comparator.** -/
 def lexCmp : Stmt :=
@@ -103,12 +103,12 @@ theorem lexCmp_ok {P : Polygon} {W : ℕ} {m₀ : ℕ → ℕ} {A₀ B1 B2 K : �
           c₁.nreg 115003 = m₀ (B1 + a) ∧ c₁.nreg 115004 = m₀ (B1 + b) ∧
           (∀ r, r < 115002 ∨ 115004 < r → c₁.nreg r = c.nreg r) ∧ c₁.nmem = c.nmem := by
         exec_block
-        · config_simp; rw [j1]; omega
+        · rw [j1]; omega
         · config_simp; rw [j1]; omega
         · refine ⟨rfl, ?_, ?_, fun r hr => ?_, rfl⟩
           · config_simp; rw [j1, ← ma]
           · config_simp; rw [j1, ← mb]
-          · config_simp <;> upd_solve
+          · config_simp; upd_solve
       have w₁ := e₁.wb_right
       refine spec_seq ⟨c₁, k₁, e₁, ?_⟩
       by_cases hlt : m₀ (B1 + a) < m₀ (B1 + b)
@@ -129,7 +129,7 @@ theorem lexCmp_ok {P : Polygon} {W : ℕ} {m₀ : ℕ → ℕ} {A₀ B1 B2 K : �
         have g2 : c₁.nreg 30000 = a := r₁ _ (by omega)
         have g3 : c₁.nreg 30001 = b := r₁ _ (by omega)
         exec_block
-        · config_simp; rw [g1, g2]; omega
+        · rw [g1, g2]; omega
         · config_simp; rw [g1, g3]; omega
         · refine ⟨rfl, ?_, ?_⟩
           · config_simp; rw [g1, g2, m₁, ← ma2]
@@ -139,7 +139,7 @@ theorem lexCmp_ok {P : Polygon} {W : ℕ} {m₀ : ℕ → ℕ} {A₀ B1 B2 K : �
       by_cases h2 : m₀ (B2 + b) < m₀ (B2 + a)
       · refine spec_ifLtN_true (by rw [u3, u4]; exact h2) (spec_instr (Exec.constN w₂ 30002 0
           (Nat.zero_le _)) fun _ => ⟨by omega, ?_⟩)
-        simp [ha, hb, hlt, heq]; omega
+        simp [ha, hb, heq]; omega
       · refine spec_ifLtN_false (by rw [u3, u4]; exact h2) (spec_instr (Exec.constN w₂ _ _ hW)
           fun _ => ⟨by omega, ?_⟩)
         simp [ha, hb, heq]; omega

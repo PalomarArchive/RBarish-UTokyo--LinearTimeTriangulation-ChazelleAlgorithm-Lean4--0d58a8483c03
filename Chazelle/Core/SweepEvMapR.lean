@@ -131,18 +131,18 @@ theorem mapGap_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hM
         ⟨hsp, ⟨hsc, hW⟩, trivial⟩)) (by norm_num) ?_
       rintro c' rfl
       unfold MapPost
-      simp only [regB, regI, Config.nreg_mk]
+      simp only [regB, regI]
       refine ⟨?_, ?_, ⟨fun _ => ⟨hdE, fun h => h2 h.2.2, fun h => by omega⟩, fun _ => ?_⟩, fun _ => ?_,
         fun r h1' h2' h3' => ?_, trivial⟩
       · rw [upd_other _ _ _ nV.symm, upd_other _ _ _ nP.symm, hd]
       · rw [upd_same]
       · rw [upd_same]
       · rw [upd_other _ _ _ nVP.symm, upd_same, hd, hM.ld]
-        unfold ψ; rw [if_pos ⟨hδ, h1⟩, if_neg h2]
+        unfold ψ; rw [ite_eq_left ⟨hδ, h1⟩, ite_eq_right h2]
       · rw [upd_other _ _ _ h2', upd_other _ _ _ h3']
   · rw [hM.ll, hd] at h1
     refine IRS.mono (K := 5 + 2) (IRS.ifF (by rw [hM.ll, hd]; exact h1) ?_) (by norm_num) (fun _ h => h)
-    have hψ : ψ J d = d := by unfold ψ; rw [if_neg (fun h => h1 h.2)]
+    have hψ : ψ J d = d := by unfold ψ; rw [ite_eq_right (fun h => h1 h.2)]
     by_cases h3 : c.nreg cD < c.nreg cLL
     · rw [hM.ll, hd] at h3
       refine IRS.mono (K := 1 + 2) (IRS.ifT (by rw [hM.ll, hd]; exact h3) (irs_const hI hsc hW))
@@ -213,7 +213,7 @@ theorem mapC_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK₀ : Consts c₀)
   rintro c₂ hI₂ - - rfl
   obtain ⟨or₂, -, om₂, -, -⟩ := o₂
   have hn1 : f₁ cN1 = n₁ := by rw [o1 _ (by unfold cN1 cD sw; omega), hM.n1]
-  simp only [Config.nreg_mk] at v₂
+  simp only at v₂
   rw [v1, hn1] at v₂
   have vd : c₂.nreg cD = d := by
     rw [v₂, hdd]
@@ -250,29 +250,29 @@ theorem mapC_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK₀ : Consts c₀)
   have hK3 : Consts { c₂ with nreg := f₃ } := hK₀.fix hI₃
   have hM3 : MapK J { c₂ with nreg := f₃ } := hM₀.fix hI₃
   by_cases hE : f₃ cD < f₃ cE1
-  · have hdE : d < E₁ J := by have := hM3.e1; simp only [Config.nreg_mk] at this; rw [d3, this] at hE; exact hE
+  · have hdE : d < E₁ J := by have := hM3.e1; simp only at this; rw [d3, this] at hE; exact hE
     refine IRS.mono (K := 11 + 2) (IRS.ifT hE ?_) (by norm_num) (fun _ h => h)
     have k03 : f₃ K0 = 0 := hK3.1
     by_cases hδ : f₃ K0 < f₃ cLD
     · have hδ' : 0 < lδ J := by
-        have := hM3.ld; simp only [Config.nreg_mk] at this; rw [k03, this] at hδ; exact hδ
+        have := hM3.ld; simp only at this; rw [k03, this] at hδ; exact hδ
       refine IRS.mono (K := 7 + 2) (IRS.ifT hδ ?_) (by norm_num) (fun _ h => h)
       exact (mapGap_irs hI₃ hK3 hM3 d3 v3 p3 hδ' hdE (by omega)).mono le_rfl lift
     · have hδ' : lδ J = 0 := by
-        have := hM3.ld; simp only [Config.nreg_mk] at this; rw [k03, this] at hδ; omega
+        have := hM3.ld; simp only at this; rw [k03, this] at hδ; omega
       refine IRS.mono (K := 1 + 2) (IRS.ifF hδ (irs_const hI₃ hsV (by omega))) (by norm_num) ?_
       rintro c' ⟨w1, w2, w3⟩
       refine lift c' ⟨by rw [w2 _ nV.symm, Config.nreg_mk, d3], by omega,
         ⟨fun _ => ⟨hdE, fun h => by omega, fun h => by omega⟩, fun _ => w1⟩, fun _ => ?_,
         fun r _ h2 _ => w2 r h2, w3⟩
-      rw [w2 _ nVP.symm]; simp only [Config.nreg_mk]; rw [p3]
-      unfold ψ; rw [if_neg (by omega)]
-  · have hdE : ¬ d < E₁ J := by have := hM3.e1; simp only [Config.nreg_mk] at this; rw [d3, this] at hE; exact hE
+      rw [w2 _ nVP.symm]; simp only; rw [p3]
+      unfold ψ; rw [ite_eq_right (by omega)]
+  · have hdE : ¬ d < E₁ J := by have := hM3.e1; simp only at this; rw [d3, this] at hE; exact hE
     refine IRS.mono (K := 0 + 2) (IRS.ifF hE (IRS.skip hI₃ rfl)) (by norm_num) ?_
     rintro c' rfl
-    refine lift _ ⟨d3, by simp only [Config.nreg_mk]; omega,
-      ⟨fun h => by simp only [Config.nreg_mk] at h; omega, fun h => absurd h.1 hdE⟩,
-      fun h => by simp only [Config.nreg_mk] at h; omega, fun _ _ _ _ => rfl, rfl⟩
+    refine lift _ ⟨d3, by simp only; omega,
+      ⟨fun h => by simp only at h; omega, fun h => absurd h.1 hdE⟩,
+      fun h => by simp only at h; omega, fun _ _ _ _ => rfl, rfl⟩
 
 end
 

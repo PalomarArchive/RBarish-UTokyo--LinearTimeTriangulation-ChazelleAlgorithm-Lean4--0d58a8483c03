@@ -175,14 +175,14 @@ theorem qEi_lt (li : Bool) {n q : ℕ} (hq : q < n) : qEi li n q < n := by
   unfold qEi; split_ifs <;> omega
 
 theorem qE_qEi (li : Bool) {n q : ℕ} (hn : 2 ≤ n) (hq : q < n) : qE li n (qEi li n q) = q := by
-  unfold qE qEi; cases li <;> simp <;> split_ifs <;> omega
+  unfold qE qEi; cases li <;> simp; split_ifs <;> omega
 
 /-- **A σ-nearest candidate among walk edges** (a set `ES` containing a walk edge whose edge of
 `Q` carries the far end) carries the far end. -/
 theorem scan_min (hQ : Q.Simple) (hDH : DistinctHeights Q) {i : ℕ} (hi : i < Q.n) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hdir : DirInterior Q i σ) {li : Bool} {ES : ℕ → Prop} {w₀ w : ℕ}
     (hw₀ : w₀ < Q.n) (hw₀E : ES w₀) (hz₀ : OpenEdgePt Q (qE li Q.n w₀) (chordEnd Q i σ))
-    (hwE : ES w) (hc : Cand Q i σ (qE li Q.n w))
+    (_hwE : ES w) (hc : Cand Q i σ (qE li Q.n w))
     (hmin : ∀ w', ES w' → w' < Q.n → Cand Q i σ (qE li Q.n w') →
       σ * edgeXAt Q (qE li Q.n w) i ≤ σ * edgeXAt Q (qE li Q.n w') i) :
     OpenEdgePt Q (qE li Q.n w) (chordEnd Q i σ) := by
@@ -226,7 +226,7 @@ theorem openEdge_walk {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) (h
 `sgnD d` lies in the open part of edge `qE w` of `Q`, the record `vtrip li n i d w` describes the
 chord, is attached at both ends, and both of its ends are proper positions. -/
 theorem vtrip_ok (hQ : Q.Simple) (hDH : DistinctHeights Q) {li : Bool}
-    (hli : li = true ↔ Mountain.LeftInside Q) {i d w : ℕ} (hi : i < Q.n) (hd : d ≤ 1)
+    (hli : li = true ↔ Mountain.LeftInside Q) {i d w : ℕ} (hi : i < Q.n) (_hd : d ≤ 1)
     (hdir : DirInterior Q i (sgnD d)) (hw : w < Q.n)
     (hz : OpenEdgePt Q (qE li Q.n w) (chordEnd Q i (sgnD d))) :
     (recOf (vtrip li Q.n i d w)).toSet (interiorModel Q) Q = chordSet Q i (sgnD d) ∧
@@ -320,7 +320,7 @@ theorem vtrip_ok (hQ : Q.Simple) (hDH : DistinctHeights Q) {li : Bool}
   -- the two directions
   unfold vtrip
   by_cases hd0 : d = 0
-  · rw [if_pos hd0]
+  · rw [ite_eq_left hd0]
     have hσ1 : σ = 1 := by rw [hσdef, hd0]; rfl
     have hlt : (Q.vtx i).1 < z.1 := by
       rw [hzdef, Visibility.chordEnd_fst,
@@ -336,8 +336,8 @@ theorem vtrip_ok (hQ : Q.Simple) (hDH : DistinctHeights Q) {li : Bool}
     refine ⟨?_, ?_⟩
     · show SideAttach W _ wv (I.param Q ⟨wv, i + 1⟩); rw [hparv]; exact attv
     · show SideAttach W _ w (I.param Q ⟨w, i + 1⟩); rw [hpart]; exact attz
-  · rw [if_neg hd0]
-    have hσ1 : σ = -1 := by rw [hσdef]; unfold sgnD; rw [if_neg hd0]
+  · rw [ite_eq_right hd0]
+    have hσ1 : σ = -1 := by rw [hσdef]; unfold sgnD; rw [ite_eq_right hd0]
     have hlt : z.1 < (Q.vtx i).1 := by
       rw [hzdef, Visibility.chordEnd_fst,
         show σ * chordParam Q i σ = -chordParam Q i σ by rw [hσ1, neg_one_mul]]

@@ -83,8 +83,8 @@ theorem neqS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
   by_cases h1 : c.nreg a < c.nreg b
   · simp [h1, show c.nreg a ≠ c.nreg b by omega]
   · by_cases h2 : c.nreg b < c.nreg a
-    · simp [h1, h2, show c.nreg a ≠ c.nreg b by omega]
-    · simp [h1, h2, show c.nreg a = c.nreg b by omega]
+    · simp [h2, show c.nreg a ≠ c.nreg b by omega]
+    · simp [show c.nreg a = c.nreg b by omega]
 
 set_option maxHeartbeats 4000000 in
 theorem dsLoad_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {T x : ℕ}
@@ -99,10 +99,10 @@ theorem dsLoad_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   unfold dsLoad
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hT, hx, h05]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 a5 a6 => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hT, hx, h05]
   all_goals first | rfl | (congr 1; ring)
 
@@ -122,12 +122,12 @@ theorem dsPrev_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
       c₁.nreg 70229 = T + 3 * p ∧ (∀ r, r ≠ 70227 → r ≠ 70229 → c₁.nreg r = c.nreg r) ∧
       c₁.nmem = c.nmem ∧ c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output := by
     exec_block
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hT, hp]; omega)
     refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hT, hp]
-    all_goals first | rfl | ring | (congr 1; ring)
+    all_goals first | rfl | ring
   obtain ⟨c₂, k₂, e₂, hk₂, f₂, r₂, m₂, rr₂, rm₂, o₂⟩ :=
     neqS_exec (P := P) c₁ e₁.wb_right hW 70224 70227 (by decide) (by decide)
   -- second component
@@ -138,10 +138,10 @@ theorem dsPrev_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
         d'.rreg = d.rreg ∧ d'.rmem = d.rmem ∧ d'.output = d.output := by
     intro d v hwd hv h1 hvW
     exec_block
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hv, h1]; omega)
     refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hv, h1]
   have g2 : ∀ r, r ≠ 70227 → r ≠ 70228 → r ≠ 70229 → c₂.nreg r = c.nreg r := fun r a b d => by
     rw [r₂ r b, r₁ r a d]
@@ -192,14 +192,13 @@ theorem dsCopy_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   unfold dsCopy
   have hA' : c.nreg 9999 = a := hA
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA', h05, h19, ALLOC]; omega)
   refine ⟨rfl, ?_, fun x hx => ?_, ?_, ?_, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl⟩
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA', h05, h19, ALLOC])
-  all_goals try omega
   · have a1' : r ≠ 9999 := a1
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-! ## The loop -/
 
@@ -279,7 +278,7 @@ theorem dsBody_step {P : Polygon} {W K T B LB : ℕ} {m₀ : ℕ → ℕ} {c₀ 
       refine ⟨_, _, .ifLtN_true (by rw [q20, q05]; omega) e, by omega, ?_, fun r _ hr _ => by
         simp [hr], rfl, rfl, rfl, rfl⟩
       simp only [upd_same]
-      rw [if_pos ((hkeep).2 (Or.inl h0))]
+      rw [ite_eq_left ((hkeep).2 (Or.inl h0))]
     · have hp : c₁.nreg 70223 = m₀ (B + (j - 1)) := by
         rw [r₁ _ (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
         rw [← hj]; exact hI.prev (by omega)
@@ -294,9 +293,9 @@ theorem dsBody_step {P : Polygon} {W K T B LB : ℕ} {m₀ : ℕ → ℕ} {c₀ 
         hI.low _ (by omega), hI.low _ (by omega), hI.low _ (by omega)]
       by_cases hk : keep (stl m₀ T B K) (0, 0, 0) j = true
       · have := (hkeep.1 hk).resolve_left h0
-        rw [if_pos hk, if_pos]
+        rw [ite_eq_left hk, ite_eq_left]
         simpa [trip] using this
-      · rw [if_neg hk, if_neg]
+      · rw [ite_eq_right hk, ite_eq_right]
         intro hne; exact hk (hkeep.2 (Or.inr (by simpa [trip] using hne)))
   -- copy
   have g2 : ∀ r, (r < 70220 ∨ 70229 < r) → c₂.nreg r = c.nreg r := fun r hr => by
@@ -320,7 +319,7 @@ theorem dsBody_step {P : Polygon} {W K T B LB : ℕ} {m₀ : ℕ → ℕ} {c₀ 
       c₃.rreg = c₂.rreg ∧ c₃.rmem = c₂.rmem ∧ c₃.output = c₂.output := by
     rw [ddp_succ]
     by_cases hk : keep (stl m₀ T B K) (0, 0, 0) j = true
-    · rw [if_pos hk] at v2 ⊢
+    · rw [ite_eq_left hk] at v2 ⊢
       obtain ⟨c₃, k₃, e₃, hk₃, a₃, mo, n0, n1, n2, n19, R₃, rr₃, rm₃, o₃⟩ := dsCopy_exec (P := P)
         c₂ e₂.wb_right hAc (by rw [g2 _ (by norm_num), r05]) (by omega) h19 (by omega)
       refine ⟨c₃, _, .ifLtN_true (by rw [q28, v2]; omega) e₃, by omega, ?_, fun a ha => ?_, ?_,
@@ -338,7 +337,7 @@ theorem dsBody_step {P : Polygon} {W K T B LB : ℕ} {m₀ : ℕ → ℕ} {c₀ 
             hx]; rfl
         · rw [n2, r₂ _ (by decide) (by decide) (by decide), v26, stl_getD ht, mT 2 (by omega),
             hx]; rfl
-    · rw [if_neg hk] at v2 ⊢
+    · rw [ite_eq_right hk] at v2 ⊢
       rw [List.append_nil]
       refine ⟨c₂, _, .ifLtN_false (by rw [q28, v2]; omega) (.skip e₂.wb_right), by omega, hAc,
         fun a _ => by rw [m₂, m₁], ?_, h19, fun _ _ _ => rfl, rfl, rfl, rfl⟩
@@ -362,10 +361,10 @@ theorem dsBody_step {P : Polygon} {W K T B LB : ℕ} {m₀ : ℕ → ℕ} {c₀ 
       (∀ r, r ≠ 70220 → r ≠ 70221 → r ≠ 70223 → c₄.nreg r = c₃.nreg r) ∧ c₄.nmem = c₃.nmem ∧
       c₄.rreg = c₃.rreg ∧ c₄.rmem = c₃.rmem ∧ c₄.output = c₃.output := by
     exec_block
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, q21, q20, q05]; omega)
     refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
       q22, q21, q20, q05]
     all_goals ring
   have ex : Exec P W dsBody c c₄ (k₁ + (k₂ + (k₃ + k₄))) := .seq e₁ (.seq e₂ (.seq e₃ e₄))

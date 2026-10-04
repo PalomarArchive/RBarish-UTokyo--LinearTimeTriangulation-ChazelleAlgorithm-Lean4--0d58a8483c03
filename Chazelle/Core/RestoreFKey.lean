@@ -67,7 +67,7 @@ theorem fKey_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : F
   have hAW : c.nreg ALLOC ≤ E.W := hI.hw.1 ALLOC
   have hMD6 : E.MD + 6 ≤ c.nreg ALLOC := le_trans hwf.1 hA
   have ok : okB E.W c.nmem fKeySetL c.nreg := by
-    simp only [fKeySetL, okB, okI, regI, FScr, FOut]
+    simp only [fKeySetL, okB, okI, FScr, FOut]
     refine ⟨⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), by rw [i0, k1]; omega⟩,
       Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), ⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩),
         by omega⟩, ⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), by omega⟩,

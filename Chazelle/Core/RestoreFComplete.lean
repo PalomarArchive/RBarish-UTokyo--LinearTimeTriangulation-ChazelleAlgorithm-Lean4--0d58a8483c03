@@ -163,7 +163,7 @@ theorem good_set (hE : FGood E c₀) {reg : ℕ → Set Point}
       unfold Model.deg
       rw [Set.ncard_eq_zero (hs := (hFam.1.subset fun c hc => hc.1))]
       ext c
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       rintro ⟨r', hr', rfl⟩ htc
       obtain ⟨i, hi, hir⟩ := List.mem_iff_getElem.1 hr'
       have hci : E.N.chord i = r' := by

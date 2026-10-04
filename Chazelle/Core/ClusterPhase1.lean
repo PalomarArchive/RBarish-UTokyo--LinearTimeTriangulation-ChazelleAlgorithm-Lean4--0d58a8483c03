@@ -75,7 +75,7 @@ theorem B2F.congr {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     rw [he _ (Or.inr ⟨by omega, by omega⟩)]; exact h.up_tab j hj x hx
 
 /-- The block of a light-free level is a block index. -/
-theorem shift_div_lt {l cs k μ : ℕ} (hk : 0 < k) (hcs : cs < k) (hkμ : k ≤ μ) (hl : l < μ) :
+theorem shift_div_lt {l cs k μ : ℕ} (hk : 0 < k) (hcs : cs < k) (_hkμ : k ≤ μ) (hl : l < μ) :
     (l + cs) / k < μ := by
   rw [Nat.div_lt_iff_lt_mul hk]
   obtain ⟨t, ht⟩ : ∃ t, μ = t + 1 := ⟨μ - 1, by omega⟩
@@ -100,7 +100,7 @@ theorem plPos_congr {μ : ℕ} {bo bo' key key' : ℕ → ℕ} (hb : ∀ w, w < 
   rw [cntLt_congr hb, hb v hv]
   congr 2
   exact Finset.filter_congr (fun w hw => by
-    simp only [hb w (Finset.mem_range.mp hw), hk w (Finset.mem_range.mp hw), hk v hv, hb v hv])
+    simp only [hb w (Finset.mem_range.mp hw), hk w (Finset.mem_range.mp hw), hk v hv])
 
 end
 

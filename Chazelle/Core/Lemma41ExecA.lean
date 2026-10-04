@@ -27,7 +27,7 @@ theorem l41A_exec {O : OracleIface} (hG : GoodEnv P) (hWh : hostWords P.n ≤ W)
     (hA : c.nreg ALLOC = A) (r0 : c.nreg 160000 = h) (r1 : c.nreg 160001 = a)
     (r2 : c.nreg 160002 = L) (r3 : c.nreg 160003 = lam)
     (hR : Robust A c.nmem fun m' => GradeRaw O P m' h A) (hlΛ : lam ≤ c.nmem h) (h7 : 7 ≤ lam)
-    (han : a + L + 1 ≤ P.n) (hL1 : 2 ^ (lam - 1) < L) (hL2 : L ≤ 2 ^ lam)
+    (han : a + L + 1 ≤ P.n) (hL1 : 2 ^ (lam - 1) < L) (_hL2 : L ≤ 2 ^ lam)
     (hbud : A + 20 * lam + 100 ≤ W) :
     ∃ c5 k, Exec P W l41A c c5 k ∧ k ≤ 9 * lam + 70 ∧ 9 ≤ k ∧ WordsBounded W c5 ∧
       c5.nreg ALLOC = A + 7 ∧ HostAt c5.nmem A (Host.whole P.n) ∧

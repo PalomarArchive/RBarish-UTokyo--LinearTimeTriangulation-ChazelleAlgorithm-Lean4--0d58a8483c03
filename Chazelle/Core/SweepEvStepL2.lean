@@ -243,11 +243,11 @@ theorem stp_accepted_of_found (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (L :
     unfold endOrigin endDir
     rcases ha with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · refine ⟨2 * k, by omega, by omega, ⟨0, by omega, by omega⟩, ?_, ?_⟩
-      · rw [if_pos (by omega), show 2 * k / 2 = k by omega]
-      · rw [if_pos (by omega)]
+      · rw [ite_eq_left (by omega), show 2 * k / 2 = k by omega]
+      · rw [ite_eq_left (by omega)]
     · refine ⟨2 * k + 1, by omega, by omega, ⟨1, le_rfl, rfl⟩, ?_, ?_⟩
-      · rw [if_neg (by omega), show (2 * k + 1) / 2 = k by omega]
-      · rw [if_neg (by omega)]
+      · rw [ite_eq_right (by omega), show (2 * k + 1) / 2 = k by omega]
+      · rw [ite_eq_right (by omega)]
   have hjO' : j ∈ iterO N₂ cs := by
     obtain ⟨s, hs, rfl⟩ := hji
     exact htried s hs

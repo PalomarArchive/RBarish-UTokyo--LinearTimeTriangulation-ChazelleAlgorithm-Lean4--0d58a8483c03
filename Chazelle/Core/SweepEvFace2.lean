@@ -60,7 +60,7 @@ theorem faceRead_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) :
     regB m faceRead f fEH = m (f lAB + 5 * m (f lSB + f lJ) + 4) := by
   have e1 : f 240611 = 1 := hk1
   simp only [faceRead, regB, regI, upd, lX, lY, lSB, lAB, lJ, fSE, fSH, fEE, fEH, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   refine ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem faceRead_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb1 : f lSB + f lJ ≤ W)
@@ -71,7 +71,7 @@ theorem faceRead_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb1 : f lSB + f lJ ≤
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [faceRead, okB, okI, regI, upd, lX, lY, lSB, lAB, lJ, fSE, fSH, fEE, fEH, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   refine ⟨⟨s 1112 (by norm_num) (by norm_num), hb1'⟩, s 1112 (by norm_num) (by norm_num),
     ⟨s 1113 (by norm_num) (by norm_num), by omega⟩, ⟨s 1113 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 1113 (by norm_num) (by norm_num), by omega⟩, ⟨s 1113 (by norm_num) (by norm_num), by omega⟩,
@@ -223,10 +223,10 @@ theorem faceLoc_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c
   have hm2 : c₂.nmem = c.nmem := by rw [hc2]; exact hm1
   have c2NF : c₂.nreg lNF = c.nreg (sw 4) := by
     rw [hc2]; show regB c₁.nmem [.copyN lNF (sw 4)] c₁.nreg lNF = _
-    simp only [regB, regI, upd, if_true]; exact e4
+    simp only [regB, regI, upd, ite_true]; exact e4
   have c2r : ∀ r, r ≠ lNF → c₂.nreg r = c₁.nreg r := by
     intro r hr; rw [hc2]; show regB c₁.nmem [.copyN lNF (sw 4)] c₁.nreg r = _
-    simp only [regB, regI, upd, if_neg hr]
+    simp only [regB, regI, upd, ite_eq_right hr]
   have hK₂ := E.hK.fix hI₂
   -- 3. the header
   refine IRS.seq (IRS.block nbrHead hI₂ (nbrHead_ok _ _ hK₂.2.1 hK₂.2.2.2.1 hK₂.2.2.1

@@ -35,7 +35,7 @@ section Step
 variable {J : Merge.Junction}
 
 /-- **The three kinds of chords of `F₂⁺`.** -/
-theorem f2_cases {S₂ : Set (Set Point)} (hS₂ : S₂ ⊆ Merge.augChords J.right) {e : Set Point}
+theorem f2_cases {S₂ : Set (Set Point)} (_hS₂ : S₂ ⊆ Merge.augChords J.right) {e : Set Point}
     (he : e ∈ F₂plus J S₂) :
     (∃ c ∈ S₂, ∃ (a : Point) (σ : ℝ), ((σ = 1 ∧ a = Merge.lend c) ∨ (σ = -1 ∧ a = Merge.rend c)) ∧
       FreeAt J.whole a σ ∧ e = Merge.shoot J.whole a σ) ∨

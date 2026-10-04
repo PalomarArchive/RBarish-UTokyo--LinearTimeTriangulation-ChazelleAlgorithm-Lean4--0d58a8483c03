@@ -64,7 +64,7 @@ theorem stkS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) {s
     all_goals try omega
     refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp,
       ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩⟩
-    simp only [Config.nreg_mk]; unfold StkRG at hr
+    simp only; unfold StkRG at hr
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hG1 : GR g c1 := hG.frame (fun r hr => hf1.1 r (by unfold GRReg at hr; unfold StkRG; omega))
   obtain ⟨c', k, e, hk', hw', hi', hn', h71', htp', hL', hf'⟩ := forN (P := P) (W := W)
@@ -94,7 +94,7 @@ theorem stkS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) {s
         · rw [r72, hi2]; omega
         · refine ⟨rfl, ‹_›, by config_simp; exact h712, by config_simp; rw [r72, hi2, mj],
             by config_simp, by config_simp; exact hi2, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-          simp only [Config.nreg_mk]; unfold StkRG at hr
+          simp only; unfold StkRG at hr
           repeat (rw [Machine.upd_other _ _ _ (by omega)])
       obtain ⟨c4, k4, e4, hk4, hw4, hm4, htp4, hr4, hrr4, hrm4, ho4⟩ := pushOne_exec (P := P) hw3 0 (s := s) (bS := g.base 46)
         (tp := 2 * (segL s g.μ bo j).length)
@@ -125,7 +125,7 @@ theorem stkS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) {s
         · config_simp; rw [h70', r1']; omega
         · refine ⟨rfl, ‹_›, by config_simp; rw [h70', r1'], by config_simp; exact h671',
             fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-          simp only [Config.nreg_mk]
+          simp only
           repeat (rw [Machine.upd_other _ _ _ (by omega)])
       have hseg : segL s g.μ bo (j + 1) = optSeg s (cntLt bo g.μ j) (cntLt bo g.μ (j + 1)) ++
           segL s g.μ bo j := rfl

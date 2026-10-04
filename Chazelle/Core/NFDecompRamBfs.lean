@@ -315,7 +315,7 @@ variable {A R K CB RB LB : ℕ} {up dn : ℕ → ℕ} {lst : ℕ → List ℕ}
 
 theorem take_succ_foldl (l : List ℕ) (f : BS → ℕ → BS) (st : BS) {t : ℕ} (ht : t < l.length) :
     (l.take (t + 1)).foldl f st = f ((l.take t).foldl f st) (l.getD t 0) := by
-  rw [List.take_succ, List.foldl_append, List.getElem?_eq_getElem ht]
+  rw [List.take_add_one, List.foldl_append, List.getElem?_eq_getElem ht]
   simp [List.getElem?_eq_getElem ht]
 
 /-- **The scan of the list of the head region.** -/
@@ -419,7 +419,7 @@ theorem bfsDeq_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB
       Machine.upd_other _ _ _ hx.2.2.2.2.2.2]
   · config_simp; rw [b1, h25, hr']
   · config_simp; rw [h25, o]
-  · config_simp; simp only [b1, h25, hr', hrb, o, tw]; convert hlen using 2; ring
+  · config_simp; simp only [b1, h25, hr', hrb, tw]; convert hlen using 2; ring
   · config_simp; simp only [b1, h25, hr', hrb, o, tw]; congr 1; ring
   · config_simp
 

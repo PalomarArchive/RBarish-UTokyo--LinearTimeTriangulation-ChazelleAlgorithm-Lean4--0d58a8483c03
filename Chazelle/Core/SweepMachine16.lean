@@ -54,7 +54,7 @@ theorem attach_edge_dir (C : Chain) (hP : C.P.Simple) {e : Set Point}
   have hdist : ∀ α, |α| = δ → dist ((w.1 + α, w.2) : Point) w < r₀ := by
     intro α hα
     rw [Prod.dist_eq]
-    simp only [sub_self, dist_self, Real.dist_eq, add_sub_cancel_left]
+    simp only [dist_self, Real.dist_eq, add_sub_cancel_left]
     rw [hα, max_eq_left hδ0.le]; exact hδr
   rcases hwl.lt_or_eq with hl | hl
   · rcases hwr.lt_or_eq with hr | hr

@@ -27,7 +27,7 @@ macro "mcyc" : tactic => `(tactic| (
   (casesm* _ ∧ _, _ ∨ _) <;>
   first
   | linarith
-  | (constructor <;> linarith)
+  | (constructor! <;> linarith)
   | (left; constructor <;> linarith) | (right; constructor <;> linarith)
   | (left; linarith) | (right; linarith)))
 
@@ -51,7 +51,7 @@ theorem rk_nat (hc : c < n) {p : ℕ} (hp : p < n) : rk n c p = ((c + n - p) % n
       rw [show c + n - p = (c - p) + n by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]]
     push_cast [h']; ring
   · have h' : c < p := by
-      by_contra hh; push_neg at hh; exact h (by exact_mod_cast hh)
+      by_contra hh; push Not at hh; exact h (by exact_mod_cast hh)
     rw [Nat.mod_eq_of_lt (by omega : c + n - p < n)]
     push_cast [show p ≤ c + n by omega]; ring
 
@@ -61,7 +61,7 @@ theorem rk_edge (hc : c < n) {p : ℕ} (hp : p < n) {t : ℝ} (ht0 : 0 < t) (ht1
   unfold rk
   split_ifs with h
   · have h' : p < c := by
-      by_contra hh; push_neg at hh
+      by_contra hh; push Not at hh
       have : (c : ℝ) ≤ p := by exact_mod_cast hh
       linarith
     rw [show (c + 2 * n - 1 - p) % n = c - 1 - p by
@@ -71,7 +71,7 @@ theorem rk_edge (hc : c < n) {p : ℕ} (hp : p < n) {t : ℝ} (ht0 : 0 < t) (ht1
       rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring
     rw [e]; ring
   · have h' : c ≤ p := by
-      by_contra hh; push_neg at hh
+      by_contra hh; push Not at hh
       have : (p : ℝ) + 1 ≤ c := by exact_mod_cast hh
       linarith
     rw [show (c + 2 * n - 1 - p) % n = c + n - 1 - p by

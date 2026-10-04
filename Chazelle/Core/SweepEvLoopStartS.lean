@@ -73,7 +73,7 @@ theorem stStep_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
   -- 1. load the stop
   have hok1 : okB W c.nmem lsStLoad c.nreg := stLoad_ok _ _ hK₀.2.1 (by omega)
   refine IRS.seq (K₁ := 7) (K₂ := 11008 + 84) (IRS.block lsStLoad hI hok1) ?_ |>.mono
-    (by simp [lsStLoad]) (fun _ h => h)
+    (by simp) (fun _ h => h)
   rintro c₁ hI₁ hA₁ - hc₁
   obtain ⟨v1E, v1H⟩ := stLoad_val c.nmem c.nreg hK₀.2.1
   have hm1 : c₁.nmem = c.nmem := by rw [hc₁]
@@ -160,7 +160,7 @@ theorem stStep_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
     have hok3 : okB W c₂.nmem stAux c₂.nreg := stAux_ok _ _ (E.hK.fix hI₂).2.1 (by
       rw [aB2, sP2']; have := hlay.2; omega)
     refine IRS.seq (K₁ := 11) (K₂ := 70 + 1) (IRS.block stAux hI₂ hok3) ?_ |>.mono
-      (by simp [stAux]) (fun _ h => h)
+      (by simp) (fun _ h => h)
     rintro c₃ hI₃ - - hc₃
     obtain ⟨v3A, v3N, v3L, v3M⟩ := stAux_val c₂.nmem c₂.nreg (E.hK.fix hI₂).2.1
     have mm : ∀ k, k < 5 → c₂.nmem (c.nreg aB + 5 * i + k) = c.nmem (c.nreg aB + 5 * i + k) :=
@@ -240,8 +240,8 @@ theorem stStep_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
       · rw [getD_d5' (show i < ax.length by omega)] at hv
         unfold axLabs at hv
         by_cases ha : (ax[i]'(by omega)).1 = 1
-        · rw [if_pos ha] at hv
-          rw [if_pos (e3A'.2 ha), e3N, e3L, e3M]
+        · rw [ite_eq_left ha] at hv
+          rw [ite_eq_left (e3A'.2 ha), e3N, e3L, e3M]
           refine labAdd_new hlen2 ?_
           simp only [List.mem_append] at hv
           rcases hv with hv | hv
@@ -251,7 +251,7 @@ theorem stStep_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
           · split_ifs at hv with hh
             · exact Or.inr ⟨hh, by simpa using hv⟩
             · simp at hv
-        · rw [if_neg ha] at hv; simp at hv
+        · rw [ite_eq_right ha] at hv; simp at hv
     · intro v hv
       rw [hlab5, l4] at hv
       split_ifs at hv with ha
@@ -266,10 +266,10 @@ theorem stStep_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
       · rw [aF3]; exact aF1
     · rw [f5 _ (by simp [aF, sP, sw]), a4, v5]
       by_cases ha : c₃.nreg zA = 1
-      · rw [if_pos ha]
+      · rw [ite_eq_left ha]
         refine ⟨fun _ => ⟨i, by omega, ?_⟩, fun _ => rfl⟩
         rw [getD_d5' (show i < ax.length by omega)]; exact e3A'.1 ha
-      · rw [if_neg ha, aF3, aFi]
+      · rw [ite_eq_right ha, aF3, aFi]
         constructor
         · rintro ⟨j, hj, hjx⟩; exact ⟨j, by omega, hjx⟩
         · rintro ⟨j, hj, hjx⟩

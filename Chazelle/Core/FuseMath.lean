@@ -136,7 +136,7 @@ theorem side_pieces (hP : J.P.Simple) (S₁ S₂ : Set (Set Point)) {C' : Chain}
   have hoffp : off W.n g (p + t) = dOf W.n g p + t := off_key' hg hp ht.le ht1
   by_cases hsl : s < ℓ
   · -- case Sh: the boxes at the same offset
-    rw [if_pos hsl] at hin
+    rw [ite_eq_left hsl] at hin
     have hss : s = s' := (hbox hsl).symm
     have hA := agree_Sh hT hR.symm hℓ.le hℓ' hss hsl
     refine ⟨g, ℓ + 7, ⟨hg, by rw [hn]; omega, hstart, ?_, ?_⟩, ?_, ?_⟩
@@ -150,7 +150,7 @@ theorem side_pieces (hP : J.P.Simple) (S₁ S₂ : Set (Set Point)) {C' : Chain}
     · rw [hoffp]
       have : (dOf W.n g p : ℝ) + 1 ≤ ℓ + 7 := by exact_mod_cast hin
       push_cast; linarith
-  rw [if_neg hsl] at hin
+  rw [ite_eq_right hsl] at hin
   push Not at hsl
   -- the end key of the stretch
   have hend_key : (((g + ℓ) % W.n : ℕ) : ℝ) ∈ bdryK J S' := by
@@ -181,7 +181,7 @@ theorem side_pieces (hP : J.P.Simple) (S₁ S₂ : Set (Set Point)) {C' : Chain}
     exact this
   have hprev : sidePrev W k₀ 0 = C'.sideTour C'.sideBeta (2 * C'.m - 1) := by
     unfold sidePrev
-    rw [if_pos rfl, hk₀, mod_pred_mod (by omega) g hs'1, hA1 (s' - 1) (by omega),
+    rw [ite_eq_left rfl, hk₀, mod_pred_mod (by omega) g hs'1, hA1 (s' - 1) (by omega),
       show g' + (s' - 1) = (2 * C'.m - 1) + 6 by omega, Nat.mod_eq_of_lt (by rw [hn']; omega)]
     exact C'.sideWalk_vtx_tour _ (by omega)
   have hnext : sideNext W k₀ = C'.sideTour C'.sideBeta 1 := by

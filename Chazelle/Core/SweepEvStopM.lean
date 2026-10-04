@@ -60,7 +60,7 @@ theorem rayPt_mem_shoot (C : Chain) (a : Point) (σ : ℝ) {s : ℝ} (hs0 : 0 �
     apply Geometry.point_ext <;> simp [rayPt]
 
 /-- The chord seen from `a` is the segment of the ray points up to the first hit. -/
-theorem mem_shoot_iff (C : Chain) (a : Point) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
+theorem mem_shoot_iff (C : Chain) (a : Point) {σ : ℝ} (_hσ : σ = 1 ∨ σ = -1)
     (hT : 0 ≤ C.hitParam a σ) {x : Point} :
     x ∈ Merge.shoot C a σ ↔ ∃ s, 0 ≤ s ∧ s ≤ C.hitParam a σ ∧ x = rayPt a σ s := by
   constructor

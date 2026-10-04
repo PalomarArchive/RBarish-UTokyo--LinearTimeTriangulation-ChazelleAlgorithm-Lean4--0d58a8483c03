@@ -38,11 +38,11 @@ theorem firstHitOpt_shift (hA : A ⊆ Chain.box R) (hd : 0 ≤ d)
     have hdv : d < v := by
       by_contra hc; push Not at hc
       exact hout v hv hc (hA hm)
-    refine ⟨by simp only [Option.map_some]; linarith, ?_, fun t ht hlt hm' => ?_⟩
-    · simp only [Option.map_some]
+    refine ⟨by simp only; linarith, ?_, fun t ht hlt hm' => ?_⟩
+    · simp only
       rw [rayPt_rayPt, show d + (v - d) = v by ring]; exact hm
     · rw [rayPt_rayPt] at hm'
-      simp only [Option.map_some] at hlt
+      simp only at hlt
       exact hfirst (d + t) (by linarith) (by linarith) hm'
 
 /-- A first hit from the entry point is a first hit from the origin. -/
@@ -58,7 +58,7 @@ theorem firstHit_unshift (hA : A ⊆ Chain.box R) (hd : 0 ≤ d)
     rw [rayPt_rayPt, show d + (s - d) = s by ring]; exact hm'
 
 /-- No hit from the entry point is no hit from the origin. -/
-theorem noHit_unshift (hA : A ⊆ Chain.box R) (hd : 0 ≤ d)
+theorem noHit_unshift (hA : A ⊆ Chain.box R) (_hd : 0 ≤ d)
     (hout : ∀ s, 0 < s → s ≤ d → rayPt z σ s ∉ Chain.box R) (h : NoHit A (rayPt z σ d) σ) :
     NoHit A z σ := by
   intro s hs hm

@@ -76,15 +76,14 @@ theorem qlBody_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   unfold qlBody
   have hA' : c.nreg 9999 = a := hA
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h01, hA', h05, h06, h08, ALLOC]; omega)
   refine ⟨rfl, ?_, ?_, ?_, fun x hx => ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     fun r a1 a2 a3 a4 a5 a6 => ?_, rfl, rfl, rfl⟩
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h01, hA', h05, h06, h08, ALLOC])
-  all_goals try omega
   · have a6' : r ≠ 9999 := a6
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-- The invariant of the query loop. -/
 structure QLI (W K CB LB : ℕ) (c₀ c : Config) : Prop where
@@ -182,7 +181,7 @@ theorem chordList_endQL {m m₀ : ℕ → ℕ} {LB CB : ℕ} {cs : List CRec}
     obtain ⟨d0, d1, d2, -, -, -⟩ := hdone i hi
     have e1 : 2 * i / 2 = i := by omega
     have e2 : 2 * i % 2 = 0 := by omega
-    simp only [e1, e2, if_true]
+    simp only [e1, e2, ite_true]
     refine ⟨?_, ?_, ?_⟩
     · rw [show LB + 3 * (2 * i) = LB + 6 * i by ring, d0, c1]
     · rw [show LB + 3 * (2 * i) + 1 = LB + 6 * i + 1 by ring, d1, c0]
@@ -192,7 +191,7 @@ theorem chordList_endQL {m m₀ : ℕ → ℕ} {LB CB : ℕ} {cs : List CRec}
     obtain ⟨-, -, -, d3, d4, d5⟩ := hdone i hi
     have e1 : (2 * i + 1) / 2 = i := by omega
     have e2 : (2 * i + 1) % 2 = 1 := by omega
-    simp only [e1, e2, one_ne_zero, if_false]
+    simp only [e1, e2, one_ne_zero, ite_false]
     refine ⟨?_, ?_, ?_⟩
     · rw [show LB + 3 * (2 * i + 1) = LB + 6 * i + 3 by ring, d3, c2]
     · rw [show LB + 3 * (2 * i + 1) + 1 = LB + 6 * i + 4 by ring, d4, c0]
@@ -228,13 +227,13 @@ theorem endQL_ok (J : Merge.Junction) (Q : Polygon) (i : ℕ) {N : NF}
     · rintro ⟨k, hk, rfl | rfl⟩
       · exact ⟨2 * k, by omega, by simp⟩
       · exact ⟨2 * k + 1, by omega, by
-          rw [show (2 * k + 1) / 2 = k by omega, if_neg (by omega)]⟩
+          rw [show (2 * k + 1) / 2 = k by omega, ite_eq_right (by omega)]⟩
   refine ⟨fun q hq => ?_, ?_⟩
   · obtain ⟨k, hk, rfl | rfl⟩ := (mem q).1 hq
     · exact (key k hk).1
     · exact (key k hk).2.1
   · ext x
-    simp only [geoQ, endQ, NF.F, Set.mem_union, Set.mem_setOf_eq]
+    simp only [geoQ, endQ, NF.F, Set.mem_union, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨q, hq, rfl⟩
       obtain ⟨k, hk, rfl | rfl⟩ := (mem q).1 hq

@@ -52,8 +52,11 @@ variable (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily Q S) (hne : S.Non
   (hR : R ∈ (interiorModel Q).regions S)
 include hQ hFam hne hR
 
+omit hQ hFam hne hR in
 /-- **Host keys of the mirrored region are the reflected host keys.** -/
-theorem hostKeys_mir {x' : ℝ} (hx0 : 0 ≤ x') (hxn : x' < (interiorModel Q).W.n) :
+theorem hostKeys_mir (hQ : Q.Simple) (_hFam : (interiorModel Q).ChordFamily Q S) (hne : S.Nonempty)
+    (_hR : R ∈ (interiorModel Q).regions S) {x' : ℝ} (hx0 : 0 ≤ x')
+    (hxn : x' < (interiorModel Q).W.n) :
     x' ∈ hostKeys (interiorModel Q.mir) (mirF S) (mir '' R) ↔
       rk (interiorModel Q).W.n (Q.n - 1) x' ∈ hostKeys (interiorModel Q) S R := by
   have h := modelMir_interior hQ
@@ -173,9 +176,9 @@ theorem hk_mir : ∃ a, nk (interiorModel Q.mir) (mirF S) (mir '' R) = nk (inter
     · rw [hσhi i (by omega) hi, hσhi _ (by omega) (by omega)]; omega
   -- the reflected keys
   have hrklo : ∀ i, i < a → rk n c (hk I S R i) = c - hk I S R i := by
-    intro i hi; unfold rk; rw [if_pos (hlow i hi)]
+    intro i hi; unfold rk; rw [ite_eq_left (hlow i hi)]
   have hrkhi : ∀ i, a ≤ i → i < K → rk n c (hk I S R i) = c - hk I S R i + n := by
-    intro i hai hi; unfold rk; rw [if_neg (not_le.2 (hhigh i hai hi))]
+    intro i hai hi; unfold rk; rw [ite_eq_right (not_le.2 (hhigh i hai hi))]
   set L' : List ℝ := (List.range K).map fun j => rk n c (hk I S R (σ j)) with hL'
   have hL'len : L'.length = K := by simp [hL']
   have hL'get : ∀ j, j < K → L'.getD j 0 = rk n c (hk I S R (σ j)) := by

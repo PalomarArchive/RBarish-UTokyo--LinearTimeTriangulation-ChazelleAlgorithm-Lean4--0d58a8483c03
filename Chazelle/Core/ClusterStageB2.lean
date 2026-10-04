@@ -66,7 +66,7 @@ theorem dualLay_good {g : GV} (hW : g.END ≤ W) : (dualLay g).Good W := by
   all_goals simp only [dualLay, Disj] at *
   · rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
       refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
-  all_goals first | omega | (refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega)
+  all_goals first | omega
 
 set_option maxHeartbeats 4000000 in
 open Classical in
@@ -102,7 +102,7 @@ theorem dbfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     refine ⟨rfl, ‹_›, rfl, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
       ⟨fun r hr => ?fr, rfl, rfl, rfl, fun a _ => rfl⟩⟩
     case fr =>
-      simp only [Config.nreg_mk]
+      simp only
       unfold StBRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     all_goals try (config_simp <;>
@@ -118,8 +118,7 @@ theorem dbfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
                    | exact hG.rbase 24 (by omega)
                    | exact hG.rbase 25 (by omega)
                    | exact hG.rbase 26 (by omega)
-                   | exact hG.rbase 27 (by omega)
-                   | rfl)
+                   | exact hG.rbase 27 (by omega))
   -- the rotation system
   set G := Y.env c1.nmem with hGdef
   have hview : ∀ b n i, i < n → view c1.nmem b n i = c.nmem (b + i) := fun b n i hi => by
@@ -186,7 +185,7 @@ theorem dbfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     rw [hfr2.2.2.2.2 x hx, hm1]
   have hq : ∀ i, i < g.N → c3.nmem (g.base 27 + i) = qV Y c2.nmem i := by
     intro i hi
-    rw [hm3, if_neg (by omega)]
+    rw [hm3, ite_eq_right (by omega)]
     show _ = view c2.nmem (g.base 27) g.N i
     rw [view_lt hi]
   have hq0 : qV Y c2.nmem 0 = 0 := hI.q0
@@ -210,7 +209,7 @@ theorem dbfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     have hx0' : x ≠ 0 := by rw [show R0.q 0 = 0 from hq0] at hx0; exact hx0
     obtain ⟨hlt, -⟩ := hpar' x hx hx0'
     show c3.nmem (g.base 17 + c3.nmem (g.base 26 + x)) = G.vert (parV Y c2.nmem x)
-    rw [hm3 (g.base 26 + x), if_neg (by omega), hm3, if_neg (by omega), hpv x hx]
+    rw [hm3 (g.base 26 + x), ite_eq_right (by omega), hm3, ite_eq_right (by omega), hpv x hx]
     show _ = view c1.nmem (g.base 17) (3 * g.N) _
     rw [hview _ _ _ hlt, hkeep2 _ (by unfold Lay.Written; simp only [hY, dualLay]; omega)]
   refine ⟨c3, k1 + (k2 + 1), .seq e1 (.seq e2 e3), ?_, e3.wb_right, ?_, C, hr0, fun x hx => ?_,
@@ -224,16 +223,16 @@ theorem dbfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     omega
   · refine hf1.trans ⟨fun r hr => hfr2.1 r (fun h => hr (by unfold Scr at h; unfold StBRG; omega)),
       hfr2.2.1, hfr2.2.2.1, hfr2.2.2.2.1, fun a ha' => ?_⟩
-    rw [hm3, if_neg (by omega)]
+    rw [hm3, ite_eq_right (by omega)]
     exact hfr2.2.2.2.2 a (fun h => ha' (by
       unfold Lay.Written at h; simp only [hY, dualLay] at h; omega))
   · have h0 := (hr0' x).mp hx
     obtain ⟨-, hx', he⟩ := hpar' x x.2 h0
-    rw [hm3, if_neg (by omega)]
+    rw [hm3, ite_eq_right (by omega)]
     exact he.symm
   · by_cases h0 : x = 0
-    · subst h0; rw [hm3, if_pos (by omega)]; omega
-    · rw [hm3, if_neg (by omega)]; exact (hpar' x hx h0).1
+    · subst h0; rw [hm3, ite_eq_left (by omega)]; omega
+    · rw [hm3, ite_eq_right (by omega)]; exact (hpar' x hx h0).1
   · show c3.nmem (g.base 27 + 0) = 0
     rw [hq 0 hN]; exact hq0
   · have hq0' : (dtree g c3.nmem).q 0 = R0.q 0 := hq 0 hN
@@ -269,10 +268,10 @@ theorem eulerP_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
     refine ⟨rfl, ‹_›, rfl, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
       ⟨fun r hr => ?fr, rfl, rfl, rfl, fun a _ => rfl⟩⟩
     case fr =>
-      simp only [Config.nreg_mk]
+      simp only
       unfold StBRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
-    all_goals try (config_simp <;>
+    all_goals try (config_simp;
                    first
                    | exact hG.one
                    | exact hG.rN
@@ -317,10 +316,10 @@ theorem pfP_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) (hN
     refine ⟨rfl, ‹_›, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ⟨fun r hr => ?fr, rfl, rfl, rfl,
       fun a _ => rfl⟩⟩
     case fr =>
-      simp only [Config.nreg_mk]
+      simp only
       unfold StBRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
-    all_goals try (config_simp <;>
+    all_goals try (config_simp;
                    first
                    | exact hG.one
                    | exact hG.zero
@@ -359,10 +358,10 @@ theorem updP_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) (h
     refine ⟨rfl, ‹_›, rfl, ?_, ?_, ?_, ?_, ?_, ⟨fun r hr => ?fr, rfl, rfl, rfl,
       fun a _ => rfl⟩⟩
     case fr =>
-      simp only [Config.nreg_mk]
+      simp only
       unfold StBRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
-    all_goals try (config_simp <;>
+    all_goals try (config_simp;
                    first
                    | exact hG.one
                    | exact hG.rL

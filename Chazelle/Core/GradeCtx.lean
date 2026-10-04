@@ -18,7 +18,7 @@ namespace Chazelle.Core
 theorem gradeRaw_handle_lt {O : OracleIface} {P : Polygon} {m : ℕ → ℕ} {h A : ℕ}
     (hR : Robust A m fun m' => GradeRaw O P m' h A) : h < A := by
   by_contra hA
-  push_neg at hA
+  push Not at hA
   have := (hR (Function.update m h (topGrade P.n + 2)) fun a ha => by
     rw [Function.update_of_ne (by omega)]).1
   rw [Function.update_self] at this

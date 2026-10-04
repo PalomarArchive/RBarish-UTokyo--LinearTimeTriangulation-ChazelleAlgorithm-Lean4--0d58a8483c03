@@ -192,7 +192,7 @@ theorem pre_length_le (li : Bool) (n : ℕ) (N : NF) (r t : ℕ) :
 theorem runCnt_lt (li : Bool) {n : ℕ} (hn : 0 < n) (s e : WPos) : runCnt li n s e < n :=
   Nat.mod_lt _ hn
 
-theorem ptsLen_runItems (li : Bool) {n : ℕ} (hn : 0 < n) (s e : WPos) :
+theorem ptsLen_runItems (li : Bool) {n : ℕ} (_hn : 0 < n) (s e : WPos) :
     ptsLen n (runItems li n s e) = runCnt li n s e := by
   unfold runItems
   split_ifs with h0 h1

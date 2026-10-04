@@ -168,7 +168,7 @@ theorem wedgeLogic_exec (c : Config) (hc : WordsBounded W c) (h1 : 1 ≤ W)
   by_cases hD : c.rreg 117 < c.rreg 114
   · rw [h117] at hD
     refine spec_ifLtR_true (by rw [h117]; exact hD) ?_
-    rw [if_pos hD]
+    rw [ite_eq_left hD]
     by_cases hL1 : 0 < c.rreg 115
     · refine spec_ifLtR_true (by rw [h117]; exact hL1) ?_
       by_cases hL2 : 0 < c.rreg 116
@@ -183,10 +183,10 @@ theorem wedgeLogic_exec (c : Config) (hc : WordsBounded W c) (h1 : 1 ≤ W)
         rfl⟩
   · rw [h117] at hD
     refine spec_ifLtR_false (by rw [h117]; exact hD) ?_
-    rw [if_neg hD]
+    rw [ite_eq_right hD]
     by_cases hD' : c.rreg 114 < 0
     · refine spec_ifLtR_true (by rw [h117]; exact hD') ?_
-      rw [if_pos hD']
+      rw [ite_eq_left hD']
       by_cases hL1 : 0 < c.rreg 115
       · refine spec_ifLtR_true (by rw [h117]; exact hL1) ?_
         obtain ⟨c', k, ex, hk, hf, hr⟩ := hset 2
@@ -202,7 +202,7 @@ theorem wedgeLogic_exec (c : Config) (hc : WordsBounded W c) (h1 : 1 ≤ W)
           · exact absurd h hL1
           · exact absurd h hL2
     · refine spec_ifLtR_false (by rw [h117]; exact hD') ?_
-      rw [if_neg hD']
+      rw [ite_eq_right hD']
       by_cases hL2 : 0 < c.rreg 116
       · refine spec_ifLtR_true (by rw [h117]; exact hL2) ?_
         obtain ⟨c', k, ex, hk, hf, hr⟩ := hset 4
@@ -416,7 +416,7 @@ theorem chainLen_eq {mem : ℕ → ℕ} {SB e : ℕ} {l : List ℕ} (h : Chain m
     chainLen mem SB e = l.length := by
   have hex : ∃ l, Chain mem SB e l := ⟨l, h⟩
   unfold chainLen
-  rw [dif_pos hex, chain_unique (Classical.choose_spec hex) h]
+  rw [dite_eq_left hex, chain_unique (Classical.choose_spec hex) h]
 
 /-- One iteration of the scan. -/
 theorem findBody_inv {v w : ℕ} {c₀ c : Config} (hI : FindInv P W B NN n σ S v w c₀ c)
@@ -468,11 +468,11 @@ theorem findBody_inv {v w : ℕ} {c₀ c : Config} (hI : FindInv P W B NN n σ S
       refine spec_ifLtN_true (by rw [h112₂, h127]; omega)
         (spec_instr (Exec.copyN hw₂ 126 124) fun _ => ?_)
       refine ⟨by omega, ?_, fun r hr => by simp [hr], rfl, rfl, rfl, rfl⟩
-      rw [if_pos (wedgeP_eq_true.2 hp)]; config_simp; exact h124₂
+      rw [ite_eq_left (wedgeP_eq_true.2 hp)]; config_simp; exact h124₂
     · have h127 := hno hp
       refine spec_ifLtN_false (by rw [h112₂, h127]; omega) (spec_skip hw₂ ?_)
       refine ⟨by omega, ?_, fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
-      rw [if_neg (fun h => hp (wedgeP_eq_true.1 h)), hfn₂ 126 (by decide) (by decide) (by decide)]
+      rw [ite_eq_right (fun h => hp (wedgeP_eq_true.1 h)), hfn₂ 126 (by decide) (by decide) (by decide)]
       config_simp
   refine spec_seq (spec_use hcond ?_)
   rintro c₃ k₃ hk₃ hw₃ ⟨hres₃, hfn₃, hfr₃, hnm₃, hrm₃, hout₃⟩
@@ -563,7 +563,7 @@ theorem findStmt_exec {v w : ℕ} (c : Config) (hc : WordsBounded W c)
   refine ⟨by rw [hμ] at hk; omega, by rw [hres, ← hsplit]; rfl, hH', ?_, ?_, ?_, ?_, ?_⟩
   · intro r h123 h124 h126 h127 h129 h130
     rw [hfn' r h123 h124 h126 h127 h129 h130]
-    simp only [hc₁]; config_simp
+    simp only [hc₁]
     rw [Machine.upd_other _ _ _ h123, Machine.upd_other _ _ _ h129, Machine.upd_other _ _ _ h126]
   · intro r hr; rw [hfr' r hr]
   · rw [hnm']
@@ -747,8 +747,7 @@ theorem mainSurg_exec {a b x y : ℕ} (c : Config) (hc : WordsBounded W c)
   · config_simp; simp only [h113, h115]
   · config_simp; simp only [h113]
   · config_simp
-    simp [show r ≠ 115 by omega, show r ≠ 116 by omega, show r ≠ 117 by omega,
-      show r ≠ 118 by omega, show r ≠ 119 by omega, show r ≠ 120 by omega, show r ≠ 121 by omega,
+    simp [show r ≠ 115 by omega, show r ≠ 116 by omega, show r ≠ 120 by omega, show r ≠ 121 by omega,
       show r ≠ 122 by omega, show r ≠ 129 by omega, show r ≠ 130 by omega, show r ≠ 137 by omega,
       show r ≠ 138 by omega, show r ≠ 139 by omega]
 
@@ -815,10 +814,8 @@ theorem mainBody_exec {d : ℕ × ℕ} {k DB : ℕ} (c : Config) (hc : WordsBoun
       r ≠ 127 → r ≠ 128 → r ≠ 129 → r ≠ 130 → c₄.nreg r = c.nreg r := by
     intro r h117 h118 h119 h123 h124 h125 h126 h127 h128 h129 h130
     rw [hfn₄ r h123 h124 h126 h127 h129 h130]
-    config_simp
     rw [Machine.upd_other _ _ _ h125, Machine.upd_other _ _ _ h128,
       Machine.upd_other _ _ _ h119, hfn₂ r h123 h124 h126 h127 h129 h130]
-    config_simp
     simp [h117, h118, h125, h128, h129]
   have hmem₄ : c₄.nmem = c.nmem := by rw [hnm₄, hnm₂]
   have h115₄ : c₄.nreg 115 = S.cnt := by
@@ -846,7 +843,7 @@ theorem mainBody_exec {d : ℕ × ℕ} {k DB : ℕ} (c : Config) (hc : WordsBoun
     rw [hfn₅ r hr, hreg₄ r (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
       (by omega) (by omega) (by omega) (by omega) (by omega)]
   have hrreg₅ : ∀ r, (r < 101 ∨ 116 < r) → c₅.rreg r = c.rreg r := fun r hr => by
-    rw [hfr₅, hfr₄ r hr]; config_simp; rw [hfr₂ r hr]
+    rw [hfr₅, hfr₄ r hr]; rw [hfr₂ r hr]
   refine ⟨by omega, ?_, by rw [h115₅], by rw [h116₅, h116₄], hreg₅, hrreg₅, ?_, ?_, ?_⟩
   · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hmemrel, hS.step ha hb, ?_, hH.addr⟩
     · rw [hreg₅ 105 (by omega)]; exact hH.r105
@@ -862,8 +859,8 @@ theorem mainBody_exec {d : ℕ × ℕ} {k DB : ℕ} (c : Config) (hc : WordsBoun
   · intro t ht
     rw [hnm₅, hmem₄]
     exact surgMem_frame c.nmem hcnt ha hb hx hy (hS.prv _ hx) (hS.nxt _ hy) t ht
-  · rw [hrm₅, hrm₄]; config_simp; rw [hrm₂]
-  · rw [hout₅, hout₄]; config_simp; rw [hout₂]
+  · rw [hrm₅, hrm₄]; rw [hrm₂]
+  · rw [hout₅, hout₄]; rw [hout₂]
 
 /-! ### The main loop -/
 
@@ -889,13 +886,13 @@ noncomputable def mainPot (P : Polygon) (n ND : ℕ) (σ : ℝ) (D : List (ℕ �
 /-- The run on a prefix one longer is one more step. -/
 theorem runState_take_succ (σ : ℝ) (S : LState) {D : List (ℕ × ℕ)} {k : ℕ} (hk : k < D.length) :
     runState P σ S (D.take (k + 1)) = step P σ (runState P σ S (D.take k)) D[k] := by
-  rw [List.take_succ, List.getElem?_eq_getElem hk, Option.toList_some, runState_append]
+  rw [List.take_add_one, List.getElem?_eq_getElem hk, Option.toList_some, runState_append]
   rfl
 
 /-- **Spec of the main loop.** -/
 theorem mainLoop_exec {DB ND : ℕ} {D : List (ℕ × ℕ)} (hlen : D.length = ND)
     (hNN : NN = n + 2 * ND) (hD : ∀ d ∈ D, d.1 < n ∧ d.2 < n ∧ d.1 ≠ d.2)
-    (hn : 0 < n) (c₀ : Config) (hI : MainInv P W B NN n DB ND σ D c₀ c₀)
+    (_hn : 0 < n) (c₀ : Config) (hI : MainInv P W B NN n DB ND σ D c₀ c₀)
     (hband : ∀ j < ND, c₀.nmem (DB + 2 * j) = (D.getD j (0, 0)).1 ∧
       c₀.nmem (DB + 2 * j + 1) = (D.getD j (0, 0)).2)
     (hDB : DB + 2 * ND ≤ B ∨ B + 4 * NN + n ≤ DB) (hDBW : DB + 2 * ND ≤ W) (hNW : ND + 1 ≤ W) :
@@ -1031,15 +1028,9 @@ theorem initBody_inv {B NN : ℕ} (hNN : P.n ≤ NN) (hW : B + 4 * NN + P.n ≤ 
     have hb := hbands z
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
     · repeat' (first | omega | (rw [Machine.upd_apply]; split_ifs))
-      all_goals first
-        | exact (hb (by omega)).1
-        | exact (hb (by omega)).2.1
-        | exact (hb (by omega)).2.2.1
-        | exact (hb (by omega)).2.2.2.1
-        | exact (hb (by omega)).2.2.2.2
   · intro r h116 h129 h130
     config_simp
-    simp only [Machine.upd_apply, h116, h129, h130, if_false]
+    simp only [Machine.upd_apply, h116, h129, h130, ite_false]
     exact hfn r h116 h129 h130
   · config_simp; exact hfr
   · intro t ht
@@ -1069,14 +1060,14 @@ theorem initLoop_exec {B NN : ℕ} (hNN : P.n ≤ NN) (hW : B + 4 * NN + P.n ≤
 
 /-- The memory relation for the initial structure: node `z < n` is vertex `z`, with successor
 `(z + 1) % n` and predecessor `(z + n - 1) % n`, and the only copy of `v < n` is `v`. -/
-theorem memRel_init {mem : ℕ → ℕ} {B NN n : ℕ} (hn : 0 < n)
+theorem memRel_init {mem : ℕ → ℕ} {B NN n : ℕ} (_hn : 0 < n)
     (hv : ∀ z < n, mem (B + z) = z) (hx : ∀ z < n, mem (B + NN + z) = (z + 1) % n)
     (hp : ∀ z < n, mem (B + 2 * NN + z) = (z + n - 1) % n)
     (hs : ∀ z < n, mem (B + 3 * NN + z) = 0) (hh : ∀ z < n, mem (B + 4 * NN + z) = z + 1) :
     MemRel mem B NN n (initState n) := by
   refine ⟨fun z hz => hv z hz, fun z hz => hx z hz, fun z hz => hp z hz, fun v hv' => ?_⟩
   show Chain mem (B + 3 * NN) (mem (B + 4 * NN + v)) (if v < n then [v] else [])
-  rw [if_pos hv', hh v hv']
+  rw [ite_eq_left hv', hh v hv']
   exact ⟨rfl, hs v hv'⟩
 
 /-- **Spec of the splitting program.**  With the work-area base `B = nreg 100`, the diagonal
@@ -1141,10 +1132,10 @@ theorem splitStmt_exec {B DB ND NN : ℕ} {σ : ℝ} {D : List (ℕ × ℕ)} (c 
   have e₁ : ∀ r, r ≠ 103 → r ≠ 104 → r ≠ 105 → r ≠ 106 → r ≠ 107 → r ≠ 108 → r ≠ 109 →
       r ≠ 112 → r ≠ 113 → r ≠ 114 → r ≠ 116 → c₁.nreg r = c.nreg r := by
     intro r a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
-    simp only [hc₁]; config_simp
+    simp only [hc₁]
     simp [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11]
   have hmem₃ : c₃.nmem = upd (upd c₂.nmem (B + NN + (P.n - 1)) 0) (B + 2 * NN) (P.n - 1) := by
-    simp only [hc₃]; config_simp
+    simp only [hc₃]
     rw [h106, h103, h113, h112, h107]
   have hS₀ : ScanHyp P W B NN P.n σ (runState P σ (initState P.n) (D.take 0)) c₃ := by
     rw [List.take_zero, runState_nil]
@@ -1163,8 +1154,8 @@ theorem splitStmt_exec {B DB ND NN : ℕ} {σ : ℝ} {D : List (ℕ × ℕ)} (c 
       have hb := fun z (hz : z < P.n) => hbands z (by rw [h116]; exact hz)
       refine memRel_init hn (fun z hz => ?_) (fun z hz => ?_) (fun z hz => ?_) (fun z hz => ?_)
         (fun z hz => ?_) <;> simp only [Machine.upd_apply]
-      · rw [if_neg (by omega), if_neg (by omega)]; exact (hb z hz).1
-      · rw [if_neg (by omega)]
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega)]; exact (hb z hz).1
+      · rw [ite_eq_right (by omega)]
         split_ifs with h
         · rw [show z = P.n - 1 by omega, show P.n - 1 + 1 = P.n by omega, Nat.mod_self]
         · rw [(hb z hz).2.1, Nat.mod_eq_of_lt (by omega)]
@@ -1173,8 +1164,8 @@ theorem splitStmt_exec {B DB ND NN : ℕ} {σ : ℝ} {D : List (ℕ × ℕ)} (c 
         · omega
         · rw [(hb z hz).2.2.1, show z + P.n - 1 = (z - 1) + P.n by omega, Nat.add_mod_right,
             Nat.mod_eq_of_lt (by omega)]
-      · rw [if_neg (by omega), if_neg (by omega)]; exact (hb z hz).2.2.2.1
-      · rw [if_neg (by omega), if_neg (by omega)]; exact (hb z hz).2.2.2.2
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega)]; exact (hb z hz).2.2.2.1
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega)]; exact (hb z hz).2.2.2.2
   have hMI : MainInv P W B NN P.n DB ND σ D c₃ c₃ := by
     refine ⟨by rw [hc₃]; assumption, ?_, ?_, ?_, ?_, ?_, fun _ _ => rfl, fun _ _ => rfl,
       fun _ _ => rfl, rfl, rfl⟩
@@ -1212,7 +1203,7 @@ theorem splitStmt_exec {B DB ND NN : ℕ} {σ : ℝ} {D : List (ℕ × ℕ)} (c 
     omega
   · intro r hr
     rw [hfn₄ r (by omega)]
-    simp only [hc₃]; config_simp
+    simp only [hc₃]
     rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega),
       Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega),
       hfn r (by omega) (by omega) (by omega)]
@@ -1220,15 +1211,15 @@ theorem splitStmt_exec {B DB ND NN : ℕ} {σ : ℝ} {D : List (ℕ × ℕ)} (c 
       (by omega) (by omega) (by omega) (by omega)
   · intro r hr
     rw [hfr₄ r (by omega)]
-    simp only [hc₃]; config_simp
-    rw [hfr]; simp only [hc₁]; config_simp
+    simp only [hc₃]
+    rw [hfr]; simp only [hc₁]
     rw [Machine.upd_other _ _ _ (by omega)]
   · intro t ht
     rw [hnm₄ t ht, hmem₃, Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega),
       hnm t ht]
     simp only [hc₁]
-  · rw [hrm₄]; simp only [hc₃]; config_simp; rw [hrm]; simp only [hc₁]
-  · rw [hout₄]; simp only [hc₃]; config_simp; rw [hout]; simp only [hc₁]
+  · rw [hrm₄]; simp only [hc₃]; rw [hrm]; simp only [hc₁]
+  · rw [hout₄]; simp only [hc₃]; rw [hout]; simp only [hc₁]
 
 end Init
 

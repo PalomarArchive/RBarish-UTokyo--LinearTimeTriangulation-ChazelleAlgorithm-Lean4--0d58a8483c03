@@ -75,7 +75,7 @@ theorem reach_parent (hD : IsDecomp N d) {x : ℕ} : ∀ {i}, Reach N x i →
 /-- **The descent takes at most `d` steps.** -/
 theorem reach_le (hD : IsDecomp N d) {x i : ℕ} (h : Reach N x i) : i ≤ d := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hv := reach_valid hD h
   obtain ⟨j, hj, hjx⟩ := hD.2.2.2.2.2.2.1 x (fun h0 => by
     rcases hv with ⟨-, h1⟩ | ⟨h2, -⟩

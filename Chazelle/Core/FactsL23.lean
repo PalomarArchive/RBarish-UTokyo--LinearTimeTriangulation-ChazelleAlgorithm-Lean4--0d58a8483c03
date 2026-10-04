@@ -225,7 +225,7 @@ theorem exists_pos_after {t : ℝ} (ht : 0 ≤ t) (ht1 : t < 1) :
   exact ⟨by linarith, by linarith [hε'.2]⟩
 
 /-- The keys just after the start of an interval are inside it. -/
-theorem eventually_after_start {l r : ℝ} (hlr : l ≠ r) :
+theorem eventually_after_start {l r : ℝ} (_hlr : l ≠ r) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), sideInArc l r (l + ε) := by
   unfold sideInArc
   split_ifs with h
@@ -446,7 +446,7 @@ theorem chord_from (hM : WalkAx M) {c : Set Point} (hc : c ∈ M.Adm) {p : ℕ} 
 /-- **At most two chords of `F` are attached at a walk vertex** (one to the east, one to the
 west). -/
 theorem ncard_chords_at_le (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Adm)
-    (hfin : F.Finite) (p : ℕ) : {c | c ∈ F ∧ SideAttach M.W c p 0}.ncard ≤ 2 := by
+    (_hfin : F.Finite) (p : ℕ) : {c | c ∈ F ∧ SideAttach M.W c p 0}.ncard ≤ 2 := by
   classical
   let dir : Set Point → Bool := fun c => decide (∃ x ∈ c, (sidePt M.W p 0).1 < x.1)
   have hdir : ∀ c : Set Point, ∀ e', c = Chazelle.segment (sidePt M.W p 0) e' →
@@ -519,7 +519,7 @@ def exitVerts (M : Model) (F : Set (Set Point)) (U : Set Point) : Set ℕ :=
 
 theorem chordVerts_subset_exitVerts {F : Set (Set Point)} {c : Set Point} (hc : c ∈ F)
     {U : Set Point} (hcU : TouchesIn M.D c U) : chordVerts M c ⊆ exitVerts M F U :=
-  fun p hp => ⟨hp.1, c, hc, hcU, hp.2⟩
+  fun _p hp => ⟨hp.1, c, hc, hcU, hp.2⟩
 
 /-- **The arc vertices of distinct regions add up to at most `n`.** -/
 theorem sum_arcVerts_le {F : Set (Set Point)} (R : Finset (Set Point))

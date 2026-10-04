@@ -170,7 +170,7 @@ theorem arc_of_gap {m : ℕ} (hm : m + 1 < S.length) (hlt : kap S m < kap S (m +
   have ha := h.kap_bounds (m := m) (by omega)
   have hb := h.kap_bounds hm
   have hin : ∀ x, sideInArc (kap S m) (kap S (m + 1)) x ↔ kap S m < x ∧ x < kap S (m + 1) := by
-    intro x; unfold sideInArc; rw [if_pos hlt]
+    intro x; unfold sideInArc; rw [ite_eq_left hlt]
   have hnocut : ∀ x, sideInArc (kap S m) (kap S (m + 1)) x → ¬ M.IsCut (famOf M Q L) x := by
     intro x hx hcut
     rw [hin] at hx
@@ -210,7 +210,7 @@ theorem arc_of_wrap (hK : 0 < L.length) :
     linarith [h.lo_lt_hi hK]
   have hin : ∀ x, sideInArc (kap S (S.length - 1)) (kap S 0) x ↔
       kap S (S.length - 1) < x ∨ x < kap S 0 := by
-    intro x; unfold sideInArc; rw [if_neg (not_lt.2 hlt.le)]
+    intro x; unfold sideInArc; rw [ite_eq_right (not_lt.2 hlt.le)]
   have hnocut : ∀ x, sideInArc (kap S (S.length - 1)) (kap S 0) x →
       ¬ M.IsCut (famOf M Q L) x := by
     intro x hx hcut
@@ -250,7 +250,7 @@ theorem gap_of_arc (hK : 0 < L.length) {U : Set Point} {a b : ℝ}
   rcases lt_or_gt_of_ne hab with hlt | hgt
   · left
     have hin : ∀ x, sideInArc a b x ↔ a < x ∧ x < b := by
-      intro x; unfold sideInArc; rw [if_pos hlt]
+      intro x; unfold sideInArc; rw [ite_eq_left hlt]
     have hex : ∃ j, a < kap S j ∧ j < S.length := ⟨k₂, by rw [hk₂e]; exact hlt, hk₂⟩
     set j₀ := Nat.find hex with hj₀
     obtain ⟨hj₀a, hj₀l⟩ := Nat.find_spec hex
@@ -282,7 +282,7 @@ theorem gap_of_arc (hK : 0 < L.length) {U : Set Point} {a b : ℝ}
     · rw [Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hj₀pos)]; linarith
   · right
     have hin : ∀ x, sideInArc a b x ↔ a < x ∨ x < b := by
-      intro x; unfold sideInArc; rw [if_neg (not_lt.2 hgt.le)]
+      intro x; unfold sideInArc; rw [ite_eq_right (not_lt.2 hgt.le)]
     have h1 : kap S (S.length - 1) ≤ a := by
       by_contra hc; push Not at hc
       exact hfree _ ((hin _).2 (Or.inl hc)) (h.kap_cut (by omega))

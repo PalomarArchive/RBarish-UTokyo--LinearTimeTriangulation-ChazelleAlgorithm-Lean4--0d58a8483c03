@@ -52,7 +52,7 @@ theorem clusPts3_sub (X : MainCtx P C V N B m) (p : ℕ) : clusPts3 m V C p ⊆ 
 
 /-- **The entry point**: the ray from the origin reaches the effective origin `(ζ, y)` after
 `d ≥ 0`, outside the box before. -/
-theorem entry_facts {z : Point} (hs : SemOK P C V z) (hnp : NotPast C V z) :
+theorem entry_facts {z : Point} (_hs : SemOK P C V z) (hnp : NotPast C V z) :
     0 ≤ sgnOf V.σb * (ζOf C V z - z.1) ∧
     rayPt z (sgnOf V.σb) (sgnOf V.σb * (ζOf C V z - z.1)) = ((ζOf C V z, z.2) : Point) ∧
     (∀ s, 0 < s → s ≤ sgnOf V.σb * (ζOf C V z - z.1) →
@@ -61,7 +61,7 @@ theorem entry_facts {z : Point} (hs : SemOK P C V z) (hnp : NotPast C V z) :
   have hR := C.radius_pos
   unfold ζOf
   by_cases hσ : V.σb = 1
-  · rw [if_pos hσ, sgnOf_one hσ]
+  · rw [ite_eq_left hσ, sgnOf_one hσ]
     have hzR := hnp.1 hσ
     refine ⟨by simp only [one_mul]; linarith [le_max_left z.1 (-C.radius)], ?_, ?_, ?_⟩
     · rw [rayPt_right]; ext <;> simp
@@ -75,7 +75,7 @@ theorem entry_facts {z : Point} (hs : SemOK P C V z) (hnp : NotPast C V z) :
     · rw [abs_le]; constructor
       · exact le_max_right _ _
       · exact max_le hzR.le (by linarith)
-  · rw [if_neg hσ, sgnOf_ne hσ]
+  · rw [ite_eq_right hσ, sgnOf_ne hσ]
     have hzR := hnp.2 hσ
     refine ⟨by linarith [min_le_left z.1 C.radius], ?_, ?_, ?_⟩
     · rw [show (-1 : ℝ) * (min z.1 C.radius - z.1) = z.1 - min z.1 C.radius by ring, rayPt_left]

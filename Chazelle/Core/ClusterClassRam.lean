@@ -145,7 +145,7 @@ theorem cpStmt_exec {c : Config} (hw : WordsBounded W c) (hzero : c.nreg 130009 
         · rw [fp1, h1g]; omega
         · refine ⟨rfl, ‹_›, by config_simp; rw [fp1, h1g, hm1], fun r hr => ?_, rfl, rfl, rfl,
             rfl⟩
-          simp only [Machine.upd_apply, hr, if_false]
+          simp only [Machine.upd_apply, hr, ite_false]
       have h3x : c3.nreg 130630 = X := (h3r _ (by omega)).trans x1
       have h3g : c3.nreg 130640 = g := (h3r _ (by omega)).trans h1g
       obtain ⟨c4, k4, e4, hk4, hR4⟩ := eqThen_exec (P := P) (S := setDown) hw3 130641 130630
@@ -169,8 +169,8 @@ theorem cpStmt_exec {c : Config} (hw : WordsBounded W c) (hzero : c.nreg 130009 
             by rw [ho3, ho1]⟩
           simp only [Machine.upd_apply]
           unfold CpRG at hr
-          rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-            if_neg (by omega), if_neg (by omega), h3r r (by omega)]
+          rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+            ite_eq_right (by omega), ite_eq_right (by omega), h3r r (by omega)]
           exact h1r r (by unfold CpRG; omega))
         (fun hne => by
           rw [h3p, h3x] at hne
@@ -199,7 +199,7 @@ theorem cpStmt_exec {c : Config} (hw : WordsBounded W c) (hzero : c.nreg 130009 
       refine ⟨c2, 0 + 1, .ifLtN_true (by rw [z2, m1]; omega) (.skip hw2), by omega, hw2, h2r, h2m,
         fun κ => ?_, hrr2, hrm2, ho2⟩
       unfold inClass ClassTest
-      rw [if_pos hd, m1, ma, mb]
+      rw [ite_eq_left hd, m1, ma, mb]
       constructor
       · rintro (⟨-, h⟩ | ⟨h, -⟩)
         · exact h
@@ -210,10 +210,10 @@ theorem cpStmt_exec {c : Config} (hw : WordsBounded W c) (hzero : c.nreg 130009 
           (f ≠ 0 ∧ sO (fp f) = X) ∧ ¬ (pr f ≤ κ ∧ κ < pr f + sz f) := by
         intro κ
         unfold inClass
-        rw [if_neg hd]
+        rw [ite_eq_right hd]
         by_cases hu : f ≠ 0 ∧ sO (fp f) = X
-        · rw [if_pos hu]; exact ⟨fun h => ⟨hu, h⟩, fun h => h.2⟩
-        · rw [if_neg hu]; exact ⟨fun h => h.elim, fun h => absurd h.1 hu⟩
+        · rw [ite_eq_left hu]; exact ⟨fun h => ⟨hu, h⟩, fun h => h.2⟩
+        · rw [ite_eq_right hu]; exact ⟨fun h => h.elim, fun h => absurd h.1 hu⟩
       by_cases hf0 : c2.nreg 130009 < c2.nreg 130631
       · rw [z2, f2] at hf0
         have hfpf := hM.fp_lt f hfN
@@ -227,7 +227,7 @@ theorem cpStmt_exec {c : Config} (hw : WordsBounded W c) (hzero : c.nreg 130009 
           all_goals first | omega | (config_simp; simp only [fp2, so2, f2, h2m]; omega) | skip
           refine ⟨rfl, ‹_›, by config_simp; simp only [fp2, so2, f2, h2m]; rfl, fun r hr => ?_,
             rfl, rfl, rfl, rfl⟩
-          simp only [Machine.upd_apply, hr, if_false]
+          simp only [Machine.upd_apply, hr, ite_false]
         have h3x : c3.nreg 130630 = X := (h3r _ (by omega)).trans x2
         obtain ⟨c4, k4, e4, hk4, hR4⟩ := eqThen_exec (P := P) (S := setUp) hw3 130641 130630
           (R := fun c4 => WordsBounded W c4 ∧ (∀ r, ¬ CpRG r → c4.nreg r = c.nreg r) ∧
@@ -248,8 +248,8 @@ theorem cpStmt_exec {c : Config} (hw : WordsBounded W c) (hzero : c.nreg 130009 
               by rw [hrr3, hrr2], by rw [hrm3, hrm2], by rw [ho3, ho2]⟩
             · simp only [Machine.upd_apply]
               unfold CpRG at hr
-              rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-                if_neg (by omega), if_neg (by omega), h3r r (by omega)]
+              rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+                ite_eq_right (by omega), ite_eq_right (by omega), h3r r (by omega)]
               exact h2r r (by unfold CpRG; omega)
             · rw [hni]
               config_simp

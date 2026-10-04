@@ -109,7 +109,7 @@ theorem aux_sw11 {P : Polygon} {J : Merge.Junction} {N₂ : NF} {c : Config} {v 
     (h : Aux P J N₂ c) : Aux P J N₂ { c with nreg := upd c.nreg (sw 11) v } := by
   obtain ⟨A₀, hA₀, h⟩ := h
   have hAl : upd c.nreg (sw 11) v ALLOC = c.nreg ALLOC := upd_other _ _ _ (by unfold ALLOC sw; omega)
-  refine ⟨A₀, by simp only [Config.nreg_mk]; rw [hAl]; exact hA₀,
+  refine ⟨A₀, by simp only; rw [hAl]; exact hA₀,
     fun c' hr hm hA => h c' (fun q hq hq11 => ?_) hm hA⟩
   rw [hr q hq hq11]
   exact upd_other _ _ _ hq11
@@ -181,7 +181,7 @@ theorem auxCore_transport {P : Polygon} {J : Merge.Junction} {N₂ : NF} {c c' :
 /-- **`AuxCore` gives `Aux`.** -/
 theorem aux_of_core {P : Polygon} {J : Merge.Junction} {N₂ : NF} {c : Config}
     (h : AuxCore P J N₂ c) : Aux P J N₂ c :=
-  ⟨c.nreg ALLOC, le_rfl, fun c' hr hm hA => auxCore_transport h hr hm hA⟩
+  ⟨c.nreg ALLOC, le_rfl, fun _c' hr hm hA => auxCore_transport h hr hm hA⟩
 
 /-- **`Aux` at a configuration gives `AuxCore` there.** -/
 theorem core_of_aux {P : Polygon} {J : Merge.Junction} {N₂ : NF} {c : Config}

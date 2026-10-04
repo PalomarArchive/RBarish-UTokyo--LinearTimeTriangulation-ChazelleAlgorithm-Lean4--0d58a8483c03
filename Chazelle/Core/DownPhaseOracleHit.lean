@@ -130,7 +130,7 @@ theorem iPos_spec (hD : DistinctHeights Q) (hn : 3 ≤ Q.n) {s : SymPt} (hs : BS
         (interiorModel Q).param Q ⟨iEdge Q e, h + 1⟩ < 1 := by
       unfold Model.param
       simp only
-      rw [if_neg hnh, hwa, hwb]
+      rw [ite_eq_right hnh, hwa, hwb]
       rcases iEdge_ends hn he with ⟨e1, e2⟩ | ⟨e1, e2⟩
       · rw [e1, e2]; exact param_between hbt
       · rw [e1, e2]; exact param_between hbt.symm
@@ -148,7 +148,7 @@ theorem iPos_spec (hD : DistinctHeights Q) (hn : 3 ≤ Q.n) {s : SymPt} (hs : BS
     · rw [e1, e2]; simp [ShootCut.edgeOf]
     · rw [e1, e2]
       simp only [ShootCut.edgeOf]
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hc
       -- `e = (e + 2) mod n` is impossible for `n ≥ 3`
       have : e = (e + 2) % Q.n := by
@@ -188,7 +188,7 @@ theorem top_eq_vtx : C.top = C.P.vtx ((C.s + C.topIdx) % C.P.n) := rfl
 
 /-- The points of the walk edges `0 … 5` of a chain model (the box and the slit down) are not
 on the chain. -/
-theorem box_pos_not_mem {e : ℕ} (he : e < 6) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
+theorem box_pos_not_mem {e : ℕ} (he : e < 6) {t : ℝ} (_ht0 : 0 ≤ t) (ht1 : t < 1) :
     lerp ((chainModel C).W.vtx e) ((chainModel C).W.vtx ((e + 1) % (chainModel C).W.n)) t ∉
       C.set := by
   intro hmem
@@ -317,7 +317,7 @@ theorem hitSym_spec (hD : DistinctHeights C.P) {e h : ℕ}
         obtain ⟨h', rfl⟩ : ∃ h', h = h' + 1 := ⟨h - 1, by omega⟩
         unfold Model.param
         simp only
-        rw [if_neg hnh, hwa]
+        rw [ite_eq_right hnh, hwa]
         simp only [Nat.add_sub_cancel] at h0
         rw [h0, sub_self, zero_div]
     show C.P.vtx (cVtx C e) = lerp _ _ _
@@ -336,7 +336,7 @@ theorem hitSym_spec (hD : DistinctHeights C.P) {e h : ℕ}
     have hpar : (chainModel C).param C.P ⟨e, h' + 1⟩ =
         ((C.P.vtx h').2 - (C.P.vtx (cVtx C e)).2) /
           ((C.P.vtx (cVtx C (e + 1))).2 - (C.P.vtx (cVtx C e)).2) := by
-      unfold Model.param; simp only; rw [if_neg hnh, hwa, hwb]
+      unfold Model.param; simp only; rw [ite_eq_right hnh, hwa, hwb]
     have hpos0 : 0 < (chainModel C).param C.P ⟨e, h' + 1⟩ := by
       rcases hpar0.lt_or_eq with hlt | heq
       · exact hlt

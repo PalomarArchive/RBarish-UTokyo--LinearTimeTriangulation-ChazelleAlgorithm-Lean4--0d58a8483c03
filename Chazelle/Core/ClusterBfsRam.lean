@@ -588,7 +588,7 @@ theorem fr_scratch {c c1 : Config} (hf : Fr Y c0 c) (hm : c1.nmem = c.nmem)
   rw [hr r h6 h7 h8]; exact hf.1 r hr'
 
 /-- A skipped dart: nothing but scratch registers changed. -/
-theorem dpost_skip (hp : (Y.env c0.nmem).Pre s L lab0) {c c1 : Config}
+theorem dpost_skip (_hp : (Y.env c0.nmem).Pre s L lab0) {c c1 : Config}
     (hI : II Y W s L lab0 c0 c)
     (hjp : c.nreg 130130 < per (Y.env c0.nmem).rot Y.N (c.nreg 130123))
     (hw1 : WordsBounded W c1) (hf1 : Fr Y c0 c1) (hm : c1.nmem = c.nmem)
@@ -649,7 +649,7 @@ theorem allowB_exec (hY : Y.Good W) (hR0 : Regs Y s L c0) (hp : (Y.env c0.nmem).
       · config_simp; rw [hR'.rVB, hR'.rV, hR'.rO, hD, r1, r2, r3]
       · config_simp; rw [hR'.rV, hR'.rO, hD, r1, r2]
       · config_simp
-        simp only [Machine.upd_apply, h1, h2, h3, if_false]
+        simp only [Machine.upd_apply, h1, h2, h3, ite_false]
         exact hr' r h1 h2 h3
   · rintro c2 ⟨hw2, hm2, hX2, hW2, hr2, hrr2, hrm2, ho2⟩
     have hf2 : Fr Y c0 c2 := fr_scratch hI.fr hm2 hr2 (hrr2.trans (hf'.2.1.trans hI.fr.2.1.symm))
@@ -745,7 +745,7 @@ theorem innerBody_exec (hY : Y.Good W) (hR0 : Regs Y s L c0) (hp : (Y.env c0.nme
     · config_simp; rw [hJ1, hR1.one]; omega
     · refine ⟨by omega, ‹_›, rfl, by config_simp; rw [hR1.rR, hD1, rd],
         by config_simp; rw [hJ1, hR1.one], fun r h1 h2 h3 => ?_, rfl, rfl, rfl⟩
-      simp only [Machine.upd_apply, h1, h2, h3, if_false]
+      simp only [Machine.upd_apply, h1, h2, h3, ite_false]
   · rintro c2 ⟨hw2, hm2, hD2, hJ2, hr2, hrr2, hrm2, ho2⟩
     have hd02 : c2.nreg 130123 = c.nreg 130123 := by
       rw [hr2 _ (by decide) (by decide) (by decide), hr1 _ (by decide) (by decide) (by decide)
@@ -1094,7 +1094,7 @@ theorem bfs_exec (hY : Y.Good W) (hR0 : Regs Y s L c0)
         rw [hl]
         by_cases hvs : v = s
         · subst hvs; simp
-        · rw [Function.update_of_ne hvs, if_neg hvs]
+        · rw [Function.update_of_ne hvs, ite_eq_right hvs]
   obtain ⟨c1, k1, e1, hk1, hI1, h0⟩ := hinit
   obtain ⟨c', k, e, hk, hI', ht⟩ := outerLoop_exec (P := P) hY hR0 hp hI1
   refine ⟨c', k1 + k, .seq e1 e, ?_, hI', ht⟩

@@ -32,13 +32,13 @@ theorem sideInArc_compl {a b x : ℝ} (hab : a ≠ b) (hxa : x ≠ a) (hxb : x �
     sideInArc a b x ↔ ¬ sideInArc b a x := by
   unfold sideInArc
   rcases lt_or_gt_of_ne hab with h | h
-  · rw [if_pos h, if_neg (not_lt.2 h.le)]
+  · rw [ite_eq_left h, ite_eq_right (not_lt.2 h.le)]
     constructor
     · rintro ⟨h1, h2⟩ (h3 | h3) <;> linarith
     · intro h3
       push Not at h3
       exact ⟨lt_of_le_of_ne h3.2 (Ne.symm hxa), lt_of_le_of_ne h3.1 hxb⟩
-  · rw [if_neg (not_lt.2 h.le), if_pos h]
+  · rw [ite_eq_right (not_lt.2 h.le), ite_eq_left h]
     constructor
     · rintro (h1 | h1) ⟨h2, h3⟩ <;> linarith
     · intro h3
@@ -64,13 +64,13 @@ theorem off_same_side {n g A B x y : ℝ} (hg : 0 ≤ g) (hgn : g < n) (hA : 0 �
   · rw [sideInArc_iff_off hg hgn hA hAn hB hBn hx hxn h,
       sideInArc_iff_off hg hgn hA hAn hB hBn hy hyn h]
     rcases hA' with h1 | h1 <;> rcases hB' with h2 | h2 <;> constructor <;>
-      rintro ⟨h3, h4⟩ <;> first | (constructor <;> linarith) | (exfalso; linarith)
+      rintro ⟨h3, h4⟩ <;> first | (constructor <;> linarith)
   · rw [sideInArc_compl hAB hxA hxB, sideInArc_compl hAB hyA hyB,
       sideInArc_iff_off hg hgn hB hBn hA hAn hx hxn h,
       sideInArc_iff_off hg hgn hB hBn hA hAn hy hyn h]
     rcases hA' with h1 | h1 <;> rcases hB' with h2 | h2 <;> constructor <;>
       intro h3 h4 <;> apply h3 <;> obtain ⟨h5, h6⟩ := h4 <;>
-      first | (constructor <;> linarith) | (exfalso; linarith)
+      first | (constructor <;> linarith)
 
 /-- **Two keys with both ends of `(A, B)` between them are on the same side.** -/
 theorem off_same_side_in {n g A B x y : ℝ} (hg : 0 ≤ g) (hgn : g < n) (hA : 0 ≤ A) (hAn : A < n)
@@ -178,7 +178,7 @@ theorem ncard_attKeys_le (hM : WalkAx M) {c : Set Point} (hc : c ∈ M.Adm) :
 /-- The keys at which the chords of a finite admissible set `T` are attached: at most `2 |T|`. -/
 theorem ncard_attKeys_union_le (hM : WalkAx M) {T : Set (Set Point)} (hT : T ⊆ M.Adm)
     (hfin : T.Finite) : (⋃ c ∈ T, attKeys M c).ncard ≤ 2 * T.ncard :=
-  ncard_biUnion_le_mul hfin _ fun c hc => ncard_attKeys_le hM (hT hc)
+  ncard_biUnion_le_mul hfin _ fun _c hc => ncard_attKeys_le hM (hT hc)
 
 /-! ## Arcs at cut positions -/
 
@@ -202,7 +202,7 @@ theorem faced_before_zero {F : Set (Set Point)} {V : Set Point} {l : ℝ} {p : �
     have hc : ((M.W.n - 1 : ℕ) : ℝ) = M.W.n - 1 := by rw [Nat.cast_sub (by omega)]; simp
     rw [hc, h0]
     unfold sideInArc
-    rw [if_neg (by push_cast; linarith)]
+    rw [ite_eq_right (by push_cast; linarith)]
     left; linarith
   · filter_upwards [eventually_before_end hVne, Ioo_mem_nhdsGT one_pos] with s h1 h2
     have e : (p + M.W.n - 1) % M.W.n = p - 1 := by

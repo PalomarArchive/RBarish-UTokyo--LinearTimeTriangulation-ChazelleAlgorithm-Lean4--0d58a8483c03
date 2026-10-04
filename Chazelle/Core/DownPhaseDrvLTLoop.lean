@@ -175,7 +175,7 @@ theorem body_step {G : GEnv} (hG : GGood G) {j : ℕ} {e : Config} (hI : LInv G 
     · rw [mo₄ a (by omega), m₃]
     · rw [mo₄ a (by omega), m₃, mo₂ a (by omega), m₁]
   have low5 : ∀ a, a < G.A₀ → e₅.nmem a = e.nmem a := fun a ha => by
-    rw [mem5 a, if_neg (by omega), if_neg (by omega)]
+    rw [mem5 a, ite_eq_right (by omega), ite_eq_right (by omega)]
   -- the frame
   have fr : FrameM BL e e₅ :=
     ((((BL_mono B1_BL (BuildRam.FrameB.toM f₁)).trans (BL_mono Bcp_BL f₂)).trans
@@ -204,7 +204,7 @@ theorem body_step {G : GEnv} (hG : GGood G) {j : ℕ} {e : Config} (hI : LInv G 
     refine DrvR.chordListAt_append ?_ ?_
     · refine DrvR.clAt_congr hI.list fun x hx1 hx2 => ?_
       have hF' : ((List.range j).flatMap G.Lx).length = F := hF
-      rw [mem5 x, if_neg (by omega), if_neg (by omega)]
+      rw [mem5 x, ite_eq_right (by omega), ite_eq_right (by omega)]
     · have e3 : (List.range j).flatMap G.Lx = G.flat j := rfl
       rw [e3, hF]
       refine DrvR.chordListAt_of_seg (m := G.m₀) (B := G.m₀ (G.T + 3 * j)) g4 ?_
@@ -213,19 +213,19 @@ theorem body_step {G : GEnv} (hG : GGood G) {j : ℕ} {e : Config} (hI : LInv G 
       apply List.map_congr_left
       intro i hi
       rw [List.mem_range] at hi
-      rw [mem5, if_neg (by omega), if_pos (by omega), seg_pt sg₂ hi, m₁, hI.low _ (by omega)]
+      rw [mem5, ite_eq_right (by omega), ite_eq_left (by omega), seg_pt sg₂ hi, m₁, hI.low _ (by omega)]
   · -- the buckets
     intro q hq
     rw [hF1] at hq
     have e1 : G.flat (j + 1) = G.flat j ++ G.Lx j := flat_succ G.Lx j
     rw [e1]
     rcases Nat.lt_or_ge q (2 * F) with hq1 | hq1
-    · rw [mem5, if_neg (by omega), if_neg (by omega), hI.bkt q (by omega),
+    · rw [mem5, ite_eq_right (by omega), ite_eq_right (by omega), hI.bkt q (by omega),
         DrvLM.endPos_append_left (by omega)]
     · obtain ⟨q', rfl⟩ : ∃ q', q = 2 * F + q' := ⟨q - 2 * F, by omega⟩
       have ea := DrvLM.endPos_append_right (G.flat j) (G.Lx j) q'
       rw [hF] at ea
-      rw [ea, mem5, if_pos (by omega),
+      rw [ea, mem5, ite_eq_left (by omega),
         show G.A₀ + 3 * G.K₂ + (2 * F + q') = G.A₀ + 3 * G.K₂ + 2 * F + q' by ring,
         seg_pt sg₄ (by omega), m₃, mo₂ _ (by omega), m₁, hI.low _ (by omega)]
       exact g7 q' (by omega)

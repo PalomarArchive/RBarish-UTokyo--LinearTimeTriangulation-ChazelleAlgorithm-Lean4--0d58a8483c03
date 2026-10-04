@@ -103,7 +103,7 @@ theorem buildS_exec {sBd : Stmt} {κBd : ℕ} (hBd : BuildM sBd κBd) (c : Confi
   have hA₃ : c₃.nreg ALLOC = c₂.nreg ALLOC := by rw [r₃]; simp [upd, ALLOC]
   refine ⟨c₃, _, .seq e₁ (.seq e₂ e₃), by omega,
     (G₁.trans (G₂.trans G₃)).mono (by simp) (by omega), fun r hr h18 => ?_, N, ?_, ?_, hN3, hN4⟩
-  · rw [r₃]; simp only [upd, if_neg h18]
+  · rw [r₃]; simp only [upd, ite_eq_right h18]
     rw [F₂.1 r (by rw [hr]; exact band21_not_build) (by unfold ALLOC bandOf at *; omega),
       r₁ r (by unfold bandOf at hr; omega)]
   · rw [v18, ← hA₁]; exact hN1
@@ -172,7 +172,7 @@ theorem granS_exec {sG : Stmt} {κG : ℕ → ℕ} (hGm : GranM sG κG) (c : Con
   have hA₃ : c₃.nreg ALLOC = c₂.nreg ALLOC := by rw [r₃]; simp [upd, ALLOC]
   refine ⟨c₃, _, .seq e₁ (.seq e₂ e₃), by omega,
     (G₁.trans (G₂.trans G₃)).mono (by simp) (by omega), fun r hr h11 => ?_, N', ?_, ?_, hN3⟩
-  · rw [r₃]; simp only [upd, if_neg h11]
+  · rw [r₃]; simp only [upd, ite_eq_right h11]
     rw [F₂.1 r (by rw [hr]; exact band21_not_gran) (by unfold ALLOC bandOf at *; omega),
       r₁ r (by unfold bandOf at hr; omega)]
   · rw [v11, ← hA₁]; exact hN1

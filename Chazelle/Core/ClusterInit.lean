@@ -46,7 +46,7 @@ theorem mem_segL {j : ℕ} {p : ℕ × ℕ} :
       · exact Or.inr ⟨b, h, h2, h3⟩
       · have hb : b = j := by omega
         subst hb
-        left; rw [if_pos (by rw [cntLt_succ]; omega)]; simp [h3, seg]
+        left; rw [ite_eq_left (by rw [cntLt_succ]; omega)]; simp [h3, seg]
 
 theorem mem_finL {p : ℕ × ℕ} :
     p ∈ finL s μ bo ↔ ∃ b, b < μ ∧ cntBelow bo μ b ≤ s ∧ p = seg μ bo b := by
@@ -91,7 +91,7 @@ theorem sum_segL (j : ℕ) :
     simp only [segL, optSeg]
     split_ifs with hs
     · have hn := segL_nodup (s := s) (μ := μ) (bo := bo) (j + 1)
-      simp only [segL, optSeg, if_pos hs] at hn
+      simp only [segL, optSeg, ite_eq_left hs] at hn
       rw [List.singleton_append, List.toFinset_cons, Finset.sum_insert (by
         rw [List.mem_toFinset]; exact (List.nodup_cons.mp hn).1)]
       have : len (cntLt bo μ j, cntLt bo μ (j + 1)) = cntBelow bo μ j := len_seg j
@@ -127,7 +127,7 @@ theorem inj_seg {key act : ℕ → ℕ} (hinj : ∀ v w, v < μ → w < μ → k
 theorem SInv.init {k : ℕ} {H : Finset ℕ} {slab : ℕ → ℕ} {Adj : ℕ → ℕ → Prop} {key act : ℕ → ℕ}
     (hinj : ∀ v w, v < μ → w < μ → key v = key w → v = w)
     (hact : ∀ v, v < μ → bo v < μ → act (plPos μ bo key v) = v)
-    (hH : ∀ v, v < μ → (v ∈ H ↔ ¬ bo v < μ)) (hHμ : ∀ v ∈ H, v < μ)
+    (hH : ∀ v, v < μ → (v ∈ H ↔ ¬ bo v < μ)) (_hHμ : ∀ v ∈ H, v < μ)
     (hslab : ∀ v w, v < μ → w < μ → bo v < μ → bo v = bo w → slab v = slab w)
     (hedge : ∀ x y, Adj x y → x ∉ H → y ∉ H → x < μ ∧ y < μ ∧ bo x = bo y) :
     SInv μ k s H slab Adj act (segL s μ bo μ) (finL s μ bo) ∅ 0 := by

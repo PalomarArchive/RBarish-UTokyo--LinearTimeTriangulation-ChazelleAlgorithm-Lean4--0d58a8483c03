@@ -76,17 +76,17 @@ theorem aNorm_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : 
         exact ShootCut.box_param_pos' C (Qof E.P) he6 hp0 hy'
       · have := (hE.hvc (c.nreg s) hen (fun C hC => absurd ⟨C, hC⟩ hch)).1
         omega
-    rw [if_neg (ne_of_gt hpos)]
+    rw [ite_eq_right (ne_of_gt hpos)]
   refine (FRS.ifF a2 ?_).mono (K := anK - 4) (by unfold anK; omega) (fun _ h => h)
   have hv : c.nreg 81021 = c₀.nreg 81021 := hI.hin _ (by unfold FFix; omega)
   have ok1 : okB E.W c.nmem [.copyN 81044 s, .constN 81045 0] c.nreg := by
     simp only [okB, okI, FScr, FOut]; norm_num
   refine FRS.seq (K₂ := 11025) (FRS.block hB _ hI ok1) (fun c₁ hI₁ hA₁ h₁ => ?_) |>.mono
-    (by simp [anK]) (fun _ h => h)
+    (by simp) (fun _ h => h)
   have e₁ : ∀ q, c₁.nreg q = regB c.nmem [.copyN 81044 s, .constN 81045 0] c.nreg q :=
     fun q => by rw [h₁]
   have v44 : c₁.nreg 81044 = c.nreg s := by
-    rw [e₁]; simp [regB, regI, upd, show s ≠ 81045 by omega]
+    rw [e₁]; simp [regB, regI, upd]
   have v45 : c₁.nreg 81045 = 0 := by rw [e₁]; simp [regB, regI, upd]
   have f₁ : ∀ q, q ≠ 81044 → q ≠ 81045 → c₁.nreg q = c.nreg q := fun q a b => by
     rw [e₁]; simp [regB, regI, upd, a, b]
@@ -119,7 +119,7 @@ theorem aNorm_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : 
       rw [k0₂] at a3; exact b46.2.1 (by have := b46.1; omega)
     refine (FRS.ifT a3 (FRS.skip (K := 0) hI₂ ⟨y0, ?_, fun q a b h1 h2 h3 => g₂ q a b h1 h3⟩)).mono
       (by omega) (fun _ h => h)
-    rw [if_neg (ne_of_gt hpos), y1]
+    rw [ite_eq_right (ne_of_gt hpos), y1]
   · have hz : E.M.param (Qof E.P) ⟨c.nreg s, c.nreg (s + 1)⟩ = 0 := by
       rw [k0₂] at a3
       have h46 : c₂.nreg 81046 ≠ 1 := by omega
@@ -128,7 +128,7 @@ theorem aNorm_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : 
       simp only [okB, okI, FScr, FOut]; norm_num; omega
     refine (FRS.ifF a3 (FRS.block hB _ hI₂ okz)).mono (by simp) (fun c' h' => ?_)
     have e' : ∀ q, c'.nreg q = regB c₂.nmem [.constN (s + 1) 0] c₂.nreg q := fun q => by rw [h']
-    refine ⟨by rw [e']; simp [regB, regI, upd]; exact y0, by rw [e', if_pos hz]; simp [regB, regI, upd],
+    refine ⟨by rw [e']; simp [regB, regI, upd]; exact y0, by rw [e', ite_eq_left hz]; simp [regB, regI, upd],
       fun q a b h1 h2 h3 => by rw [e']; simp [regB, regI, upd, h2]; exact g₂ q a b h1 h3⟩
 
 /-! ## The piece loop -/
@@ -174,7 +174,7 @@ theorem pbL_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FI
       c.nreg 81079 + c.nreg 81079 + c.nreg 81079 + 3 + 1 =
       c.nreg 81076 + 1 + 7 * c.nreg 81079 + 4 by ring]
     exact hI.hm _ (by omega)
-  · rw [e']; simp [pbL, regB, regI, upd, k1, k3]
+  · rw [e']; simp [pbL, regB, regI, upd, k1]
     rw [show c.nreg 81076 + 1 + c.nreg 81079 + c.nreg 81079 + c.nreg 81079 + c.nreg 81079 +
       c.nreg 81079 + c.nreg 81079 + c.nreg 81079 = c.nreg 81076 + 1 + 7 * c.nreg 81079 by ring]
     exact hI.hm _ (by omega)

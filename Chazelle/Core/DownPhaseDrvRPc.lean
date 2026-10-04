@@ -55,11 +55,11 @@ theorem chunks_zero (C s a : ℕ) : chunks C s a 0 = [] := by
 
 theorem chunks_le {C s a L : ℕ} (h0 : L ≠ 0) (h : L ≤ C ∨ C = 0) :
     chunks C s a L = [(s, L, a)] := by
-  rw [chunks, if_neg h0, if_pos h]
+  rw [chunks, ite_eq_right h0, ite_eq_left h]
 
 theorem chunks_gt {C s a L : ℕ} (h0 : L ≠ 0) (h : C < L) (hC : C ≠ 0) :
     chunks C s a L = (s, C, a) :: chunks C (s + C) (a + C) (L - C) := by
-  rw [chunks, if_neg h0, if_neg (by omega)]
+  rw [chunks, ite_eq_right h0, ite_eq_right (by omega)]
 
 /-- The pieces of a segment: inside it, nonempty, at most `C` edges, `Q` start shifted like the
 host start. -/
@@ -171,7 +171,7 @@ theorem mem_runLeaves {n C p a ℓ : ℕ} (hC : 1 ≤ C) (hn : 1 ≤ n) (hℓ : 
       rw [show a + (p + 1 + (n - (a + 1) % n) - p) = 0 + n * ((a + 1) / n + 1) by
         rw [Nat.mul_add, Nat.mul_one]; omega, Nat.add_mul_mod_self_left, Nat.zero_mod]
 
-theorem runLeaves_pairwise {n C p a ℓ : ℕ} (hC : 1 ≤ C) (hn : 1 ≤ n) :
+theorem runLeaves_pairwise {n C p a ℓ : ℕ} (hC : 1 ≤ C) (_hn : 1 ≤ n) :
     (runLeaves n C p a ℓ).Pairwise (fun x y => x.1 + x.2.1 ≤ y.1) := by
   unfold runLeaves
   split_ifs with h3 hw

@@ -61,17 +61,17 @@ theorem gS0_val (m f : ℕ → ℕ) :
     ∀ q, q ≠ gL → ¬ (sw 1100 ≤ q ∧ q ≤ sw 1119) → regB m gS0 f q = f q := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, fun q h1 h2 => regB_other _ _ _ (fun i hi => ?_)⟩
   · simp only [gS0, regB, regI, upd, gL, lMD, lCD, lNF, lE, lH, K1, ALLOC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gS0, regB, regI, upd, gL, lMD, lCD, lNF, lE, lH, K1, ALLOC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gS0, regB, regI, upd, gL, lMD, lCD, lNF, lE, lH, K1, ALLOC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gS0, regB, regI, upd, gL, lMD, lCD, lNF, lE, lH, K1, ALLOC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gS0, regB, regI, upd, gL, lMD, lCD, lNF, lE, lH, K1, ALLOC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gS0, regB, regI, upd, gL, lMD, lCD, lNF, lE, lH, K1, ALLOC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gS0, List.mem_cons, List.not_mem_nil, or_false] at hi
     unfold gL lMD lCD lNF lE lH sw at *
     rcases hi with rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [dstI] <;> omega
@@ -81,7 +81,7 @@ theorem gS0_ok (m f : ℕ → ℕ) (hb : f (sw 31) + f K1 ≤ W) : okB W m gS0 f
     iscr_sw (by omega) (by omega)
   have hb' : f 240031 + f 240611 ≤ W := hb
   simp only [gS0, okB, okI, regI, upd, gL, lMD, lCD, lNF, lE, lH, K1, ALLOC, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   exact ⟨s 1001 (by norm_num) (by norm_num), s 1100 (by norm_num) (by norm_num),
     ⟨s 1101 (by norm_num) (by norm_num), hb'⟩, s 1102 (by norm_num) (by norm_num),
     s 1103 (by norm_num) (by norm_num), ⟨s 1104 (by norm_num) (by norm_num), Nat.zero_le _⟩,

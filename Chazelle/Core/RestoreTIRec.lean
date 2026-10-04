@@ -81,9 +81,9 @@ theorem edgeOf_iIdx {bit n e : ℕ} (hn : 3 ≤ n) (he : e < n) :
   · have hne : n - 1 - (e + 1) % n ≠ (n - 1 - e + 1) % n := by
       rw [hmod]
       rcases Nat.eq_zero_or_pos e with h0 | h0
-      · subst h0; rw [if_pos (by omega), show n - 1 - 0 + 1 = n by omega, Nat.mod_self]; omega
+      · subst h0; rw [ite_eq_left (by omega), show n - 1 - 0 + 1 = n by omega, Nat.mod_self]; omega
       · rw [Nat.mod_eq_of_lt (show n - 1 - e + 1 < n by omega)]; split_ifs <;> omega
-    simp only [ShootCut.edgeOf, iEdgeIdx, iIdx, hb, ite_false, if_neg hne]
+    simp only [ShootCut.edgeOf, iEdgeIdx, iIdx, hb, ite_false, ite_eq_right hne]
     rw [hmod]; split_ifs <;> omega
 
 /-- **The point of a position of the interior walk** is its symbolic point. -/
@@ -175,7 +175,7 @@ theorem bfx_sub {r : ℕ} (h : Bfx r = true) : BiR r = true := by
 /-- **The reversed index**: `iFix` puts `n - 1 - e` (vertex) or `iEdgeIdx` (edge) into `50212`. -/
 theorem iFix_exec {c : Config} (hw : WordsBounded W c) {a b : ℕ} (hW : P.n + 3 ≤ W)
     (h15 : c.nreg 50215 = P.n) (h16 : c.nreg 50216 = 1) (h22 : c.nreg 83022 = 0)
-    (ha : c.nreg a < P.n) (hn3 : 3 ≤ P.n) (hab : a ≠ 50212 ∧ a ≠ 50217) :
+    (ha : c.nreg a < P.n) (_hn3 : 3 ≤ P.n) (hab : a ≠ 50212 ∧ a ≠ 50217) :
     ∃ c' k, Exec P W (iFix a b) c c' k ∧ k ≤ 6 ∧
       c'.nreg 50212 = (if c.nreg b = 0 then P.n - 1 - c.nreg a
         else if c.nreg a + 1 < P.n then P.n - 2 - c.nreg a else P.n - 1) ∧
@@ -205,7 +205,7 @@ theorem iFix_exec {c : Config} (hw : WordsBounded W c) {a b : ℕ} (hW : P.n + 3
           .subN 50212 50212 a])) c c' _ := .ifLtN_true hb (.seq e₁ (.ifLtN_true hl e))
       refine ⟨c', _, ex, by omega, ?_, exec_frameB ex (by
         simp only [iNxt, wr, block, wrOK, Bfx]; decide)⟩
-      rw [v12, v15, v17, v16, if_neg hb0, if_pos (by rw [v17, v15] at hl; exact hl)]
+      rw [v12, v15, v17, v16, ite_eq_right hb0, ite_eq_left (by rw [v17, v15] at hl; exact hl)]
       omega
     · have e₂ := Exec.subN (P := P) w₁ 50212 50215 50216
       have ex : Exec P W (.ifLtN 83022 b (iNxt a) (block [.subN 50212 50215 50216,
@@ -213,7 +213,7 @@ theorem iFix_exec {c : Config} (hw : WordsBounded W c) {a b : ℕ} (hW : P.n + 3
       refine ⟨_, _, ex, by omega, ?_, exec_frameB ex (by
         simp only [iNxt, wr, block, wrOK, Bfx]; decide)⟩
       simp only [upd_same]
-      rw [v15, v16, if_neg hb0, if_neg (by rw [v17, v15] at hl; exact hl)]
+      rw [v15, v16, ite_eq_right hb0, ite_eq_right (by rw [v17, v15] at hl; exact hl)]
   · have hb0 : c.nreg b = 0 := by omega
     have ea := Exec.subN (P := P) hw 50212 50215 50216
     have eb := Exec.subN (P := P) ea.wb_right 50212 50212 a
@@ -222,7 +222,7 @@ theorem iFix_exec {c : Config} (hw : WordsBounded W c) {a b : ℕ} (hW : P.n + 3
       .ifLtN_false hb (Exec.block_cons ea (Exec.block_cons eb (Exec.block_nil eb.wb_right)))
     refine ⟨_, _, ex, by omega, ?_, exec_frameB ex (by
       simp only [iNxt, wr, block, wrOK, Bfx]; decide)⟩
-    simp only [upd_same, if_pos hb0]
+    simp only [upd_same, ite_eq_left hb0]
     rw [upd_other _ _ _ hab.1, h15, h16]
 
 /-- **The abscissa record of an interior position.** -/
@@ -277,7 +277,7 @@ theorem iRec_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) {c : Config} (hw : Words
       have ex := Exec.block_cons ea (Exec.block_cons eb (Exec.block_nil eb.wb_right))
       refine ⟨_, _, .ifLtN_true hb ex, by omega, ?_, ?_, fun _ => ?_, ?_, ?_, ?_, ?_,
         fun r h1 h2 => ?_, exec_frameB ex (by simp only [wr, block, wrOK, BiR]; decide)⟩
-      all_goals simp only [upd, Config.nreg_mk]
+      all_goals simp only [upd]
       all_goals try simp only [show (50210 : ℕ) ≠ 50213 by norm_num,
         show (50210 : ℕ) ≠ 50211 by norm_num, ite_false]
       · exact q10

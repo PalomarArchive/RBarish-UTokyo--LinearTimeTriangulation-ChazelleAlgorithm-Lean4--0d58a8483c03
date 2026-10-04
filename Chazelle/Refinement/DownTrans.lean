@@ -137,10 +137,10 @@ theorem transS_run {X : MemCtx} {c : Config} (hw : WordsBounded W c) (hE : DrvR.
     refine ⟨by rw [m₄, fD0], ?_, rfl⟩
     rw [m₄, fD1]
     cases h : li
-    · simp only [Bool.false_eq_true, if_false]
+    · simp only [Bool.false_eq_true, ite_false]
       exact ⟨fun h0 => absurd h0 (by norm_num), fun h1 => by
         have := hli.2 h1; rw [h] at this; exact absurd this (by simp)⟩
-    · simp only [if_true]
+    · simp only [ite_true]
       exact ⟨fun _ => hli.1 h, fun _ => trivial⟩
   obtain ⟨c₅, k₅, e₅, hk₅, -, g₅, F₅⟩ :=
     DrvT.buildT_exec hG hWh c₄ e₄.wb_right (M := interiorModel (Qof P)) (L := L) (D := A)

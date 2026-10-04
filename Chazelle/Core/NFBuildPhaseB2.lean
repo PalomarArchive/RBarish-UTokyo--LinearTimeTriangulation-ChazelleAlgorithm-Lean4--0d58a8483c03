@@ -176,20 +176,20 @@ theorem regPhase_exec (d : Config) (hw : WordsBounded W d) {D T B H lo hd kd K A
   have r₇ : ∀ a, (a < H + 12 + 15 * K ∨ (H + 17 + 20 * K ≤ a ∧ a < H + 17 + 30 * K)) →
       mem₇ a = m₃ a := fun a ha => by
     rw [hmem₇]; unfold recRMem
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), regMem_out _ _ _ _ _ _ (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), regMem_out _ _ _ _ _ _ (by omega)]
   have rFA₇ : ∀ r, r < K + 1 → mem₇ (H + 20 + 33 * K + r) = offF cA cC r := fun r hr => by
     rw [hmem₇]; unfold recRMem
-    rw [if_neg (by omega), if_pos (by omega), show H + 20 + 33 * K + r - (H + 20 + 33 * K) = r by
+    rw [ite_eq_right (by omega), ite_eq_left (by omega), show H + 20 + 33 * K + r - (H + 20 + 33 * K) = r by
       omega]
   have rFC₇ : ∀ r, r < K + 1 → mem₇ (H + 20 + 33 * K + (K + 1) + r) = offF cA cC r + cA r :=
     fun r hr => by
     rw [hmem₇]; unfold recRMem
-    rw [if_neg (by omega), if_neg (by omega), if_pos (by omega),
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega),
       show H + 20 + 33 * K + (K + 1) + r - (H + 20 + 33 * K + (K + 1)) = r by omega]
   have rRT₇ : ∀ r, r < K + 1 → ∀ f, f < 5 →
       mem₇ (H + 12 + 15 * K + 5 * r + f) = rtv cA cC wR (5 * r + f) := fun r hr f hf => by
     rw [hmem₇]; unfold recRMem
-    rw [if_pos (by omega), show H + 12 + 15 * K + 5 * r + f - (H + 12 + 15 * K) = 5 * r + f by
+    rw [ite_eq_left (by omega), show H + 12 + 15 * K + 5 * r + f - (H + 12 + 15 * K) = 5 * r + f by
       omega]
   -- 5. the arc lists
   have z8 := Exec.constN (P := P) w₇ 43201 0 (Nat.zero_le _)
@@ -286,7 +286,7 @@ theorem regPhase_exec (d : Config) (hw : WordsBounded W d) {D T B H lo hd kd K A
       e₁₄.nmem a = e₉.nmem a := fun a h1 h2 h3 h4 => by
     rw [hh2 a h1, m₁₃]
     unfold seqMem
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact FI.rest a h3 h4
   have notch : ∀ a, (a < H + 17 + 22 * K ∨ H + 17 + 26 * K ≤ a) →
       ∀ r, r < K + 1 → ∀ t, t < cC r → a ≠ H + 17 + 22 * K + (offF cA cC r + cA r) + t :=
@@ -324,11 +324,11 @@ theorem regPhase_exec (d : Config) (hw : WordsBounded W d) {D T B H lo hd kd K A
     have hlt := hoffC r hr t ht
     rw [hh2 _ (by omega), m₁₃]
     unfold seqMem
-    rw [if_neg (by omega), FI.cells r hr t ht, lst2F_congr hu₉ hv₉]
+    rw [ite_eq_right (by omega), FI.cells r hr t ht, lst2F_congr hu₉ hv₉]
   · -- the sequence table
     rw [hh2 _ (by omega), m₁₃]
     unfold seqMem
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     omega
 
 end exec

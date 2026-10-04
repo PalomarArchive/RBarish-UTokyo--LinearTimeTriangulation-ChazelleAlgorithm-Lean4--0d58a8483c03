@@ -66,26 +66,26 @@ theorem chTest_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n : ℕ} {
     all_goals try (config_simp; (try simp only [h55, hi, hK.one, e5, hh, hlp, hrp, h46, h47]); omega)
     by_cases hL : (N.chord i).lpos = x
     · have hL' := lpos_eq_iff.1 hL
-      refine spec_ifLtN_true (by config_simp; simp only [h55, hi, hK.one, e5, hh, hlp, hrp, h46, h47]; omega) ?_
+      refine spec_ifLtN_true (by config_simp; simp only [h55, hi, hK.one, e5, hh, hlp, h46, h47]; omega) ?_
       exec_block
       · omega
       refine ⟨by omega, ?_, rfl⟩
       simp only [hL, ↓reduceIte]
       refine ⟨?_, ?_, ?_⟩ <;> config_simp <;>
-        (try simp only [h55, hi, hK.one, e5, hh, hlp, hrp, h46, h47]) <;> rfl
+        (try simp only [h55, hi, hK.one, e5, hh, hrp]) <;> rfl
     · have hL' : ¬ ((N.chord i).lp = x.edge ∧ (N.chord i).h + 1 = x.hgt) := fun h => hL (lpos_eq_iff.2 h)
-      refine spec_ifLtN_false (by config_simp; simp only [h55, hi, hK.one, e5, hh, hlp, hrp, h46, h47]; omega) ?_
+      refine spec_ifLtN_false (by config_simp; simp only [h55, hi, hK.one, e5, hh, hlp, h46, h47]; omega) ?_
       by_cases hR : (N.chord i).rpos = x
       · have hR' := rpos_eq_iff.1 hR
-        refine spec_ifLtN_true (by config_simp; simp only [h55, hi, hK.one, e5, hh, hlp, hrp, h46, h47]; omega) ?_
+        refine spec_ifLtN_true (by config_simp; simp only [h55, hi, hK.one, e5, hh, hrp, h46, h47]; omega) ?_
         exec_block
         · omega
         refine ⟨by omega, ?_, rfl⟩
         simp only [hL, hR, ↓reduceIte]
         refine ⟨?_, ?_, ?_⟩ <;> config_simp <;>
-          (try simp only [h55, hi, hK.one, e5, hh, hlp, hrp, h46, h47]) <;> rfl
+          (try simp only [h55, hi, hK.one, e5, hh, hlp]) <;> rfl
       · have hR' : ¬ ((N.chord i).rp = x.edge ∧ (N.chord i).h + 1 = x.hgt) := fun h => hR (rpos_eq_iff.2 h)
-        refine spec_ifLtN_false (by config_simp; simp only [h55, hi, hK.one, e5, hh, hlp, hrp, h46, h47]; omega) ?_
+        refine spec_ifLtN_false (by config_simp; simp only [h55, hi, hK.one, e5, hh, hrp, h46, h47]; omega) ?_
         refine spec_skip ‹_› ⟨by omega, ?_, rfl⟩
         simp only [hL, hR, ↓reduceIte]
         refine ⟨?_, ?_, ?_⟩ <;> config_simp
@@ -174,7 +174,7 @@ theorem partS_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n : ℕ} {N
           refine spec_ifLtN_false (by omega) ?_
           refine spec_skip hwe ?_
           exec_block
-          · config_simp; omega
+          · omega
           rw [hfs, hfound, Option.some_or]
           refine ⟨by omega, ?_, ?_, ?_, ?_, rfl⟩ <;> config_simp
           · omega
@@ -205,13 +205,13 @@ theorem partS_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n : ℕ} {N
           have q55 : c₁.nreg 215055 = v := by rw [hf₁.1 _ (by decide), e55]
           have q20 : c₁.nreg 215020 = 1 := by rw [hf₁.1 _ (by decide), Ke']
           exec_block
-          · config_simp; omega
+          · omega
           rw [hfs, hfound, Option.none_or]
           refine ⟨by omega, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp
           · omega
           all_goals by_cases hL : (N.chord i).lpos = x <;> by_cases hR : (N.chord i).rpos = x <;>
             simp only [hL, hR, ↓reduceIte] at hpost <;>
-            simp only [pmatch, hL, hR, or_true, true_or, or_false, decide_true, decide_false,
+            simp only [pmatch, hL, hR, or_true, or_false, decide_true, decide_false,
               ↓reduceIte, resOf, Option.isSome_some, Option.isSome_none, Bool.false_eq_true,
               hpost.1, hpost.2.1, hpost.2.2, e52, e53, e54, hm₁]
       have fe' := exec_frameM ex wrM_chBody

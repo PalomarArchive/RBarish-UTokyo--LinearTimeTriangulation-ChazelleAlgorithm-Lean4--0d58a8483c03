@@ -93,10 +93,10 @@ theorem orgHt_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hO 
       (Exec.constN hI₃.hw oCl v (by have := hI₃.hw.1 K1; rw [hk1₂] at this; omega))).mono
       (by norm_num) ?_
     rintro c' rfl
-    simp only [Config.nreg_mk, upd_same]
-    refine ⟨⟨s, symPtIn_transport hs₂ (by simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by unfold oSym oCl sw; omega)])
-      (by simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by unfold oSym oCl sw; omega)])
-      (by simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by unfold oSym oCl sw; omega)]), hsl, hse⟩, hvi, hv,
+    simp only [upd_same]
+    refine ⟨⟨s, symPtIn_transport hs₂ (by simp only; rw [upd_other _ _ _ (by unfold oSym oCl sw; omega)])
+      (by simp only; rw [upd_other _ _ _ (by unfold oSym oCl sw; omega)])
+      (by simp only; rw [upd_other _ _ _ (by unfold oSym oCl sw; omega)]), hsl, hse⟩, hvi, hv,
       fun r hr h1 h2 hra => ?_, ?_, fun x hx => ?_⟩
     · rw [upd_other _ _ _ h2, hfr r (by
           cases h : Bkb oHb r
@@ -163,9 +163,9 @@ theorem cls_const {J : Merge.Junction} {a : Point} (hI : IInv W c₀ c) (hW : 2 
     (Exec.constN hI.hw oCl v (by omega))).mono hK ?_
   rintro c' rfl
   refine ⟨by simp [hv], by simp [h2], by simp [h1], fun h => absurd (by simpa using h) hn1,
-    fun r _ hr hra => ?_, by simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by unfold ALLOC oCl sw; omega)],
+    fun r _ hr hra => ?_, by simp only; rw [upd_other _ _ _ (by unfold ALLOC oCl sw; omega)],
     fun x _ => rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   rw [upd_other _ _ _ (by unfold oCl oU sw at *; omega)]
 
 /-- An `orgHt` leaf: the end is on `C₂`, neither `v` nor the top of `C₂`. -/

@@ -88,7 +88,7 @@ theorem memD_keep {m₀ m : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)} {B' i
       else if a = B' + 3 * rankF keepW L₀ i then (L₀.getD i (0, 0, 0)).1
       else m a) = memD m₀ L₀ B' (i + 1) a := by
   have hr := DownBase.rankF_succ keepW (0, 0, 0) hi
-  rw [if_pos hk] at hr
+  rw [ite_eq_left hk] at hr
   set j := rankF keepW L₀ i with hj
   have hg := DownBase.getD_filter_rank keepW (0, 0, 0) hi hk
   rw [← hj] at hg
@@ -103,20 +103,20 @@ theorem memD_keep {m₀ m : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)} {B' i
   rw [hr]
   by_cases h3 : a = B' + 3 * j + 2
   · subst h3
-    rw [if_pos rfl, if_pos (by omega), show B' + 3 * j + 2 - B' = 3 * j + 2 by omega,
+    rw [ite_eq_left rfl, ite_eq_left (by omega), show B' + 3 * j + 2 - B' = 3 * j + 2 by omega,
       htw 2 (by norm_num)]
     try simp
   by_cases h4 : a = B' + 3 * j + 1
   · subst h4
-    rw [if_neg h3, if_pos rfl, if_pos (by omega), show B' + 3 * j + 1 - B' = 3 * j + 1 by omega,
+    rw [ite_eq_right h3, ite_eq_left rfl, ite_eq_left (by omega), show B' + 3 * j + 1 - B' = 3 * j + 1 by omega,
       htw 1 (by norm_num)]
     try simp
   by_cases h5 : a = B' + 3 * j
   · subst h5
-    rw [if_neg h3, if_neg h4, if_pos rfl, if_pos (by omega),
+    rw [ite_eq_right h3, ite_eq_right h4, ite_eq_left rfl, ite_eq_left (by omega),
       show B' + 3 * j - B' = 3 * j + 0 by omega, htw 0 (by norm_num)]
     try simp
-  rw [if_neg h3, if_neg h4, if_neg h5]
+  rw [ite_eq_right h3, ite_eq_right h4, ite_eq_right h5]
   split_ifs <;> first | rfl | omega
 
 theorem memD_drop {m₀ : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)} {B' i : ℕ}
@@ -124,7 +124,7 @@ theorem memD_drop {m₀ : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)} {B' i :
     memD m₀ L₀ B' i a = memD m₀ L₀ B' (i + 1) a := by
   have hr := DownBase.rankF_succ keepW (0, 0, 0) hi
   rw [hk] at hr
-  simp only [Bool.false_eq_true, if_false, Nat.add_zero] at hr
+  simp only [Bool.false_eq_true, ite_false, Nat.add_zero] at hr
   unfold memD; rw [hr]
 
 /-! ## The pieces of one record -/
@@ -178,7 +178,7 @@ theorem dTest_exec (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W) (h21 : c.
   simp only
   by_cases hl : c.nreg 218073 = 1 ∨ c.nreg 218073 = 3
   · by_cases hr : c.nreg 218074 = 1 ∨ c.nreg 218074 = 3
-    · rw [if_pos ⟨hl, hr⟩]
+    · rw [ite_eq_left ⟨hl, hr⟩]
       obtain ⟨c₁, k₁, ex₁, hk₁, h₁⟩ := isOT_exec (P := P) (W := W) c (p := 218074)
         (t := .instr (.constN 218077 1)) (e := .skip) (K := 8)
         (R := fun c' => c'.nreg 218077 = 1 ∧ (∀ r, r ≠ 218077 → c'.nreg r = c.nreg r) ∧
@@ -192,7 +192,7 @@ theorem dTest_exec (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W) (h21 : c.
           c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output)
         h21 h79 h80 (fun _ => ⟨c₁, k₁, ex₁, by omega, h₁⟩) (fun h' => absurd hl h')
       exact ⟨c', k, ex, by omega, h⟩
-    · rw [if_neg (fun h => hr h.2)]
+    · rw [ite_eq_right (fun h => hr h.2)]
       obtain ⟨c₁, k₁, ex₁, hk₁, h₁⟩ := isOT_exec (P := P) (W := W) c (p := 218074)
         (t := .instr (.constN 218077 1)) (e := .skip) (K := 8)
         (R := fun c' => c'.nreg 218077 = 0 ∧ (∀ r, r ≠ 218077 → c'.nreg r = c.nreg r) ∧
@@ -204,7 +204,7 @@ theorem dTest_exec (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W) (h21 : c.
           c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output)
         h21 h79 h80 (fun _ => ⟨c₁, k₁, ex₁, by omega, h₁⟩) (fun h' => absurd hl h')
       exact ⟨c', k, ex, by omega, h⟩
-  · rw [if_neg (fun h => hl h.1)]
+  · rw [ite_eq_right (fun h => hl h.1)]
     obtain ⟨c', k, ex, hk, h⟩ := isOT_exec (P := P) (W := W) c (p := 218073)
       (t := isOT 218074 (.instr (.constN 218077 1)) .skip) (e := .skip) (K := 8)
       (R := fun c' => c'.nreg 218077 = 0 ∧ (∀ r, r ≠ 218077 → c'.nreg r = c.nreg r) ∧
@@ -284,7 +284,7 @@ theorem dBody_exec {m₀ : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)} {CB B'
   have hle := DownBase.rankF_le keepW L₀ i
   obtain ⟨l1, l2, l3⟩ := hR i ht
   have hmL : ∀ q, q < 3 → d.nmem (CB + 5 * i + q) = m₀ (CB + 5 * i + q) := fun q hq => by
-    rw [hI.mem]; unfold memD; rw [if_neg (by omega)]
+    rw [hI.mem]; unfold memD; rw [ite_eq_right (by omega)]
   have hW1 : 1 ≤ W := by omega
   clear hCB
   -- load
@@ -330,17 +330,17 @@ theorem dBody_exec {m₀ : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)} {CB B'
     cases hk : keepW x
     · have hwall : BoxT.WallRec x := by
         unfold keepW at hk; simpa using hk
-      rw [if_pos hwall] at v₂
+      rw [ite_eq_left hwall] at v₂
       have hn : ¬ d₂.nreg 218077 < d₂.nreg 218021 := by rw [h21, v₂]; omega
       rw [← hx, hk] at hr
-      simp only [Bool.false_eq_true, if_false, Nat.add_zero] at hr
+      simp only [Bool.false_eq_true, ite_false, Nat.add_zero] at hr
       refine ⟨d₂, _, .ifLtN_false hn (.skip e₂.wb_right), by omega, by omega,
         fun _ _ _ => rfl, fun a => ?_, by rw [h75, hr], by rw [h76, hr], rfl, rfl, rfl⟩
       rw [hm5, hI.mem a, ← hi]
       exact memD_drop ht (by rw [← hx]; exact hk) a
     · have hwall : ¬ BoxT.WallRec x := by
         unfold keepW at hk; simpa using hk
-      rw [if_neg hwall] at v₂
+      rw [ite_eq_right hwall] at v₂
       have hp : d₂.nreg 218077 < d₂.nreg 218021 := by rw [h21, v₂]; omega
       have hjK : j + 1 ≤ L₀.length := by
         have := DownBase.rankF_lt_length keepW (0, 0, 0) ht (by rw [← hx]; exact hk)
@@ -349,7 +349,7 @@ theorem dBody_exec {m₀ : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)} {CB B'
       obtain ⟨d₆, k₆, e₆', hk₆, w75, w76, r₆, mm₆, rr₆, rm₆, o₆⟩ :=
         dKeep_exec (P := P) d₂ e₂.wb_right h75 h76 h21 (by omega) (by omega)
       rw [← hx, hk] at hr
-      simp only [if_true] at hr
+      simp only [ite_true] at hr
       refine ⟨d₆, _, .ifLtN_true hp e₆', by omega, by omega, r₆, fun a => ?_,
         by rw [w75, hr]; ring, by rw [w76, hr], rr₆, rm₆, o₆⟩
       rw [mm₆, e72, e73, e74, hm5]
@@ -424,7 +424,7 @@ theorem chordListAt_memD {m₀ m : ℕ → ℕ} {L₀ : List (ℕ × ℕ × ℕ)
   intro j hj
   have hq : ∀ q, q < 3 → m (B' + 3 * j + q) = tw (BoxT.dropWalls L₀) (3 * j + q) := by
     intro q hq
-    rw [hm]; unfold memD; rw [hlen, if_pos (by omega), show B' + 3 * j + q - B' = 3 * j + q by
+    rw [hm]; unfold memD; rw [hlen, ite_eq_left (by omega), show B' + 3 * j + q - B' = 3 * j + q by
       omega]; rfl
   refine ⟨?_, ?_, ?_⟩
   · have := hq 0 (by norm_num); rw [Nat.add_zero, Nat.add_zero] at this; rw [this]
@@ -530,7 +530,7 @@ theorem dropS_exec (c : Config) (hw : WordsBounded W c) {N : NF}
     refine ⟨rfl, ?_, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
     · config_simp; exact hcnt
     · config_simp; exact hcur
-    · simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2]
+    · simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2]
   obtain ⟨m₃, hr₃, hrm₃, ho₃⟩ := m₃
   have ex : Exec P W dropS c c₃ (k₁ + (k₂ + k₃)) := .seq e₁ (.seq e₂ e₃)
   refine ⟨c₃, _, ex, by omega, by omega, ?_, v17, v99, ?_, fun a ha => ?_, fun r h1 h2 h3 h4 => ?_,
@@ -539,7 +539,7 @@ theorem dropS_exec (c : Config) (hw : WordsBounded W c) {N : NF}
   · rw [m₃]
     refine chordListAt_memD (m₀ := c₁.nmem) (fun a => ?_)
     rw [hI₂.mem a, h70, hlen₀]
-  · rw [m₃, hI₂.mem, h70]; unfold memD; rw [if_neg (by omega), mm₁]
+  · rw [m₃, hI₂.mem, h70]; unfold memD; rw [ite_eq_right (by omega), mm₁]
   · rw [r₃ r h2 h4, g₂ r (by omega), g₁ r h1 (by omega)]
 
 end exec2

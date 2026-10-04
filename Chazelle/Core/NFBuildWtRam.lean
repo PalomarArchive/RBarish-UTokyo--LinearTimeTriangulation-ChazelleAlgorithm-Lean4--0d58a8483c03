@@ -40,26 +40,26 @@ theorem arcWtNat_eq_wtF {lo hi ea eb pz lt : ℕ} {fa fb : ℝ} {counted : ℕ �
     arcWtNat lo hi ea fa eb fb = wtF lo hi ea eb pz lt := by
   unfold arcWtNat wtF keyCeil
   by_cases hl : (ea : ℝ) + fa < eb + fb
-  · rw [if_pos hl, if_pos (hlt.2 hl)]
+  · rw [ite_eq_left hl, ite_eq_left (hlt.2 hl)]
     by_cases hcb : counted eb
     · by_cases hf : fb = 0
       · have : pz = 0 := by
           by_contra h; have := hpz.1 (by omega); exact this.2 hf
-        rw [if_pos hf, this, Nat.add_zero]
+        rw [ite_eq_left hf, this, Nat.add_zero]
       · have : pz = 1 := hpz.2 ⟨hcb, hf⟩
-        rw [if_neg hf, this]
+        rw [ite_eq_right hf, this]
     · have : pz = 0 := by by_contra h; exact hcb (hpz.1 (by omega)).1
       rw [this, Nat.add_zero]
       have hn := (not_congr hc).1 hcb
       split_ifs <;> omega
-  · rw [if_neg hl, if_neg (fun h => hl (hlt.1 h))]
+  · rw [ite_eq_right hl, ite_eq_right (fun h => hl (hlt.1 h))]
     by_cases hcb : counted eb
     · by_cases hf : fb = 0
       · have : pz = 0 := by
           by_contra h; have := hpz.1 (by omega); exact this.2 hf
-        rw [if_pos hf, this, Nat.add_zero]
+        rw [ite_eq_left hf, this, Nat.add_zero]
       · have : pz = 1 := hpz.2 ⟨hcb, hf⟩
-        rw [if_neg hf, this]
+        rw [ite_eq_right hf, this]
     · have : pz = 0 := by by_contra h; exact hcb (hpz.1 (by omega)).1
       rw [this, Nat.add_zero]
       have hn := (not_congr hc).1 hcb
@@ -79,11 +79,11 @@ theorem countedIv {m : ℕ → ℕ} {D : ℕ} {P : Polygon} {M : Model}
   rcases hM with ⟨h0, H, C, hC, rfl⟩ | ⟨h1, -, rfl⟩
   · have hm : m (D + 1 + 2) = C.m := hC.2.2.2.1
     unfold loOf hiOf
-    rw [if_pos h0, if_pos h0, show D + 3 = D + 1 + 2 by omega, hm, chainModel_n]
+    rw [ite_eq_left h0, ite_eq_left h0, show D + 3 = D + 1 + 2 by omega, hm, chainModel_n]
     exact ⟨fun p hp => chainModel_counted_iff C p (by rw [chainModel_n]; exact hp), by omega⟩
   · have hn : (Qof P).n = P.n := shear_n _ _
     unfold loOf hiOf
-    rw [if_neg (by omega), if_neg (by omega), interiorModel_n, hn]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), interiorModel_n, hn]
     refine ⟨fun p hp => ?_, le_rfl⟩
     rw [interiorModel_counted_iff _ p (by rw [interiorModel_n, hn]; exact hp), hn]
 
@@ -136,16 +136,16 @@ theorem lohiS_exec {P : Polygon} {W : ℕ} (d : Config) (hw : WordsBounded W d) 
     · config_simp; rw [hD]; omega
     · config_simp; rw [hD, show 3 + D = D + 3 by omega]; omega
     · refine ⟨by omega, ?_, ?_, ?_, rfl⟩ <;> config_simp
-      · unfold loOf; rw [if_pos h0]
-      · unfold hdOf; rw [if_pos h0, hD, show 3 + D = D + 3 by omega]; ring
+      · unfold loOf; rw [ite_eq_left h0]
+      · unfold hdOf; rw [ite_eq_left h0, hD, show 3 + D = D + 3 by omega]; ring
       · rw [hD]
   · refine spec_ifLtN_false (by config_simp; rw [hD]; omega) ?_
     exec_block
     · omega
     · omega
     · refine ⟨by omega, ?_, ?_, ?_, rfl⟩ <;> config_simp
-      · unfold loOf; rw [if_neg h0]
-      · unfold hdOf; rw [if_neg h0]
+      · unfold loOf; rw [ite_eq_right h0]
+      · unfold hdOf; rw [ite_eq_right h0]
       · rw [hD]
 
 /-! ## The parameter test in band `bBuild` -/
@@ -238,7 +238,7 @@ theorem wtS_exec {P : Polygon} {W : ℕ} (d : Config) (hw : WordsBounded W d)
   set u := d.nreg 42110 - d.nreg 44020 with hu
   by_cases hl : d.nreg 43120 < 1
   · refine spec_ifLtN_true (by config_simp; rw [h1]; exact hl) ?_
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     refine spec_seq ?_
     by_cases a1 : u < d.nreg 44021
     · refine spec_ifLtN_true (by config_simp; exact a1)
@@ -254,7 +254,7 @@ theorem wtS_exec {P : Polygon} {W : ℕ} (d : Config) (hw : WordsBounded W d)
       config_simp
       rw [min_eq_right (not_lt.1 a1)]
   · refine spec_ifLtN_false (by config_simp; rw [h1]; exact hl) ?_
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     refine spec_seq ?_
     by_cases a1 : t < d.nreg 44021
     · refine spec_ifLtN_true (by config_simp; exact a1)

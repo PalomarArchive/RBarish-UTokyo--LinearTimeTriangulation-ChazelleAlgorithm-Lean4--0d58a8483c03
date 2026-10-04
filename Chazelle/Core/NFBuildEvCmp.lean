@@ -117,18 +117,18 @@ theorem keyDec_ev (hL : ChordTriplesOK M (Qof P) L) {a b : ℕ} (ha : a < 2 * L.
       M.key (Qof P) (wposOf L a) ≤ M.key (Qof P) (wposOf L b) := by
   rw [keyDec_iff (properPos_ev hL hb) (properPos_ev hL ha)]
   unfold KeyPred
-  rw [if_neg (by rw [wposOf_hgt]; omega)]
+  rw [ite_eq_right (by rw [wposOf_hgt]; omega)]
 
 /-- The tie bit from the direction code. -/
 theorem tieBit_eq (M : Model) (L : List (ℕ × ℕ × ℕ)) (c : ℕ) :
     tieBit M L c = (if dirCode M (wposOf L c).edge = 2 then 1 - c % 2 else c % 2) := by
   unfold tieBit dirCode
   by_cases h1 : (M.wa (wposOf L c).edge).2 < (M.wb (wposOf L c).edge).2
-  · rw [if_neg (not_lt.2 h1.le), if_pos h1, if_neg (by norm_num)]
-  · rw [if_neg h1]
+  · rw [ite_eq_right (not_lt.2 h1.le), ite_eq_left h1, ite_eq_right (by norm_num)]
+  · rw [ite_eq_right h1]
     by_cases h2 : (M.wb (wposOf L c).edge).2 < (M.wa (wposOf L c).edge).2
-    · rw [if_pos h2, if_pos h2, if_pos rfl]
-    · rw [if_neg h2, if_neg h2, if_neg (by norm_num)]
+    · rw [ite_eq_left h2, ite_eq_left h2, ite_eq_left rfl]
+    · rw [ite_eq_right h2, ite_eq_right h2, ite_eq_right (by norm_num)]
 
 theorem dirCode_le (M : Model) (e : ℕ) : dirCode M e ≤ 2 := by
   unfold dirCode; split_ifs <;> omega
@@ -144,7 +144,7 @@ variable {P : Polygon} {W : ℕ}
 /-- Loading a record. -/
 theorem loadRec_exec (d : Config) (hw : WordsBounded W d) {src ad o : ℕ} {c T : ℕ}
     (hs : d.nreg src = c) (hT : d.nreg 42000 = T) (h1 : d.nreg 42102 = 1)
-    (hsrc : src ≠ ad) (hsT : ad ≠ 42000) (h102 : ad ≠ 42102) (hc : T + 4 * c + 2 ≤ W)
+    (_hsrc : src ≠ ad) (hsT : ad ≠ 42000) (h102 : ad ≠ 42102) (hc : T + 4 * c + 2 ≤ W)
     (ho : o ≠ ad ∧ o + 1 ≠ ad ∧ o + 2 ≠ ad) (ho2 : 42102 < o ∨ o + 2 < 42102) :
     ∃ d' k, Exec P W (loadRec src ad o) d d' k ∧ k = 8 ∧
       d'.nreg o = d.nmem (T + 4 * c) ∧ d'.nreg (o + 1) = d.nmem (T + 4 * c + 1) ∧
@@ -155,10 +155,10 @@ theorem loadRec_exec (d : Config) (hw : WordsBounded W d) {src ad o : ℕ} {c T 
   obtain ⟨o1, o2, o3⟩ := ho
   unfold loadRec
   exec_block
-  · config_simp; rw [hs]; omega
+  · rw [hs]; omega
   · config_simp; rw [hs]; omega
   · config_simp
-    simp (disch := omega) only [upd_other, upd_same]
+    simp (disch := omega) only [upd_other]
     rw [hs, hT]; omega
   · config_simp
     simp (disch := omega) only [upd_other, upd_same]
@@ -167,14 +167,14 @@ theorem loadRec_exec (d : Config) (hw : WordsBounded W d) {src ad o : ℕ} {c T 
     simp (disch := omega) only [upd_other, upd_same]
     rw [hs, hT, h1]; omega
   · refine ⟨rfl, ?_, ?_, ?_, fun r r1 r2 r3 r4 => ?_, rfl, rfl, rfl, rfl, ?_⟩
-    · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, upd_other, upd_same]
+    · simp (disch := omega) only [upd_other, upd_same]
       rw [hs, hT]; congr 1; omega
-    · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, upd_other, upd_same]
+    · simp (disch := omega) only [upd_other, upd_same]
       rw [hs, hT, h1]; congr 1; omega
-    · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, upd_other, upd_same]
+    · simp (disch := omega) only [upd_other, upd_same]
       rw [hs, hT, h1]; congr 1; omega
-    · simp (disch := omega) only [Config.nreg_mk, upd_other]
-    · simp (disch := omega) only [Config.nreg_mk, upd_other, upd_same]
+    · simp (disch := omega) only [upd_other]
+    · simp (disch := omega) only [upd_other, upd_same]
       rw [hs, hT, h1]; omega
 
 /-- The tie bit on the machine. -/
@@ -186,12 +186,12 @@ theorem tbS_exec (d : Config) (hw : WordsBounded W d) {dd par dst : ℕ} (h1 : d
   by_cases a1 : d.nreg dd < 2
   · refine spec_ifLtN_true (by rw [h2]; exact a1)
       (spec_instr (Exec.copyN hw _ _) fun _ => ⟨by omega, ?_⟩)
-    simp only [upd_same]; rw [if_neg (by omega)]
+    simp only [upd_same]; rw [ite_eq_right (by omega)]
   · have : d.nreg dd = 2 := by omega
     refine spec_ifLtN_false (by rw [h2]; exact a1)
       (spec_ifLtN_false (by rw [h2, this]; omega)
         (spec_instr (Exec.subN hw _ _ _) fun _ => ⟨by omega, ?_⟩))
-    simp only [upd_same]; rw [if_pos this, h1]
+    simp only [upd_same]; rw [ite_eq_left this, h1]
 
 
 /-- The final decision of `inCmp`. -/
@@ -203,17 +203,17 @@ theorem final_exec (d : Config) (hw : WordsBounded W d) (h1 : d.nreg 42102 = 1) 
         if d.nreg 42121 < d.nreg 42120 then 0 else 1) := by
   by_cases a1 : d.nreg 42117 < 1
   · exact spec_ifLtN_true (by rw [h1]; exact a1) (spec_instr (Exec.constN hw _ _ (by
-      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [if_pos a1]; simp⟩)
+      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [ite_eq_left a1]; simp⟩)
   refine spec_ifLtN_false (by rw [h1]; exact a1) ?_
   by_cases a2 : d.nreg 42119 < 1
   · exact spec_ifLtN_true (by rw [h1]; exact a2) (spec_instr (Exec.constN hw _ _ (by
-      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [if_neg a1, if_pos a2]; simp⟩)
+      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [ite_eq_right a1, ite_eq_left a2]; simp⟩)
   refine spec_ifLtN_false (by rw [h1]; exact a2) ?_
   by_cases a3 : d.nreg 42121 < d.nreg 42120
   · exact spec_ifLtN_true a3 (spec_instr (Exec.constN hw _ _ (by
-      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [if_neg a1, if_neg a2, if_pos a3]; simp⟩)
+      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [ite_eq_right a1, ite_eq_right a2, ite_eq_left a3]; simp⟩)
   · exact spec_ifLtN_false a3 (spec_instr (Exec.constN hw _ _ (by
-      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [if_neg a1, if_neg a2, if_neg a3]; simp⟩)
+      have := hw.1 42102; omega)) fun _ => ⟨by omega, by rw [ite_eq_right a1, ite_eq_right a2, ite_eq_right a3]; simp⟩)
 
 /-- The registers `inCmp` writes. -/
 def BinCmp (r : ℕ) : Bool :=
@@ -251,7 +251,7 @@ theorem codeLe_bits {M : Model} {Q : Polygon} {L : List (ℕ × ℕ × ℕ)} {a 
   by_cases h1 : M.key Q (wposOf L a) ≤ M.key Q (wposOf L b)
   · by_cases h2 : M.key Q (wposOf L b) ≤ M.key Q (wposOf L a)
     · have he := le_antisymm h1 h2
-      simp only [h1, h2, if_true, he, lt_irrefl, false_or, true_and]
+      simp only [he, lt_irrefl, false_or, true_and]
       by_cases h3 : tieBit M L b < tieBit M L a
       · simp [h3, not_le.2 h3]
       · simp [h3, not_lt.1 h3]
@@ -371,14 +371,14 @@ theorem inCmp_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (d : Config) (hw : Word
   · rw [f₆.1 _ (by decide), f₅.1 _ (by decide), g₄ _ (by decide), dst₃, v13, v14, v10, v11]
     have := keyDec_ev hL ha hb
     by_cases hk : M.key (Qof P) (wposOf L a) ≤ M.key (Qof P) (wposOf L b)
-    · rw [if_pos (this.2 hk), if_pos hk]
-    · rw [if_neg (fun h => hk (this.1 h)), if_neg hk]
+    · rw [ite_eq_left (this.2 hk), ite_eq_left hk]
+    · rw [ite_eq_right (fun h => hk (this.1 h)), ite_eq_right hk]
   · rw [f₆.1 _ (by decide), f₅.1 _ (by decide), dst₄, g₃ _ (by decide), g₃ _ (by decide),
       g₃ _ (by decide), g₃ _ (by decide), v13, v14, v10, v11]
     have := keyDec_ev hL hb ha
     by_cases hk : M.key (Qof P) (wposOf L b) ≤ M.key (Qof P) (wposOf L a)
-    · rw [if_pos (this.2 hk), if_pos hk]
-    · rw [if_neg (fun h => hk (this.1 h)), if_neg hk]
+    · rw [ite_eq_left (this.2 hk), ite_eq_left hk]
+    · rw [ite_eq_right (fun h => hk (this.1 h)), ite_eq_right hk]
   · rw [f₆.1 _ (by decide), v₅, dd₄, g₄ _ (by decide), g₃ _ (by decide), g₃ _ (by decide), v10, v12,
       tieBit_eq]
   · rw [v₆, f₅.1 _ (by decide), f₅.1 _ (by decide), g₄ _ (by decide), g₄ _ (by decide), dd₃,
@@ -551,7 +551,7 @@ theorem evCmp_ok {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hWn : hostWords P.n �
       obtain ⟨d', k, x, hk, hv, -⟩ := inCmp_exec hG hW d hw j1 hDW hCW hM' hL j2 hR'
         (by omega) ha hb
       refine ⟨d', k, x, by omega, ?_⟩
-      rw [hv, if_pos ha, if_pos hb]
+      rw [hv, ite_eq_left ha, ite_eq_left hb]
       by_cases hc : codeLe M (Qof P) L (d.nreg 30000) (d.nreg 30001) <;> simp [hc]
     · refine spec_ifLtN_false (by rw [j3]; exact hb) (spec_instr (Exec.constN hw _ _ hW1)
         fun _ => ⟨by omega, ?_⟩)

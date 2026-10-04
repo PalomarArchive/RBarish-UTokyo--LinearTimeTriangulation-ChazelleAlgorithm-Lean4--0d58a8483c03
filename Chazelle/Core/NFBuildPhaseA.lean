@@ -113,7 +113,7 @@ theorem phaseA_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     { i_le := by rw [r9]; omega, rK := r2, r0 := r3, r1 := r4, a21 := by rw [r10, r9]; omega,
       a22 := by rw [r11, r9]; omega, a23 := by rw [r12, r9]; omega, a24 := by rw [r13, r9],
       fr := fun _ _ => rfl, rr := rfl, rm := rfl, out := rfl,
-      mem := fun a => by rw [m₁, r9]; unfold recMem; rw [if_neg (by omega), if_neg (by omega)] }
+      mem := fun a => by rw [m₁, r9]; unfold recMem; rw [ite_eq_right (by omega), ite_eq_right (by omega)] }
   have hhW : ∀ x ∈ L, x.1 + 1 ≤ W := fun x hx => by
     have := hL.2.2.2 x hx
     have hn : (Qof P).n = P.n := shear_n _ _
@@ -141,11 +141,11 @@ theorem phaseA_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
   have mem₃ : ∀ a, c₃.nmem a = recMem c.nmem L A₀ (A₀ + 8 * K) K a := fun a => by
     rw [mm₃, I₂.mem, i₂]
   have hbelow : ∀ a, a < A₀ → c₃.nmem a = c.nmem a := fun a ha => by
-    rw [mem₃]; unfold recMem; rw [if_neg (by omega), if_neg (by omega)]
+    rw [mem₃]; unfold recMem; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   have hrecs : RecsAt c₃.nmem A₀ L := recsAt_of fun q hq => by
-    rw [mem₃]; unfold recMem; rw [if_pos (by omega), show A₀ + q - A₀ = q by omega]
+    rw [mem₃]; unfold recMem; rw [ite_eq_left (by omega), show A₀ + q - A₀ = q by omega]
   have hlist : seg c₃.nmem (A₀ + 8 * K) (2 * K) = List.range (2 * K) := seg_range fun i hi => by
-    rw [mem₃]; unfold recMem; rw [if_neg (by omega), if_pos (by omega)]; omega
+    rw [mem₃]; unfold recMem; rw [ite_eq_right (by omega), ite_eq_left (by omega)]; omega
   obtain ⟨hM₃, hwf₃⟩ := desc_agree hwf hM (m' := c₃.nmem) fun a ha => hbelow a ha
   have hwf₃' : ModelDescWF P (A₀ + 10 * K) c₃.nmem D := modelDescWF_mono hwf₃ (by omega)
   have hD₃ : c₃.nreg 40000 = D := by
@@ -211,7 +211,7 @@ theorem phaseA_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     have hb' := List.mem_range.1 (hperm.mem_iff.1 hb)
     have := hab.1
     unfold evLeB at this
-    rw [if_pos ha', if_pos hb'] at this
+    rw [ite_eq_left ha', ite_eq_left hb'] at this
     exact @of_decide_eq_true _ (Classical.propDecidable _) this
 
 end exec

@@ -164,7 +164,7 @@ theorem passMem_other (m0 : ℕ → ℕ) (sel : ℕ → Prop) {bACT bPOS bTMP lo
             (bACT + (passMem m0 sel bACT bPOS bTMP lo e j).2) (m0 (bTMP + (lo + j))))
             (bPOS + m0 (bTMP + (lo + j))) (passMem m0 sel bACT bPOS bTMP lo e j).2,
           (passMem m0 sel bACT bPOS bTMP lo e j).2 + 1) := by
-        simp only [passMem, if_pos hs]
+        simp only [passMem, ite_eq_left hs]
       rw [e1] at hx ⊢
       simp only at hx ⊢
       have := hit (lo + j) (by omega) (by omega)
@@ -172,7 +172,7 @@ theorem passMem_other (m0 : ℕ → ℕ) (sel : ℕ → Prop) {bACT bPOS bTMP lo
       exact ih (fun i h1 h2 => hit i h1 (by omega)) ⟨fun h => hx.1 ⟨h.1, by omega⟩, hx.2⟩
     · have e1 : passMem m0 sel bACT bPOS bTMP lo e (j + 1) =
           passMem m0 sel bACT bPOS bTMP lo e j := by
-        simp only [passMem, if_neg hs]
+        simp only [passMem, ite_eq_right hs]
       rw [e1] at hx ⊢
       exact ih (fun i h1 h2 => hit i h1 (by omega)) hx
 
@@ -190,7 +190,7 @@ theorem appendB_exec {c : Config} (hw : WordsBounded W c) {bACT bPOS v p : ℕ}
   all_goals first | omega | (config_simp; simp only [hA, hP, hv, hp, hone]; omega) | skip
   refine ⟨rfl, ‹_›, ?_, by config_simp; simp only [hp, hone], fun r h1 h2 h3 => ?_, rfl, rfl, rfl⟩
   · config_simp; simp only [hA, hP, hv, hp]
-  · simp only [Machine.upd_apply]; split_ifs <;> first | omega | rfl
+  · simp only [Machine.upd_apply]; split_ifs <;> first | omega
 
 /-- **The class test and the append.** -/
 theorem ctestB_exec {c : Config} (hw : WordsBounded W c) {bACT bPOS v p mode a b κ : ℕ}
@@ -217,19 +217,19 @@ theorem ctestB_exec {c : Config} (hw : WordsBounded W c) {bACT bPOS v p mode a b
     · have e := Exec.constN (P := P) hw 130660 0 (by omega)
       refine ⟨_, _, .ifLtN_true h1 e, by omega, e.wb_right, ?_, fun r hr => ?_, rfl, rfl, rfl,
         rfl⟩
-      · simp only [Machine.upd_same]; rw [if_neg]; rw [hk, ha] at h1; omega
-      · simp only [Machine.upd_apply, hr, if_false]
+      · simp only [Machine.upd_same]; rw [ite_eq_right]; rw [hk, ha] at h1; omega
+      · simp only [Machine.upd_apply, hr, ite_false]
     · by_cases h2 : c.nreg 130659 < c.nreg 130639
       · have e := Exec.constN (P := P) hw 130660 1 (by have := hw.1 130001; omega)
         refine ⟨_, _, .ifLtN_false h1 (.ifLtN_true h2 e), by omega, e.wb_right, ?_,
           fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-        · simp only [Machine.upd_same]; rw [if_pos]; rw [hk, ha] at h1; rw [hk, hb] at h2; omega
-        · simp only [Machine.upd_apply, hr, if_false]
+        · simp only [Machine.upd_same]; rw [ite_eq_left]; rw [hk, ha] at h1; rw [hk, hb] at h2; omega
+        · simp only [Machine.upd_apply, hr, ite_false]
       · have e := Exec.constN (P := P) hw 130660 0 (by omega)
         refine ⟨_, _, .ifLtN_false h1 (.ifLtN_false h2 e), by omega, e.wb_right, ?_,
           fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-        · simp only [Machine.upd_same]; rw [if_neg]; rw [hk, ha] at h1; rw [hk, hb] at h2; omega
-        · simp only [Machine.upd_apply, hr, if_false]
+        · simp only [Machine.upd_same]; rw [ite_eq_right]; rw [hk, ha] at h1; rw [hk, hb] at h2; omega
+        · simp only [Machine.upd_apply, hr, ite_false]
   have r1 : ∀ x, x ≠ 130660 → c1.nreg x = c.nreg x := h1r
   have hone1 := (r1 130001 (by omega)).trans hone
   have hzero1 := (r1 130009 (by omega)).trans hzero
@@ -265,7 +265,7 @@ theorem ctestB_exec {c : Config} (hw : WordsBounded W c) {bACT bPOS v p mode a b
     rw [hm1', hone1] at hm0
     have hnt : ¬ ClassTest mode a b κ := by unfold ClassTest; omega
     exact fin c1 _ (.ifLtN_true (by rw [hm1', hone1]; exact hm0) (.skip hw1)) (by omega) hw1
-      (by rw [if_neg hnt, hm1]) (by rw [if_neg hnt, hp1]) (fun _ _ _ _ => rfl) rfl rfl rfl
+      (by rw [ite_eq_right hnt, hm1]) (by rw [ite_eq_right hnt, hp1]) (fun _ _ _ _ => rfl) rfl rfl rfl
   · by_cases hm2 : c1.nreg 130001 < c1.nreg 130637
     · -- mode 2: outside the interval
       rw [hm1', hone1] at hm2
@@ -275,20 +275,20 @@ theorem ctestB_exec {c : Config} (hw : WordsBounded W c) {bACT bPOS v p mode a b
           rw [h1i, hone1] at hin
           unfold ClassTest
           refine Or.inr ⟨hmode2, fun h => ?_⟩
-          rw [if_pos h] at hin; omega
+          rw [ite_eq_left h] at hin; omega
         exact fin cA _ (.ifLtN_false (by rw [hm1', hone1]; omega)
           (.ifLtN_true (by rw [hm1', hone1]; omega) (.ifLtN_true hin eA))) (by omega) hwA'
-          (by rw [if_pos htest, hA0]) (by rw [if_pos htest, hpA])
+          (by rw [ite_eq_left htest, hA0]) (by rw [ite_eq_left htest, hpA])
           (fun r h1 h2 h3 => hrA r h1 h2 h3) hrrA hrmA hoA
       · have hnt : ¬ ClassTest mode a b κ := by
           rw [h1i, hone1] at hin
           unfold ClassTest
           rintro (⟨h, -⟩ | ⟨-, h⟩)
           · omega
-          · rw [if_neg h] at hin; omega
+          · rw [ite_eq_right h] at hin; omega
         exact fin c1 _ (.ifLtN_false (by rw [hm1', hone1]; omega)
           (.ifLtN_true (by rw [hm1', hone1]; omega) (.ifLtN_false hin (.skip hw1)))) (by omega)
-          hw1 (by rw [if_neg hnt, hm1]) (by rw [if_neg hnt, hp1]) (fun _ _ _ _ => rfl) rfl rfl rfl
+          hw1 (by rw [ite_eq_right hnt, hm1]) (by rw [ite_eq_right hnt, hp1]) (fun _ _ _ _ => rfl) rfl rfl rfl
     · -- mode 1: inside the interval
       rw [hm1', hone1] at hm0 hm2
       have hmode1 : mode = 1 := by omega
@@ -298,20 +298,20 @@ theorem ctestB_exec {c : Config} (hw : WordsBounded W c) {bACT bPOS v p mode a b
           unfold ClassTest
           refine Or.inl ⟨hmode1, ?_⟩
           by_contra h
-          rw [if_neg h] at hin; omega
+          rw [ite_eq_right h] at hin; omega
         exact fin cA _ (.ifLtN_false (by rw [hm1', hone1]; omega)
           (.ifLtN_false (by rw [hm1', hone1]; omega) (.ifLtN_true hin eA))) (by omega) hwA'
-          (by rw [if_pos htest, hA0]) (by rw [if_pos htest, hpA])
+          (by rw [ite_eq_left htest, hA0]) (by rw [ite_eq_left htest, hpA])
           (fun r h1 h2 h3 => hrA r h1 h2 h3) hrrA hrmA hoA
       · have hnt : ¬ ClassTest mode a b κ := by
           rw [h1i, hzero1] at hin
           unfold ClassTest
           rintro (⟨-, h⟩ | ⟨h, -⟩)
-          · rw [if_pos h] at hin; omega
+          · rw [ite_eq_left h] at hin; omega
           · omega
         exact fin c1 _ (.ifLtN_false (by rw [hm1', hone1]; omega)
           (.ifLtN_false (by rw [hm1', hone1]; omega) (.ifLtN_false hin (.skip hw1)))) (by omega)
-          hw1 (by rw [if_neg hnt, hm1]) (by rw [if_neg hnt, hp1]) (fun _ _ _ _ => rfl) rfl rfl rfl
+          hw1 (by rw [ite_eq_right hnt, hm1]) (by rw [ite_eq_right hnt, hp1]) (fun _ _ _ _ => rfl) rfl rfl rfl
 
 /-- **One item of the pass.** -/
 theorem passBody_exec {c : Config} (hw : WordsBounded W c) {m0 : ℕ → ℕ}
@@ -373,7 +373,7 @@ theorem passBody_exec {c : Config} (hw : WordsBounded W c) {m0 : ℕ → ℕ}
     all_goals first | omega | (config_simp; simp only [hC.rTMP, hC.rDF, hi', rv]; omega) | skip
     refine ⟨rfl, ‹_›, by config_simp; simp only [hC.rTMP, hi', rv], by
       config_simp; simp only [hC.rTMP, hC.rDF, hi', rv, rdf], fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Machine.upd_apply]; split_ifs <;> first | omega | rfl
+    simp only [Machine.upd_apply]; split_ifs <;> first | omega
   have hC1 := hC.of_frame (fun r hr => h1r r (by unfold PassRG at hr; omega)
     (by unfold PassRG at hr; omega) (by unfold PassRG at hr; omega))
   have h1p : c1.nreg 130656 = q.2 := (h1r _ (by omega) (by omega) (by omega)).trans hptr
@@ -403,7 +403,7 @@ theorem passBody_exec {c : Config} (hw : WordsBounded W c) {m0 : ℕ → ℕ}
           (config_simp; simp only [hC1.rFIRST, hC1.rFPRE, h1v, hm1, rfi]; omega) | skip
         refine ⟨rfl, ‹_›, by config_simp; simp only [hC1.rFIRST, hC1.rFPRE, h1v, hm1, rfi, rpr],
           fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-        simp only [Machine.upd_apply]; split_ifs <;> first | omega | rfl
+        simp only [Machine.upd_apply]; split_ifs <;> first | omega
       have r3 : ∀ x, x ≠ 130659 → x ≠ 130661 → c3.nreg x = c1.nreg x := h3r
       obtain ⟨c4, k4, e4, hk4, hw4, h4m, h4p, h4r, hrr4, hrm4, ho4⟩ := ctestB_exec (P := P) (bACT := bACT) (bPOS := bPOS)
         (v := v) (p := q.2) (mode := mode) (a := a) (b := b) hw3
@@ -420,12 +420,12 @@ theorem passBody_exec {c : Config} (hw : WordsBounded W c) {m0 : ℕ → ℕ}
         hrr4.trans hrr3, hrm4.trans hrm3, ho4.trans ho3⟩
       · rw [h4m, hm3, hm1, hmem, hsel_def]
         by_cases hs : sel i
-        · rw [if_pos (hselc.mp hs), if_pos hs]
-        · rw [if_neg (fun h => hs (hselc.mpr h)), if_neg hs]
+        · rw [ite_eq_left (hselc.mp hs), ite_eq_left hs]
+        · rw [ite_eq_right (fun h => hs (hselc.mpr h)), ite_eq_right hs]
       · rw [h4p, hsel_def]
         by_cases hs : sel i
-        · rw [if_pos (hselc.mp hs), if_pos hs]
-        · rw [if_neg (fun h => hs (hselc.mpr h)), if_neg hs]
+        · rw [ite_eq_left (hselc.mp hs), ite_eq_left hs]
+        · rw [ite_eq_right (fun h => hs (hselc.mpr h)), ite_eq_right hs]
       · rw [h4r _ (by omega) (by omega) (by omega), r3 _ (by omega) (by omega)]; exact h1i
       · rw [h4r r (by unfold PassRG at hr; omega) (by unfold PassRG at hr; omega)
           (by unfold PassRG at hr; omega), r3 r (by unfold PassRG at hr; omega)
@@ -433,16 +433,16 @@ theorem passBody_exec {c : Config} (hw : WordsBounded W c) {m0 : ℕ → ℕ}
     · rw [h1f] at heq
       have hs : ¬ sel i := fun h => h.1 heq
       refine ⟨hw1, ?_, ?_, h1i, fun _ _ => rfl, rfl, rfl, rfl⟩
-      · rw [hsel_def, if_neg hs, hm1, hmem]
-      · rw [hsel_def, if_neg hs, h1p]
+      · rw [hsel_def, ite_eq_right hs, hm1, hmem]
+      · rw [hsel_def, ite_eq_right hs, h1p]
   have hC2 := hC1.of_frame h2r
   have e3 := Exec.addN (P := P) hw2 130657 130657 130001 (by rw [h2i, hC2.one]; omega)
   refine ⟨_, k1 + (k2 + 1), .seq e1 (.seq e2 e3), by omega, e3.wb_right, h2m, ?_, ?_,
     fun r hr => ?_, hrr2.trans hrr1, hrm2.trans hrm1, ho2.trans ho1⟩
-  · simp only [Machine.upd_apply]; rw [if_neg (by omega)]; exact h2p
+  · simp only [Machine.upd_apply]; rw [ite_eq_right (by omega)]; exact h2p
   · simp only [Machine.upd_same, h2i, hC2.one]
   · simp only [Machine.upd_apply]
-    rw [if_neg (by unfold PassRG at hr; omega), h2r r hr]
+    rw [ite_eq_right (by unfold PassRG at hr; omega), h2r r hr]
     exact h1r r (by unfold PassRG at hr; omega) (by unfold PassRG at hr; omega)
       (by unfold PassRG at hr; omega)
 
@@ -485,10 +485,10 @@ theorem passStmt_exec {c : Config} (hw : WordsBounded W c)
         rw [hp3, show i + 1 - lo = i - lo + 1 by omega], fun r hr => (hr3 r hr).trans (hr2 r hr),
         hrr3.trans hrr2, hrm3.trans hrm2, ho3.trans ho2, by omega⟩)
     (j₀ := lo) ⟨e0.wb_right, by simp [hC.rlo], by
-      simp only [Machine.upd_apply]; rw [if_neg (by omega)]; exact hC.rhi, by simp [m0, passMem],
-      by simp only [Machine.upd_apply, Nat.sub_self]; rw [if_neg (by omega)]; exact hptr,
+      simp only [Machine.upd_apply]; rw [ite_eq_right (by omega)]; exact hC.rhi, by simp [m0, passMem],
+      by simp only [Machine.upd_apply, Nat.sub_self]; rw [ite_eq_right (by omega)]; exact hptr,
       fun r hr => by
-        simp only [Machine.upd_apply]; rw [if_neg (by unfold PassRG at hr; omega)],
+        simp only [Machine.upd_apply]; rw [ite_eq_right (by unfold PassRG at hr; omega)],
       rfl, rfl, rfl, le_rfl⟩ hlh
   exact ⟨c', 1 + k, .seq e0 e, by omega, hw', hm', hp', hr', hrr', hrm', ho'.1⟩
 

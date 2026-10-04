@@ -85,9 +85,9 @@ theorem base_left (hv : VNotTop J) :
   unfold rlen
   rw [hm] at h1 hv2 ⊢
   by_cases hc : tpos J.whole J.m₁ + 2 * J.m₂ < 2 * (J.m₁ + J.m₂)
-  · rw [Nat.mod_eq_of_lt hc, if_neg (by omega), Nat.mod_eq_of_lt (by omega)]; ring
+  · rw [Nat.mod_eq_of_lt hc, ite_eq_right (by omega), Nat.mod_eq_of_lt (by omega)]; ring
   · have hc' : 2 * (J.m₁ + J.m₂) < tpos J.whole J.m₁ + 2 * J.m₂ := by omega
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     rw [show tpos J.whole J.m₁ + 2 * J.m₂ = (tpos J.whole J.m₁ + 2 * J.m₂ -
       2 * (J.m₁ + J.m₂)) + 2 * (J.m₁ + J.m₂) by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt (show tpos J.whole J.m₁ + 2 * J.m₂ - 2 * (J.m₁ + J.m₂) < 2 * (J.m₁ + J.m₂)
@@ -165,7 +165,7 @@ theorem fused_of_genuine {S₂ : Set (Set Point)} (hS₂ : S₂ ⊆ Merge.augCho
       have hτc : 0 < τc := by linarith
       have hτc' : τc ≠ 0 := hτc.ne'
       have : rayPt a σ τ = lerp a (rayPt a σ τc) (τ / τc) := by
-        apply point_ext <;> simp [rayPt, lerp] <;> field_simp
+        apply point_ext <;> simp [rayPt, lerp]; field_simp
       rw [this]
       exact hsub _ _ hac hc' (Geometry.lerp_mem_segment _ _ (div_nonneg hτ0.le hτc.le)
         (by rw [div_le_one hτc]; exact hτ.le))
@@ -186,7 +186,7 @@ theorem attach_left_of_arrival {C : Chain} {a : Point} {σ : ℝ} (hσ : σ = 1 
     · exact h
     · exfalso; apply hxw; rw [h, Geometry.lerp_one]
   have e : lerp a (rayPt a σ τ) u = rayPt (rayPt a σ τ) (-σ) (τ * (1 - u)) := by
-    apply point_ext <;> simp [rayPt, lerp] <;> ring
+    apply point_ext <;> simp [rayPt, lerp]; ring
   rw [e]
   have h1 : sideLeft (chainModel C).W p t (rayPt (sidePt (chainModel C).W p t) (-σ) 1) := by
     rw [hpt]; exact hsec
@@ -247,7 +247,7 @@ theorem genuine_of_attach (hP : J.P.Simple) {a : Point}
       rw [← hT, rayPt_back]
       have hT' : T ≠ 0 := hT0.ne'
       have e : rayPt a σ (T - s) = lerp a (rayPt a σ T) ((T - s) / T) := by
-        apply point_ext <;> simp [rayPt, lerp] <;> field_simp
+        apply point_ext <;> simp [rayPt, lerp]; field_simp
       rw [e]
       exact Geometry.lerp_mem_segment _ _ (by apply div_nonneg <;> linarith)
         (by rw [div_le_one hT0]; linarith)

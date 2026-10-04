@@ -111,13 +111,13 @@ theorem sfacts_of {g : GV} {F : Type} [Fintype F] [DecidableEq F]
       rw [← Nat.add_assoc]; exact (hB1.sf d).2.1
     · show m (g.base 17 + (2 * g.N + d)) = ((M.fperm⁻¹ d : Fin g.N) : ℕ)
       rw [← Nat.add_assoc]; exact (hB1.sf d).2.2
-  · unfold upTf; rw [dif_pos v.2]
+  · unfold upTf; rw [dite_eq_left v.2]
   · have := hA.pv ⟨x, hx⟩; simp only at this
     show m (g.base 6 + x) = upTf T x
-    unfold upTf; rw [dif_pos hx]; exact this
+    unfold upTf; rw [dite_eq_left hx]; exact this
   · have hlvv := hlv _ (hA.lev_lt v)
     obtain ⟨hb, ht, -, -⟩ := hlvv
-    simp only [slabN, dif_pos v.2, dif_pos x.2] at hvx
+    simp only [slabN, dite_eq_left v.2, dite_eq_left x.2] at hvx
     show m (g.base 37 + T.level v) ≤ T.level x ∧ T.level x ≤ m (g.base 38 + T.level v)
     rw [hb, ht]; exact lv_win hk hvx
   · have hlvv := hlv _ (hA.lev_lt v)

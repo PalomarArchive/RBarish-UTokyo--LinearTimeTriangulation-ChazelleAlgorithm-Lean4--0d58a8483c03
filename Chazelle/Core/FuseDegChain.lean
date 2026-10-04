@@ -162,15 +162,15 @@ theorem phi_eq (hP : J.P.Simple) {C' : Chain} (hC'P : C'.P = J.P) (hset : C'.set
   have hso : sideOf M R f = τ := by
     unfold sideOf
     rcases hτ with rfl | rfl
-    · rw [if_pos hside]
-    · rw [if_neg]
+    · rw [ite_eq_left hside]
+    · rw [ite_eq_right]
       intro h1
       have := side_unique hM hF hfin hf hR hz₁ hz₁D (Or.inl rfl) (Or.inr rfl) (h1 z₁ hz₁ hz₁D)
         (hside z₁ hz₁ hz₁D)
       norm_num at this
   have hex : ∃ z ∈ f, z ∈ M.D := ⟨z₁, hz₁, hz₁D⟩
   have hm : midOf M f ∈ f ∧ midOf M f ∈ M.D := by
-    unfold midOf; rw [dif_pos hex]; exact Classical.choose_spec hex
+    unfold midOf; rw [dite_eq_left hex]; exact Classical.choose_spec hex
   set m := midOf M f with hmdef
   have hm2 : m.2 = z₁.2 := snd_eq_of_mem hM (hF hf) hz₁ hm.1
   have hgood : ∀ x ∈ Icc (min z₁.1 m.1) (max z₁.1 m.1),
@@ -209,7 +209,7 @@ theorem phi_eq (hP : J.P.Simple) {C' : Chain} (hC'P : C'.P = J.P) (hset : C'.set
       (((midOf M f).1, (midOf M f).2 + sideOf M R f * δ) : Point) ∈ U := by
     rw [hso]; exact ⟨W₀, hW₀r, hmW⟩
   unfold Phi
-  rw [dif_pos hPhi]
+  rw [dite_eq_left hPhi]
   obtain ⟨hU, hUm⟩ := Classical.choose_spec hPhi
   have hUm' : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ((m.1, m.2 + τ * δ) : Point) ∈ Classical.choose hPhi :=
     hUm.mono fun δ h => by rw [show τ * δ = sideOf M R f * δ by rw [hso]]; exact h

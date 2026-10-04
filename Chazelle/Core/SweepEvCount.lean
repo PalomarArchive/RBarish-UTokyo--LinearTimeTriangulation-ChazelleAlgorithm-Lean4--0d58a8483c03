@@ -42,7 +42,7 @@ theorem finite_ncard_le_of_rel {α β : Type*} {A : Set α} {B : Set β} (hB : B
   rcases A.eq_empty_or_nonempty with hA | ⟨a₀, ha₀⟩
   · rw [hA]; exact ⟨finite_empty, by simp⟩
   obtain ⟨b₀, -, -⟩ := hcov a₀ ha₀
-  haveI : Nonempty β := ⟨b₀⟩
+  have : Nonempty β := ⟨b₀⟩
   choose! f hfB hfR using hcov
   have hinj : InjOn f A := fun a ha a' ha' h =>
     huniq a a' (f a) (hfR a ha) (by rw [h]; exact hfR a' ha')

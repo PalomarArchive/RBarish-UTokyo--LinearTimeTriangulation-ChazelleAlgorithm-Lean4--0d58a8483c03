@@ -60,15 +60,15 @@ theorem emD_iff {a v b : Point} {A1 A2 B1 B2 D X1 X2 X3 X4 : Bool}
   unfold emD emitG Brute.emitR
   rcases lt_trichotomy a.2 v.2 with ha | ha | ha <;>
     rcases lt_trichotomy b.2 v.2 with hb | hb | hb
-  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne, hb.ne, h1, h2]
-  · simp [ha, hb, not_lt.2 ha.le, ha.ne, h1, h2]
-  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne, hb.ne', h1, h2]
-  · simp [ha, hb, not_lt.2 hb.le, hb.ne, h1, h2]
+  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne, hb.ne]
+  · simp [ha, hb, not_lt.2 ha.le, ha.ne, h1]
+  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne, hb.ne', h2]
+  · simp [ha, hb, not_lt.2 hb.le, hb.ne, h2]
   · simp [ha, hb]
-  · simp [ha, hb, not_lt.2 hb.le, hb.ne', h1, h2]
-  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne', hb.ne, h1, h2]
-  · simp [ha, hb, not_lt.2 ha.le, ha.ne', h1, h2]
-  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne', hb.ne', h1, h2]
+  · simp [ha, hb, not_lt.2 hb.le, hb.ne', h1]
+  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne', hb.ne, h2]
+  · simp [ha, hb, not_lt.2 ha.le, ha.ne', h2]
+  · simp [ha, hb, not_lt.2 ha.le, not_lt.2 hb.le, ha.ne', hb.ne']
 
 /-! ## The program -/
 
@@ -262,7 +262,7 @@ theorem bv_eq_one (b : Bool) : bv b = 1 ↔ b = true := by unfold bv; cases b <;
 
 /-- A test bit as a Boolean. -/
 theorem bv_of_bit {n : ℕ} (h : n ≤ 1) : n = bv (decide (n = 1)) := by
-  unfold bv; by_cases h1 : n = 1 <;> simp [h1] <;> omega
+  unfold bv; by_cases h1 : n = 1 <;> simp [h1]; omega
 
 set_option maxHeartbeats 4000000 in
 /-- **The decision tree.** -/
@@ -282,18 +282,17 @@ theorem decideS_exec (c : Config) (hw : WordsBounded W c) (hW : 2 ≤ W)
     unfold decideS
     refine spec_seq ?_
     exec_block
-    · config_simp; rw [h1, h2]; have := bv_le A1; have := bv_le A2; omega
+    · rw [h1, h2]; have := bv_le A1; have := bv_le A2; omega
     · config_simp; rw [h3, h4]; have := bv_le B1; have := bv_le B2; omega
     · cases A1 <;> cases A2 <;> cases B1 <;> cases B2 <;>
-        simp only [bv, if_true, if_false, Bool.false_eq_true] at h1 h2 h3 h4 ⊢ <;>
+        simp only [bv, ite_true, ite_false, Bool.false_eq_true] at h1 h2 h3 h4 ⊢ <;>
         (repeat (first
           | refine spec_ifLtN_true (by config_simp; simp only [h1, h2, h3, h4, c1]; omega) ?_
           | refine spec_ifLtN_false (by config_simp; simp only [h1, h2, h3, h4, c1]; omega) ?_)) <;>
         (try unfold setE) <;> exec_block <;> (try omega) <;>
-        (try (config_simp; simp only [c0, h5]; (try (unfold bv; split_ifs)); omega)) <;>
         refine ⟨by omega, ?_, ?_⟩ <;> config_simp <;>
         (try simp only [c0, h5, h6, h7, h8, h9]) <;>
-        cases D <;> cases X1 <;> cases X2 <;> cases X3 <;> cases X4 <;> simp [emD, bv, h1, h2, h3, h4]
+        cases D <;> cases X1 <;> cases X2 <;> cases X3 <;> cases X4 <;> simp [emD, bv, h3]
   exact ⟨c', k, ex, hk, q1, q2, exec_frameB ex wr_decideS⟩
 
 theorem bcor_dec (r : ℕ) (h : decide (212082 ≤ r ∧ r ≤ 212085) = true) : Bcor r = true := by

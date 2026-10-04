@@ -114,7 +114,7 @@ theorem arcFillLoop_exec (d : Config) (hw : WordsBounded W d) {m₂ : ℕ → �
       set r := key j with hr
       have hcle : cntF key j r < cntF key A r := by
         have := cntF_mono key (show j + 1 ≤ A by omega) r
-        rw [cntF_succ, if_pos rfl] at this; omega
+        rw [cntF_succ, ite_eq_left rfl] at this; omega
       have hpos : off r + cntF key j r < off R := seg r hkj _ hcle
       have mk : e.nmem (AT + 5 * j) = r := by
         rw [J3 _ (by omega) (fun r' hr' t ht => by
@@ -132,29 +132,28 @@ theorem arcFillLoop_exec (d : Config) (hw : WordsBounded W d) {m₂ : ℕ → �
             (off r + cntF key j r + 1) := by
         exec_block
         all_goals first
-          | (config_simp; simp (config := { failIfUnchanged := false }) only [r2, r4, r5, r6, r7,
+          | (config_simp; simp (config := { failIfUnchanged := false }) only [r4, r5, r6, r7,
               hje, show j + j + (j + j) + j + AT = AT + 5 * j by omega, mk, mp]; omega)
           | skip
         refine ⟨rfl, ?_, ?_⟩ <;> config_simp
         · rw [hje, r4]
         · rw [r4, r5, r6, r7, hje, show j + j + (j + j) + j + AT = AT + 5 * j by omega, mk, mp]
-          try rw [upd_other _ _ _ (by omega), mp]
       obtain ⟨e', k, x, hk, hj', hm'⟩ := X
       refine ⟨e', k, x, ⟨x.wb_right, j + 1, hj', by omega, hfe.trans (exec_frameM x (by decide)),
         fun r' hr' => ?_, fun r' hr' t ht => ?_, fun a ha hna => ?_⟩, by rw [hj', hje]; omega⟩
       · rw [hm', cntF_succ]
         by_cases h' : r' = r
-        · subst h'; rw [upd_same, if_pos rfl]; try omega
+        · subst h'; rw [upd_same, ite_eq_left rfl]; try omega
         · have := seg r' hr'
           rw [upd_other _ _ _ (by omega), upd_other _ _ _ (by omega), J1 r' hr',
-            if_neg (Ne.symm h')]
+            ite_eq_right (Ne.symm h')]
           try omega
       · have hseg := seg r' hr' t (lt_of_lt_of_le ht (cntF_mono key (by omega) r'))
         rw [hm', upd_other _ _ _ (by omega), lstF_succ]
         by_cases h' : r' = r
         · subst h'
-          rw [if_pos rfl]
-          rw [cntF_succ, if_pos rfl] at ht
+          rw [ite_eq_left rfl]
+          rw [cntF_succ, ite_eq_left rfl] at ht
           by_cases ht' : t = cntF key j r
           · subst ht'
             rw [show LT + off r + cntF key j r = LT + (off r + cntF key j r) by omega, upd_same,
@@ -162,8 +161,8 @@ theorem arcFillLoop_exec (d : Config) (hw : WordsBounded W d) {m₂ : ℕ → �
             rfl
           · rw [upd_other _ _ _ (by omega), J2 r hr' t (by omega),
               List.getD_append _ _ _ _ (by rw [lstF_length]; omega)]
-        · rw [if_neg (Ne.symm h'), List.append_nil]
-          rw [cntF_succ, if_neg (Ne.symm h'), Nat.add_zero] at ht
+        · rw [ite_eq_right (Ne.symm h'), List.append_nil]
+          rw [cntF_succ, ite_eq_right (Ne.symm h'), Nat.add_zero] at ht
           have hdisj : LT + off r' + t ≠ LT + (off r + cntF key j r) := by
             rcases Nat.lt_or_gt_of_ne h' with hlt | hlt
             · have := odisj hlt
@@ -174,7 +173,7 @@ theorem arcFillLoop_exec (d : Config) (hw : WordsBounded W d) {m₂ : ℕ → �
           rw [upd_other _ _ _ hdisj, J2 r' hr' t ht]
       · rw [hm', upd_other _ _ _ (by omega)]
         have hne : a ≠ LT + (off r + cntF key j r) := by
-          have := hna r hkj (cntF key j r) (by rw [cntF_succ, if_pos rfl]; omega)
+          have := hna r hkj (cntF key j r) (by rw [cntF_succ, ite_eq_left rfl]; omega)
           omega
         rw [upd_other _ _ _ hne]
         exact J3 a ha fun r' hr' t ht => hna r' hr' t (by
@@ -254,19 +253,19 @@ theorem lst2_update_eq (u v : ℕ → ℕ) (i : ℕ) (h : u i = v i) :
     Function.update (lst2F u v i) (u i) (lst2F u v i (u i) ++ [i]) = lst2F u v (i + 1) := by
   funext r
   by_cases hr : r = u i
-  · subst hr; rw [Function.update_self, lst2F_succ, if_pos (Or.inl rfl)]
-  · rw [Function.update_of_ne hr, lst2F_succ, if_neg (by rw [← h]; omega), List.append_nil]
+  · subst hr; rw [Function.update_self, lst2F_succ, ite_eq_left (Or.inl rfl)]
+  · rw [Function.update_of_ne hr, lst2F_succ, ite_eq_right (by rw [← h]; omega), List.append_nil]
 
-theorem lst2_update_ne (u v : ℕ → ℕ) (i : ℕ) (h : u i ≠ v i) :
+theorem lst2_update_ne (u v : ℕ → ℕ) (i : ℕ) (_h : u i ≠ v i) :
     Function.update (Function.update (lst2F u v i) (u i) (lst2F u v i (u i) ++ [i])) (v i)
       (lst2F u v i (v i) ++ [i]) = lst2F u v (i + 1) := by
   funext r
   by_cases hr : r = v i
-  · subst hr; rw [Function.update_self, lst2F_succ, if_pos (Or.inr rfl)]
+  · subst hr; rw [Function.update_self, lst2F_succ, ite_eq_left (Or.inr rfl)]
   · rw [Function.update_of_ne hr]
     by_cases hr' : r = u i
-    · subst hr'; rw [Function.update_self, lst2F_succ, if_pos (Or.inl rfl)]
-    · rw [Function.update_of_ne hr', lst2F_succ, if_neg (by omega), List.append_nil]
+    · subst hr'; rw [Function.update_self, lst2F_succ, ite_eq_left (Or.inl rfl)]
+    · rw [Function.update_of_ne hr', lst2F_succ, ite_eq_right (by omega), List.append_nil]
 
 /-- Append chord `r43201` to the list of region `r43225`. -/
 def fillV : Stmt :=
@@ -300,7 +299,7 @@ theorem fillV_exec (e : Config) (hw : WordsBounded W e) {FC LT v p : ℕ}
       (∀ r, (r < 43222 ∨ 43224 < r) → e'.nreg r = e.nreg r) := by
   unfold fillV
   exec_block
-  · config_simp; rw [hFC, hv]; exact hW1
+  · rw [hFC, hv]; exact hW1
   · config_simp; rw [hFC, hv, hLT, hp]; exact hW2
   · config_simp; rw [hFC, hv, hp, h1]; exact hW3
   · refine ⟨rfl, ?_, fun r hr => ?_⟩ <;> config_simp
@@ -356,7 +355,7 @@ theorem chFillLoop_exec (d : Config) (hw : WordsBounded W d) {m₃ : ℕ → ℕ
         rw [J.rest _ (by omega) (notcell _ (by omega)), hvdef]
       have hcu : cnt2F u v i (u i) < cnt2F u v K (u i) := by
         have := hcap (i + 1) (by omega) (u i)
-        rw [cnt2F_succ, if_pos (Or.inl rfl)] at this; omega
+        rw [cnt2F_succ, ite_eq_left (Or.inl rfl)] at this; omega
       have pu := J.ptr (u i) hui
       have cellu := hcell (u i) hui _ hcu
       have hdisj' : ∀ r r', r < r' → r' < R → b r + cnt2F u v K r ≤ b r' := hdisj
@@ -401,7 +400,7 @@ theorem chFillLoop_exec (d : Config) (hw : WordsBounded W d) {m₃ : ℕ → ℕ
               cnt2F u v K (v i) := by
             rw [Function.update_of_ne (Ne.symm hne)]
             have := hcap (i + 1) (by omega) (v i)
-            rw [cnt2F_succ, if_pos (Or.inr rfl)] at this; omega
+            rw [cnt2F_succ, ite_eq_left (Or.inr rfl)] at this; omega
           have pv := J₁.ptr (v i) hvi
           have cellv := hcell (v i) hvi _ hcv
           obtain ⟨e₂, k₂, x₂, hk₂, m₂, g₂⟩ := fillV_exec (P := P) e₁ w₁ (FC := FC) (LT := LT)

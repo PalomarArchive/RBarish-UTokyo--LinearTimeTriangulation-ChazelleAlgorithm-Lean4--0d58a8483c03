@@ -198,11 +198,11 @@ theorem pairL_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 �
       intro q hq hq1
       rcases Nat.lt_or_ge q p with hqp | hqp
       · obtain ⟨a1, a2, a3, -⟩ := hee q hqp
-        simp only [henew, show q ≠ p by omega, show q - 1 ≠ p by omega, if_false]
+        simp only [henew, show q ≠ p by omega, show q - 1 ≠ p by omega, ite_false]
         rw [mem'' _ (by omega)]; exact a3 hq1
       · have hqe : q = p := by omega
         subst hqe
-        simp only [henew, if_true, show q - 1 ≠ q by omega, if_false]
+        simp only [henew, ite_true, show q - 1 ≠ q by omega, ite_false]
         rw [w2, hprev hq1]
     refine ⟨p + 1, evs ++ [ev], outs ++ [⟨(ndA nodes (2 * p)).s,
         (ndA nodes (2 * p)).m + (ndA nodes (2 * p + 1)).m, ev.S'⟩], by omega, ?_, ?_,
@@ -218,7 +218,7 @@ theorem pairL_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 �
       · rw [hA'', Finset.sum_range_succ]; omega
       · rcases Nat.lt_or_ge q p with hqp | hqp
         · obtain ⟨a1, a2, a3, C', b1, b2, b3⟩ := hee q hqp
-          simp only [henew, show q ≠ p by omega, if_false]
+          simp only [henew, show q ≠ p by omega, ite_false]
           refine ⟨a1, by omega, fun hq1 => ?_, C', b1, b2, ?_⟩
           · have := hlinks q (by omega) hq1
             simpa [henew, show q ≠ p by omega] using this
@@ -226,7 +226,7 @@ theorem pairL_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 �
           exact (b3.agree mem'').mono (by omega)
         · have hqe : q = p := by omega
           subst hqe
-          simp only [henew, if_true]
+          simp only [henew, ite_true]
           refine ⟨by omega, by omega, fun hq1 => ?_, C, ?_, ?_, ?_⟩
           · have := hlinks q (by omega) hq1
             simpa [henew] using this
@@ -242,12 +242,12 @@ theorem pairL_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 �
       · obtain ⟨a1, a2, -, C', -, -, b3⟩ := hee q hqp
         obtain ⟨-, -, -, -, -, -, N0, hN0, -⟩ := b3
         have hold := hCD ee (fun q hq h1 => (hee q hq).2.2.1 h1) (fun h => hprev h) q hqp
-        simp only [henew, show q ≠ p by omega, if_false]
+        simp only [henew, show q ≠ p by omega, ite_false]
         rw [mem'' _ (by omega), ndA_append_lt (by omega)]
         exact NodeD.agree hN0 hold mem''
       · have hqe : q = p := by omega
         subst hqe
-        simp only [henew, if_true]
+        simp only [henew, ite_true]
         rw [← hlo, ndA_append_len]
         rw [q63] at hnew
         have e1 : (nd ns (2 * outs.length)).1 = C1.s := by rw [hlo, s1]

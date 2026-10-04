@@ -42,7 +42,7 @@ theorem nodeScan_subset (v : ℕ) : nodeScan C Q N v ⊆ C.set := by
 /-- A point of the chain on a closed arc of a region lies on the scanned points of every node of
 that region. -/
 theorem mem_nodeScan (hN : IsNF (chainModel C) Q N) {reg : ℕ → Set Point}
-    (hR : RegionCorr (chainModel C) Q N reg) (hA : ArcsOK (chainModel C) Q N reg)
+    (_hR : RegionCorr (chainModel C) Q N reg) (hA : ArcsOK (chainModel C) Q N reg)
     {v : ℕ} (hv : v < N.arcs.length) {x : Point} (hxC : x ∈ C.set)
     (hx : ArcHit C (N.F (chainModel C) Q) (reg (rgi N v)) x) : x ∈ nodeScan C Q N v := by
   obtain ⟨a, b, harc, hmem⟩ := hx
@@ -89,7 +89,7 @@ theorem mem_set_of_arcSet {x : Point} (hbox : x ∈ Chain.box C.radius) (hy : x.
 
 /-- Near `0`, the points of a finite set are only `0`. -/
 theorem eventually_not_mem_of_finite {X : Set ℝ} (hX : X.Finite) : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∉ X := by
-  have hc : IsClosed (X \ {0}) := (hX.diff).isClosed
+  have hc : IsClosed (X \ {0}) := (hX.sdiff).isClosed
   have ho : (X \ {0})ᶜ ∈ 𝓝 (0 : ℝ) := hc.isOpen_compl.mem_nhds (by simp)
   filter_upwards [nhdsWithin_le_nhds ho, self_mem_nhdsWithin] with t h1 h2
   intro ht

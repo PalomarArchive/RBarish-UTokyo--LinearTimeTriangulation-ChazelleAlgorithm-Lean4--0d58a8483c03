@@ -85,11 +85,13 @@ section
 variable {Q : Polygon} {C : Chain} {u₀ g₀ ℓ : ℕ} (S : Stretch Q C u₀ g₀ ℓ)
 
 include S in
-theorem str_cmn : (chainModel C).W.n = 2 * C.m + 7 := chainModel_n C
+omit S in
+theorem str_cmn (_S : Stretch Q C u₀ g₀ ℓ) : (chainModel C).W.n = 2 * C.m + 7 := chainModel_n C
 
 include S in
+omit S in
 /-- The edge of a proper position with key in the stretch. -/
-theorem str_edge {x : WPos} (hx : ProperPos (chainModel C) Q Q.n x)
+theorem str_edge (_S : Stretch Q C u₀ g₀ ℓ) {x : WPos} (hx : ProperPos (chainModel C) Q Q.n x)
     (hk0 : (g₀ : ℝ) ≤ (chainModel C).key Q x) (hk1 : (chainModel C).key Q x ≤ g₀ + ℓ) :
     g₀ ≤ x.edge ∧ x.edge ≤ g₀ + ℓ ∧ (x.edge < g₀ + ℓ ∨ (chainModel C).param Q x = 0) := by
   have hp0 := hx.1
@@ -144,7 +146,7 @@ theorem trP_spec {x : WPos} (hx : ProperPos (chainModel C) Q Q.n x)
         unfold Model.param at hp
         rw [hh] at hp
         simp only at hp
-        rw [if_neg hnh, div_eq_zero_iff] at hp
+        rw [ite_eq_right hnh, div_eq_zero_iff] at hp
         rcases hp with hp | hp
         · linarith
         · exact absurd (by linarith) hnh
@@ -347,7 +349,7 @@ theorem str_wt0 {x y : WPos} (hx : x.hgt = 0) (hy : y.hgt = 0) (hxy : x.edge < y
       Nat.mod_eq_of_lt (by rw [hcm]; omega)]
     congr 1; show (chainModel C).param Q ⟨y.edge, y.hgt⟩ = 0; rw [hy]; rfl
   rw [kx, ky]
-  have hk : keyCeil (y.edge - x.edge) (0 : ℝ) = y.edge - x.edge := by unfold keyCeil; rw [if_pos rfl]
+  have hk : keyCeil (y.edge - x.edge) (0 : ℝ) = y.edge - x.edge := by unfold keyCeil; rw [ite_eq_left rfl]
   rw [arcWt_off (chainModel C) (lo := 6) (hi := 2 * C.m + 6) hcc (by rw [hcm]; omega) hxe2
     (by omega) le_rfl zero_lt_one le_rfl zero_lt_one
     (by have : (1 : ℝ) ≤ ((y.edge - x.edge : ℕ) : ℝ) := by exact_mod_cast (show 1 ≤ y.edge - x.edge by omega)

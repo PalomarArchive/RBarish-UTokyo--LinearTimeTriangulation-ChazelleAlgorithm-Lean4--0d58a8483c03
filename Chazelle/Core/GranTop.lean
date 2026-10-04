@@ -45,7 +45,7 @@ theorem pre_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (h
   exec_block
   · exact hW
   · refine ⟨rfl, ?_, ?_, fun r x1 x2 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-      simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+      simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 theorem empty_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) :
     ∃ c' k, Exec P W emptyS c c' k ∧ k = 2 ∧
@@ -57,7 +57,7 @@ theorem empty_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
   · omega
   · omega
   · refine ⟨rfl, ?_, ?_, fun r x1 x2 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-      simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+      simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 theorem granular_empty {M : Model} {F : Set (Set Point)} {γ : ℕ} (hF : F = ∅)
     (h : M.Semigranular F γ) : M.Granular F γ := by

@@ -128,7 +128,7 @@ theorem wr_compile : ∀ (f : BF) (d : ℕ), wr (f.wset d) (f.compile d) = true
     simp only [compile, wr]
     rw [h]
     simp only [block, wr, wrOK, wset, size, Bool.true_and, Bool.and_true, Bool.and_eq_true]
-    refine ⟨?_, ?_⟩ <;> (try refine ⟨?_, ?_⟩) <;> (try refine ⟨?_, ?_⟩) <;>
+    refine ⟨?_, ?_⟩ <;>
       exact decide_eq_true (by omega)
   | and f g, d => by
     have hf := wr_mono (wr_compile f d) (B' := (and f g).wset d) (fun r hr => by
@@ -142,7 +142,7 @@ theorem wr_compile : ∀ (f : BF) (d : ℕ), wr (f.wset d) (f.compile d) = true
     simp only [compile, wr]
     rw [hf, hg]
     simp only [block, wr, wrOK, wset, size, Bool.true_and, Bool.and_true, Bool.and_eq_true]
-    refine ⟨?_, ?_⟩ <;> (try refine ⟨?_, ?_⟩) <;> (try refine ⟨?_, ?_⟩) <;>
+    refine ⟨?_, ?_⟩ <;> (try refine ⟨?_, ?_⟩) <;>
       exact decide_eq_true (by omega)
   | or f g, d => by
     have hf := wr_mono (wr_compile f d) (B' := (or f g).wset d) (fun r hr => by
@@ -174,7 +174,7 @@ theorem compile_exec {P : Polygon} {W : ℕ} (hW : 2 ≤ W) :
     config_simp
     rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hb with h | h <;> simp [h]
   | const b, d, c, hw, _ => by
-    have hb : b.toNat ≤ W := by cases b <;> simp <;> omega
+    have hb : b.toNat ≤ W := by cases b <;> simp; omega
     refine ⟨_, 1, Exec.constN (P := P) hw d _ hb, by simp [size], by simp [eval],
       exec_frameB (Exec.constN (P := P) hw d _ hb) (wr_compile (const b) d)⟩
   | not f, d, c, hw, hv => by

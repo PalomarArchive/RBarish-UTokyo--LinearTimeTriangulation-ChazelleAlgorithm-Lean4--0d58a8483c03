@@ -65,7 +65,7 @@ theorem dir_correct {M : Model} {Q : Polygon} (hDH : DistinctHeights Q) {Cα : C
     rw [hs0, v0] at e
     have hhs : h = Cα.s := by
       by_contra hne; exact hDH h Cα.s hh hsP hne (by rw [hy, e])
-    rw [if_pos hhs]
+    rw [ite_eq_left hhs]
     intro d hd'; rw [hu d hd', ShootCut.tourV_up Cα hd']
   · have e := hd 0 (Nat.zero_le _)
     rw [hs0, Nat.sub_zero, vm] at e
@@ -77,7 +77,7 @@ theorem dir_correct {M : Model} {Q : Polygon} (hDH : DistinctHeights Q) {Cα : C
       · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)] at h'; omega
     have hhs : h = (Cα.s + Cα.m) % Q.n := by
       by_contra hne'; exact hDH h _ hh hlt hne' (by rw [hy, e])
-    rw [if_neg (by rw [hhs]; exact hne)]
+    rw [ite_eq_right (by rw [hhs]; exact hne)]
     intro d hd'; rw [hd d hd', ShootCut.tourV_down Cα hd']
 
 end

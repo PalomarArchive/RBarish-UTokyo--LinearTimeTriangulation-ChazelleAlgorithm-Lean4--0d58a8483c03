@@ -44,7 +44,7 @@ theorem ltInit_exec (c : Config) (hw : WordsBounded W c) (hW : 3 ≤ W) :
     unfold ltInit
     exec_block
     all_goals try omega
-    refine ⟨rfl, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp <;> rfl
+    refine ⟨rfl, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp; rfl
   exact ⟨c', k, ex, hk, q.1, q.2.1, q.2.2.1, q.2.2.2.1, q.2.2.2.2, exec_frameB ex (by decide)⟩
 
 /-- The registers of the reservation. -/
@@ -68,7 +68,7 @@ theorem ltRes_exec {c : Config} (hw : WordsBounded W c) {K₂ : ℕ} (h12 : c.nr
       unfold ltResBody
       exec_block
       all_goals try (config_simp; (try simp only [h1, h3, h4']); omega)
-      refine ⟨rfl, ?_, ?_⟩ <;> config_simp <;> simp only [h1, h3, h4'] <;> omega
+      refine ⟨rfl, ?_, ?_⟩ <;> config_simp <;> simp only [h1, h3, h4']; omega
     have hf' : FrameB Bres e e' := exec_frameB ex (by decide)
     have hnot : ∀ r, bandOf r ∉ DrvR.drvBands → r ≠ ALLOC → Bres r = false := fun r hr hra => by
       simp only [Bres, Bool.or_eq_false_iff, decide_eq_false_iff_not]
@@ -158,7 +158,7 @@ theorem ltB2_exec (e : Config) (hw : WordsBounded W e) {a ℓ b D₂ : ℕ}
     exec_block
     all_goals try (config_simp; (try simp only [h13, h44, h45, h43, h14]); omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_⟩ <;> config_simp <;>
-      (try simp only [h13, h44, h45, h43, h14]) <;> (try omega)
+      (try simp only [h13, h44, h45, h43, h14])
   have hf := exec_frameB ex (B := B2) (by decide)
   exact ⟨e', k, ex, hk, q.1, q.2.1, q.2.2.1, q.2.2.2, hf.2.2.1, hf⟩
 
@@ -179,7 +179,7 @@ theorem ltB3_exec (e : Config) (hw : WordsBounded W e) {D₂ ℓ p j : ℕ}
     exec_block
     all_goals try (config_simp; (try simp only [h14, h45, h31, h01, h30, h00]); omega)
     refine ⟨rfl, ?_, ?_, ?_⟩ <;> config_simp <;>
-      (try simp only [h14, h45, h31, h01, h30, h00]) <;> (try omega)
+      (try simp only [h14, h45, h31, h01, h30, h00])
   have hf := exec_frameB ex (B := B3) (by decide)
   exact ⟨e', k, ex, hk, q.1, q.2.1, q.2.2, hf.2.2.1, hf⟩
 

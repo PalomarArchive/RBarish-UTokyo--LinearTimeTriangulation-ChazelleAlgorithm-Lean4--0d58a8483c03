@@ -245,7 +245,7 @@ theorem leftBody_inv {P : Polygon} {W : ℕ} {V : QV} {c₀ : Config} {l r0 : �
     · refine ⟨rfl, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [hq'.one]
       · config_simp; rw [hq'.ORD, hq'.one, hq'.LAB, hmem]; rfl
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x115, x118, r₁, m₁, rr₁, rm₁, o₁⟩ := v₁
   have w₁ := e₁.wb_right
   have fr₁ : FrameB (fun r => decide (120113 ≤ r ∧ r ≤ 120118)) c c₁ :=
@@ -348,14 +348,14 @@ theorem fwdBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
     have hORD := hO.ORD_le
     have hLAB := hO.LAB_le
     exec_block
-    · config_simp; rw [h.q.ORD]; omega
+    · rw [h.q.ORD]; omega
     · config_simp; rw [h.q.ORD, h.q.LAB, hmem]
       have : c₀.nmem (V.ORD + c.nreg 120113) < V.μ := hu
       omega
     · refine ⟨rfl, ?_, ?_, fun r h1 h2 h3 => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [h.q.ORD, hmem]; rfl
       · config_simp; rw [h.q.ORD, h.q.LAB, hmem]; rfl
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x90, x118, r₁, m₁, rr₁, rm₁, o₁⟩ := v₁
   have w₁ := e₁.wb_right
   have fr₁ : FrameB BC c c₁ :=
@@ -417,7 +417,7 @@ theorem fwdBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
           {x | ∃ j, lo ≤ j ∧ j < (c.nreg 120113) ∧ x ∈ nodePts c₀.nmem V C (ordAt c₀.nmem V j)} ∪
             nodePts c₀.nmem V C (ordAt c₀.nmem V (c.nreg 120113)) := by
         ext x
-        simp only [Set.mem_setOf_eq, Set.mem_union]
+        simp only [Set.mem_ofPred_eq, Set.mem_union]
         constructor
         · rintro ⟨j, h1, h2, hx⟩
           rcases Nat.lt_succ_iff_lt_or_eq.1 h2 with h' | rfl
@@ -492,13 +492,13 @@ theorem clusS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 �
         c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output) := by
     unfold clusHead
     exec_block
-    · config_simp; rw [hq.LAB, hu₀]; omega
+    · rw [hq.LAB, hu₀]; omega
     · config_simp; rw [hq.RK, hu₀]; omega
     · omega
     · refine ⟨rfl, ?_, ?_, by config_simp, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [hq.LAB, hu₀]; exact hl
       · config_simp; rw [hq.RK, hu₀]; exact hr0
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x112, x113, x114, r₁, m₁, rr₁, rm₁, o₁⟩ := v₁
   have fr₁ : FrameB (fun r => decide (120111 ≤ r ∧ r ≤ 120114)) c c₁ :=
     exec_frameB e₁ (by decide)
@@ -540,7 +540,7 @@ theorem clusS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 �
         unfold bestOf; rw [R₃ 120050 (by omega), R₃ 120052 (by omega)]
       rw [hbo, x3]
       have : {x | ∃ j, lo ≤ j ∧ j < lo ∧ x ∈ nodePts c₃.nmem V C (ordAt c₃.nmem V j)} = ∅ := by
-        ext x; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        ext x; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨j, h1, h2, -⟩; omega
       rw [this, Set.union_empty]; exact hS
   obtain ⟨c₄, k₄, e₄, F₄, hex₄, hk₄⟩ := Exec.whileLtN_potential (a := 120012) (b := 120114)
@@ -608,7 +608,7 @@ theorem clusS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 �
         {x | ∃ j, lo ≤ j ∧ j < c₄.nreg 120113 ∧ x ∈ nodePts c₃.nmem V C (ordAt c₃.nmem V j)} := by
       rw [hhi]
       ext x
-      simp only [clusPts, Set.mem_setOf_eq]
+      simp only [clusPts, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨u, hu, hul, hx⟩
         obtain ⟨hru, hru'⟩ := hO3.rk u hu

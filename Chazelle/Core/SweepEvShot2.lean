@@ -193,7 +193,7 @@ theorem evShot_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
   have v3 : c₃.nreg eF = c₂.nreg 241320 := by
     rw [hc3]; simp [regB, regI, eF, sw]
   have k3 : ∀ r, r ≠ eF → c₃.nreg r = c₂.nreg r := fun r hr => by
-    rw [hc3]; simp only [Config.nreg_mk, regB, regI]; exact upd_other _ _ _ hr
+    rw [hc3]; simp only [regB, regI]; exact upd_other _ _ _ hr
   have hm3 : c₃.nmem = c₂.nmem := by rw [hc3]
   have hA3 : c₃.nreg ALLOC = c₂.nreg ALLOC := k3 _ (by unfold eF ALLOC sw; omega)
   have fr3 : EFr ShW c c₃ := fr2.trans ⟨fun r _ hX _ => k3 r (fun h => hX (Or.inr ⟨by rw [h], by

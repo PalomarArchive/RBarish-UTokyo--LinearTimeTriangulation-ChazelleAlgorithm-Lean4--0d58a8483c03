@@ -88,7 +88,7 @@ theorem wlist_getD (li : Bool) {pts : List SymPt} {k : ℕ} (hk : k < pts.length
     (wlist li pts).getD k (.vtx 0) = pts.getD (if li then k else pts.length - 1 - k) (.vtx 0) := by
   unfold wlist
   cases li
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [List.getD_eq_getElem?_getD, List.getElem?_reverse hk, List.getD_eq_getElem?_getD]
   · rfl
 

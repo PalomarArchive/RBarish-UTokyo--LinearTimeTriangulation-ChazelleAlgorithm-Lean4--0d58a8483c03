@@ -90,7 +90,7 @@ theorem box_mir (r : ℝ) : mir '' Chazelle.Chain.box r = Chazelle.Chain.box r :
 /-- **The domain of the mirrored chain.** -/
 theorem dom_mir : C.mir.dom = mir '' C.dom := by
   unfold Chazelle.Chain.dom Chazelle.Chain.obstacle
-  rw [set_mir, slit_mir, radius_mir, ← image_union, image_diff mir_injective, box_mir]
+  rw [set_mir, slit_mir, radius_mir, ← image_union, image_sdiff mir_injective, box_mir]
 
 theorem sideTour_mir (β : Bool) (i : ℕ) : C.mir.sideTour β i = mir (C.sideTour β i) := by
   unfold Chazelle.Chain.sideTour Chazelle.Chain.sideIdx Chazelle.Chain.sideS
@@ -126,7 +126,7 @@ theorem sideWalk_indep (hT : C.topIdx = 0 ∨ C.topIdx = C.m) (β β' : Bool) :
     C.sideWalk β = C.sideWalk β' := by
   have key : ∀ i, C.sideTour true i = C.sideTour false i := fun i => by
     unfold Chazelle.Chain.sideTour Chazelle.Chain.sideIdx Chazelle.Chain.sideS
-    simp only [if_true, Bool.false_eq_true, if_false]
+    simp only [ite_true, Bool.false_eq_true, ite_false]
     rcases hT with h | h
     · rw [h, show 2 * C.m - 0 + i = i + 2 * C.m * 1 by omega, Nat.add_mul_mod_self_left,
         zero_add]
@@ -198,7 +198,7 @@ theorem walkMir_sideWalk (hP : C.P.Simple) :
   · have hT' : C.mir.topIdx = 0 ∨ C.mir.topIdx = C.mir.m := by rw [topIdx_mir]; exact hT
     rw [sideWalk_indep C.mir hT' C.mir.sideBeta (!C.sideBeta)]
     exact walkMir_sideWalk_not C _
-  · push_neg at hT
+  · push Not at hT
     rw [sideBeta_mir C hP (Nat.pos_of_ne_zero hT.1) (lt_of_le_of_ne C.topIdx_le hT.2)]
     exact walkMir_sideWalk_not C _
 
@@ -206,7 +206,7 @@ theorem walkMir_sideWalk (hP : C.P.Simple) :
 
 theorem hitSet_chain_mir (v : Point) (σ : ℝ) : C.mir.hitSet (mir v) (-σ) = C.hitSet v σ := by
   ext t
-  simp only [Chazelle.Chain.hitSet, mem_setOf_eq, ← mir_rayPt, dom_mir, mem_compl_iff,
+  simp only [Chazelle.Chain.hitSet, mem_ofPred_eq, ← mir_rayPt, dom_mir, mem_compl_iff,
     mem_image_mir, mir_mir]
 
 theorem chordSet_chain_mir (k : ℕ) (σ : ℝ) :
@@ -238,7 +238,7 @@ theorem augChords_mir : Merge.augChords C.mir = mirF (Merge.augChords C) := by
   ext c
   rw [mem_mirF]
   unfold Merge.augChords
-  simp only [mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   rw [dom_mir, ht]
   constructor
   · rintro ⟨y, a, b, hch, hy, rfl⟩

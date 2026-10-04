@@ -174,11 +174,10 @@ theorem halfS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 3 ≤ W)
     exec_block
     · omega
     · refine ⟨rfl, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r h1 h2 h3 h4 h5 h6 => ?_⟩, rfl⟩ <;>
-        simp (disch := omega) only [Config.nreg_mk, upd_same, upd_other]
+        simp (disch := omega) only [upd_same, upd_other]
       all_goals first
         | exact dir₂
         | (rw [v _ (by omega) (by omega)])
-        | rfl
   obtain ⟨q1, q2, q3, q4, q5, q6, q7, q8⟩ := q.1
   have w₃ := x₃.wb_right
   obtain ⟨d₄, k₄, x₄, hk₄, f₄, bit₄⟩ := cmpR_exec (P := P) hG hW d₃ w₃ q6 (by rw [q3]; exact hqh)
@@ -189,10 +188,10 @@ theorem halfS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 3 ≤ W)
     x₁.seq (x₂.seq (x₃.seq (x₄.seq (Exec.copyN w₄ dst 40102))))
   have hwr := wr_halfS (qe := qe) (qh := qh) (se := se) (sh := sh) (dd := dd) (dst := dst)
   refine ⟨_, _, ex, by omega, ?_, ?_, exec_frameB ex hwr⟩
-  · simp only [Config.nreg_mk, upd_other _ _ _ n5]
+  · simp only [upd_other _ _ _ n5]
     rw [f₄.1 _ (by
       unfold BcmpR; simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not]; omega), q1]
-  · simp only [Config.nreg_mk, upd_same]
+  · simp only [upd_same]
     rw [bit₄]
 
 /-! ## Descriptors survive changes of memory above them -/

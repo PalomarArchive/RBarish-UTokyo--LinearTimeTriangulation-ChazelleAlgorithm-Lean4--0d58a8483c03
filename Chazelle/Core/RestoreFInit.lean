@@ -138,7 +138,7 @@ theorem fInit_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
   by_cases a : c₂.nreg 81011 < c₂.nreg 81029
   · have hk1 : c.nmem (c.nreg 81000) ≠ 0 := by rw [← kd]; omega
     have ok3 : okXB W c₂.nmem fIntL c₂.nreg := by
-      simp only [fIntL, okXB, okX, regI]; norm_num
+      simp only [fIntL, okXB, okX]; norm_num
     have e3 := execB (P := P) fIntL hw₂ ok3
     refine ⟨_, _, .seq e1 (.seq e2 (.ifLtN_true a e3)), by simp [fIniL, fIntL], rfl, rfl, rfl, rfl,
       fun q hq => ?_,
@@ -196,9 +196,9 @@ theorem fInit_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
         rw [g q a b d e f, h]
       have w21 : regB c₂.nmem fChL c₂.nreg 81021 = 6 := by simp [fChL, regB, regI, upd]
       have w19 : regB c₂.nmem fChL c₂.nreg 81019 = 2 * c.nmem (c.nreg 81000 + 3) + 6 := by
-        simp [fChL, regB, regI, upd, c00, c14, c12, show c₂.nmem = c.nmem from rfl]; ring
+        simp [fChL, regB, regI, upd, c00, c14, show c₂.nmem = c.nmem from rfl]; ring
       have w25 : regB c₂.nmem fChL c₂.nreg 81025 = 2 * c.nmem (c.nreg 81000 + 3) + 6 := by
-        simp [fChL, regB, regI, upd, c00, c14, c12, show c₂.nmem = c.nmem from rfl]; ring
+        simp [fChL, regB, regI, upd, c00, c14, show c₂.nmem = c.nmem from rfl]; ring
       have w17 : regB c₂.nmem fChL c₂.nreg 81017 = 2 * c.nmem (c.nreg 81000 + 3) + 7 := by
         simp [fChL, regB, regI, upd, c00, c14, c12, show c₂.nmem = c.nmem from rfl]; ring
       exact ⟨G _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) _ v07,

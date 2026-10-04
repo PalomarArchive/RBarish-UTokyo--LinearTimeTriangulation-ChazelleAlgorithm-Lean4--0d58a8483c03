@@ -360,7 +360,7 @@ theorem lev_exec {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
         -- the second piece into the registers of level `ℓ + 1`
         obtain ⟨c₃, e₃, v₃, f₃⟩ := copies_run (P := P) (copy2List R ℓ) c₂ w₂ (by
           simp only [copy2List, List.mem_cons, List.not_mem_nil, or_false]
-          rintro p (rfl | rfl | rfl | rfl) q (rfl | rfl | rfl | rfl) <;> simp <;> omega)
+          rintro p (rfl | rfl | rfl | rfl) q (rfl | rfl | rfl | rfl) <;> simp)
           (by simp [copy2List])
         simp only [copy2List, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
           forall_eq] at v₃

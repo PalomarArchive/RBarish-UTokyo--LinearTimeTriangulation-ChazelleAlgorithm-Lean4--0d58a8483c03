@@ -167,7 +167,7 @@ theorem len_key {n u e : ℕ} (hu : u < n) {t₁ t₂ : ℝ} (ht1 : t₁ < 1) (h
   by_cases h : u + e < n
   · rw [Nat.mod_eq_of_lt h]
     push_cast
-    rw [if_pos (by linarith)]
+    rw [ite_eq_left (by linarith)]
     ring
   · have hen : e ≤ n := by
       have : (e : ℝ) < n + 1 := by linarith
@@ -178,7 +178,7 @@ theorem len_key {n u e : ℕ} (hu : u < n) {t₁ t₂ : ℝ} (ht1 : t₁ < 1) (h
     rw [hm]
     have e1 : ((u + e - n : ℕ) : ℝ) = u + e - n := by
       rw [Nat.cast_sub (by omega)]; push_cast; ring
-    rw [e1, if_neg (by linarith)]
+    rw [e1, ite_eq_right (by linarith)]
     ring
 
 /-! ## Positions at the same offset -/
@@ -237,7 +237,7 @@ theorem arcWt_off (M : Model) {lo hi : ℕ}
   rcases hwrap with ⟨rfl, rfl, hkn⟩ | hwrap
   · by_cases h : u + e < M.W.n
     · rw [Nat.mod_eq_of_lt h] at hke ⊢
-      rw [if_pos (by push_cast; linarith), hke]
+      rw [ite_eq_left (by push_cast; linarith), hke]
       omega
     · have hm : (u + e) % M.W.n = u + e - M.W.n := by
         rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
@@ -260,13 +260,13 @@ theorem arcWt_off (M : Model) {lo hi : ℕ}
             have : e ≤ M.W.n := by omega
             exact_mod_cast this
           linarith
-      rw [if_neg hnot, hke]
+      rw [ite_eq_right hnot, hke]
       simp only [min_eq_left (show u ≤ M.W.n by omega)]
       omega
   · obtain ⟨hwrap, hhn⟩ := hwrap
     have hue : u + e < M.W.n := by omega
     rw [Nat.mod_eq_of_lt hue] at hke ⊢
-    rw [if_pos (by push_cast; linarith), hke]
+    rw [ite_eq_left (by push_cast; linarith), hke]
     omega
 
 end

@@ -72,7 +72,7 @@ theorem er_not_lr {r : ℕ} (h : ER r) : ¬ LR r := by
 theorem inv_blk {Inv : Set ℕ → Config → Prop} (hst : InvStab Inv) {l : List Instr}
     (hl : ∀ i ∈ l, LR (dstI i)) {O : Set ℕ} {c : Config} (h : Inv O c) :
     Inv O { c with nreg := regB c.nmem l c.nreg } :=
-  hst O c _ h (fun r hr => regB_other _ _ _ (fun i hi he => hr (he ▸ hl i hi))) rfl rfl rfl rfl
+  hst O c _ h (fun _r hr => regB_other _ _ _ (fun i hi he => hr (he ▸ hl i hi))) rfl rfl rfl rfl
 
 /-- A block writing only loop registers keeps the read registers. -/
 theorem er_blk {l : List Instr} (hl : ∀ i ∈ l, LR (dstI i)) {m f : ℕ → ℕ} {r : ℕ} (hr : ER r) :
@@ -102,7 +102,7 @@ theorem uPre1_lr : ∀ i ∈ uPre1, LR (dstI i) := by
 theorem pair_union (O : Set ℕ) (k : ℕ) :
     insert (2 * k + 1) (insert (2 * k + 0) O) = O ∪ pairS k := by
   ext j
-  simp only [mem_insert_iff, mem_union, pairS, mem_setOf_eq]
+  simp only [mem_insert_iff, mem_union, pairS, mem_ofPred_eq]
   constructor
   · rintro (h | h | h)
     · exact Or.inr ⟨1, le_rfl, h⟩
@@ -264,7 +264,7 @@ theorem regBody0_ok (m f : ℕ → ℕ) (hb : f uR7 + f uOff + f uT ≤ W) : okB
 theorem regO_eq (N : NF) (r : ℕ) : regO N r =
     {j | ∃ t, t < (N.region r).chords.length ∧ j ∈ pairS ((N.region r).chords.getD t 0)} := by
   ext j
-  simp only [regO, pairS, mem_setOf_eq]
+  simp only [regO, pairS, mem_ofPred_eq]
   constructor
   · rintro ⟨k, hk, s, hs, rfl⟩
     obtain ⟨t, ht, rfl⟩ := List.getElem_of_mem hk
@@ -276,7 +276,7 @@ theorem pre_succ (l : List ℕ) (t : ℕ) :
     {j | ∃ t', t' < t + 1 ∧ j ∈ pairS (l.getD t' 0)} =
       {j | ∃ t', t' < t ∧ j ∈ pairS (l.getD t' 0)} ∪ pairS (l.getD t 0) := by
   ext j
-  simp only [mem_setOf_eq, mem_union]
+  simp only [mem_ofPred_eq, mem_union]
   constructor
   · rintro ⟨t', ht', hj⟩
     rcases (by omega : t' < t ∨ t' = t) with h | rfl
@@ -344,7 +344,7 @@ theorem regDo_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) {od : Stmt} {Kod
     c'.nreg uLen = len ∧ c'.nreg uOff = off ∧ c'.nreg uR7 = R7 ∧
     (∀ q, ER q → c'.nreg q = c.nreg q) ∧ AuxKeep c c'
   have S0 : S 0 = ∅ := by
-    ext j; simp only [S, mem_setOf_eq, mem_empty_iff_false, iff_false]; rintro ⟨t, ht, -⟩; omega
+    ext j; simp only [S, mem_ofPred_eq, mem_empty_iff_false, iff_false]; rintro ⟨t, ht, -⟩; omega
   have hI1 : I c₁ := by
     refine ⟨?_, ?_, ?_, ?_, ?_, e1, fun x _ _ => by rw [m1]⟩
     · rw [r1, vT, S0, Set.union_empty]; exact inv1
@@ -417,7 +417,7 @@ theorem regDo_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) {od : Stmt} {Kod
   have k14 : c₄.nreg K1 = 1 := (E.hK.fix hI₄).2.1
   have hT4 : c₄.nreg uT = t := lr4 _ (Or.inl rfl)
   refine (IRS.block uInc hI₄ ?_).mono le_rfl ?_
-  · simp only [uInc, okB, okI, regI]
+  · simp only [uInc, okB, okI]
     exact ⟨⟨iscr_sw (by unfold uT sw; omega) (by unfold uT sw; omega),
       by rw [hT4, k14]; have := hI₄.hw.1 uLen; rw [lr4 _ (Or.inr (Or.inl rfl)), hlen2] at this;
          omega⟩, trivial⟩

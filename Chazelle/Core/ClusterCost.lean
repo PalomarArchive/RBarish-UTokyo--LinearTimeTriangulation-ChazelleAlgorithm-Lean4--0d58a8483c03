@@ -65,7 +65,7 @@ theorem q_bounds {μ k k' s L : ℕ} (hk : 1 ≤ k) (hμ : 0 < μ) (hμk : μ �
   · have e : s = μ := by rw [hs]; exact min_eq_right h
     have : 2 * μ / s = 2 := by rw [e]; exact Nat.mul_div_cancel _ hμ
     rw [this]; nlinarith
-  · push_neg at h
+  · push Not at h
     have e : s = k' * k' := by rw [hs]; exact min_eq_left h.le
     have hkk : k' = k := by
       rcases Nat.le_total k μ with h2 | h2

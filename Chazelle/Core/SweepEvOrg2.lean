@@ -99,8 +99,8 @@ theorem orgIdx_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hO
   have e2 : c.nreg 240640 = 2 * m := m2
   have eE : c.nreg 242210 = c.nreg oE := rfl
   have hb := IRS.block (P := P) [.subN oT oE K6, .subN oU c2m cS] hI (by
-    simp only [okB, okI, regI, upd, oT, oU, oE, K6, cS, c2m, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [okB, okI, oT, oU, sw]
+    simp only [Nat.reduceAdd]
     exact ⟨iscr_sw (by norm_num) (by norm_num), iscr_sw (by norm_num) (by norm_num), trivial⟩)
   refine (IRS.seq (K₂ := 10) hb ?_).mono (by simp) (fun _ h => h)
   rintro c₁ hI₁ - - rfl
@@ -116,7 +116,7 @@ theorem orgIdx_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hO
     rw [upd_same, upd_other _ _ _ (by unfold c2m oT sw; omega),
       upd_other _ _ _ (by unfold cS oT sw; omega), m2, hS]
   have o1 : ∀ r, r ≠ oT → r ≠ oU → c₁.nreg r = c.nreg r := fun r h1 h2 => by
-    simp only [hc₁, regB, regI, upd]; rw [if_neg h2, if_neg h1]
+    simp only [hc₁, regB, regI, upd]; rw [ite_eq_right h2, ite_eq_right h1]
   have c1S : c₁.nreg cS = S := (o1 cS (by unfold cS oT sw; omega) (by unfold cS oU sw; omega)).trans hS
   -- the sum modulo `2m`, at most `2m`
   have hstep : IRS P W c₀ (.ifLtN oT oU (.instr (.addN oT oT cS)) (.instr (.subN oT oT oU))) c₁ 3
@@ -125,14 +125,14 @@ theorem orgIdx_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hO
     by_cases hlt : c₁.nreg oT < c₁.nreg oU
     · rw [v1, v2] at hlt
       refine (IRS.ifT (by rw [v1, v2]; exact hlt) (IRS.reg (P := P) hI₁
-        (iscr_sw (by simp [oT, oU, oJ, sw]) (by simp [oT, oU, oJ, sw])) (Exec.addN hI₁.hw oT oT cS
+        (iscr_sw (by simp [oT, sw]) (by simp [oT, sw])) (Exec.addN hI₁.hw oT oT cS
           (by rw [v1, c1S]; omega)))).mono (by omega) ?_
       rintro c' rfl
       simp only [upd_same, v1, c1S]
       refine ⟨by simp, by omega, by rw [add_comm], fun r hr => by simp [upd, hr]⟩
     · rw [v1, v2] at hlt
       refine (IRS.ifF (by rw [v1, v2]; exact hlt) (IRS.reg (P := P) hI₁
-        (iscr_sw (by simp [oT, oU, oJ, sw]) (by simp [oT, oU, oJ, sw])) (Exec.subN hI₁.hw oT oT oU))).mono (by omega) ?_
+        (iscr_sw (by simp [oT, sw]) (by simp [oT, sw])) (Exec.subN hI₁.hw oT oT oU))).mono (by omega) ?_
       rintro c' rfl
       simp only [upd_same, v1, v2]
       refine ⟨by simp, by omega, ?_, fun r hr => by simp [upd, hr]⟩
@@ -161,7 +161,7 @@ theorem orgIdx_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hO
     rw [Chazelle.Chain.sideIdx_eq, v3]
   have hmodlt : c₄.nreg oT < 2 * m := by rw [v3]; exact Nat.mod_lt _ (by omega)
   by_cases hlt : c₄.nreg cm < c₄.nreg oT
-  · refine (IRS.ifT hlt (IRS.reg (P := P) hI₄ (iscr_sw (by simp [oT, oU, oJ, sw]) (by simp [oT, oU, oJ, sw]))
+  · refine (IRS.ifT hlt (IRS.reg (P := P) hI₄ (iscr_sw (by simp [oJ, sw]) (by simp [oJ, sw]))
       (Exec.subN hI₄.hw oJ c2m oT))).mono (by omega) ?_
     rintro c' rfl
     refine ⟨by rw [o₃.2.2.1, hm₂], ?_, fun r h1 h2 h3 => ?_⟩
@@ -169,10 +169,10 @@ theorem orgIdx_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hO
       rw [hsIdx, c3m]
       unfold Chazelle.Chain.sideE
       rw [c3m1] at hlt
-      rw [if_neg (by omega)]
-    · simp only [Config.nreg_mk]
+      rw [ite_eq_right (by omega)]
+    · simp only
       rw [upd_other _ _ _ h3, o₃.1 r (by simp [h1]), k₂ r h1, o1 r h1 h2]
-  · refine (IRS.ifF hlt (IRS.reg (P := P) hI₄ (iscr_sw (by simp [oT, oU, oJ, sw]) (by simp [oT, oU, oJ, sw]))
+  · refine (IRS.ifF hlt (IRS.reg (P := P) hI₄ (iscr_sw (by simp [oJ, sw]) (by simp [oJ, sw]))
       (Exec.copyN hI₄.hw oJ oT))).mono (by omega) ?_
     rintro c' rfl
     refine ⟨by rw [o₃.2.2.1, hm₂], ?_, fun r h1 h2 h3 => ?_⟩
@@ -180,8 +180,8 @@ theorem orgIdx_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c) (hO
       rw [hsIdx]
       unfold Chazelle.Chain.sideE
       rw [c3m1] at hlt
-      rw [if_pos (by omega)]
-    · simp only [Config.nreg_mk]
+      rw [ite_eq_left (by omega)]
+    · simp only
       rw [upd_other _ _ _ h3, o₃.1 r (by simp [h1]), k₂ r h1, o1 r h1 h2]
 
 end

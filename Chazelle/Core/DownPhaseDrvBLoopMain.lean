@@ -60,11 +60,11 @@ theorem regLoopSpec_of {s : Stmt} {κR : ℕ} (hS : RegStepSpec s κR) : RegLoop
     intro r hr t ht
     show (if L.length = 0 then P.n else _) ≤ Cm
     by_cases hK : L.length = 0
-    · rw [if_pos hK]; exact hpre.hCm0 hK
-    · rw [if_neg hK]
+    · rw [ite_eq_left hK]; exact hpre.hCm0 hK
+    · rw [ite_eq_right hK]
       have ht' : t < ((BuildNF.buildNF (interiorModel (Qof P)) (Qof P) L E).region r).arcs.length := by
         have hn : Ev.nRg r = (Ev.N.region r).arcs.length := by
-          unfold BEnv.nRg; rw [if_neg (show ¬ Ev.K = 0 from hK)]
+          unfold BEnv.nRg; rw [ite_eq_right (show ¬ Ev.K = 0 from hK)]
         rw [← hn]; exact ht
       apply hpre.hCm r hr
       rw [List.getD_eq_getElem _ _ ht']; exact List.getElem_mem ht'
@@ -108,7 +108,7 @@ theorem regLoopSpec_of {s : Stmt} {κR : ℕ} (hS : RegStepSpec s κR) : RegLoop
       omega
     refine ⟨fun r hr _ => f1.1 r (hB r hr), fun r hr => f1.2.1 r (hB r hr),
       fun a _ => by rw [hmem1], fun a _ => by rw [f1.2.2.2.1], f1.2.2.2.2, ?_, ?_⟩ <;>
-      rw [hal1] <;> omega
+      rw [hal1]; omega
   -- the loop
   set A := c.nreg ALLOC with hAdef
   let I : Config → Prop := fun d => ∃ r, r ≤ L.length + 1 ∧ RSt Ev r d ∧

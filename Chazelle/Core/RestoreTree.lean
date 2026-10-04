@@ -70,7 +70,7 @@ theorem sub_comp {A : Set Point} {X : Set Point} (hX : IsPreconnected X) (hXA : 
 /-- **Neighbours through another chord are in the same component.** -/
 theorem adj_same_comp (hM : WalkAx M) (hN : IsNF M Q N) (hS : ChordSidesOK M Q N reg)
     (hR : ∀ r, r < N.nRegions → reg r ∈ M.regions (N.F M Q)) {k i : ℕ} (hk : k < N.nChords)
-    (hi : i < N.nChords) (hik : i ≠ k) (hne : (N.chord i).toSet M Q ≠ (N.chord k).toSet M Q)
+    (hi : i < N.nChords) (_hik : i ≠ k) (hne : (N.chord i).toSet M Q ≠ (N.chord k).toSet M Q)
     {w : Point} :
     reg (N.chord i).up ⊆ connectedComponentIn (M.D \ (N.chord k).toSet M Q) w ↔
       reg (N.chord i).dn ⊆ connectedComponentIn (M.D \ (N.chord k).toSet M Q) w := by

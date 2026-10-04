@@ -82,7 +82,7 @@ theorem wr_kbit (a b d op dst : ℕ) : wr (Bkb dst) (kbit a b d op dst) = true :
 /-- **Execution of one kernel bit** (at most `241` steps). -/
 theorem kbit_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (c : Config)
     (hw : WordsBounded W c) {a b d op dst : ℕ} (ha : 10500 ≤ a) (hb : 10500 ≤ b) (hd : 10500 ≤ d)
-    (hdst : 10500 ≤ dst) (hop : op ≤ 3) {sa sb sd : SymPt} (hla : sa.Lt P.n) (hlb : sb.Lt P.n)
+    (_hdst : 10500 ≤ dst) (hop : op ≤ 3) {sa sb sd : SymPt} (hla : sa.Lt P.n) (hlb : sb.Lt P.n)
     (hld : sd.Lt P.n) (hsa : SymPtIn c a sa) (hsb : SymPtIn c b sb) (hsd : SymPtIn c d sd) :
     ∃ c' k, Exec P W (kbit a b d op dst) c c' k ∧ k ≤ 241 ∧ FrameB (Bkb dst) c c' ∧
       c'.nreg dst ≤ 1 ∧

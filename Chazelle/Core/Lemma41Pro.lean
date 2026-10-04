@@ -78,7 +78,7 @@ theorem proC_exec {c : Config} (hw : WordsBounded W c) (hW : 8 ≤ W) :
   refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp, by config_simp, by config_simp,
     by config_simp, by config_simp, by config_simp, by config_simp, fun r hr => ?_, rfl, rfl, rfl,
     rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in
@@ -110,20 +110,20 @@ theorem proL_exec {c : Config} (hw : WordsBounded W c) {h a L lam : ℕ}
   all_goals try (config_simp; (try simp only [h00, h01, h02, h03, h24, h80, h83, h84]); omega)
   refine ⟨rfl, ‹_›, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl,
     rfl⟩
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
-  · config_simp; simp only [h00, h01, h02, h03, h24, h80, h83, h84]
+  · config_simp; simp only [h01]
+  · config_simp; simp only [h01, h02]
+  · config_simp; simp only [h03]
+  · config_simp; simp only [h00, h83]
+  · config_simp; simp only [h00, h24]
+  · config_simp; simp only [h00, h24, h80]
+  · config_simp; simp only [h00, h80]
+  · config_simp; simp only [h00, h03, h24, h80]
+  · config_simp; simp only [h00, h24]
+  · config_simp; simp only [h00, h03, h24, h84]
+  · config_simp; simp only [h00, h03, h24, h80, h84]
   · config_simp
   · unfold ProRG at hr
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 /-- `⌈log₂ λ⌉` is the first `c` with `λ ≤ 2^c`. -/
@@ -149,7 +149,7 @@ theorem clogS_exec {c : Config} (hw : WordsBounded W c) {PW lam : ℕ}
     all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
     · config_simp; rw [h21]; have := hpow 0 (by omega); simpa using this
-    · simp only [Config.nreg_mk]
+    · simp only
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
   let I : Config → Prop := fun c' => WordsBounded W c' ∧ ∃ i, i ≤ Nat.clog 2 lam ∧
     c'.nreg 160104 = i ∧ c'.nreg 160105 = 2 ^ i ∧
@@ -182,7 +182,7 @@ theorem clogS_exec {c : Config} (hw : WordsBounded W c) {PW lam : ℕ}
           refine ⟨rfl, ‹_›, by config_simp; simp only [h04, c24], ?_, fun r a1 a2 a3 => ?_, rfl,
             rfl, rfl, rfl⟩
           · config_simp; simp only [h04, c21, c24, hm2]; exact hpow (i + 1) (by omega)
-          · simp only [Config.nreg_mk]
+          · simp only
             repeat (rw [Machine.upd_other _ _ _ (by omega)])
         refine ⟨c3, k3, e3, ⟨hw3, i + 1, by omega, q04, q05,
           fun r a1 a2 a3 => by rw [fr3 r a1 a2 a3]; exact fr2 r a1 a2 a3, by rw [hm3, hm2],
@@ -215,7 +215,7 @@ theorem mulS_exec {c : Config} (hw : WordsBounded W c) {lam cl G2 : ℕ}
     all_goals try (config_simp; (try simp only [h04, h80]); omega)
     refine ⟨rfl, ‹_›, by config_simp; simp only [h04, h80], by config_simp, by config_simp,
       fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨c2, k2, e2, hk2, hw2, -, -, h07, fr2, hm2, hrr2, hrm2, ho2⟩ :=
     forN (P := P) (W := W) (ri := 160108) (rn := 160003)
@@ -235,7 +235,7 @@ theorem mulS_exec {c : Config} (hw : WordsBounded W c) {lam cl G2 : ℕ}
         refine ⟨by omega, ‹_›, by config_simp; simp only [h08, c24], c03 ▸ by config_simp, ?_,
           fun r a1 a2 => ?_, hm2, hrr2, hrm2, ho2⟩
         · config_simp; simp only [h07, c06]; ring
-        · simp only [Config.nreg_mk]
+        · simp only
           repeat (rw [Machine.upd_other _ _ _ (by omega)])
           exact fr2 r a1 a2)
       (j₀ := 0) ⟨hw1, i08, by rw [fr1 _ (by omega) (by omega) (by omega)]; exact h03,
@@ -249,7 +249,7 @@ theorem mulS_exec {c : Config} (hw : WordsBounded W c) {lam cl G2 : ℕ}
     exec_block
     all_goals try (config_simp; (try simp only [c32, h07]); nlinarith)
     refine ⟨rfl, ‹_›, by config_simp; simp only [c32, h07], fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   refine ⟨c3, k1 + (k2 + k3), .seq e1 (.seq e2 e3), by omega, hw3, q32,
     fun r a1 a2 a3 a4 => ?_, by rw [hm3, hm2, hm1], by rw [hrr3, hrr2, hrr1],
@@ -281,11 +281,10 @@ theorem proH_exec {c : Config} (hw : WordsBounded W c) {A : ℕ}
   · have hi0 : i = 0 := by simp [Host.whole] at hi; omega
     subst hi0
     simp only [Host.whole, List.getD_cons_zero]
-    config_simp
     simp only [hA, h24, h29, Machine.upd_apply]
-    refine ⟨?_, ?_, ?_⟩ <;> (split_ifs <;> first | omega | rfl)
-  · config_simp; simp only [hA, h24, Machine.upd_apply]; split_ifs <;> first | omega | rfl
-  · simp only [Config.nreg_mk]
+    refine ⟨?_, ?_, ?_⟩ <;> (split_ifs <;> first | omega)
+  · config_simp; simp only [hA, h24, Machine.upd_apply]; split_ifs <;> first | omega
+  · simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 end proofs

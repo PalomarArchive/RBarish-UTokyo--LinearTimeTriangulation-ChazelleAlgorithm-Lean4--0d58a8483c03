@@ -153,16 +153,16 @@ theorem tauI_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) {u 
       refine spec_ifLtN_true h ?_
       exec_block
       refine ⟨by omega, ?_, fun r hr => ?_, rfl⟩
-      · config_simp; rw [hL]; unfold jStart; rw [if_neg hL']
-      · simp only [Config.nreg_mk, upd, if_neg hr]
+      · config_simp; rw [hL]; unfold jStart; rw [ite_eq_right hL']
+      · simp only [Config.nreg_mk, upd, ite_eq_right hr]
     · have hL' : Mountain.LeftInside (Qof P) := hS.lb.1 (by
         rw [hS.r11] at h; have := hS.lb1; omega)
       refine spec_ifLtN_false h ?_
       exec_block
       · omega
       refine ⟨by omega, ?_, fun r hr => ?_, rfl⟩
-      · config_simp; unfold jStart; rw [if_pos hL']
-      · simp only [Config.nreg_mk, upd, if_neg hr]
+      · config_simp; unfold jStart; rw [ite_eq_left hL']
+      · simp only [Config.nreg_mk, upd, ite_eq_right hr]
   have hJ : jStart (Qof P) L ≤ L := by unfold jStart; split_ifs <;> omega
   have w₁ := e₁.wb_right
   have b89 : c₁.nreg 170089 = 2 * L := by rw [r₁ _ (by decide)]; exact h89
@@ -183,13 +183,13 @@ theorem tauI_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) {u 
     · refine spec_ifLtN_true (by config_simp; rw [a77, b89, b76]; exact h) ?_
       refine spec_skip ‹_› ⟨by omega, ?_, fun r hr => ?_, rfl⟩
       · config_simp; rw [a77, b89, b76, htau, Nat.mod_eq_of_lt h]
-      · simp only [Config.nreg_mk, upd, if_neg hr]
+      · simp only [Config.nreg_mk, upd, ite_eq_right hr]
     · refine spec_ifLtN_false (by config_simp; rw [a77, b89, b76]; exact h) ?_
       exec_block
       refine ⟨by omega, ?_, fun r hr => ?_, rfl⟩
       · config_simp; rw [a77, b89, b76, htau, Nat.mod_eq_sub_mod (by omega),
           Nat.mod_eq_of_lt (by omega)]
-      · simp only [Config.nreg_mk, upd, if_neg hr]
+      · simp only [Config.nreg_mk, upd, ite_eq_right hr]
   refine ⟨c₂, _, .seq e₁ e₂, by omega, hτ, by rw [m₂, m₁], fun r hr => ?_⟩
   rw [r₂ r hr, r₁ r hr]
 
@@ -215,7 +215,7 @@ theorem descI_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun a ha => ?_, fun r r1 r2 r3 r4 => ?_, rfl, rfl,
     rfl⟩
   all_goals simp only [Config.nreg_mk, Config.nmem_mk, h11, h12, h15]
-  all_goals simp (disch := omega) only [Machine.upd_apply, if_pos, if_neg, ↓reduceIte]
+  all_goals simp (disch := omega) only [Machine.upd_apply, ite_eq_left, ite_eq_right, ↓reduceIte]
 
 /-! ## The whole chain -/
 

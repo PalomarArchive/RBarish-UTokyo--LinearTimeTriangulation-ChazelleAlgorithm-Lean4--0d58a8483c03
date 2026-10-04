@@ -153,8 +153,8 @@ theorem dinv_split {S : SS} {A0 U : ℕ} {m : ℕ → ℕ} {lo hi : ℕ} {rest :
     intro i i1 i2
     rw [h2d _ (hactμ i i1 i2)]
     by_cases hmk : markN T a f (m (S.bACT + i))
-    · rw [if_pos ⟨hmem i i1 i2, hmk⟩]; simp [hmk]
-    · rw [if_neg (fun h => hmk h.2)]
+    · rw [ite_eq_left ⟨hmem i i1 i2, hmk⟩]; simp [hmk]
+    · rw [ite_eq_right (fun h => hmk h.2)]
       exact ⟨fun h => absurd ((hD.df _ (hactμ i i1 i2)).mp h) (hnD i i1 i2), fun h => absurd h hmk⟩
   obtain ⟨SM1, SM2, SM3, SM4, SM5, SM6, SM7, SM8, SM9, SM10⟩ := stepMem hL (f := f)
     (mk := fun i => markN T a f (m (S.bACT + i))) hlh (by rw [hμ]; exact hhi)
@@ -319,7 +319,7 @@ theorem dinv_split {S : SS} {A0 U : ℕ} {m : ℕ → ℕ} {lo hi : ℕ} {rest :
       refine card_mark_le (T := T) (a := a) (ha := ha) f _ (hD.sinv.lt _ hlv) c
         (slabN T c k (m (S.bACT + lo))) k (fun v hv => ?_)
       have hsl := hD.sinv.inslab _ hlv v hv _ hv0
-      have e : slabN T c k v = (T.level ⟨v, hD.sinv.lt _ hlv v hv⟩ + c) / k := dif_pos _
+      have e : slabN T c k v = (T.level ⟨v, hD.sinv.lt _ hlv v hv⟩ + c) / k := dite_eq_left _
       rw [← hsl, e]
       exact ⟨Nat.div_mul_le_self _ _, Nat.lt_div_mul_add hk⟩
   -- the new stack entries
@@ -341,9 +341,8 @@ theorem dinv_split {S : SS} {A0 U : ℕ} {m : ℕ → ℕ} {lo hi : ℕ} {rest :
   have hnd : news.Nodup := by
     simp only [hnews_def, optSeg]
     split_ifs <;> simp only [List.nil_append, List.append_nil, List.cons_append,
-      List.singleton_append, List.nodup_cons, List.mem_cons, List.mem_singleton,
-      List.not_mem_nil, List.nodup_nil, Prod.mk.injEq, or_false, not_or, and_true,
-      not_false_eq_true] <;> (try constructor) <;> (try constructor) <;> (try constructor) <;>
+      List.nodup_cons, List.mem_cons, List.not_mem_nil, List.nodup_nil, Prod.mk.injEq, or_false, not_or, and_true,
+      not_false_eq_true] <;> (try constructor) <;> (try constructor) <;>
       omega
   have SI' := SInv.split hD.sinv hSplit hnews hnd hD.rng
   set fin' := fin ∪ ((Finset.range 3).image (scls E)).filter
@@ -397,9 +396,9 @@ theorem dinv_split {S : SS} {A0 U : ℕ} {m : ℕ → ℕ} {lo hi : ℕ} {rest :
     intro v hv
     rw [hdf' v hv, h2d v hv, Finset.mem_union]
     by_cases hc : v ∈ items (fun i => m (S.bACT + i)) (lo, hi) ∧ markN T a f v
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       exact ⟨fun _ => Or.inr (Finset.mem_filter.mpr hc), fun _ => rfl⟩
-    · rw [if_neg hc, hD.df v hv]
+    · rw [ite_eq_right hc, hD.df v hv]
       exact ⟨Or.inl, fun h => h.elim id (fun h' => absurd (Finset.mem_filter.mp h') hc)⟩
   · intro v hv
     rcases Finset.mem_union.mp hv with h | h

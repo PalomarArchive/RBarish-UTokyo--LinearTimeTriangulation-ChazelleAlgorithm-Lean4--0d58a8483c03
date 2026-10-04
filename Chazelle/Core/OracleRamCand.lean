@@ -96,8 +96,8 @@ theorem candS_exec (hcov : ArcCoverSpec) {P : Polygon} {W : ℕ} (hG : GoodEnv P
     exec_block
     · config_simp; rw [hq.hz, hq.one]; omega
     · refine ⟨rfl, by config_simp; exact hq.MD, by config_simp; exact hq.NB, ?_, ?_,
-        fun r hr => by config_simp <;> upd_solve, rfl⟩
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> first | omega | rfl)
+        fun r hr => by config_simp; upd_solve, rfl⟩
+      · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> first | omega)
       · config_simp; rw [hq.hz, hq.one]
   obtain ⟨x50000, x50001, x50002, x50003, r₁, m₁⟩ := v₁
   have hq₁ : QConst P V c₁ := hq.congr fun r h1 h2 => r₁ r (by omega)
@@ -160,7 +160,7 @@ theorem candS_exec (hcov : ArcCoverSpec) {P : Polygon} {W : ℕ} (hG : GoodEnv P
           d₁.nmem = c₄.nmem ∧ d₁.rreg = c₄.rreg ∧ d₁.rmem = c₄.rmem ∧ d₁.output = c₄.output) := by
       exec_block
       · config_simp; rw [x170, hq₄.one]; have := hL.A_le; have := hO.μ_le; omega
-      · refine ⟨rfl, ?_, ?_, fun r h1 h2 => by config_simp <;> upd_solve, rfl, rfl, rfl, rfl⟩
+      · refine ⟨rfl, ?_, ?_, fun r h1 h2 => by config_simp; upd_solve, rfl, rfl, rfl, rfl⟩
         · config_simp; rw [x170, hq₄.one]
         · config_simp; exact x170
     obtain ⟨q110, q186, qr, qm, qrr, qrm, qo⟩ := q
@@ -204,10 +204,10 @@ theorem candS_exec (hcov : ArcCoverSpec) {P : Polygon} {W : ℕ} (hG : GoodEnv P
     have w₆ := e₆.wb_right
     by_cases h0 : 0 < p
     · refine ⟨_, _, .ifLtN_true (by rw [hq₆.zero, x186]; exact h0) (Exec.subN w₆ _ _ _), by omega,
-        ?_, fun r hr => by config_simp <;> upd_solve, rfl⟩
+        ?_, fun r hr => by config_simp; upd_solve, rfl⟩
       config_simp; rw [x186, hq₆.one]; unfold predP; rw [ite_eq_right (by omega)]
     · refine ⟨_, _, .ifLtN_false (by rw [hq₆.zero, x186]; exact h0) (Exec.subN w₆ _ _ _), by omega,
-        ?_, fun r hr => by config_simp <;> upd_solve, rfl⟩
+        ?_, fun r hr => by config_simp; upd_solve, rfl⟩
       config_simp; rw [hq₆.A, hq₆.one]; unfold predP; rw [ite_eq_left (by omega)]
   have hq₇ : QConst P V c₇ := hq₆.congr fun r h1 h2 => r₇ r (by omega)
   have hm₇ : c₇.nmem = c.nmem := m₇.trans hm₆

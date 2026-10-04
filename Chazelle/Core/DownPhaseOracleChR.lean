@@ -112,20 +112,20 @@ theorem csI_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) {u L
     · refine spec_ifLtN_true (by config_simp; rw [hS.r19, hS.r10, hu, hL]; exact hlt) ?_
       refine spec_skip ‹_› ⟨by omega, ?_, rfl, fun r h1 h2 => ?_⟩
       · config_simp; rw [hS.r19, hS.r10, hu, hL]
-        unfold cStart; rw [if_neg hL', hQ, Nat.mod_eq_of_lt hlt]
+        unfold cStart; rw [ite_eq_right hL', hQ, Nat.mod_eq_of_lt hlt]
       · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
     · refine spec_ifLtN_false (by config_simp; rw [hS.r19, hS.r10, hu, hL]; exact hlt) ?_
       exec_block
       refine ⟨by omega, ?_, rfl, fun r h1 h2 => ?_⟩
       · config_simp; rw [hS.r19, hS.r10, hu, hL]
-        unfold cStart; rw [if_neg hL', hQ, Nat.mod_eq_sub_mod (by omega),
+        unfold cStart; rw [ite_eq_right hL', hQ, Nat.mod_eq_sub_mod (by omega),
           Nat.mod_eq_of_lt (by omega)]
       · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
   · have hL' : Mountain.LeftInside (Qof P) := hS.lb.1 (by rw [hS.r11] at hb; have := hS.lb1; omega)
     refine spec_ifLtN_false hb ?_
     exec_block
     refine ⟨by omega, ?_, rfl, fun r h1 h2 => ?_⟩
-    · config_simp; rw [hu]; unfold cStart; rw [if_pos hL']
+    · config_simp; rw [hu]; unfold cStart; rw [ite_eq_left hL']
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
 
 /-- **The vertex ranges of the chain.** -/
@@ -144,17 +144,17 @@ theorem rngI_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) {cs
   · refine spec_ifLtN_true (by config_simp; rw [hcs, hL, hS.r10]; exact hlt) ?_
     exec_block
     refine ⟨by omega, ?_, ?_, ?_, rfl, fun r h1 h2 h3 h4 => ?_⟩
-    · config_simp; rw [hcs, hL]; unfold rY1; rw [if_pos hlt]
-    · config_simp; rw [hcs]; unfold rX2; rw [if_pos hlt]
-    · config_simp; rw [hcs]; unfold rY2; rw [if_pos hlt]
+    · config_simp; rw [hcs, hL]; unfold rY1; rw [ite_eq_left hlt]
+    · config_simp; rw [hcs]; unfold rX2; rw [ite_eq_left hlt]
+    · config_simp; rw [hcs]; unfold rY2; rw [ite_eq_left hlt]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
   · refine spec_ifLtN_false (by config_simp; rw [hcs, hL, hS.r10]; exact hlt) ?_
     exec_block
     · omega
     refine ⟨by omega, ?_, ?_, ?_, rfl, fun r h1 h2 h3 h4 => ?_⟩
-    · config_simp; rw [hS.r19]; unfold rY1; rw [if_neg hlt]
-    · config_simp; unfold rX2; rw [if_neg hlt]
-    · config_simp; rw [hcs, hL, hS.r10]; unfold rY2; rw [if_neg hlt]
+    · config_simp; rw [hS.r19]; unfold rY1; rw [ite_eq_right hlt]
+    · config_simp; unfold rX2; rw [ite_eq_right hlt]
+    · config_simp; rw [hcs, hL, hS.r10]; unfold rY2; rw [ite_eq_right hlt]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
 
 /-- Two copies. -/
@@ -231,7 +231,7 @@ theorem top2_exec {G : ℕ → Prop} (c : Config) (hw : WordsBounded W c) (hS : 
       k₁ = 1 ∧ c₁.nreg 170059 = x ∧ (∀ r, r ≠ 170059 → c₁.nreg r = c.nreg r) ∧ c₁.nmem = c.nmem := by
     exec_block
     refine ⟨rfl, by config_simp; exact hx, fun r hr => ?_, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg hr]
+    simp only [Config.nreg_mk, upd, ite_eq_right hr]
   have S₁ : SEnv P W O s c₁ := hS.keep (fun r h1 h2 => r₁ r (by omega))
     (fun a _ => by rw [m₁]) (by rw [r₁ _ (by decide)])
   obtain ⟨c₂, k₂, e₂, hk₂, b46, r₂, m₂⟩ := cmpUpd_exec c₁ e₁.wb_right S₁
@@ -249,7 +249,7 @@ theorem top2_exec {G : ℕ → Prop} (c : Config) (hw : WordsBounded W c) (hS : 
     have w₂ := e₂.wb_right
     exec_block
     refine ⟨rfl, by config_simp; exact k41, fun r hr => ?_, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg hr]
+    simp only [Config.nreg_mk, upd, ite_eq_right hr]
   have S₃ : SEnv P W O s c₃ := S₂.keep (fun r h1 h2 => r₃ r (by omega))
     (fun a _ => by rw [m₃]) (by rw [r₃ _ (by decide)])
   have hmx1 := Y_max_le (P := P) (a := c₁.nreg 170046) (b := c₁.nreg 170059)

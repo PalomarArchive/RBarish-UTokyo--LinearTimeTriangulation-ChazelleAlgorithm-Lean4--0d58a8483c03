@@ -297,17 +297,16 @@ theorem chordBody_spec {c : Config} (hc : WordsBounded W c) {b : Bool}
   simp only [AccIn, accStep]
   rw [g107, g010]
   by_cases hd : rec.dn = ri <;> simp only [hd, ite_true, ite_false] <;>
-    simp only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, ne_eq, OfNat.ofNat_ne_one,
-      not_false_eq_true, Nat.reduceEqDiff] <;>
+    simp only [Machine.upd_same, Machine.upd_other, ne_eq, not_false_eq_true, Nat.reduceEqDiff] <;>
     rw [g104, g105] <;>
     by_cases hl : wv b n rec.lp = rec.h <;> simp only [hl, ite_true, ite_false] <;>
-    simp only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, ne_eq,
+    simp only [Machine.upd_other, ne_eq,
       not_false_eq_true, Nat.reduceEqDiff] <;>
     rw [g104, g106] <;>
     by_cases hr : wv b n rec.rp = rec.h <;> simp only [hr, ite_true, ite_false] <;>
-    simp only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, ne_eq,
+    simp only [Machine.upd_same, Machine.upd_other, ne_eq,
       not_false_eq_true, Nat.reduceEqDiff] <;>
-    simp [gacc, a1, a2, a3, a4, a5, a6, a7, a8, hd, hl, hr, g105, g106]
+    simp [gacc, a1, a2, a3, a4, a5, a6, a7, a8]
 
 end chord3
 

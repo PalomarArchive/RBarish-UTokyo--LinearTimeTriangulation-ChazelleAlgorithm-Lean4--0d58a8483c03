@@ -45,8 +45,8 @@ theorem iw_vtx_idx {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) {j : 
     (interiorWalk Q).vtx j = Q.vtx (idxI li Q.n j) := by
   unfold idxI
   by_cases h : li = true
-  · rw [if_pos h]; exact Trans.iw_vtx_left (hli.1 h) j
-  · rw [if_neg h]; exact Trans.iw_vtx_right (fun h' => h (hli.2 h')) hj
+  · rw [ite_eq_left h]; exact Trans.iw_vtx_left (hli.1 h) j
+  · rw [ite_eq_right h]; exact Trans.iw_vtx_right (fun h' => h (hli.2 h')) hj
 
 theorem idxI_lt {li : Bool} {n j : ℕ} (hj : j < n) : idxI li n j < n := by
   unfold idxI; split_ifs <;> omega
@@ -106,11 +106,11 @@ theorem i0_le : i0 C li ≤ C.m := by
   obtain ⟨hL1, hL2⟩ := Trans.sA_inner hQ T hD
   rw [i0_eq]
   by_cases h : li = true
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     rcases hL1 (hli.1 h) with h0 | h0
     · rw [h0, Nat.sub_zero, Nat.mod_self]; omega
     · rw [Nat.mod_eq_of_lt (by omega)]; omega
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have h1 := hL2 (fun h' => h (hli.2 h'))
     rw [show 3 * C.m - sA C C.sideBeta = (C.m - sA C C.sideBeta) + 2 * C.m by omega,
       Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
@@ -132,10 +132,10 @@ theorem vtx_c0 {j : ℕ} (hj : j ≤ C.m) :
   have hv : ∀ k, k ≤ C.m → C.vertex k = Q.vtx k := fun k hk => T.vertex_eq (by omega)
   unfold idxI
   by_cases h : li = true
-  · simp only [h, if_true, zero_add, Nat.mod_mod]
+  · simp only [h, ite_true, zero_add, Nat.mod_mod]
     rw [Nat.mod_eq_of_lt (by omega)]
-    unfold sideE; rw [if_pos hj]; exact hv j hj
-  · simp only [h, Bool.false_eq_true, if_false]
+    unfold sideE; rw [ite_eq_left hj]; exact hv j hj
+  · simp only [h, Bool.false_eq_true, ite_false]
     rw [Nat.mod_eq_of_lt (show j < 2 * C.m by omega)]
     rcases hj.lt_or_eq with hj' | rfl
     · rw [Nat.mod_eq_of_lt (by omega)]
@@ -173,12 +173,12 @@ theorem uturn_zero (hne : (interiorWalk Q).vtx 0 ≠ C.top) :
     unfold idxI
     rw [i0_eq] at hi0
     by_cases h : li = true
-    · rw [if_pos h] at hi0 ⊢
+    · rw [ite_eq_left h] at hi0 ⊢
       have : sA C C.sideBeta = 0 := by
         by_contra hne0
         rw [Nat.mod_eq_of_lt (by omega)] at hi0; omega
       rw [sA_zero_iff.1 this]
-    · rw [if_neg h] at hi0 ⊢
+    · rw [ite_eq_right h] at hi0 ⊢
       have h2 := hL2 (fun h' => h (hli.2 h'))
       rw [show 3 * C.m - sA C C.sideBeta = (C.m - sA C C.sideBeta) + 2 * C.m by omega,
         Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)] at hi0
@@ -199,14 +199,14 @@ theorem uturn_zero (hne : (interiorWalk Q).vtx 0 ≠ C.top) :
       Nat.mod_eq_of_lt (show 1 < 2 * C.m by omega)]
   unfold idxI
   by_cases h : li = true
-  · rw [if_pos h] at hsucc ⊢
+  · rw [ite_eq_left h] at hsucc ⊢
     have hq' : q = 2 * C.m - 1 := by
       rcases (show q + 1 < 2 * C.m ∨ q + 1 = 2 * C.m by omega) with h2 | h2
       · rw [Nat.mod_eq_of_lt h2] at hsucc; omega
       · omega
     rw [hq', hv _ (by unfold sideE; split_ifs <;> omega)]
     congr 1; unfold sideE; split_ifs <;> omega
-  · rw [if_neg h] at hsucc ⊢
+  · rw [ite_eq_right h] at hsucc ⊢
     have hq' : q = C.m - 1 := by
       rcases (show q + 1 < 2 * C.m ∨ q + 1 = 2 * C.m by omega) with h2 | h2
       · rw [Nat.mod_eq_of_lt h2] at hsucc; omega
@@ -236,13 +236,13 @@ theorem uturn_last (hne : (interiorWalk Q).vtx C.m ≠ C.top) :
     unfold idxI
     rw [i0_eq] at hi0
     by_cases h : li = true
-    · rw [if_pos h] at hi0 ⊢
+    · rw [ite_eq_left h] at hi0 ⊢
       have : sA C C.sideBeta = C.m := by
         by_cases h00 : sA C C.sideBeta = 0
         · rw [h00, Nat.sub_zero, Nat.mod_self] at hi0; omega
         · rw [Nat.mod_eq_of_lt (by omega)] at hi0; omega
       rw [sA_m_iff.1 this]
-    · rw [if_neg h] at hi0 ⊢
+    · rw [ite_eq_right h] at hi0 ⊢
       have h2 := hL2 (fun h' => h (hli.2 h'))
       rw [show 3 * C.m - sA C C.sideBeta = (C.m - sA C C.sideBeta) + 2 * C.m by omega,
         Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)] at hi0
@@ -257,17 +257,17 @@ theorem uturn_last (hne : (interiorWalk Q).vtx C.m ≠ C.top) :
       (C.sideS C.sideBeta + i0 C li) + (C.m + 1) by ring, Nat.add_mod, hr]
   unfold idxI
   by_cases h : li = true
-  · simp only [h, if_true, zero_add, Nat.mod_mod]
+  · simp only [h, ite_true, zero_add, Nat.mod_mod]
     rcases (show C.m + 1 < 2 * C.m ∨ C.m + 1 = 2 * C.m by omega) with h2 | h2
     · rw [Nat.mod_eq_of_lt h2, hv _ (by unfold sideE; split_ifs <;> omega)]
       congr 1; unfold sideE; split_ifs <;> omega
     · rw [h2, Nat.mod_self, Chazelle.Chain.sideE_zero, hv 0 (by omega)]
       congr 1; omega
-  · simp only [h, Bool.false_eq_true, if_false]
+  · simp only [h, Bool.false_eq_true, ite_false]
     rcases (show C.m + 1 < 2 * C.m ∨ C.m + 1 = 2 * C.m by omega) with h2 | h2
     · rw [Nat.mod_eq_of_lt h2, show C.m + (C.m + 1) = 1 + 2 * C.m by ring, Nat.add_mod_right,
-        Nat.mod_eq_of_lt (by omega), hv _ (by unfold sideE; split_ifs <;> omega)]
-      congr 1; unfold sideE; split_ifs <;> omega
+        Nat.mod_eq_of_lt (by omega), hv _ (by unfold sideE; split_ifs; omega)]
+      congr 1; unfold sideE; split_ifs; omega
     · rw [h2, Nat.mod_self, add_zero, Nat.mod_eq_of_lt (by omega),
         hv _ (by unfold sideE; split_ifs <;> omega)]
       congr 1; unfold sideE; split_ifs <;> omega

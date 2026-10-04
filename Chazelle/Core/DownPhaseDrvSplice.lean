@@ -33,7 +33,7 @@ theorem buildNF_arcs (hK : 0 < L.length) :
     (buildNF M Q L E).arcs = (gapStarts M Q L E).map (arcRec M Q L E) := by
   show arcList M Q L E = _
   unfold arcList
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- Arc `j` runs from the event at `gapStarts j` to the next event. -/
 theorem buildNF_arc (hK : 0 < L.length) {j : ℕ} (hj : j < (gapStarts M Q L E).length) :

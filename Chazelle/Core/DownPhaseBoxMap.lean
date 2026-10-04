@@ -30,7 +30,7 @@ noncomputable def stretch (B k x : ℝ) : ℝ := x + (k - 1) * (max (x - B) 0 + 
 
 variable {B k : ℝ}
 
-theorem stretch_of_abs_le (hB : 0 ≤ B) {x : ℝ} (hx : |x| ≤ B) : stretch B k x = x := by
+theorem stretch_of_abs_le (_hB : 0 ≤ B) {x : ℝ} (hx : |x| ≤ B) : stretch B k x = x := by
   unfold stretch
   obtain ⟨h1, h2⟩ := abs_le.1 hx
   rw [max_eq_right (by linarith), min_eq_right (by linarith)]

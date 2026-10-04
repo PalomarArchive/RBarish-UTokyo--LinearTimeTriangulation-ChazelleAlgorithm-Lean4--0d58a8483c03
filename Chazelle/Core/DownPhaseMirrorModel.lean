@@ -33,12 +33,12 @@ open Chazelle.Visibility (hseg rayPt)
 theorem mir_pt (x y : ℝ) : mir ((x, y) : Point) = (-x, y) := rfl
 
 theorem mir_rayPt (p : Point) (σ t : ℝ) : mir (rayPt p σ t) = rayPt (mir p) (-σ) t := by
-  apply Prod.ext <;> simp [mir, rayPt] <;> ring
+  apply Prod.ext <;> simp [mir, rayPt]; ring
 
 theorem hseg_mir (y a b : ℝ) : mir '' hseg y a b = hseg y (-b) (-a) := by
   ext x
   rw [mem_image_mir]
-  simp only [hseg, mem_setOf_eq, mir_fst, mir_snd]
+  simp only [hseg, mem_ofPred_eq, mir_fst, mir_snd]
   constructor <;> rintro ⟨h1, h2, h3⟩ <;> exact ⟨h1, by linarith, by linarith⟩
 
 /-- **Horizontal chords of the mirrored domain.** -/
@@ -96,7 +96,7 @@ theorem mirF_union (F G : Set (Set Point)) : mirF (F ∪ G) = mirF F ∪ mirF G 
 
 theorem mirF_diff_singleton (F : Set (Set Point)) (c : Set Point) :
     mirF (F \ {c}) = mirF F \ {mir '' c} := by
-  unfold mirF; rw [image_diff mirF_injective, image_singleton]
+  unfold mirF; rw [image_sdiff mirF_injective, image_singleton]
 
 theorem sUnion_mirF (F : Set (Set Point)) : ⋃₀ mirF F = mir '' ⋃₀ F := by
   ext x
@@ -109,7 +109,7 @@ theorem sUnion_mirF (F : Set (Set Point)) : ⋃₀ mirF F = mir '' ⋃₀ F := b
 
 theorem freeIn_mir (D : Set Point) (F : Set (Set Point)) :
     freeIn (mir '' D) (mirF F) = mir '' freeIn D F := by
-  unfold freeIn; rw [sUnion_mirF, image_diff mir_injective]
+  unfold freeIn; rw [sUnion_mirF, image_sdiff mir_injective]
 
 /-- **The regions of the mirrored family are the mirrored regions.** -/
 theorem regionsIn_mir (D : Set Point) (F : Set (Set Point)) :
@@ -166,7 +166,7 @@ theorem isArc_empty {M : Model} {U : Set Point} {a b : ℝ} :
       · exact ⟨ha, hb⟩
     subst ha hb
     refine ⟨rfl, rfl, by exact_mod_cast han, fun p t hp ht0 ht1 => hf p t hp ht0 ht1 ?_⟩
-    unfold sideInArc; rw [if_neg (lt_irrefl _)]
+    unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]
     left; positivity
   · rintro ⟨rfl, rfl, hn, hf⟩
     have hn' : (0 : ℝ) < M.W.n := by exact_mod_cast hn
@@ -179,13 +179,13 @@ theorem arcWt_self (M : Model) (a : ℝ) :
   unfold Model.arcWt
   congr 1
   ext p
-  simp only [mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   constructor
   · rintro ⟨h1, h2, -⟩; exact ⟨h1, h2⟩
   · rintro ⟨h1, h2⟩
     refine ⟨h1, h2, ?_⟩
     unfold sideInArc
-    simp only [lt_irrefl, if_false]
+    simp only [lt_irrefl, ite_false]
     by_cases h : (p : ℝ) + 1 / 2 = a
     · exact ⟨1 / 4, by norm_num, by norm_num, Or.inr (by linarith)⟩
     · rcases lt_or_gt_of_ne h with h | h
@@ -392,7 +392,7 @@ theorem weight (F : Set (Set Point)) (U : Set Point) :
       have hn' : (0 : ℝ) < M.W.n := by exact_mod_cast hn
       rw [h.arcWt le_rfl hn' le_rfl hn', arcWt_self, arcWt_self]
     ext w
-    simp only [mem_image, mem_setOf_eq, Prod.exists]
+    simp only [mem_image, mem_ofPred_eq, Prod.exists]
     constructor
     · rintro ⟨a, b, hab, rfl⟩
       obtain ⟨rfl, rfl, hn', hf⟩ := isArc_empty.1 hab
@@ -401,7 +401,7 @@ theorem weight (F : Set (Set Point)) (U : Set Point) :
       obtain ⟨rfl, rfl, -, hf⟩ := isArc_empty.1 hab
       exact ⟨0, 0, isArc_empty.2 ⟨rfl, rfl, h.n_eq ▸ hn, (h.faces_all U).2 hf⟩, e0⟩
   · ext w
-    simp only [mem_image, mem_setOf_eq, Prod.exists]
+    simp only [mem_image, mem_ofPred_eq, Prod.exists]
     constructor
     · rintro ⟨a', b', hab, rfl⟩
       have ha := hab.2.1; have hb := hab.2.2.2.1

@@ -55,7 +55,7 @@ theorem gatherK_le {N : NF} {rs : List ℕ} {Da : ℕ}
     (h : ∀ r ∈ rs, (N.region r).arcs.length ≤ Da) :
     gatherK N rs ≤ 11 + rs.length * (regK Da + 2) := by
   unfold gatherK
-  have := List.sum_le_card_nsmul (rs.map fun r => regK (N.region r).arcs.length + 2)
+  have := List.sum_le_length_nsmul (rs.map fun r => regK (N.region r).arcs.length + 2)
     (regK Da + 2) (by
       intro y hy
       obtain ⟨r, hr, rfl⟩ := List.mem_map.1 hy
@@ -72,7 +72,7 @@ theorem regArcs_length_le {N : NF} {rs : List ℕ} {Da : ℕ}
     (regArcs N rs).length ≤ rs.length * Da := by
   unfold regArcs
   rw [List.length_flatMap]
-  have := List.sum_le_card_nsmul (rs.map fun r => (N.region r).arcs.length) Da (by
+  have := List.sum_le_length_nsmul (rs.map fun r => (N.region r).arcs.length) Da (by
     intro y hy
     obtain ⟨r, hr, rfl⟩ := List.mem_map.1 hy
     exact h r hr)

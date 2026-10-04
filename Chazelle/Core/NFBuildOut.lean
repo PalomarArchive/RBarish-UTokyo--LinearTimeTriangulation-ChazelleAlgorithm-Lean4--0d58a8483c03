@@ -53,7 +53,7 @@ theorem seqLoop_exec (d : Config) (hw : WordsBounded W d) {A QT : ℕ} (hA : d.n
           .addN 43201 43201 43011]) e e' k ∧ k = 3 ∧ e'.nreg 43201 = j + 1 ∧
           e'.nmem = seqMem d.nmem QT (j + 1) := by
         exec_block
-        · config_simp; rw [r1, hje]; omega
+        · rw [r1, hje]; omega
         · config_simp; rw [hje, r2]; omega
         · refine ⟨rfl, ?_, ?_⟩ <;> config_simp
           · rw [hje, r2]
@@ -65,7 +65,7 @@ theorem seqLoop_exec (d : Config) (hw : WordsBounded W d) {A QT : ℕ} (hA : d.n
       exact ⟨e', k, x, ⟨x.wb_right, j + 1, hj', by omega, hfe.trans (exec_frameM x (by decide)),
         hm'⟩, by rw [hj', hje]; omega⟩)
     ⟨hw, 0, hi, Nat.zero_le _, FrameM.refl _ _, by
-      funext a; simp only [seqMem]; rw [if_neg (by omega)]⟩
+      funext a; simp only [seqMem]; rw [ite_eq_right (by omega)]⟩
   have hjA' : j = A := by
     rw [hj', hf.1 _ (by decide), hA] at htest; omega
   subst hjA'

@@ -124,7 +124,7 @@ theorem conf' (h : PtTriangulates Q L) {s t : PtTri} (hs : s ∈ L) (ht : t ∈ 
   pairwise_rel_of_ne (fun _ _ h => by rw [Set.inter_comm, h, Set.inter_comm]) h.conf hs ht hst
 
 theorem subset_filled (h : PtTriangulates Q L) {t : PtTri} (ht : t ∈ L) : ptSet t ⊆ Q.filled :=
-  fun x hx => h.cover ▸ ⟨t, ht, hx⟩
+  fun _x hx => h.cover ▸ ⟨t, ht, hx⟩
 
 theorem interior_subset (hQ : Q.Simple) (h : PtTriangulates Q L) {t : PtTri} (ht : t ∈ L) :
     interior (ptSet t) ⊆ Q.filled \ Q.boundary := by
@@ -158,7 +158,7 @@ theorem isPreconnected_interior_ptSet (t : PtTri) : IsPreconnected (interior (pt
 /-- A finite union of triangles is closed. -/
 theorem isClosed_biUnion_ptSet (S : Set PtTri) (hS : S.Finite) :
     IsClosed (⋃ t ∈ S, ptSet t) :=
-  hS.isClosed_biUnion fun t _ => isClosed_triangle _ _ _
+  hS.isClosed_biUnion fun _t _ => isClosed_triangle _ _ _
 
 /-! ### Two triangles sharing two corners -/
 
@@ -176,7 +176,7 @@ theorem exists_shared_pair {Q : Polygon} {L : List PtTri} (hQ : Q.Simple)
   set V : Set Point := ⋃ u ∈ {u | u ∈ L ∧ u ≠ t₀}, ptSet u with hV
   have hVc : IsClosed V := isClosed_biUnion_ptSet _ (L.finite_toSet.subset fun u hu => hu.1)
   have hmemV : ∀ x, x ∈ V ↔ ∃ u, (u ∈ L ∧ u ≠ t₀) ∧ x ∈ ptSet u := by
-    intro x; simp only [hV, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    intro x; simp only [hV, Set.mem_iUnion, mem_ofPred_eq, exists_prop]
   have hconn := filled_sdiff_boundary_connected hQ
   have hcov' : Q.filled \ Q.boundary ⊆ ptSet t₀ ∪ V := by
     rintro x ⟨hx, -⟩
@@ -187,7 +187,7 @@ theorem exists_shared_pair {Q : Polygon} {L : List PtTri} (hQ : Q.Simple)
     · exact Or.inr ((hmemV x).2 ⟨u, ⟨hu, hut⟩, hxu⟩)
   have hempty : (Q.filled \ Q.boundary) ∩ (ptSet t₀ ∩ V) = ∅ := by
     ext x
-    simp only [Set.mem_inter_iff, Set.mem_diff, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_inter_iff, mem_sdiff, Set.mem_empty_iff_false, iff_false]
     rintro ⟨⟨-, hxb⟩, hx0, hxV⟩
     obtain ⟨u, ⟨hu, hne⟩, hxu⟩ := (hmemV x).1 hxV
     have hx : x ∈ ptSet t₀ ∩ ptSet u := ⟨hx0, hxu⟩
@@ -397,9 +397,9 @@ theorem length_add_two_split {Q : Polygon} {L : List PtTri} (hQ : Q.Simple)
     rcases (isPreconnected_interior_ptSet t).subset_or_subset (isOpen_filled_sdiff_boundary hS₁)
         (isOpen_filled_sdiff_boundary hS₂) hdisjA hsplit with h' | h'
     · left; rw [hcl]
-      exact closure_minimal (h'.trans Set.diff_subset) (isClosed_filled _)
+      exact closure_minimal (h'.trans sdiff_subset) (isClosed_filled _)
     · right; rw [hcl]
-      exact closure_minimal (h'.trans Set.diff_subset) (isClosed_filled _)
+      exact closure_minimal (h'.trans sdiff_subset) (isClosed_filled _)
   -- the two sublists
   set p : PtTri → Bool := fun t => decide (ptSet t ⊆ A₁.filled) with hp
   set L₁ := L.filter p with hL₁

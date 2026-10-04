@@ -334,7 +334,7 @@ theorem lvBound_le (κM κ : ℕ) {a L J : ℕ} (h7 : 7 ≤ lam) (hL : L ≤ 2 ^
   nlinarith
 
 /-- **Lemma 4.1's step bound is `O(lemma41Nat λ)`.** -/
-theorem l41Big_le (κM κ : ℕ) {a L : ℕ} (h7 : 7 ≤ lam) (hL1 : 2 ^ (lam - 1) < L)
+theorem l41Big_le (κM κ : ℕ) {a L : ℕ} (h7 : 7 ≤ lam) (_hL1 : 2 ^ (lam - 1) < L)
     (hL : L ≤ 2 ^ lam) :
     l41Big (fun _ => κM) (scF κ) (scG κ) cutGran lam a L ≤
       (lvK κM κ + 400) * (lemma41Nat lam + 1) := by

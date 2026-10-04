@@ -51,7 +51,7 @@ theorem arcS_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (d : Config)
     (hA : d.nreg 43102 = A) (hAT : d.nreg 44002 = AT) (hWT : d.nreg 44007 = WT)
     (h1 : d.nreg 43011 = 1) (hlt : d.nreg 43120 ≤ 1)
     (he : d.nreg 42113 < M.W.n) (hh : d.nreg 42114 ≤ P.n)
-    (hATH : H ≤ AT) (hWTH : H ≤ WT) (hATW : AT + 5 * A + 4 ≤ W) (hWTW : WT + A + 1 ≤ W)
+    (hATH : H ≤ AT) (_hWTH : H ≤ WT) (hATW : AT + 5 * A + 4 ≤ W) (hWTW : WT + A + 1 ≤ W)
     (hcI : ∀ p, p < M.W.n → (M.counted p ↔ d.nreg 44020 ≤ p ∧ p < d.nreg 44020 + d.nreg 44021)) :
     ∃ d' k, Exec P W arcS d d' k ∧ k ≤ 6040 ∧ FrameM Barc d d' ∧ d'.nreg 43102 = A + 1 ∧
       ∃ pz, pz ≤ 1 ∧ (pz = 1 ↔ M.counted (d.nreg 42113) ∧
@@ -170,7 +170,7 @@ theorem arcS_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (d : Config)
     have r2 := g₃₁ 43102 (by omega) (by norm_num)
     have r3 := g₃₁ 43011 (by omega) (by norm_num)
     exec_block
-    · config_simp; rw [r1, r2, hWT, hA]; omega
+    · rw [r1, r2, hWT, hA]; omega
     · config_simp; rw [r2, r3, hA, h1]; omega
     · refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_⟩ <;> config_simp
       · rw [r2, r3, hA, h1]

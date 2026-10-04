@@ -114,7 +114,7 @@ theorem touch_sep (hM : WalkAx M) (hF : F ⊆ M.Adm) (hfin : F.Finite) {c : Set 
     · exact (connectedComponentIn_eq (hUDk.1 hw)).symm
     · exact (connectedComponentIn_eq (hUDk.2 hw)).symm
   have hpt := hside' ⟨mul_pos hδ0 hdpos, hδ2⟩
-  simp only [mem_setOf_eq] at hpt
+  simp only [mem_ofPred_eq] at hpt
   apply hneq
   rw [e1, e2]
   rcases lt_or_gt_of_ne hd0 with hneg | hpos
@@ -126,7 +126,7 @@ theorem touch_sep (hM : WalkAx M) (hF : F ⊆ M.Adm) (hfin : F.Finite) {c : Set 
     rw [hmem _ (Or.inl hpt.1), hmem _ (Or.inr hpt.2)]
 
 /-- The region with a given side relation to a chord (`AboveOf`) is the upper side region. -/
-theorem eq_up_of_above (hM : WalkAx M) (hF : F ⊆ M.Adm) (hfin : F.Finite)
+theorem eq_up_of_above (hM : WalkAx M) (hF : F ⊆ M.Adm) (_hfin : F.Finite)
     {c : Set Point} (hc : c ∈ F) {Up Dn X : Set Point} (hUp : Up ∈ M.regions F)
     (hside : ∀ z ∈ c, z ∈ M.D → ∀ᶠ δ in 𝓝[>] (0 : ℝ), ((z.1, z.2 + δ) : Point) ∈ Up ∧
       ((z.1, z.2 - δ) : Point) ∈ Dn)
@@ -141,7 +141,7 @@ theorem eq_up_of_above (hM : WalkAx M) (hF : F ⊆ M.Adm) (hfin : F.Finite)
   · exact absurd (h.le_bot ⟨h1, h2.1⟩) (fun h => h)
 
 /-- The region below a chord (`BelowOf`) is the lower side region. -/
-theorem eq_dn_of_below (hM : WalkAx M) (hF : F ⊆ M.Adm) (hfin : F.Finite)
+theorem eq_dn_of_below (hM : WalkAx M) (hF : F ⊆ M.Adm) (_hfin : F.Finite)
     {c : Set Point} (hc : c ∈ F) {Up Dn X : Set Point} (hDn : Dn ∈ M.regions F)
     (hside : ∀ z ∈ c, z ∈ M.D → ∀ᶠ δ in 𝓝[>] (0 : ℝ), ((z.1, z.2 + δ) : Point) ∈ Up ∧
       ((z.1, z.2 - δ) : Point) ∈ Dn)
@@ -266,7 +266,7 @@ theorem gap (hM : WalkAx M) (hF : F ⊆ M.Adm) (hfin : F.Finite) (hne : F.Nonemp
     obtain ⟨Up, Dn, -, -, -, -, htouch⟩ := chordSides_of_system (hM.sys F hF hfin) hc₁
     rcases (htouch X hX).1 htX with rfl | rfl <;> rcases (htouch Y hY).1 htY with rfl | rfl <;>
       rcases (htouch U hU).1 ht₀ with rfl | rfl <;> simp_all
-  push_neg at hsole
+  push Not at hsole
   obtain ⟨c', hc', hA', hc'0⟩ := hsole
   -- the tie at the vertex `a`
   have tie : ∀ ce cw : Set Point, ce ∈ F → cw ∈ F → SideAttach M.W ce p₀ t₀ →

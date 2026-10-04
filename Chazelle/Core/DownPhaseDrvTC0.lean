@@ -50,12 +50,12 @@ theorem i0F_eq (C : Chain) (li : Bool) : i0F li C.m (C.sideS C.sideBeta) = i0 C 
   unfold i0F
   rw [← hsA]
   cases li
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     split_ifs with h
     · rw [Nat.mod_eq_of_lt (by omega)]; omega
     · rw [show 3 * C.m - TourA.sA C C.sideBeta = (C.m - TourA.sA C C.sideBeta) + 2 * C.m by
         omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
-  · simp only [if_true]
+  · simp only [ite_true]
     split_ifs with h
     · rw [Nat.mod_eq_of_lt (by omega)]
     · rw [show TourA.sA C C.sideBeta = 0 by omega, Nat.sub_zero, Nat.mod_self]
@@ -101,7 +101,7 @@ variable {P : Polygon} {W : ℕ}
 set_option maxHeartbeats 2000000 in
 theorem c0Calc_exec (c : Config) (hw : WordsBounded W c) {m tS : ℕ} {li : Bool}
     (h01 : c.nreg 180001 = m) (h12 : c.nreg 180012 = 2 * m) (h15 : c.nreg 180015 = tS)
-    (hb : c.nreg 190001 = if li then 1 else 0) (htS : tS ≤ 2 * m) (hW : 3 * m + 6 ≤ W) :
+    (hb : c.nreg 190001 = if li then 1 else 0) (_htS : tS ≤ 2 * m) (hW : 3 * m + 6 ≤ W) :
     ∃ c' k, Exec P W c0Calc c c' k ∧ k ≤ 20 ∧ c'.nreg 190010 = m ∧
       c'.nreg 190014 = i0F li m tS + 6 ∧ c'.nreg 190015 = i0F li m tS + 6 + m ∧
       c'.nreg 190016 = (if li then 0 else m) ∧ FrameM Bcalc c c' ∧ c'.nmem = c.nmem := by
@@ -129,11 +129,11 @@ theorem c0Calc_exec (c : Config) (hw : WordsBounded W c) {m tS : ℕ} {li : Bool
       by_cases h : tS < 2 * m
       · refine spec_ifLtN_true (by config_simp; rw [h15, h12]; exact h) ?_
         refine spec_instr (Exec.copyN ‹WordsBounded _ _› _ _) fun _ => ?_
-        refine ⟨by omega, by config_simp; rw [h15, hsA, if_pos h], fun r hr => ?_, rfl⟩
-        simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ hr]
+        refine ⟨by omega, by config_simp; rw [h15, hsA, ite_eq_left h], fun r hr => ?_, rfl⟩
+        simp only; rw [Machine.upd_other _ _ _ hr]
       · refine spec_ifLtN_false (by config_simp; rw [h15, h12]; exact h) ?_
         refine spec_skip ‹WordsBounded _ _› ?_
-        refine ⟨by omega, by config_simp; rw [hsA, if_neg h], fun r _ => rfl, rfl⟩
+        refine ⟨by omega, by config_simp; rw [hsA, ite_eq_right h], fun r _ => rfl, rfl⟩
     refine ⟨c₁, k₁, e₁, ?_⟩
     have w₁ := e₁.wb_right
     have g : ∀ r, r ≠ 190012 → r ≠ 190005 → r ≠ 190006 → r ≠ 190010 →
@@ -164,7 +164,7 @@ theorem c0Calc_exec (c : Config) (hw : WordsBounded W c) {m tS : ℕ} {li : Bool
         by_cases h : m < sA
         · refine spec_ifLtN_true (by rw [v01, v12]; exact h) ?_
           exec_block
-          · config_simp; rw [v12', v01]; omega
+          · rw [v12', v01]; omega
           refine ⟨by omega, ?_, fun r a1 a2 => by config_simp; simp [a1, a2], rfl⟩
           config_simp
           rw [v12', v01, v12]
@@ -197,7 +197,7 @@ theorem c0Calc_exec (c : Config) (hw : WordsBounded W c) {m tS : ℕ} {li : Bool
       unfold i0F; split_ifs <;> omega
     refine spec_seq ?_
     exec_block
-    · config_simp; rw [v13, g₂ _ (by norm_num) (by norm_num), v06]; omega
+    · rw [v13, g₂ _ (by norm_num) (by norm_num), v06]; omega
     · config_simp; rw [v13, g₂ _ (by norm_num) (by norm_num), v06,
         g₂ _ (by norm_num) (by norm_num), v01]; omega
     have w₃ := ‹WordsBounded W _›

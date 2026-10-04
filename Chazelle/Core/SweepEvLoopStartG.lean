@@ -35,7 +35,7 @@ theorem stores_irs (hK : Consts c₀) {a : ℕ} (ha : IScr a) :
         ∀ x, c'.nmem x = if c.nreg a ≤ x ∧ x < c.nreg a + rs.length then
           c.nreg (rs.getD (x - c.nreg a) 0) else c.nmem x)
   | [], c, hI, _, _, _ => IRS.skip hI ⟨by simp, fun _ _ => rfl, fun x => by
-      rw [if_neg (by simp)]⟩
+      rw [ite_eq_right (by simp)]⟩
   | r :: rs, c, hI, hA, hr, hW => by
     have hra : r ≠ a := hr r List.mem_cons_self
     refine IRS.seq (K₁ := 1) (K₂ := 1 + 2 * rs.length) (IRS.store (v := r) hI hA) ?_ |>.mono
@@ -63,18 +63,18 @@ theorem stores_irs (hK : Consts c₀) {a : ℕ} (ha : IScr a) :
     rw [e3 x]
     simp only [List.length_cons]
     by_cases hx : c.nreg a + 1 ≤ x ∧ x < c.nreg a + 1 + rs.length
-    · rw [if_pos hx, if_pos (by omega)]
+    · rw [ite_eq_left hx, ite_eq_left (by omega)]
       have hidx : x - c.nreg a = (x - (c.nreg a + 1)) + 1 := by omega
       rw [hidx, List.getD_cons_succ]
       have hmem : rs.getD (x - (c.nreg a + 1)) 0 ∈ rs := by
         rw [List.getD_eq_getElem _ _ (by omega)]; exact List.getElem_mem _
       exact o2 _ (hr _ (List.mem_cons_of_mem _ hmem))
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       show upd c.nmem (c.nreg a) (c.nreg r) x = _
       by_cases hx0 : x = c.nreg a
       · subst hx0
-        rw [upd_same, if_pos (by omega), Nat.sub_self, List.getD_cons_zero]
-      · rw [upd_other _ _ _ hx0, if_neg (by omega)]
+        rw [upd_same, ite_eq_left (by omega), Nat.sub_self, List.getD_cons_zero]
+      · rw [upd_other _ _ _ hx0, ite_eq_right (by omega)]
 
 /-- The registers of the log record. -/
 def lsLogRegs : List ℕ := [kE, kH, kN, kL, kL + 1, kL + 2, kL + 3]
@@ -113,14 +113,14 @@ theorem stLog_irs (hK : Consts c₀) (hI : IInv W c₀ c) (hlB : c₀.nreg ALLOC
   have hlen : lsLogRegs.length = 7 := rfl
   have val : ∀ k, k < 7 → c₂.nmem (c.nreg lB + k) = c.nreg (lsLogRegs.getD k 0) := by
     intro k hk
-    rw [e3, if_pos (by rw [hlen]; omega), Nat.add_sub_cancel_left, o1 _ ?_]
+    rw [e3, ite_eq_left (by rw [hlen]; omega), Nat.add_sub_cancel_left, o1 _ ?_]
     rw [List.getD_eq_getElem _ _ (by rw [hlen]; exact hk)]
     exact hne _ (List.getElem_mem _)
   refine ⟨by simp [regI], fun q h1 h2 => ?_, fun x hx => ?_, ?_, ?_, ?_, fun i hi => ?_⟩
-  · simp only [regI, Config.nreg_mk]
+  · simp only [regI]
     rw [upd_other _ _ _ h2, e2 q h1, o1 q h1]
   · show c₂.nmem x = _
-    rw [e3, if_neg (by rw [hlen]; omega)]
+    rw [e3, ite_eq_right (by rw [hlen]; omega)]
   · show c₂.nmem _ = _; have := val 0 (by norm_num); simpa [lsLogRegs] using this
   · show c₂.nmem _ = _; have := val 1 (by norm_num); simpa [lsLogRegs] using this
   · show c₂.nmem _ = _; have := val 2 (by norm_num); simpa [lsLogRegs] using this

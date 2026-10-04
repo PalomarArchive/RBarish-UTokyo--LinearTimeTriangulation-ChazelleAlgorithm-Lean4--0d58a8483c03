@@ -37,7 +37,7 @@ theorem bruteTask : BruteTask := by
     ((IRS.block stbPre hI (stbPre_ok _ _)).mono (by simp [stbPre]) (fun _ h => h)) ?_).mono
     hcost (fun _ h => h)
   rintro c₁ hI₁ hA₁ hA₁' rfl
-  simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk] at hA₁ hA₁'
+  simp only at hA₁ hA₁'
   have eA1 : regB c.nmem stbPre c.nreg ALLOC = c.nreg ALLOC :=
     po _ (by unfold StbPreW; simp [ALLOC, sw, qD, accA])
   -- the chain context of `C₁` at `sw 20`
@@ -50,10 +50,10 @@ theorem bruteTask : BruteTask := by
       (c₀.nreg (sw 3)) (c₀.nreg ALLOC) N₁ :=
     E.hNW₁.transport (fun a ha => hI₁.hm a ha)
   refine IRS.seq (bLoop_irs hI₁ E.hK hctx20 hP hNF hNW (hI₁.hin _ (by unfold IFix sw; omega))
-    hI₁.hA (by simp only [Programs.Config.nreg_mk]; rw [eA1]; omega)) ?_
+    hI₁.hA (by simp only; rw [eA1]; omega)) ?_
   rintro c₂ hI₂ hA₂ hA₂' hBW
   obtain ⟨w1, w2, -, w4, -, w6, w7, w8, w9⟩ := hBW
-  simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk] at w1 w6 w7 w8 w9 hA₂ hA₂'
+  simp only at w1 w6 w7 w8 w9 hA₂ hA₂'
   rw [eA1] at w1 w6 w7 w8 hA₂ hA₂'
   have keep : ∀ j, j < 10000 → ¬ BSet (sw j) →
       c₂.nreg (sw j) = regB c.nmem stbPre c.nreg (sw j) := fun j hj hb =>
@@ -109,7 +109,7 @@ theorem bruteTask : BruteTask := by
   rintro c' rfl
   obtain ⟨qv, q0, q1, q2, q3, qo⟩ := stbPost_val c₃.nmem c₃.nreg
   unfold BruteOut
-  simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk]
+  simp only
   set σ := dirOf (c.nreg brOD) with hσ
   set z := s.eval (Qof P) with hzd
   -- the exit point lies on the arcs

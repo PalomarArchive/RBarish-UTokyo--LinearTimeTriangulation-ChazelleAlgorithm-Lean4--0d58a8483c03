@@ -28,7 +28,7 @@ variable (J : Merge.Junction)
 theorem sideE_succ_m {m : ℕ} (hm : 1 ≤ m) : sideE m ((m + 1) % (2 * m)) = m - 1 := by
   unfold sideE
   rcases Nat.lt_or_ge (m + 1) (2 * m) with h | h
-  · rw [Nat.mod_eq_of_lt h, if_neg (by omega)]; omega
+  · rw [Nat.mod_eq_of_lt h, ite_eq_right (by omega)]; omega
   · have : m = 1 := by omega
     subst this; simp
 
@@ -55,7 +55,7 @@ theorem right_next : (chainModel J.right).W.vtx (6 + tpos J.right 0 + 1) = share
   simp only [Merge.Junction.right_m, zero_add]
   have h1 : 1 % (2 * J.m₂) = 1 := Nat.mod_eq_of_lt (by have := J.one_le_m₂; omega)
   rw [h1]
-  have h2 : sideE J.m₂ 1 = 1 := by unfold sideE; rw [if_pos J.one_le_m₂]
+  have h2 : sideE J.m₂ 1 = 1 := by unfold sideE; rw [ite_eq_left J.one_le_m₂]
   rw [h2]
   unfold sharedW
   rw [Merge.Junction.whole_vertex_add]
@@ -68,7 +68,7 @@ theorem pos_edge {M : Model} {Q : Polygon} {e h : ℕ} {a b : Point} (ha : M.W.v
     M.pos Q ⟨e, h + 1⟩ = Geometry.lerp a b (((Q.vtx h).2 - a.2) / (b.2 - a.2)) := by
   unfold Model.pos Model.param Model.wa Model.wb
   simp only
-  rw [ha, hb, if_neg hne]
+  rw [ha, hb, ite_eq_right hne]
 
 end
 

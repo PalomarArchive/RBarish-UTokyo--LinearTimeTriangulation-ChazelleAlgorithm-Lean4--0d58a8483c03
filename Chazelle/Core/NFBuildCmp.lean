@@ -75,16 +75,16 @@ theorem attach_wposOf (hL : ChordTriplesOK M Q L) {c : ℕ} (hc : c < 2 * L.leng
   · exact hatt.2
 
 theorem wposOf_even {c : ℕ} (hc : c % 2 = 0) : wposOf L c = (crec L (c / 2)).lpos := by
-  unfold wposOf; rw [if_pos hc]
+  unfold wposOf; rw [ite_eq_left hc]
 
 theorem wposOf_odd {c : ℕ} (hc : c % 2 = 1) : wposOf L c = (crec L (c / 2)).rpos := by
-  unfold wposOf; rw [if_neg (by omega)]
+  unfold wposOf; rw [ite_eq_right (by omega)]
 
 theorem evOf_even {c : ℕ} (hc : c % 2 = 0) : evOf M Q L c = eL M Q L (c / 2) := by
-  unfold evOf; rw [if_pos hc]
+  unfold evOf; rw [ite_eq_left hc]
 
 theorem evOf_odd {c : ℕ} (hc : c % 2 = 1) : evOf M Q L c = eR M Q L (c / 2) := by
-  unfold evOf; rw [if_neg (by omega)]
+  unfold evOf; rw [ite_eq_right (by omega)]
 
 /-- The left endpoint is left of the right endpoint (for a chord of a valid list). -/
 theorem pos_lt' (hM : WalkAx M) (hL : ChordTriplesOK M Q L) {i : ℕ} (hi : i < L.length) :
@@ -94,7 +94,7 @@ theorem pos_lt' (hM : WalkAx M) (hL : ChordTriplesOK M Q L) {i : ℕ} (hi : i < 
 /-- **The tie between a left-endpoint event and a right-endpoint event at one position.** -/
 theorem tie_codes (hM : WalkAx M) (hL : ChordTriplesOK M Q L) {e o : ℕ}
     (he : e < 2 * L.length) (ho : o < 2 * L.length) (hee : e % 2 = 0) (hoo : o % 2 = 1)
-    (hij : e / 2 ≠ o / 2) (hpe : (wposOf L e).edge = (wposOf L o).edge)
+    (_hij : e / 2 ≠ o / 2) (hpe : (wposOf L e).edge = (wposOf L o).edge)
     (hpt : M.param Q (wposOf L e) = M.param Q (wposOf L o)) :
     (M.wb (wposOf L e).edge).2 ≠ (M.wa (wposOf L e).edge).2 ∧
       ((M.wb (wposOf L e).edge).2 < (M.wa (wposOf L e).edge).2 →
@@ -221,7 +221,7 @@ theorem evLe_of_codeLe (hM : WalkAx M) (hL : ChordTriplesOK M Q L) {c c' : ℕ}
     · obtain ⟨hhor, hdown, hup⟩ := tie_codes hM hL hc hc' h0 h1 hij hpe hpt
       rcases lt_or_gt_of_ne hhor with hd | hd
       · exfalso
-        rw [if_pos hd, if_pos hd, h0, h1] at htb
+        rw [ite_eq_left hd, ite_eq_left hd, h0, h1] at htb
         omega
       · exact (hup hd).le
     · obtain ⟨hhor, hdown, hup⟩ := tie_codes hM hL hc' hc h1 h0 (Ne.symm hij) hpe.symm hpt.symm
@@ -229,7 +229,7 @@ theorem evLe_of_codeLe (hM : WalkAx M) (hL : ChordTriplesOK M Q L) {c c' : ℕ}
       rcases lt_or_gt_of_ne hhor with hd | hd
       · exact (hdown hd).le
       · exfalso
-        rw [if_neg (not_lt.2 hd.le), if_neg (not_lt.2 hd.le), h0, h1] at htb
+        rw [ite_eq_right (not_lt.2 hd.le), ite_eq_right (not_lt.2 hd.le), h0, h1] at htb
         omega
     · exfalso
       apply hij

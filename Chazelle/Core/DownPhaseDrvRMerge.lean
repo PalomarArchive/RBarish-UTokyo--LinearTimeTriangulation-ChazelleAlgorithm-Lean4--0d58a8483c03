@@ -116,7 +116,7 @@ theorem mergeE_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     refine merge_congr E E₂ fun x hx y hy => ?_
     have hx' := hcodes x (List.mem_append_left _ hx)
     have hy' := hcodes y (List.mem_append_right _ hy)
-    unfold evLeB DownDrv.codeLeB; rw [if_pos hx', if_pos hy']
+    unfold evLeB DownDrv.codeLeB; rw [ite_eq_left hx', ite_eq_left hy']
   · rcases ha with ha | ha
     · rw [l3 a ha, m₁]
     · rw [I₂.mem a (Or.inr (by omega)), m₁]

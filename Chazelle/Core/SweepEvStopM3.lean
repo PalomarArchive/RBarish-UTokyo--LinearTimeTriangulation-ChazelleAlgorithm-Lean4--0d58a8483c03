@@ -163,8 +163,10 @@ theorem parent_eq {kind k b : ℕ} (hD : OrgD P J N kind k b) {c c' : Set Point}
   obtain ⟨hne, h1, h2⟩ := orig_far_ne hP hN hD
   exact parent_unique hN.1.2.1 hc hc' hne (h h1) (h h2) (h' h1) (h' h2)
 
+omit hP hN in
 /-- **The parent of a wall piece** is its chord. -/
-theorem parent_wall {k b : ℕ} (hD : OrgD P J N 1 k b) :
+theorem parent_wall (_hP : J.P.Simple) (hN : IsNF (chainModel J.right) (Qof P) N) {k b : ℕ}
+    (hD : OrgD P J N 1 k b) :
     stopSet J (Qof P) N 1 k b ⊆ (N.chord k).toSet (chainModel J.right) (Qof P) := by
   obtain ⟨-, hb, hw, -⟩ := hD.ok
   obtain ⟨hk, -⟩ := hw rfl
@@ -175,10 +177,12 @@ theorem parent_wall {k b : ℕ} (hD : OrgD P J N 1 k b) :
   · exact Or.inl ⟨dirOf_one, h⟩
   · exact Or.inr ⟨dirOf_zero, h⟩
 
+omit hP in
 omit hN in
 /-- **The parent of a shared or top chord**: a chord `c` of `S₂` contains it iff its end in the
 direction `σ` is the origin. -/
-theorem parent_vt_iff {S₂ : Set (Set Point)} (hS₂ : S₂ ⊆ Merge.augChords J.right) {a : Point}
+theorem parent_vt_iff (_hP : J.P.Simple) {S₂ : Set (Set Point)} (hS₂ : S₂ ⊆ Merge.augChords J.right)
+    {a : Point}
     (haR : a ∈ J.right.set) {b : ℕ} (hb : b ≤ 1)
     (hf : FreeAt J.whole a (dirOf b)) {c : Set Point} (hc : c ∈ S₂) :
     Merge.shoot J.whole a (dirOf b) ⊆ c ↔

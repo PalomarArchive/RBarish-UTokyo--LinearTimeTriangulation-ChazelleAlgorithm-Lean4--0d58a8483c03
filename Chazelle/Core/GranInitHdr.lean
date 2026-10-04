@@ -103,13 +103,13 @@ theorem hdr_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {M
     refine ⟨_, _, .seq e₁ (.ifLtN_true t e₂), by omega, ?_⟩
     config_simp
     refine ⟨q10, q11, q12, q13, q15, q16, q17, q22, q23, q24, ?_, q14, q19, q20, q21, q50, q51⟩
-    rw [q24]; unfold szOf; rw [if_pos hk]; ring
+    rw [q24]; unfold szOf; rw [ite_eq_left hk]; ring
   · have t : ¬ c₁.nreg 90023 < c₁.nreg 90019 := by rw [q23, q19]; omega
     have e₂ := Exec.inputSize (P := P) w₁ 90018 hn
     refine ⟨_, _, .seq e₁ (.ifLtN_false t e₂), by omega, ?_⟩
     config_simp
     refine ⟨q10, q11, q12, q13, q15, q16, q17, q22, q23, q24, ?_, q14, q19, q20, q21, q50, q51⟩
-    unfold szOf; rw [if_neg hk]
+    unfold szOf; rw [ite_eq_right hk]
 
 /-! ## Products -/
 

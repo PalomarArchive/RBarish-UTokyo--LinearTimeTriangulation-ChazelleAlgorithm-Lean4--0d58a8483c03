@@ -72,7 +72,7 @@ theorem after_start (a b : ℝ) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), sideInArc a b 
   · subst hab
     filter_upwards [self_mem_nhdsWithin] with ε hε
     have : (0 : ℝ) < ε := hε
-    unfold sideInArc; rw [if_neg (lt_irrefl a)]; left; linarith
+    unfold sideInArc; rw [ite_eq_right (lt_irrefl a)]; left; linarith
   · filter_upwards [side_after hab a] with ε h
     exact h.2 (Or.inl rfl)
 

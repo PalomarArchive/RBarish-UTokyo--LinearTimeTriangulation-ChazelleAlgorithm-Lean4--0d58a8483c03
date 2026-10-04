@@ -7,7 +7,9 @@ public import Chazelle.Refinement.Alg.Merge
 /-!
 # The abstract model: a run of the algorithm
 
-A run of Chazelle's algorithm on the (sheared) polygon `Q` (paper §4, pp. 516–520): the up phase
+A run of the algorithm as implemented, a variant of Chazelle's (its departures from the paper:
+`docs/hardening/refinement-design.md` §7), on the (sheared) polygon `Q` (paper §4,
+pp. 516–520): the up phase
 (§4.1: canonical submaps of all chains of all grades, Lemma 4.1 for the grades `≥ 7`), whose
 grade table `T` and top-chain submap `T (topGrade n) 0` feed the down phase (§4.2, Lemma 4.2:
 transition to the interior, then the levels, region by region).  Every merge is one of Lemma 3.5

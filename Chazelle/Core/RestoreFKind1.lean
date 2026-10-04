@@ -129,10 +129,10 @@ theorem k1Dir_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : 
     refine FRS.ifEq_eq (K := 1) he ((FRS.block hB _ hI₃ okz).mono (by simp) (fun c' h' => ?_))
     have e' : ∀ q, c'.nreg q = regB c₃.nmem [.constN 81085 0] c₃.nreg q := fun q => by rw [h']
     refine ⟨c₂.nreg 81062, hh, hy, ?_, fun q a b h1 h2 h3 h4 h5 => ?_⟩
-    · rw [u62, u82] at he; rw [e', if_pos he]; simp [regB, regI, upd]
+    · rw [u62, u82] at he; rw [e', ite_eq_left he]; simp [regB, regI, upd]
     · rw [e']; simp [regB, regI, upd, h5]; exact fin q a b h1 h2 h3 h4 h5
   · refine FRS.ifEq_ne (K := 1) hI₃ he ⟨c₂.nreg 81062, hh, hy, ?_, fin⟩
-    rw [v85, if_neg (by rw [u62, u82] at he; exact he)]
+    rw [v85, ite_eq_right (by rw [u62, u82] at he; exact he)]
 
 /-- The tour offset, the stretch lengths. -/
 def k1Pos : Stmt :=
@@ -163,7 +163,7 @@ theorem k1Pos_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : 
   have hbSd : WalkEmbed.bS Cα = if Cα.sideBeta then Cα.topIdx else 2 * Cα.m - Cα.topIdx := rfl
   -- 2m and 2m - top
   have ok1 : okB E.W c.nmem [.addN 81091 81081 81081, .subN 81092 81091 81083] c.nreg := by
-    simp only [okB, okI, regI, upd, FScr, FOut, hm]; norm_num; omega
+    simp only [okB, okI, FScr, FOut, hm]; norm_num; omega
   refine FRS.seq (K₂ := 16) (FRS.block hB _ hI ok1) (fun c₁ hI₁ hA₁ h₁ => ?_) |>.mono
     (by simp) (fun _ h => h)
   have e₁ : ∀ q, c₁.nreg q = regB c.nmem [.addN 81091 81081 81081, .subN 81092 81091 81083]
@@ -187,16 +187,16 @@ theorem k1Pos_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : 
       rw [k1₁, f₁ _ (by norm_num) (by norm_num)] at hβ
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]⟩
       rw [e']; simp [regB, regI, upd]
-      rw [f₁ _ (by norm_num) (by norm_num), ht, hbSd, if_pos (hb.1 hβ)]
+      rw [f₁ _ (by norm_num) (by norm_num), ht, hbSd, ite_eq_left (hb.1 hβ)]
     · refine FRS.ifEq_ne (K := 1) hI₁ hβ ⟨?_, fun _ _ => rfl⟩
       rw [k1₁, f₁ _ (by norm_num) (by norm_num)] at hβ
-      rw [v92, hbSd, if_neg (fun h => hβ (hb.2 h))]
+      rw [v92, hbSd, ite_eq_right (fun h => hβ (hb.2 h))]
   -- J + 2m - bS, mod 2m
   have w85 : c₂.nreg 81085 = c.nreg 81085 := by
     rw [f₂ _ (by norm_num), f₁ _ (by norm_num) (by norm_num)]
   have w91 : c₂.nreg 81091 = 2 * Cα.m := by rw [f₂ _ (by norm_num), v91]
   have ok3 : okB E.W c₂.nmem [.addN 81086 81085 81091, .subN 81086 81086 81092] c₂.nreg := by
-    simp only [okB, okI, regI, upd, FScr, FOut, w85, w91]; norm_num; omega
+    simp only [okB, okI, FScr, FOut, w85, w91]; norm_num; omega
   refine FRS.seq (K₂ := 9) (FRS.block hB _ hI₂ ok3) (fun c₃ hI₃ hA₃ h₃ => ?_) |>.mono
     (by simp) (fun _ h => h)
   have e₃ : ∀ q, c₃.nreg q = regB c₂.nmem [.addN 81086 81085 81091, .subN 81086 81086 81092]
@@ -220,7 +220,7 @@ theorem k1Pos_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : 
       have e' : ∀ q, c'.nreg q = regB c₃.nmem [.subN 81086 81086 81091] c₃.nreg q := fun q => by
         rw [h']
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]⟩
-      rw [e']; simp only [regB, regI, upd, if_true]
+      rw [e']; simp only [regB, regI, upd, ite_true]
       rw [v86, x91] at *
       rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
   -- L₁, L₂
@@ -277,7 +277,7 @@ def voK (E : FEnv) : ℕ := tvK E + 8
 
 theorem vOff_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
     (hBT : restoreBands ∪ E.Bo ⊆ B) (hI : FInv E.W c₀ c) (hw : FWin E c) {x : ℕ}
-    (hx : x ≠ 81071) (hs : c.nreg 81089 < E.M.W.n) (hxn : c.nreg x < E.M.W.n)
+    (_hx : x ≠ 81071) (hs : c.nreg 81089 < E.M.W.n) (hxn : c.nreg x < E.M.W.n)
     (hnW : 2 * E.M.W.n ≤ E.W) (hroom : c.nreg ALLOC + voK E ≤ E.W) :
     FRS B E.P E.W c₀ (vOff x E.sT) c (voK E) (fun c' => FWin E c' ∧
       (∀ q, 81011 ≤ q → q < 83000 → ¬ VertW q → q ≠ 81071 → c'.nreg q = c.nreg q) ∧
@@ -309,7 +309,7 @@ theorem vOff_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
       have e' : ∀ q, c'.nreg q = regB c₁.nmem [.subN 81071 81071 81017] c₁.nreg q :=
         fun q => by rw [h']
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]; exact f₁ q hq⟩
-      rw [e']; simp only [regB, regI, upd, if_true]
+      rw [e']; simp only [regB, regI, upd, ite_true]
       rw [v71, n17₁] at *
       rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
   have hv2 : c₂.nreg 81071 < E.M.W.n := by rw [v₂]; exact Nat.mod_lt _ (by omega)
@@ -376,7 +376,7 @@ theorem str2_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : F
       have e' : ∀ q, c'.nreg q = regB c₁.nmem [.subN 81130 81130 81017] c₁.nreg q :=
         fun q => by rw [h']
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]; exact f₁ q hq⟩
-      rw [e']; simp only [regB, regI, upd, if_true]
+      rw [e']; simp only [regB, regI, upd, ite_true]
       rw [v30, n17₁] at *
       rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
   have y88 : c₂.nreg 81088 = c.nreg 81088 := f₂ _ (by norm_num)

@@ -65,15 +65,15 @@ theorem cyc_ext2 {l a b x y m : ℝ} (hla : l ≠ a) (hab : a ≠ b) (hx : sideI
   · unfold sideInArc at *
     split_ifs at * <;> intro h <;> cyc_close
 
-theorem cyc_after_delta {k r x n δ : ℝ} (hkr : k ≠ r) (hx0 : 0 ≤ x) (hxn : x < n) (hr0 : 0 ≤ r)
+theorem cyc_after_delta {k r x n δ : ℝ} (hkr : k ≠ r) (hx0 : 0 ≤ x) (_hxn : x < n) (_hr0 : 0 ≤ r)
     (hrn : r < n) (hδ : δ ≤ if k < r then r - k else r + n - k)
     (h : (0 < x - k ∧ x - k < δ) ∨ (0 < x + n - k ∧ x + n - k < δ)) : sideInArc k r x := by
   have := lt_or_gt_of_ne hkr
   unfold sideInArc
   split_ifs at * <;> cyc_close
 
-theorem cyc_before_delta {l k x n δ : ℝ} (hlk : l ≠ k) (hx0 : 0 ≤ x) (hxn : x < n) (hl0 : 0 ≤ l)
-    (hln : l < n) (hδ : δ ≤ if l < k then k - l else k + n - l)
+theorem cyc_before_delta {l k x n δ : ℝ} (hlk : l ≠ k) (_hx0 : 0 ≤ x) (hxn : x < n) (hl0 : 0 ≤ l)
+    (_hln : l < n) (hδ : δ ≤ if l < k then k - l else k + n - l)
     (h : (0 < k - x ∧ k - x < δ) ∨ (0 < k + n - x ∧ k + n - x < δ)) : sideInArc l k x := by
   have := lt_or_gt_of_ne hlk
   unfold sideInArc
@@ -89,7 +89,7 @@ theorem exists_succ_gap {K : Set ℝ} (hK : K.Finite) {k k' : ℝ} (hk : k ∈ K
       (hK.subset fun m hm => hm.1) (by obtain ⟨m, hm, hkm⟩ := hA; exact ⟨m, hm, hkm⟩)
     refine ⟨r, hr, ne_of_gt hkr, fun m hm hin => ?_⟩
     unfold sideInArc at hin
-    rw [ite_cond_eq_true _ _ (eq_true hkr)] at hin
+    rw [ite_eq_left_of_eq_true _ _ (eq_true hkr)] at hin
     have := hrm m ⟨hm, hin.1⟩
     simp only [id] at this
     linarith [hin.2]
@@ -103,7 +103,7 @@ theorem exists_succ_gap {K : Set ℝ} (hK : K.Finite) {k k' : ℝ} (hk : k ∈ K
     refine ⟨m₀, hm₀, hm₀k, fun m hm hin => ?_⟩
     unfold sideInArc at hin
     have hlt : m₀ < k := lt_of_le_of_ne (hmin k hk) hm₀k
-    rw [ite_cond_eq_false _ _ (eq_false (not_lt.2 hlt.le))] at hin
+    rw [ite_eq_right_of_eq_false _ _ (eq_false (not_lt.2 hlt.le))] at hin
     rcases hin with h | h
     · linarith [hA m hm]
     · linarith [hmin m hm]
@@ -118,7 +118,7 @@ theorem exists_pred_gap {K : Set ℝ} (hK : K.Finite) {k k' : ℝ} (hk : k ∈ K
       (hK.subset fun m hm => hm.1) (by obtain ⟨m, hm, hmk⟩ := hB; exact ⟨m, hm, hmk⟩)
     refine ⟨l, hl, ne_of_lt hlk, fun m hm hin => ?_⟩
     unfold sideInArc at hin
-    rw [ite_cond_eq_true _ _ (eq_true hlk)] at hin
+    rw [ite_eq_left_of_eq_true _ _ (eq_true hlk)] at hin
     have := hlm m ⟨hm, hin.2⟩
     simp only [id] at this
     linarith [hin.1]
@@ -132,7 +132,7 @@ theorem exists_pred_gap {K : Set ℝ} (hK : K.Finite) {k k' : ℝ} (hk : k ∈ K
     refine ⟨M₀, hM₀, hM₀k, fun m hm hin => ?_⟩
     unfold sideInArc at hin
     have hlt : k < M₀ := lt_of_le_of_ne (hmax k hk) (Ne.symm hM₀k)
-    rw [ite_cond_eq_false _ _ (eq_false (not_lt.2 hlt.le))] at hin
+    rw [ite_eq_right_of_eq_false _ _ (eq_false (not_lt.2 hlt.le))] at hin
     rcases hin with h | h
     · linarith [hmax m hm]
     · linarith [hB m hm]

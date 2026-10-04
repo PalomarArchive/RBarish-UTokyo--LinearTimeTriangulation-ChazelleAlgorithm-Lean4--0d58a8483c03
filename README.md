@@ -1,16 +1,33 @@
 # ChazelleTriangulation
 
-A Lean 4 / Mathlib proof of Bernard Chazelle's theorem that every simple polygon can be
-triangulated in linear time (*Triangulating a simple polygon in linear time*, Discrete &
-Computational Geometry 6 (1991), 485–524, Theorem 4.3), stated for an explicit exact real RAM
-and laid out for the [Palomar registry](https://palomar-registry.org/) following the
-[PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate).
+**A formalization and provably correct implementation of a linear-time algorithm for
+triangulating a simple polygon**, in Lean 4 with Mathlib.
 
-The proof consists of a concrete program for that machine, verified to be correct and to run in
-linear time.  The program follows the structure of Chazelle's algorithm, but it is not the
-paper's algorithm verbatim.  It fixes choices the paper leaves open and changes some parameters
-and steps.  In one respect it also changes what runs on inputs of realistic size (see
-[Relation to the paper's algorithm](#relation-to-the-papers-algorithm)).  **The running-time
+* **The implementation** is one concrete program for an explicit exact real RAM.
+* **What Lean proves:** on every simple polygon with `n` vertices, the program halts within
+  `C(n+1)` steps, with every natural-number word at most `K(n+1)`, and outputs a triangulation of
+  the polygon.
+* **Axioms:** the proofs use exactly Lean's three standard axioms (`propext`,
+  `Classical.choice`, `Quot.sound`).  There is no `sorry` in the proof, no other axiom and no
+  `native_decide`.
+* **Checking:** the Lean kernel checks the proofs, and independent kernels replay them
+  ([Trust base](#trust-base)).
+
+The algorithm is a variant of Bernard Chazelle's (*Triangulating a simple polygon in linear
+time*, Discrete & Computational Geometry 6 (1991), 485–524).  The result proves the
+triangulation conclusion of his Theorem 4.3: every simple polygon can be triangulated in linear
+time.  The development is laid out for the [Palomar registry](https://palomar-registry.org/)
+following the [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate).
+
+The program follows the structure of Chazelle's algorithm, but it is not the paper's algorithm
+verbatim:
+
+* it fixes choices the paper leaves open;
+* it changes some parameters and steps;
+* in one respect it changes what runs on inputs of realistic size.
+
+These departures are listed in
+[Relation to the paper's algorithm](#relation-to-the-papers-algorithm).  **The running-time
 bound is proved for this program only.  Nothing here proves a running time for the algorithm as
 the paper describes it.**
 
@@ -144,9 +161,8 @@ lake build Validation                 # the organizer-side checks (fails unless 
 ```
 
 A build from scratch takes several hours on a 4-core machine, and some modules need up to about
-10 GB of memory.  The build prints many linter and deprecation warnings (unused `simp`
-arguments, deprecated lemma names); the only `sorry` warning is the one for `Challenge.lean`,
-by design.
+10 GB of memory.  The build prints exactly one warning: the deliberate `sorry` of
+`Challenge.lean`, which states the theorem without proof for the comparator.
 
 The acceptance procedure is [`scripts/validate.sh`](scripts/validate.sh) (`--help` lists the
 steps): pins, the generator check, Palomar's source rules, the build, the Spec/Challenge

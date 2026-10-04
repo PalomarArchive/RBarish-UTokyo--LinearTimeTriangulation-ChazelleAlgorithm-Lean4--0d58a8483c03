@@ -188,13 +188,13 @@ theorem normA_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) :
     by_cases h1 : c.nreg 170004 - 1 < iv (Qof P) s.e₂
     · refine spec_ifLtN_true (by config_simp; rw [hS.r11, hσ]; exact h1) ?_
       refine spec_skip ‹_› ⟨by omega, ?_, fun r a b d e f => ?_, rfl, rfl, rfl, rfl⟩
-      · config_simp; unfold nh; rw [hS.r4, if_neg (by rw [hS.r4] at h1; omega)]
+      · config_simp; unfold nh; rw [hS.r4, ite_eq_right (by rw [hS.r4] at h1; omega)]
       · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
     by_cases h2 : iv (Qof P) s.e₂ < c.nreg 170004 - 1
     · refine spec_ifLtN_false (by config_simp; rw [hS.r11, hσ]; exact h1)
         (spec_ifLtN_true (by config_simp; rw [hS.r11, hσ]; exact h2) ?_)
       refine spec_skip ‹_› ⟨by omega, ?_, fun r a b d e f => ?_, rfl, rfl, rfl, rfl⟩
-      · config_simp; unfold nh; rw [hS.r4, if_neg (by rw [hS.r4] at h2; omega)]
+      · config_simp; unfold nh; rw [hS.r4, ite_eq_right (by rw [hS.r4] at h2; omega)]
       · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
     · refine spec_ifLtN_false (by config_simp; rw [hS.r11, hσ]; exact h1)
         (spec_ifLtN_false (by config_simp; rw [hS.r11, hσ]; exact h2) ?_)
@@ -203,11 +203,11 @@ theorem normA_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) :
       refine ⟨by omega, ?_, fun r a b d e f => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; unfold nh
         rw [hS.r12, hS.r4] at h0; rw [hS.r4] at h1 h2
-        rw [if_pos ⟨by omega, by omega⟩]
+        rw [ite_eq_left ⟨by omega, by omega⟩]
       · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
   · refine spec_ifLtN_false (by config_simp; exact h0) ?_
     refine spec_skip ‹_› ⟨by omega, ?_, fun r a b d e f => ?_, rfl, rfl, rfl, rfl⟩
-    · config_simp; unfold nh; rw [hS.r12, hS.r4] at h0; rw [hS.r4, if_neg (by omega)]
+    · config_simp; unfold nh; rw [hS.r12, hS.r4] at h0; rw [hS.r4, ite_eq_right (by omega)]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
 
 /-- **The offset of the end edge** (`dOf`). -/
@@ -224,12 +224,12 @@ theorem normB_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
   by_cases hc : s.e₂ + P.n - s.e₁ < P.n
   · refine spec_ifLtN_true (by config_simp; rw [hS.r3, hS.r10, hS.r1]; exact hc) ?_
     refine spec_skip ‹_› ⟨by omega, ?_, ?_⟩
-    · config_simp; rw [hS.r3, hS.r10, hS.r1, dOf_eq h1 h2, if_pos hc]
+    · config_simp; rw [hS.r3, hS.r10, hS.r1, dOf_eq h1 h2, ite_eq_left hc]
     · simp only [Config.nreg_mk, upd_upd_same, upd_same]
   · refine spec_ifLtN_false (by config_simp; rw [hS.r3, hS.r10, hS.r1]; exact hc) ?_
     exec_block
     refine ⟨by omega, ?_, ?_⟩
-    · config_simp; rw [hS.r3, hS.r10, hS.r1, dOf_eq h1 h2, if_neg hc]
+    · config_simp; rw [hS.r3, hS.r10, hS.r1, dOf_eq h1 h2, ite_eq_right hc]
     · simp only [Config.nreg_mk, upd_upd_same, upd_same]
 
 end exec
@@ -427,7 +427,7 @@ theorem ltS_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
         (by omega) s1 s2 s3 s4
       refine ⟨c₂, _, .seq e₁ e₂, by omega, b₂, ?_⟩
       rw [t₂, param_lt_iff_iw hD (by rw [hQ]; exact hn) (by rw [hQ]; exact he1), hQ]
-      have : hI (Qof P) s.e₁ h₂ = h₂ - 1 := by unfold hI; rw [if_neg (by omega)]
+      have : hI (Qof P) s.e₁ h₂ = h₂ - 1 := by unfold hI; rw [ite_eq_right (by omega)]
       rw [this]
   exact ⟨c', k, ex, hk, b, t, exec_frameB ex wr_ltS⟩
 
@@ -453,7 +453,7 @@ theorem normC_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
   · refine spec_ifLtN_true hd ?_
     exec_block
     refine ⟨by omega, ?_, fun r h1 h2 => ?_⟩
-    · config_simp; rw [h102, if_neg (by rw [hS.r12, h102] at hd; omega)]
+    · config_simp; rw [h102, ite_eq_right (by rw [hS.r12, h102] at hd; omega)]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
   · refine spec_ifLtN_false hd ?_
     have hd0 : WalkEmbed.dOf P.n s.e₁ s.e₂ = 0 := by rw [hS.r12, h102] at hd; omega
@@ -467,19 +467,19 @@ theorem normC_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
       rw [F₁.1 _ (by unfold BltS Bk; decide)]; exact hS.r10
     have w₁ := e₁.wb_right
     refine spec_seq ⟨c₁, k₁, e₁, ?_⟩
-    rw [if_pos hd0, he]
+    rw [ite_eq_left hd0, he]
     by_cases hb : c₁.nreg 170012 < c₁.nreg 170103
     · refine spec_ifLtN_true hb ?_
       exec_block
       all_goals first | omega | skip
       refine ⟨by omega, ?_, fun r h1 h2 => ?_⟩
-      · config_simp; rw [if_pos (t₁.1 (by omega))]
-      · simp only [Config.nreg_mk, upd]; rw [if_neg h1]; exact F₁.1 r h2
+      · config_simp; rw [ite_eq_left (t₁.1 (by omega))]
+      · simp only [Config.nreg_mk, upd]; rw [ite_eq_right h1]; exact F₁.1 r h2
     · refine spec_ifLtN_false hb ?_
       exec_block
       refine ⟨by omega, ?_, fun r h1 h2 => ?_⟩
-      · config_simp; rw [k10, if_neg (fun h => by have := t₁.2 h; omega)]
-      · simp only [Config.nreg_mk, upd]; rw [if_neg h1]; exact F₁.1 r h2
+      · config_simp; rw [k10, ite_eq_right (fun h => by have := t₁.2 h; omega)]
+      · simp only [Config.nreg_mk, upd]; rw [ite_eq_right h1]; exact F₁.1 r h2
 
 /-- **The number of edges met** into `170032`. -/
 theorem normD_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) {h₂ ee : ℕ}
@@ -494,11 +494,11 @@ theorem normD_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c) {h
     exec_block
     · config_simp; rw [h31, hS.r11]; omega
     refine ⟨by omega, ?_, ?_⟩
-    · config_simp; rw [h31, hS.r11, if_neg (by rw [hS.r12, h30] at h; omega)]
+    · config_simp; rw [h31, hS.r11, ite_eq_right (by rw [hS.r12, h30] at h; omega)]
     · simp only [Config.nreg_mk, upd_upd_same, upd_same]
   · refine spec_ifLtN_false (by config_simp; exact h) ?_
     refine spec_skip ‹_› ⟨by omega, ?_, ?_⟩
-    · config_simp; rw [h31, if_pos (by rw [hS.r12, h30] at h; omega), Nat.add_zero]
+    · config_simp; rw [h31, ite_eq_left (by rw [hS.r12, h30] at h; omega), Nat.add_zero]
     · simp only [Config.nreg_mk, upd_upd_same, upd_same]
 
 theorem eeOf_le {Q : Polygon} {e₁ h₁ e₂ h₂ : ℕ} (hn : 0 < Q.n) : eeOf Q e₁ h₁ e₂ h₂ ≤ Q.n := by

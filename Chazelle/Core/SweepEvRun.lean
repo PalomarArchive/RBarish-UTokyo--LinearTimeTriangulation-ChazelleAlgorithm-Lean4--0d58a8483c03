@@ -58,7 +58,6 @@ theorem done_runOut {c₀ c cw cs co c' : Config} (hL : LoopInv P J N₁ N₂ c�
   have h0 := hL.tab0; have h1 := hL.lay1; have h2 := hL.lay2; have h4 := hL.lay4
   unfold logCap at h2 hlC
   refine ⟨hOut, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [esB, esC, elB, eTB] at * <;> try omega
-  all_goals nlinarith
 
 /-- **The event loop.** -/
 theorem loop_irs {W : ℕ} {c₀ : Config} {body : Stmt} {Kb : ℕ}
@@ -82,7 +81,7 @@ theorem loop_irs {W : ℕ} {c₀ : Config} {body : Stmt} {Kb : ℕ}
     · omega
   have hμ : ∀ c : Config, LoopInv P J N₁ N₂ c₀ c →
       μL P J N₁ N₂ c = (keyS P J N₁ N₂ ∩ Ioi (keyOff P J c)).ncard + 1 := fun c h => by
-    unfold μL; rw [if_pos h.done0]
+    unfold μL; rw [ite_eq_left h.done0]
   have hw := IRS.while (P := P) (W := W) (c₀ := c₀) (a := dF) (b := K1) (body := body)
     (fun c => c.nreg K1 = 1 ∧ (LoopInv P J N₁ N₂ c₀ c ∨ FinS P J N₁ N₂ c₀ c)) (μL P J N₁ N₂) Kb
     (fun c ⟨hk, h⟩ ht => by
@@ -113,7 +112,7 @@ theorem loop_irs {W : ℕ} {c₀ : Config} {body : Stmt} {Kb : ℕ}
         obtain ⟨hOut, hlC⟩ := hdone c cw cs co c' hLc hIR hd1
         refine ⟨⟨hk', Or.inr ⟨hd1, done_runOut hLc hIR hOut hlC⟩⟩, ?_⟩
         rw [hμ c hLc]
-        unfold μL; rw [if_neg hd]; omega)
+        unfold μL; rw [ite_eq_right hd]; omega)
     hI ⟨hK1, Or.inl hL⟩ (by have := Nat.mul_le_mul_left (Kb + 2) (hle c); omega)
   refine hw.mono (by have := Nat.mul_le_mul_left (Kb + 2) (hle c); omega) ?_
   rintro c' ⟨⟨hk, h⟩, ht⟩

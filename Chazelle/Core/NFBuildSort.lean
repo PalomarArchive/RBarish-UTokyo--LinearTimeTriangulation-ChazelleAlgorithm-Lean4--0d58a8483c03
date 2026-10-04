@@ -44,22 +44,22 @@ theorem cycDist_pos {n k x : ℝ} (hk : 0 ≤ k ∧ k < n) (hx : 0 ≤ x ∧ x <
     constructor <;> linarith
 
 /-- **Cyclic betweenness is comparison of cyclic distances.** -/
-theorem sideInArc_iff_cycDist {n k x y : ℝ} (hk : 0 ≤ k ∧ k < n) (hx : 0 ≤ x ∧ x < n)
+theorem sideInArc_iff_cycDist {n k x y : ℝ} (_hk : 0 ≤ k ∧ k < n) (hx : 0 ≤ x ∧ x < n)
     (hy : 0 ≤ y ∧ y < n) (hkx : k ≠ x) (hky : k ≠ y) :
     sideInArc k y x ↔ cycDist n k x < cycDist n k y := by
   unfold sideInArc cycDist
   rcases lt_or_gt_of_ne hkx with h1 | h1 <;> rcases lt_or_gt_of_ne hky with h2 | h2
-  · rw [if_pos h2, if_pos h1, if_pos h2]
+  · rw [ite_eq_left h2, ite_eq_left h1, ite_eq_left h2]
     constructor
     · rintro ⟨-, h⟩; linarith
     · intro h; exact ⟨h1, by linarith⟩
-  · rw [if_neg (not_lt.2 h2.le), if_pos h1, if_neg (not_lt.2 h2.le)]
+  · rw [ite_eq_right (not_lt.2 h2.le), ite_eq_left h1, ite_eq_right (not_lt.2 h2.le)]
     exact ⟨fun _ => by linarith [hy.1, hx.2], fun _ => Or.inl h1⟩
-  · rw [if_pos h2, if_neg (not_lt.2 h1.le), if_pos h2]
+  · rw [ite_eq_left h2, ite_eq_right (not_lt.2 h1.le), ite_eq_left h2]
     constructor
     · rintro ⟨h, -⟩; linarith
     · intro h; linarith [hx.1, hy.2]
-  · rw [if_neg (not_lt.2 h2.le), if_neg (not_lt.2 h1.le), if_neg (not_lt.2 h2.le)]
+  · rw [ite_eq_right (not_lt.2 h2.le), ite_eq_right (not_lt.2 h1.le), ite_eq_right (not_lt.2 h2.le)]
     constructor
     · rintro (h | h)
       · linarith
@@ -159,27 +159,27 @@ theorem noCross_of_sorted {n : ℝ} {L : List Ev}
         · -- all strict: a crossing
           apply hX
           unfold sideInArc
-          rw [if_pos hab', if_neg (not_lt.2 hab'.le)]
+          rw [ite_eq_left hab', ite_eq_right (not_lt.2 hab'.le)]
           exact ⟨⟨hac, hcb⟩, Or.inl hbd⟩
         · -- tie at `b = d` between `e₂` and `f₂`
           rcases hff with h | ⟨-, h⟩
           · linarith
           · unfold cycDist at h
-            rw [if_neg (not_lt.2 hab'.le), if_neg (not_lt.2 (show c ≤ d by linarith))] at h
+            rw [ite_eq_right (not_lt.2 hab'.le), ite_eq_right (not_lt.2 (show c ≤ d by linarith))] at h
             linarith
       · -- tie at `c = b` between `f₁` and `e₂`
         rcases hfe with h | ⟨-, h⟩
         · linarith
         · have hcd' : c < d := lt_of_le_of_ne (hcb ▸ hbd) hcd
           unfold cycDist at h
-          rw [if_neg (not_lt.2 hab'.le), if_pos hcd'] at h
+          rw [ite_eq_right (not_lt.2 hab'.le), ite_eq_left hcd'] at h
           linarith
     · -- tie at `a = c` between `e₁` and `f₁`
       rcases hef with h | ⟨-, h⟩
       · linarith
       · have hcd' : c < d := by linarith
         unfold cycDist at h
-        rw [if_pos hcd', if_pos hab'] at h
+        rw [ite_eq_left hcd', ite_eq_left hab'] at h
         exact hsame' ⟨hac, by linarith⟩
   · rw [mem_map] at hx
     obtain ⟨e, he, rfl⟩ := hx

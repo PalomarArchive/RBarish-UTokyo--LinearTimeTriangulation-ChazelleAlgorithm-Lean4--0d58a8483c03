@@ -102,13 +102,13 @@ theorem sideLeftOf_iff_emitG {a v b : Point} (hav : a ≠ v) (hbv : b ≠ v)
   rw [FuseMath.rayPt_sub_one, sideCcw_iff_raw]
   unfold emitG
   by_cases ha : a.2 = v.2
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     have ha' : a.2 - v.2 = 0 := by rw [ha, sub_self]
     have ha1 : a.1 - v.1 ≠ 0 := fun h => hav (Prod.ext (by linarith) ha)
     have cXA : sideCross ((σ, 0) : Point) (a - v) = 0 := by rw [eXA, ha', mul_zero]
     by_cases hb : b.2 = v.2
     · -- both neighbours at the height of `v`: only a spike contains a horizontal direction
-      rw [if_pos hb]
+      rw [ite_eq_left hb]
       have hb' : b.2 - v.2 = 0 := by rw [hb, sub_self]
       have cBX : sideCross (b - v) ((σ, 0) : Point) = 0 := by rw [eBX, hb', mul_zero]
       have cBA : sideCross (b - v) (a - v) = 0 := by rw [eBA, ha', hb']; ring
@@ -119,14 +119,14 @@ theorem sideLeftOf_iff_emitG {a v b : Point} (hav : a ≠ v) (hbv : b ≠ v)
       · exact lt_irrefl _ h
       · exact lt_irrefl _ h
       · exact hns ⟨cBA, hd⟩
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       have hb0 : b.2 - v.2 ≠ 0 := sub_ne_zero.2 hb
       have cBA : sideCross (b - v) (a - v) = -((b.2 - v.2) * (a.1 - v.1)) := by
         rw [eBA, ha']; ring
       have hne : (b.2 - v.2) * (a.1 - v.1) ≠ 0 := mul_ne_zero hb0 ha1
       rw [cXA, cBA, eBX]
       by_cases hvb : v.2 < b.2
-      · rw [if_pos hvb]
+      · rw [ite_eq_left hvb]
         have hbp : 0 < b.2 - v.2 := by linarith
         constructor
         · rintro (⟨-, -, h⟩ | ⟨h1, h2 | h2⟩ | ⟨h1, -⟩ | ⟨h1, -⟩)
@@ -146,7 +146,7 @@ theorem sideLeftOf_iff_emitG {a v b : Point} (hav : a ≠ v) (hbv : b ≠ v)
           · have : 0 < (b.2 - v.2) * (a.1 - v.1) := mul_pos hbp (by linarith)
             linarith
           · linarith
-      · rw [if_neg hvb]
+      · rw [ite_eq_right hvb]
         have hbn : b.2 - v.2 < 0 := by
           rcases lt_or_gt_of_ne hb0 with h | h
           · exact h
@@ -169,10 +169,10 @@ theorem sideLeftOf_iff_emitG {a v b : Point} (hav : a ≠ v) (hbv : b ≠ v)
           · have : 0 < (b.2 - v.2) * (a.1 - v.1) := mul_pos_of_neg_of_neg hbn (by linarith)
             linarith
           · linarith
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     have ha0 : a.2 - v.2 ≠ 0 := sub_ne_zero.2 ha
     by_cases hb : b.2 = v.2
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       have hb' : b.2 - v.2 = 0 := by rw [hb, sub_self]
       have hb1 : b.1 - v.1 ≠ 0 := fun h => hbv (Prod.ext (by linarith) hb)
       have cBX : sideCross (b - v) ((σ, 0) : Point) = 0 := by rw [eBX, hb', mul_zero]
@@ -181,7 +181,7 @@ theorem sideLeftOf_iff_emitG {a v b : Point} (hav : a ≠ v) (hbv : b ≠ v)
       have hne : (b.1 - v.1) * (a.2 - v.2) ≠ 0 := mul_ne_zero hb1 ha0
       rw [cBX, cBA, eXA]
       by_cases hva : v.2 < a.2
-      · rw [if_pos hva]
+      · rw [ite_eq_left hva]
         have hap : 0 < a.2 - v.2 := by linarith
         constructor
         · rintro (⟨-, h, -⟩ | ⟨h1, h2 | h2⟩ | ⟨h1, -⟩ | ⟨h1, -⟩)
@@ -200,7 +200,7 @@ theorem sideLeftOf_iff_emitG {a v b : Point} (hav : a ≠ v) (hbv : b ≠ v)
           refine ⟨?_, Or.inr ?_⟩
           · exact mul_neg_of_neg_of_pos (by linarith) hap
           · linarith
-      · rw [if_neg hva]
+      · rw [ite_eq_right hva]
         have han : a.2 - v.2 < 0 := by
           rcases lt_or_gt_of_ne ha0 with h | h
           · exact h
@@ -222,7 +222,7 @@ theorem sideLeftOf_iff_emitG {a v b : Point} (hav : a ≠ v) (hbv : b ≠ v)
           refine ⟨?_, Or.inr ?_⟩
           · exact mul_neg_of_pos_of_neg (by linarith) han
           · linarith
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       have h := Brute.sideLeftOf_horiz ha hb hσ
       unfold sideLeftOf at h
       rw [FuseMath.rayPt_sub_one, sideCcw_iff_raw] at h

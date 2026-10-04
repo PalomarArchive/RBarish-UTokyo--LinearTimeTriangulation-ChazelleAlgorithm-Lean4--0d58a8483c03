@@ -37,7 +37,7 @@ variable {M : Model}
 /-! ## Cyclic order -/
 
 /-- Cyclic betweenness is invariant under rotation. -/
-theorem sideInArc_rot {n g a b x : ℝ} (hg0 : 0 ≤ g) (hgn : g < n) (ha0 : 0 ≤ a) (han : a < n)
+theorem sideInArc_rot {n g a b x : ℝ} (_hg0 : 0 ≤ g) (_hgn : g < n) (ha0 : 0 ≤ a) (han : a < n)
     (hb0 : 0 ≤ b) (hbn : b < n) (hx0 : 0 ≤ x) (hxn : x < n) :
     sideInArc a b x ↔ sideInArc (off n g a) (off n g b) (off n g x) := by
   unfold off sideInArc
@@ -58,14 +58,14 @@ theorem cyc_zero {A B : ℝ} (hA0 : 0 ≤ A) (hAB : A ≠ B) (hi : sideInArc A B
 /-- Outside an interval `(A, B)` containing `0`. -/
 theorem cyc_zero_out {A B u : ℝ} (hBA : B < A) (h : ¬ sideInArc A B u) : B ≤ u ∧ u ≤ A := by
   unfold sideInArc at h
-  rw [if_neg (not_lt.2 hBA.le)] at h
+  rw [ite_eq_right (not_lt.2 hBA.le)] at h
   push Not at h
   exact ⟨h.2, h.1⟩
 
 /-- On the closed interval `[A, B]` containing `0` inside. -/
 theorem cyc_zero_closed {A B x : ℝ} (hBA : B < A) (h : ClosedArc A B x) : A ≤ x ∨ x ≤ B := by
   unfold ClosedArc sideInArc at h
-  rw [if_neg (not_lt.2 hBA.le)] at h
+  rw [ite_eq_right (not_lt.2 hBA.le)] at h
   rcases h with (h | h) | h | h
   · exact Or.inl h.le
   · exact Or.inr h.le
@@ -73,7 +73,7 @@ theorem cyc_zero_closed {A B x : ℝ} (hBA : B < A) (h : ClosedArc A B x) : A �
   · exact Or.inr h.le
 
 /-- **Domination when `a'` is strictly inside `Aⱼ`** (keys rotated so that `a` is at `0`). -/
-theorem cyc_dom_open {A B A' B' x x' a' u : ℝ} (hA0 : 0 ≤ A) (hB'0 : 0 ≤ B') (hx0 : 0 ≤ x)
+theorem cyc_dom_open {A B A' B' x x' a' u : ℝ} (hA0 : 0 ≤ A) (_hB'0 : 0 ≤ B') (_hx0 : 0 ≤ x)
     (hAB : A ≠ B) (hi : sideInArc A B 0) (hjA : ¬ sideInArc A B A')
     (hjB : ¬ sideInArc A B B') (hj0 : ¬ sideInArc A' B' 0)
     (ha' : sideInArc A' B' a') (hx : ClosedArc A B x) (hx' : ClosedArc A' B' x') (hxx : x ≠ x')
@@ -89,26 +89,26 @@ theorem cyc_dom_open {A B A' B' x x' a' u : ℝ} (hA0 : 0 ≤ A) (hB'0 : 0 ≤ B
     push Not at hle
     unfold sideInArc at hj0
     rcases hle.lt_or_eq with h | h
-    · rw [if_neg (not_lt.2 h.le)] at hj0; push Not at hj0; linarith [hj0.2]
-    · rw [h] at ha'; unfold sideInArc at ha'; rw [if_neg (lt_irrefl _)] at ha'
-      rw [h, if_neg (lt_irrefl _)] at hj0; push Not at hj0; linarith [hj0.2]
-  have ha'' : A' < a' ∧ a' < B' := by unfold sideInArc at ha'; rwa [if_pos hA'B'] at ha'
+    · rw [ite_eq_right (not_lt.2 h.le)] at hj0; push Not at hj0; linarith [hj0.2]
+    · rw [h] at ha'; unfold sideInArc at ha'; rw [ite_eq_right (lt_irrefl _)] at ha'
+      rw [h, ite_eq_right (lt_irrefl _)] at hj0; push Not at hj0; linarith [hj0.2]
+  have ha'' : A' < a' ∧ a' < B' := by unfold sideInArc at ha'; rwa [ite_eq_left hA'B'] at ha'
   have hx'' : A' ≤ x' ∧ x' ≤ B' := by
     unfold ClosedArc sideInArc at hx'
-    rw [if_pos hA'B'] at hx'
+    rw [ite_eq_left hA'B'] at hx'
     rcases hx' with h | h | h
     · exact ⟨h.1.le, h.2.le⟩
     · exact ⟨h.ge, by linarith⟩
     · exact ⟨by linarith, h.le⟩
   have huj' : u ≤ A' ∨ B' ≤ u := by
     unfold sideInArc at huj
-    rw [if_pos hA'B'] at huj
+    rw [ite_eq_left hA'B'] at huj
     by_contra h; push Not at h; exact huj ⟨h.1, h.2⟩
   have ha'0 : 0 < a' := by linarith [ha''.1]
   constructor
   · intro h
     unfold sideInArc at h ⊢
-    rw [if_pos ha'0]
+    rw [ite_eq_left ha'0]
     split_ifs at h with hxx'
     · rcases huj' with hu | hu <;> constructor <;> linarith [h.1, h.2]
     · have hxA : A ≤ x := by
@@ -120,7 +120,7 @@ theorem cyc_dom_open {A B A' B' x x' a' u : ℝ} (hA0 : 0 ≤ A) (hB'0 : 0 ≤ B
       · rcases huj' with hu | hu <;> constructor <;> linarith
   · intro h
     unfold sideInArc at h ⊢
-    rw [if_neg (not_lt.2 ha'0.le)]
+    rw [ite_eq_right (not_lt.2 ha'0.le)]
     left
     split_ifs at h with hxx'
     · rcases huj' with hu | hu <;> linarith [h.1, h.2]
@@ -145,7 +145,7 @@ theorem cyc_dom_same {A B x k u : ℝ} (hA0 : 0 ≤ A) (hAB : A ≠ B) (hi : sid
   constructor
   · intro h
     unfold sideInArc at h ⊢
-    rw [if_pos hk0]
+    rw [ite_eq_left hk0]
     split_ifs at h with hxk'
     · rcases h7 with h7 | h7 <;> constructor <;> linarith [h.1, h.2]
     · have hxA : A ≤ x := by
@@ -157,7 +157,7 @@ theorem cyc_dom_same {A B x k u : ℝ} (hA0 : 0 ≤ A) (hAB : A ≠ B) (hi : sid
       · constructor <;> linarith
   · intro h
     unfold sideInArc at h ⊢
-    rw [if_neg (not_lt.2 hk0.le)]
+    rw [ite_eq_right (not_lt.2 hk0.le)]
     left
     split_ifs at h with hkx
     · linarith [h.1]
@@ -185,13 +185,13 @@ macro "cyc_close2" : tactic => `(tactic| (
   (casesm* _ ∧ _, _ ∨ _) <;>
   first
   | linarith
-  | (constructor <;> linarith)
-  | (left; constructor <;> linarith) | (right; constructor <;> linarith)
+  | (constructor! <;> linarith)
+  | (left; constructor! <;> linarith) | (right; constructor! <;> linarith)
   | (left; linarith) | (right; linarith)
   | (right; left; linarith) | (right; right; linarith)
   | (left; left; linarith) | (left; right; linarith)
-  | (right; left; constructor <;> linarith) | (right; right; constructor <;> linarith)
-  | (left; left; constructor <;> linarith) | (left; right; constructor <;> linarith)))
+  | (right; left; constructor! <;> linarith) | (right; right; constructor! <;> linarith)
+  | (left; left; constructor! <;> linarith) | (left; right; constructor! <;> linarith)))
 
 /-- The part of an interval before one of its interior points is inside the interval. -/
 theorem cyc_sub_arc {a b w z : ℝ} (hw : sideInArc a b w) (hz : sideInArc a w z) :
@@ -281,7 +281,7 @@ theorem key_range {W : Polygon} {c : Set Point} {p : ℕ} {t : ℝ} (hA : SideAt
   exact ⟨by have := hA.2.1; positivity, by linarith [hA.2.2.1]⟩
 
 /-- Offsets are injective on `[0, n)`. -/
-theorem off_inj {n g x y : ℝ} (hg0 : 0 ≤ g) (hgn : g < n) (hx0 : 0 ≤ x) (hxn : x < n)
+theorem off_inj {n g x y : ℝ} (_hg0 : 0 ≤ g) (_hgn : g < n) (hx0 : 0 ≤ x) (hxn : x < n)
     (hy0 : 0 ≤ y) (hyn : y < n) (h : off n g x = off n g y) : x = y := by
   unfold off at h
   split_ifs at h <;> linarith
@@ -335,7 +335,7 @@ attached at `X`, with key in the closed arc `Aᵢ`, and at `X'`, with key in the
 pass the count test.  If the key of `X` is neither that of `A` nor that of `A'`, then `A'` is not
 inside `Aⱼ`, and the key of `X` is strictly on the side of `e_a` that contains the open arc
 `Aⱼ`. -/
-theorem prune (hM : WalkAx M) {S : Set (Set Point)} (hS : S ⊆ M.Adm) (hfin : S.Finite)
+theorem prune (hM : WalkAx M) {S : Set (Set Point)} (_hS : S ⊆ M.Adm) (hfin : S.Finite)
     (hne : S.Nonempty) {R : Set Point} {ai bi aj bj : ℝ} (hAi : M.IsArc S R ai bi)
     (hAj : M.IsArc S R aj bj) (hij : ai ≠ aj)
     {ea : Set Point} (hea : ea ∈ M.Adm) {pa pa' : ℕ} {ta ta' : ℝ}

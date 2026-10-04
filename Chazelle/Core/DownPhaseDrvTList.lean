@@ -126,7 +126,7 @@ theorem ncard_F {M : Model} {Q : Polygon} {N : NF}
     (N.F M Q).ncard = N.chords.length := by
   have hF : N.F M Q = {c | c ∈ N.chords.map fun r => r.toSet M Q} := by
     ext c
-    simp only [NF.F, mem_setOf_eq, List.mem_map]
+    simp only [NF.F, mem_ofPred_eq, List.mem_map]
     constructor
     · rintro ⟨r, hr, rfl⟩; exact ⟨r, hr, rfl⟩
     · rintro ⟨r, hr, rfl⟩; exact ⟨r, hr, rfl⟩

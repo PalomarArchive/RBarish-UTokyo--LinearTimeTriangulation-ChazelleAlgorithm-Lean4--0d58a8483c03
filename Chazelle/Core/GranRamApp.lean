@@ -115,7 +115,7 @@ structure AppI (W rs rn S T D' cc ℓ₀ : ℕ) (l P₀ : List ℕ) (m₀ : ℕ 
 theorem take_succ_filter (l : List ℕ) (t cc : ℕ) (ht : t < l.length) :
     (l.take (t + 1)).filter (· != cc) =
       (l.take t).filter (· != cc) ++ if l.getD t 0 != cc then [l.getD t 0] else [] := by
-  rw [List.take_succ, List.filter_append, List.getElem?_eq_getElem ht]
+  rw [List.take_add_one, List.filter_append, List.getElem?_eq_getElem ht]
   simp only [Option.toList_some, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem ht,
     Option.getD_some]
   rw [List.filter_cons]
@@ -171,7 +171,7 @@ theorem appLoop_exec {P : Polygon} {W rs rn S T D' cc ℓ₀ : ℕ} {l P₀ : Li
           .loadN 90102 90105]) d d₁ k₁ ∧ k₁ = 2 ∧ (d₁.nreg 90102 = l.getD t 0 ∧
           (∀ r, r ≠ 90105 → r ≠ 90102 → d₁.nreg r = d.nreg r) ∧ d₁.nmem = d.nmem) := by
         exec_block
-        · config_simp; rw [hrs']; omega
+        · rw [hrs']; omega
         · refine ⟨rfl, ?_, fun r a1 a2 => by simp [upd, a1, a2], rfl⟩
           config_simp; rw [hrs', hfr _ (by rcases hdisj t ht with h | h <;> omega), hsrc t ht]
       obtain ⟨q102, qr, qm⟩ := q
@@ -185,11 +185,11 @@ theorem appLoop_exec {P : Polygon} {W rs rn S T D' cc ℓ₀ : ℕ} {l P₀ : Li
         intro d₂ hw₂ v2 r2' m2
         unfold appendV
         exec_block
-        · config_simp; rw [r2' _ (by decide) (by decide), r2' _ (by decide) (by decide), h44']
+        · rw [r2' _ (by decide) (by decide), r2' _ (by decide) (by decide), h44']
           omega
         · config_simp; rw [r2' _ (by decide) (by decide), r2' _ (by decide) (by decide), h19']
           omega
-        · refine ⟨rfl, ?_, ?_, fun r a1 a2 a3 => by simp [upd, a1, a2, a3, r2' r a1 a2]⟩
+        · refine ⟨rfl, ?_, ?_, fun r a1 a2 a3 => by simp [upd, a1, a3, r2' r a1 a2]⟩
           · config_simp; rw [r2' _ (by decide) (by decide), r2' _ (by decide) (by decide), h19']
           · config_simp
             rw [r2' _ (by decide) (by decide), r2' _ (by decide) (by decide), h44', v2, m2]
@@ -243,7 +243,7 @@ theorem appLoop_exec {P : Polygon} {W rs rn S T D' cc ℓ₀ : ℕ} {l P₀ : Li
         · -- append
           have hbit : (l.getD t 0 != cc) = true := by simpa using hne
           have hfs' : (l.take (t + 1)).filter (· != cc) =
-              (l.take t).filter (· != cc) ++ [l.getD t 0] := by rw [hfs, if_pos hbit]
+              (l.take t).filter (· != cc) ++ [l.getD t 0] := by rw [hfs, ite_eq_left hbit]
           obtain ⟨d₂, k₂, e₂, hk₂, l2, m2, r2'⟩ := happ d₁ hw₁ q102 qr qm
           have post : ∀ k₀, k₀ ≤ 5 → Exec P W (.ifLtN 90102 90062 appendV
               (.ifLtN 90062 90102 appendV .skip)) d₁ d₂ (k₂ + k₀) →
@@ -270,7 +270,7 @@ theorem appLoop_exec {P : Polygon} {W rs rn S T D' cc ℓ₀ : ℕ} {l P₀ : Li
             · intro a ha
               rw [m2]
               simp only [upd]
-              rw [if_neg (by rw [hlen]; rcases ha with ha | ha <;> omega)]
+              rw [ite_eq_right (by rw [hlen]; rcases ha with ha | ha <;> omega)]
               exact hfr a ha
           by_cases hlt : l.getD t 0 < cc
           · exact post 1 (by omega) (.ifLtN_true (by rw [q102, hv]; exact hlt) e₂)
@@ -284,7 +284,7 @@ theorem appLoop_exec {P : Polygon} {W rs rn S T D' cc ℓ₀ : ℕ} {l P₀ : Li
   have hfull : c'.nreg 90101 = l.length := by omega
   rw [hfull, List.take_length] at hlen' htmp'
   refine ⟨c', k, e, ?_, hlen', htmp', hfr', exec_frameS e (by
-    simp [appLoop, wrS, appBody, appendV, block, wrSOK, wrOK, Bapp])⟩
+    simp [wrS, appBody, appendV, block, wrSOK, wrOK, Bapp])⟩
   have : (12 + 2) * (l.length - c.nreg 90101) ≤ 14 * l.length := by rw [h101]; omega
   omega
 

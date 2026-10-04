@@ -232,7 +232,7 @@ theorem wstep_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 4 * P.n + 8 �
       have := C.sideS_lt C.sideBeta; omega
     · refine ⟨rfl, ?_, fun r hr => ?_⟩
       · config_simp; rw [hq.six, hq.sS]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   have hsS : V.sS ≤ 2 * C.m := by rw [hv.sS]; exact C.sideS_lt C.sideBeta
   obtain ⟨c₂, k₂, e₂, hk₂, v₂, r₂, -⟩ := modSub_exec (P := P) (r := 120071) (nr := 120019)
     (by decide) c₁ e₁.wb_right (by rw [v₁, r₁ _ (by decide), hq.twoM, hv.m]; omega)
@@ -251,7 +251,7 @@ theorem wstep_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 4 * P.n + 8 �
     · refine ⟨_, _, .ifLtN_true (by rw [htj, hm2]; exact hlt) (Exec.copyN e₂.wb_right _ _),
         by omega, ?_, fun r hr => ?_⟩
       · config_simp; rw [htj]; unfold tci; rw [ite_eq_left hlt]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
     · have w₂ := e₂.wb_right
       obtain ⟨c₃, k₃, e₃, hk₃, v₃, r₃⟩ : ∃ c₃ k₃, Exec P W
           (block [.subN 120060 120019 120011, .subN 120060 120060 120071]) c₂ c₃ k₃ ∧ k₃ = 2 ∧
@@ -261,7 +261,7 @@ theorem wstep_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 4 * P.n + 8 �
         refine ⟨rfl, ?_, fun r hr => ?_⟩
         · config_simp
           rw [R₂ _ (by decide), R₂ _ (by decide), hq.twoM, hq.one, htj, hv.m]
-        · config_simp <;> upd_solve
+        · config_simp; upd_solve
       refine ⟨c₃, _, .ifLtN_false (by rw [htj, hm2]; exact hlt) e₃, by omega, ?_, r₃⟩
       rw [v₃]; unfold tci; rw [ite_eq_right hlt]
   have R₃ : ∀ r, r ≠ 120071 → r ≠ 120060 → c₃.nreg r = c.nreg r := fun r h1 h2 =>

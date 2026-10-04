@@ -61,7 +61,7 @@ theorem recB_exec {c : Config} (hw : WordsBounded W c) {Al T' g R' h' cnt pg D Q
     all_goals try (config_simp <;> (try simp only [hA, h56, h07, h44, h51, h08, h10, h03, h09,
       h52, h20, Machine.upd_apply]) <;> (try split_ifs) <;> first | omega | rfl)
     unfold RecBRG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have c20 : c1.nreg 170020 = 1 := by
     rw [fr1 _ (by unfold RecBRG; omega) (by rw [hAl]; omega)]; exact h20
@@ -72,7 +72,7 @@ theorem recB_exec {c : Config} (hw : WordsBounded W c) {Al T' g R' h' cnt pg D Q
     exec_block
     all_goals try (config_simp; (try simp only [i09, c20]); omega)
     refine ⟨rfl, ‹_›, by config_simp; simp only [i09, c20], fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have g2 : ∀ r, r ≠ 170008 → c2.nreg r = c1.nreg r := fr2
   refine ⟨c2, k1 + k2, .seq e1 e2, by omega, hw2, by rw [hm2]; exact w1,
@@ -104,7 +104,7 @@ theorem gamA_exec {c : Config} (hw : WordsBounded W c) {S p g1 cb G2 : ℕ}
   refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp; simp only [h00, h21],
     by config_simp; exact h07, ?_, fun r a1 a2 a3 a4 a5 a6 a7 => ?_, rfl, rfl, rfl, rfl⟩
   · config_simp; simp only [h00, h02, h07, h21, h25, hcb, hG2]
-  · simp only [Config.nreg_mk]
+  · simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in
@@ -141,9 +141,8 @@ theorem gamS_exec {c : Config} (hw : WordsBounded W c) {S p g1 : ℕ}
       c4.nreg 170011 = c3.nreg 160032 ∧ (∀ r, r ≠ 170011 → c4.nreg r = c3.nreg r) ∧
       c4.nmem = c3.nmem ∧ c4.rreg = c3.rreg ∧ c4.rmem = c3.rmem ∧ c4.output = c3.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   refine ⟨c4, k1 + (k2 + (k3 + k4)), .seq e1 (.seq e2 (.seq e3 e4)), by omega, hw4,
     by rw [j11, j32, hgg], fun r h1 h2 h3 h4 => ?_, by rw [hm4, hm3, hm2, hm1],

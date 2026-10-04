@@ -38,8 +38,8 @@ macro "cyc_close" : tactic => `(tactic| (
   (casesm* _ ∧ _, _ ∨ _) <;>
   first
   | linarith
-  | (constructor <;> linarith)
-  | (left; constructor <;> linarith) | (right; constructor <;> linarith)
+  | (constructor! <;> linarith)
+  | (left; constructor! <;> linarith) | (right; constructor! <;> linarith)
   | (left; linarith) | (right; linarith)))
 
 /-- If `y` is strictly between `a` and `b` and `k ≠ b` is not, then `y` is strictly between `k`
@@ -230,7 +230,7 @@ theorem region_of_exits {F : Set (Set Point)} (hsys : ChordSystem M.D F) {U : Se
 
 /-- A position just after a cut key, inside a walk edge, with no cut in between. -/
 theorem exists_after (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Adm) (hfin : F.Finite)
-    {p : ℕ} {t : ℝ} (hp : p < M.W.n) (ht : 0 ≤ t) (ht1 : t < 1) :
+    {p : ℕ} {t : ℝ} (_hp : p < M.W.n) (_ht : 0 ≤ t) (ht1 : t < 1) :
     ∃ t' ∈ Ioo t 1, ∀ k, M.IsCut F k → ¬ ((p : ℝ) + t < k ∧ k ≤ p + t') := by
   have hcf := hM.finite_cuts hF hfin
   have hall : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ k ∈ {x : ℝ | M.IsCut F x},
@@ -399,7 +399,7 @@ theorem arcs_bound (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Adm) (hfi
     have hf : ∀ ab ∈ S, f ab ∈ T ∧ ∃ p t, SideAttach M.W (f ab) p t ∧ ab.2 = p + t := by
       intro ab hab
       have h := hM.exists_exit_at_end hF hfin hne hU hab
-      have e : f ab = h.choose := dif_pos h
+      have e : f ab = h.choose := dite_eq_left h
       rw [e]
       exact h.choose_spec
     have hinj : InjOn f S := by

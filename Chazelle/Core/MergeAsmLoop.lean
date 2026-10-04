@@ -34,23 +34,22 @@ theorem descS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
   have hA' : c.nreg 9999 = A := hA
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA', hbw, ALLOC]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, fun j hj => ?_, fun a ha => ?_, fun r h1 h2 => ?_, rfl, rfl,
     rfl⟩
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hA', ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hA', ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA', ALLOC]
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA', ALLOC]
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, ALLOC]
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, ALLOC]
+  · simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hA', hbw, ALLOC]
   · interval_cases j <;>
-      simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+      simp (disch := omega) only [Machine.upd_same,
         Machine.upd_other, hA', hbw, ALLOC, add_zero]
-  · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-      Machine.upd_other, hA', hbw, ALLOC]
+  · simp (disch := omega) only [Machine.upd_other, hA', hbw, ALLOC]
   · have h2' : r ≠ 9999 := h2
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-! ## The maximum-degree loop -/
 
@@ -68,16 +67,16 @@ theorem mdInit_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     unfold mdInit
     exec_block
     all_goals try omega
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hH']; omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, rfl, fun r hr => ?_⟩
-    · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    · simp (disch := omega) only [Machine.upd_same,
         Machine.upd_other, hH']
-    · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    · simp (disch := omega) only [Machine.upd_same,
         Machine.upd_other, hH']
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    · simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
+    · simp (disch := omega) only [Machine.upd_same]
+    · simp (disch := omega) only [Machine.upd_other]
   exact ⟨c', k, e, hk, q.1, q.2.1, q.2.2.1, q.2.2.2.1, q.2.2.2.2.1, q.2.2.2.2.2,
     exec_frameB e wr_mdInit⟩
 

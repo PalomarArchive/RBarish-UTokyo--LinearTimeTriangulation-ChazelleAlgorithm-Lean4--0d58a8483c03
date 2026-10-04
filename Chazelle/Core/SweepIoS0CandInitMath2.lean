@@ -192,7 +192,7 @@ theorem tab_step (h : OD P J N m AS S AL E AT rs ls) (hN : IsNF (chainModel J.ri
   have hTj : tabOf J (Qof P) m AT j =
       some (m (AT + 3 * j + 1), (chainModel J.whole).param (Qof P)
         ⟨m (AT + 3 * j + 1), m (AT + 3 * j + 2)⟩) := by
-    unfold tabOf; rw [if_pos hf]
+    unfold tabOf; rw [ite_eq_left hf]
   obtain ⟨hc, hF, hA, hL⟩ := tab_cand J h.tok hj hon hsh htop hTj
   obtain ⟨i, hi, e1, e2⟩ := attach_idx (x := ⟨m (AT + 3 * j + 1), m (AT + 3 * j + 2)⟩)
     h.lr h.lok hF hA hL

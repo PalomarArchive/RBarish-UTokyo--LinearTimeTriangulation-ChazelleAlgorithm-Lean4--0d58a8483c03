@@ -97,11 +97,11 @@ theorem eIn_val (m f : ℕ → ℕ) (hk : f K1 = 1) :
   have hk' : f 240611 = 1 := hk
   refine ⟨?_, ?_, ?_, fun q h0 h1 h2 => regB_other _ _ _ (fun i hi => ?_)⟩
   · simp only [eIn, regB, regI, upd, eR0, eR1, eR2, S0C.lsI, K1, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [eIn, regB, regI, upd, eR0, eR1, eR2, S0C.lsI, K1, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, hk']
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, hk']
   · simp only [eIn, regB, regI, upd, eR0, eR1, eR2, S0C.lsI, K1, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, hk']
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, hk']
   · simp only [eIn, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl | rfl <;> simp only [dstI] <;> intro h <;> subst h <;> simp_all
 
@@ -110,9 +110,9 @@ theorem gIn_val (m f : ℕ → ℕ) :
     ∀ q, q ≠ gNF → q ≠ gC → regB m gIn f q = f q := by
   refine ⟨?_, ?_, fun q h0 h1 => regB_other _ _ _ (fun i hi => ?_)⟩
   · simp only [gIn, regB, regI, upd, gNF, gC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gIn, regB, regI, upd, gNF, gC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   · simp only [gIn, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> simp only [dstI] <;> intro h <;> subst h <;> simp_all
 
@@ -360,7 +360,7 @@ theorem lab0_of (hLS : S0C.LSearchSpec) : Lab0Spec := by
       rw [← add_assoc, slotw idx hidx', h1, hev, h2 c₄ hK₄]
       unfold slotVal
       rw [hI4m (rd c₀ bSweep 300 + 7 * e + 2) (by omega),
-        if_pos ⟨by omega, hkn⟩, hI4m (rd c₀ bSweep 300 + 7 * e + 3 + k) (by omega)]
+        ite_eq_left ⟨by omega, hkn⟩, hI4m (rd c₀ bSweep 300 + 7 * e + 3 + k) (by omega)]
       exact hkV
     have hti := logIdx_cases hA t_le t_lt t_ge hlsl hlsrec hidx
     obtain ⟨q, hq18, hqV⟩ : ∃ q, q < 18 ∧

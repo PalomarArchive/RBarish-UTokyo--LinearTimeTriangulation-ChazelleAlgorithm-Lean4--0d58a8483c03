@@ -90,7 +90,7 @@ theorem evPrepL_val (m f : ℕ → ℕ) :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun q hq hq' => regB_other _ _ _ (fun i hi => by
     simp only [evPrepL, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      simp only [dstI] <;> first | omega | exact fun h => hq' h.symm)⟩ <;>
+      simp only [dstI] <;> first | omega)⟩ <;>
   · simp only [evPrepL, regB, regI, upd, MD₁, wGB, wGK, oSym, oD, eRD, K1, sw]; simp
 
 /-! ## The contract -/

@@ -179,12 +179,12 @@ theorem prepS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c :
       subst hk'
       exact ⟨c₀, e, a, b, exec_frameB e hwr⟩
     cases d
-    · simp only [offR, Bool.false_eq_true, if_false]
+    · simp only [offR, Bool.false_eq_true, ite_false]
       exec_block
       refine ⟨rfl, ?_, ?_⟩ <;> config_simp
       · exact hx
       · exact h.r3
-    · simp only [offR, if_true]
+    · simp only [offR, ite_true]
       exec_block
       refine ⟨rfl, ?_, ?_⟩ <;> config_simp
       · exact hx
@@ -235,8 +235,8 @@ theorem prepS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c :
     have : (chainModel C).key C.P (endPos N d x) = (chainModel C).key C.P ⟨w, hc⟩ := rfl
     rw [this]
     by_cases hI : InI C ((chainModel C).key C.P ⟨w, hc⟩)
-    · rw [if_pos hI, if_pos ((inT_eq C _ _).2 (hiff.1 hI))]
-    · rw [if_neg hI, if_neg (fun h' => hI (hiff.2 ((inT_eq C _ _).1 h')))]
+    · rw [ite_eq_left hI, ite_eq_left ((inT_eq C _ _).2 (hiff.1 hI))]
+    · rw [ite_eq_right hI, ite_eq_right (fun h' => hI (hiff.2 ((inT_eq C _ _).1 h')))]
   · rw [z₃, hz, mirN_eq]
 
 /-! ## The located part -/
@@ -311,7 +311,7 @@ theorem locS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : 
     refine ⟨rfl, ?_, rfl, rfl, rfl, rfl⟩
     config_simp; rw [m5, m6, h.rMD, h.rNB]
   have R₁ : ∀ r, r ≠ 110210 → r ≠ 110211 → (r < 50000 ∨ 50003 < r) → c₁.nreg r = c.nreg r :=
-    fun r a b c' => by rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    fun r a b c' => by rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have h₁ : ZEnv P W lo C N V c₁ := h.stable (fun r hr => R₁ r (by
       simp only [ZKeep, Bool.or_eq_true, decide_eq_true_eq] at hr; omega) (by
       simp only [ZKeep, Bool.or_eq_true, decide_eq_true_eq] at hr; omega) (by
@@ -487,7 +487,7 @@ theorem locS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : 
       · exact h0
     cases d
     · -- the end: the arc just after
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       have := after_of_loc hN hP hne hq0N hl1 loc2
       have hek : ek (chainModel C) (Qof P) N q0 = (chainModel C).key (Qof P) (endPos N false q0) := by
         rw [key_endPos]; rfl
@@ -496,9 +496,9 @@ theorem locS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : 
       rw [hqdef]; unfold adjN
       by_cases he : (chainModel C).key (Qof P) (endPos N false q0) =
           mk C ((chainModel C).key (Qof P) (endPos N false x))
-      · rw [if_pos he, if_pos (hkeq.1 he)]; simp [hA]
-      · rw [if_neg he, if_neg (fun h' => he (hkeq.2 h'))]; simp
-    · simp only [if_true]
+      · rw [ite_eq_left he, ite_eq_left (hkeq.1 he)]; simp [hA]
+      · rw [ite_eq_right he, ite_eq_right (fun h' => he (hkeq.2 h'))]; simp
+    · simp only [ite_true]
       have := before_of_loc hN hP hne hq0N hl1 loc2
       have hsk : sk (chainModel C) (Qof P) N q0 = (chainModel C).key (Qof P) (endPos N true q0) := by
         rw [key_endPos]; rfl
@@ -507,8 +507,8 @@ theorem locS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : 
       rw [hqdef]; unfold adjN
       by_cases he : (chainModel C).key (Qof P) (endPos N true q0) =
           mk C ((chainModel C).key (Qof P) (endPos N true x))
-      · rw [if_pos he, if_pos (hkeq.1 he)]; simp [hA]
-      · rw [if_neg he, if_neg (fun h' => he (hkeq.2 h'))]; simp
+      · rw [ite_eq_left he, ite_eq_left (hkeq.1 he)]; simp [hA]
+      · rw [ite_eq_right he, ite_eq_right (fun h' => he (hkeq.2 h'))]; simp
 
 end
 

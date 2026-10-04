@@ -9,8 +9,9 @@ public import Chazelle.Core.Output
 /-!
 # Refinement, part 9: the refinement theorem (assembly from the phases)
 
-**The run of the program is a run of Chazelle's algorithm, at the granularity of merges**
-(design `docs/hardening/refinement-design.md` §6).  For every simple polygon `P`:
+**The run of the program is, at the granularity of merges, a run of the abstract model `Alg`**
+(a model of Chazelle's algorithm with the departures of the implementation built in; design
+`docs/hardening/refinement-design.md` §6, §7).  For every simple polygon `P`:
 
 * the template `chazelleStmtH` (the program with the marker at the merge calls,
   `chazelleStmtH_fill : chazelleStmtH.fill chzMerge = chazelleStmt`) runs from the initial
@@ -249,7 +250,7 @@ theorem refines_of_parts (X : MemCtx)
         (Call.shift k₂)).map (Call.shift k₁)) ++
         ([] : List Call).map (Call.shift (k₁ + (k₂ + (k₃ + k₄))))).map Call.io =
         L₂.map Call.io ++ L₃.map Call.io := by
-      simp [List.map_append, Call.io_map_shift]
+      simp [List.map_append]
     rw [hL]
     exact LogDec.append hUL hDL
   · intro ev hev

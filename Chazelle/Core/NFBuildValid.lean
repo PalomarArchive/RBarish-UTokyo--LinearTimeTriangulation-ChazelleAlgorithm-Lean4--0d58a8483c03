@@ -46,9 +46,9 @@ theorem range_map_evOf (n : ℕ) :
     simp only [map_cons, map_nil, flatMap_cons, flatMap_nil, append_nil, append_assoc,
       singleton_append]
     have h1 : evOf M Q L (2 * n) = eL M Q L n := by
-      unfold evOf; rw [if_pos (by omega), show 2 * n / 2 = n by omega]
+      unfold evOf; rw [ite_eq_left (by omega), show 2 * n / 2 = n by omega]
     have h2 : evOf M Q L (2 * n + 1) = eR M Q L n := by
-      unfold evOf; rw [if_neg (by omega), show (2 * n + 1) / 2 = n by omega]
+      unfold evOf; rw [ite_eq_right (by omega), show (2 * n + 1) / 2 = n by omega]
     rw [h1, h2]
     rfl
 
@@ -99,7 +99,8 @@ theorem ctx : Ctx M Q L (evs M Q L E) where
 theorem length_E : E.length = 2 * L.length := by
   rw [h.perm.length_eq, length_range]
 
-theorem length_evs : (evs M Q L E).length = E.length := length_map _
+omit h in
+theorem length_evs (_h : Input M Q L E) : (evs M Q L E).length = E.length := length_map _
 
 /-- The key of the walk position of the `m`-th event is the `m`-th key. -/
 theorem key_s {m : ℕ} (hm : m < E.length) :
@@ -108,8 +109,9 @@ theorem key_s {m : ℕ} (hm : m < E.length) :
   unfold evs
   rw [getElem_map, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hm, Option.getD_some]
 
+omit h in
 /-- The chords of the computed normal form are the chords of the list. -/
-theorem F_eq : (buildNF M Q L E).F M Q = famOf M Q L := by
+theorem F_eq (_h : Input M Q L E) : (buildNF M Q L E).F M Q = famOf M Q L := by
   ext c
   simp only [NF.F, buildNF, List.mem_map, List.mem_range, mem_ofPred_eq, famOf]
   constructor
@@ -161,8 +163,8 @@ theorem labelOK_lab {r : ℕ} (hr : r < L.length + 1) : LabelOK L.length (lab r)
   intro i hi
   unfold lab at hi
   by_cases h0 : r = 0
-  · rw [if_pos h0] at hi; cases hi
-  · rw [if_neg h0] at hi
+  · rw [ite_eq_left h0] at hi; cases hi
+  · rw [ite_eq_right h0] at hi
     have : r - 1 = i := Option.some.inj hi
     omega
 
@@ -255,11 +257,11 @@ omit h in
 /-- The arc record at index `j` (with chords). -/
 theorem arc_eq {j : ℕ} (hK : L.length ≠ 0) (hj : j < (arcList M Q L E).length) :
     (buildNF M Q L E).arc j = arcRec M Q L E ((gapStarts M Q L E)[j]'(by
-      unfold arcList at hj; rw [if_neg hK, length_map] at hj; exact hj)) := by
+      unfold arcList at hj; rw [ite_eq_right hK, length_map] at hj; exact hj)) := by
   unfold NF.arc buildNF
   simp only
   unfold arcList
-  simp only [if_neg hK]
+  simp only [ite_eq_right hK]
   rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem, Option.map_some,
     Option.getD_some]
 
@@ -341,7 +343,7 @@ theorem arcsOK : ArcsOK M Q (buildNF M Q L E) (regF (M := M) (Q := Q) (L := L) (
   rw [h.F_eq, nRegions, harcsN]
   by_cases hK : L.length = 0
   · -- no chord: the single pinned arc
-    have hA : arcList M Q L E = [⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩] := by unfold arcList; rw [if_pos hK]
+    have hA : arcList M Q L E = [⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩] := by unfold arcList; rw [ite_eq_left hK]
     have hkey0 : M.key Q ⟨0, 0⟩ = 0 := by simp [Model.key, Model.param]
     have harc0 : (buildNF M Q L E).arc 0 = ⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩ := by
       unfold NF.arc; rw [harcsN, hA]; rfl
@@ -363,7 +365,7 @@ theorem arcsOK : ArcsOK M Q (buildNF M Q L E) (regF (M := M) (Q := Q) (L := L) (
       · rw [harc0]; exact hkey0
     · intro r hr j; rw [← harcsN]; exact hlast r (by rw [nRegions]; exact hr) j
   · have hA : arcList M Q L E = (gapStarts M Q L E).map (arcRec M Q L E) := by
-      unfold arcList; rw [if_neg hK]
+      unfold arcList; rw [ite_eq_right hK]
     have hlenA : (arcList M Q L E).length = (gapStarts M Q L E).length := by rw [hA, length_map]
     refine ⟨fun j hj => ?_, fun j j' hj hj' hreg hkey => ?_, fun r hr a b harc => ?_, ?_⟩
     · rw [arc_eq hK hj]
@@ -418,7 +420,9 @@ theorem arcsOK : ArcsOK M Q (buildNF M Q L E) (regF (M := M) (Q := Q) (L := L) (
 
 /-! ## Regions and the sequence -/
 
-theorem region_eq {r : ℕ} (hr : r < L.length + 1) : (buildNF M Q L E).region r =
+omit h in
+theorem region_eq (_h : Input M Q L E) {r : ℕ}
+    (hr : r < L.length + 1) : (buildNF M Q L E).region r =
     ⟨regArcs M Q L E r, regChords M Q L E r, regWt M Q L E r⟩ := by
   unfold NF.region buildNF
   simp only
@@ -505,11 +509,11 @@ theorem seqOK : SeqOK M Q (buildNF M Q L E) := by
   simp only [getElem_range]
   rw [length_range] at hj hj'
   by_cases hK : L.length = 0
-  · have : (arcList M Q L E).length = 1 := by unfold arcList; rw [if_pos hK]; rfl
+  · have : (arcList M Q L E).length = 1 := by unfold arcList; rw [ite_eq_left hK]; rfl
     omega
   · have hC := h.ctx
     have hlenA : (arcList M Q L E).length = (gapStarts M Q L E).length := by
-      unfold arcList; rw [if_neg hK, length_map]
+      unfold arcList; rw [ite_eq_right hK, length_map]
     rw [arc_eq hK hj, arc_eq hK hj']
     have hj1 : j < (gapStarts M Q L E).length := hlenA ▸ hj
     have hj1' : j' < (gapStarts M Q L E).length := hlenA ▸ hj'
@@ -537,7 +541,7 @@ theorem properPos_wposOf {c : ℕ} (hc : c ∈ E) : ProperPos M Q Q.n (wposOf L 
 theorem properPos_arcs {j : ℕ} (hj : j < (arcList M Q L E).length) :
     ProperPos M Q Q.n ((buildNF M Q L E).arc j).s ∧ ProperPos M Q Q.n ((buildNF M Q L E).arc j).e := by
   by_cases hK : L.length = 0
-  · have hA : arcList M Q L E = [⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩] := by unfold arcList; rw [if_pos hK]
+  · have hA : arcList M Q L E = [⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩] := by unfold arcList; rw [ite_eq_left hK]
     rw [hA, length_singleton] at hj
     have : j = 0 := by omega
     subst this
@@ -548,7 +552,7 @@ theorem properPos_arcs {j : ℕ} (hj : j < (arcList M Q L E).length) :
     exact ⟨hp, hp⟩
   · rw [arc_eq hK hj]
     have hlenA : (arcList M Q L E).length = (gapStarts M Q L E).length := by
-      unfold arcList; rw [if_neg hK, length_map]
+      unfold arcList; rw [ite_eq_right hK, length_map]
     have hj1 : j < (gapStarts M Q L E).length := hlenA ▸ hj
     have hm := ((mem_gapStarts (M := M) (Q := Q) (L := L) (E := E)).1 (getElem_mem hj1)).1
     have hgetD : ∀ k, k < E.length → E.getD k 0 ∈ E := fun k hk => by

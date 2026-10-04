@@ -202,7 +202,7 @@ theorem load42_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
       c'.rreg = c.rreg ∧ c'.nmem = c.nmem ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   exec_block
   refine ⟨rfl, ?_, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other]
 
 theorem argS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) :
@@ -216,7 +216,7 @@ theorem argS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) :
   unfold argS
   exec_block
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 theorem appS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {d : ℕ}
     (h43 : c.nreg 80043 = d) (h20 : c.nreg 80020 = 1) (hd : d + 3 ≤ W)
@@ -229,10 +229,10 @@ theorem appS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {
       c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   unfold appS
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h43, h20]; omega)
   refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, h43, h20]
 
 theorem tail_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
@@ -244,9 +244,9 @@ theorem tail_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
       c'.rreg = c.rreg ∧ c'.nmem = c.nmem ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   exec_block
   · exact h1
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]; exact h2
+  · simp (disch := omega) only [Machine.upd_other]; exact h2
   · refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-      simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+      simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 /-! ## The call of the splitting step -/
 
@@ -486,7 +486,7 @@ theorem regBody_step {E : RegEnv} {c₀ : Config} (hE : RegGood E c₀)
       refine ⟨c₂, k₂ + 1, newL ++ [(r, t)],
         .ifLtN_true (by rw [R₁ _ (by decide), c03, l42]; exact hhigh) e₂, by omega,
         RF₂.mono subset_rfl (by omega), w₂, ?_, ?_, ?_, ?_, ?_, tlow, treg⟩
-      · rw [List.map_append, hI.hfst, hrdef, highList_succ, if_pos hhigh]; rfl
+      · rw [List.map_append, hI.hfst, hrdef, highList_succ, ite_eq_left hhigh]; rfl
       · intro p hp
         rcases List.mem_append.1 hp with hp | hp
         · exact hI.hgood p hp
@@ -497,7 +497,7 @@ theorem regBody_step {E : RegEnv} {c₀ : Config} (hE : RegGood E c₀)
     · refine ⟨c₁, 2, newL, .ifLtN_false (by rw [R₁ _ (by decide), c03, l42]; exact hhigh)
         (.skip w₁), by omega, RF.refl _ _, w₁, ?_, hI.hgood, hI₁.cnt, hI₁.dst, hI₁.list,
         fun _ _ => rfl, fun _ _ _ _ _ => rfl⟩
-      rw [hI.hfst, hrdef, highList_succ, if_neg hhigh, List.append_nil]
+      rw [hI.hfst, hrdef, highList_succ, ite_eq_right hhigh, List.append_nil]
   -- the tail
   have k40 : c₂.nreg 80040 = r := by rw [reg₂ _ (by omega) (by omega) (by omega) (by omega), r1]
   have k41 : c₂.nreg 80041 = c₀.nmem (E.H + 5) + 2 + 5 * r := by

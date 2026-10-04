@@ -155,10 +155,10 @@ theorem prBody_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
     rw [b1, b2]
     unfold endPos
     rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hoB with h0 | h1
-    · rw [h0, if_neg (by norm_num), m1 _ (by omega)]
+    · rw [h0, ite_eq_right (by norm_num), m1 _ (by omega)]
       simp only [Nat.sub_zero]
       rw [r2]; rfl
-    · rw [h1, if_pos (by norm_num), show Xa + 2 - 1 = Xa + 1 by omega, m1 _ (by omega), r1]; rfl
+    · rw [h1, ite_eq_left (by norm_num), show Xa + 2 - 1 = Xa + 1 by omega, m1 _ (by omega), r1]; rfl
   have hA := E.hNF₂.2.2.1 i hlt
   have hpE : ProperPos (chainModel J.right) (Qof P) P.n ⟨d₂.nreg prE, d₂.nreg prH⟩ := by
     rw [hs]; unfold endPos; split_ifs

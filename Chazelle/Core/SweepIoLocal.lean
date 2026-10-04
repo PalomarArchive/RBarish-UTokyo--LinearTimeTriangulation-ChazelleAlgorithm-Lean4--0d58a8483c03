@@ -336,7 +336,7 @@ theorem local_hit_mem (hP : C.P.Simple) {Q : Polygon} (hD : DistinctHeights Q) {
               linarith
           show sideInArc (M.key Q (N.arc (sj N j)).s) (M.key Q (N.arc (sj N j)).e) ((p : ℝ) + t)
           rw [ha, hb]
-          unfold sideInArc; rw [if_neg (lt_irrefl _)]; exact Or.inl hk0
+          unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; exact Or.inl hk0
       · exact hin
     have hray := ray_mem_region_of_arc hGM hFam (hRC.1 _ hr0) hx hx0 hx1 harc0 hin hσ hsec'
     rw [hpt] at hray
@@ -380,7 +380,7 @@ theorem local_hit_mem (hP : C.P.Simple) {Q : Polygon} (hD : DistinctHeights Q) {
         · exact h1
     have hd1 : σ = 1 ↔ d = 1 := by
       constructor
-      · intro h1; by_contra hd; rw [hσdef] at h1; unfold dirOf at h1; rw [if_neg hd] at h1; norm_num at h1
+      · intro h1; by_contra hd; rw [hσdef] at h1; unfold dirOf at h1; rw [ite_eq_right hd] at h1; norm_num at h1
       · intro h1; rw [hσdef, h1]; rfl
     -- the genuine hit at the far end
     have hT' : T = b - a := by
@@ -457,7 +457,7 @@ theorem local_hit_mem (hP : C.P.Simple) {Q : Polygon} (hD : DistinctHeights Q) {
         show M.pos Q (N.chord k).lpos = sidePt M.W p t
         rw [hla, hpt]; exact Prod.ext hz1.symm hzy.symm)).1
       refine ⟨Or.inl ⟨hd, hlp, by rw [hkh, hxh]⟩, ?_⟩
-      simp only [farPos, if_pos hd]
+      simp only [farPos, ite_eq_left hd]
       rw [hrb, hT']
       apply point_ext <;> simp [rayPt, hσ1, hz1, hzy]
     · have hd : d ≠ 1 := fun h' => by rw [hd1.2 h'] at hσ1; norm_num at hσ1
@@ -465,7 +465,7 @@ theorem local_hit_mem (hP : C.P.Simple) {Q : Polygon} (hD : DistinctHeights Q) {
         show M.pos Q (N.chord k).rpos = sidePt M.W p t
         rw [hrb, hpt]; exact Prod.ext hz1.symm hzy.symm)).1
       refine ⟨Or.inr ⟨hd, hrp, by rw [hkh, hxh]⟩, ?_⟩
-      simp only [farPos, if_neg hd]
+      simp only [farPos, ite_eq_right hd]
       rw [hla, hT']
       apply point_ext <;> simp [rayPt, hσ1, hz1, hzy]
   · exact Or.inl (noncut hnc)

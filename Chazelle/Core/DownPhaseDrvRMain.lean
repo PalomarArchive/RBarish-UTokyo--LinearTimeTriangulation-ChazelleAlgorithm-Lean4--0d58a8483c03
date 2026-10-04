@@ -94,9 +94,9 @@ theorem levelBody_step {X : MemCtx} (hX : X.CapLocal) {cnt : ℕ → ℕ} {n₀ 
   obtain ⟨hw, hE, hlp, hInv, hg, h15, hroom⟩ := hI
   have hn₀n : n₀ ≤ P.n := by
     by_contra hc
-    rw [if_neg hc] at hg; omega
+    rw [ite_eq_right hc] at hg; omega
   have h16 : 16 ≤ rd c bDownDrv 0 := by
-    rw [if_pos hn₀n] at hg; show 16 ≤ c.nreg 210000; omega
+    rw [ite_eq_left hn₀n] at hg; show 16 ≤ c.nreg 210000; omega
   have hpot := pot_of_le (f := lvlBudget (κL + 20) cnt (topGrade P.n)) h16
   -- the level
   have hK := InvAt.len_le hInv
@@ -166,7 +166,7 @@ theorem levelBody_step {X : MemCtx} (hX : X.CapLocal) {cnt : ℕ → ℕ} {n₀ 
     ⟨hw₃, hE₃, ?_, ?_, ?_, h15₃, ?_⟩, hF.mono subset_rfl (by omega), ?_⟩
   · rw [hlam₃]; omega
   · rw [hlam₃]; exact hInv₃
-  · rw [hg₃, if_pos hn₀n, if_pos hn₀n, hl₃]
+  · rw [hg₃, ite_eq_left hn₀n, ite_eq_left hn₀n, hl₃]
   · rw [hlam₃, hA3, hA2]; omega
   · rw [hlam₃]; omega
 
@@ -259,7 +259,7 @@ theorem downPhaseH_of_parts {X : MemCtx} (hX : X.CapLocal) {cnt : ℕ → ℕ} {
   -- the base
   have hbase : 16 > rd c₄ bDownDrv 0 ∨ P.n < n₀ := by
     by_cases h : n₀ ≤ P.n
-    · rw [if_pos h] at hg₄; left; show c₄.nreg 210000 < 16; omega
+    · rw [ite_eq_left h] at hg₄; left; show c₄.nreg 210000 < 16; omega
     · right; omega
   obtain ⟨c₅, k₅, e₅, hk₅, ⟨N, hN, hNF, hFull⟩, hF₅⟩ := hB P W c₄ hw₄
     ⟨hE₄, rd c₄ bDownDrv 0, hlp₄, by omega, hInv₄⟩ (by

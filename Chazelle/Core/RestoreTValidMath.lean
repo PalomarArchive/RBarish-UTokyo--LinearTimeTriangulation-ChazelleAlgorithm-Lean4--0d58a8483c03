@@ -220,7 +220,7 @@ theorem valid_compl (hGM : GoodModel M) (hNF : IsNF M (Qof P) N)
       · rw [hkx] at hk
         unfold Model.key at hk
         obtain ⟨e1, e2⟩ := Chazelle.Chain.sideKey_inj hlpos.2.1 hlpos.2.2.1 le_rfl one_pos hk
-        have hm : dirOf σb = -1 := by unfold dirOf; rw [if_neg h1]
+        have hm : dirOf σb = -1 := by unfold dirOf; rw [ite_eq_right h1]
         exact exit_block hM hadmi hat hτ (Or.inr ⟨hm, e1, e2⟩) hav
     rcases hcase with ⟨a, b, hab, hin⟩ | ⟨b, hab, hcr⟩ | ⟨a, hab, hcr⟩
     · obtain ⟨j, hj, ha, hb⟩ := listed a b hab

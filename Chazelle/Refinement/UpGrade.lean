@@ -41,11 +41,11 @@ theorem tab_next {P : Polygon} {m : ℕ → ℕ} {h h' g A1 : ℕ} {T : ℕ → 
   rw [e2]
   rcases Nat.lt_or_ge g' g with h1 | h1
   · rw [et g' h1]
-    simp only [show g' ≠ g by omega, if_false]
+    simp only [show g' ≠ g by omega, ite_false]
     exact hT g' i (by rw [hmh]; exact h1) hi
   · have hgg : g' = g := by omega
     subst hgg
-    simp only [if_true]
+    simp only [ite_true]
     rw [eg]
     exact hR i hi
 

@@ -80,7 +80,9 @@ namespace EvEnv
 variable (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c₀ c)
 include E hI
 
-theorem fixr {r : ℕ} (hr : IFix r) : c.nreg r = c₀.nreg r := hI.hin r hr
+omit E hI in
+theorem fixr (_E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c₀ c) {r : ℕ}
+    (hr : IFix r) : c.nreg r = c₀.nreg r := hI.hin r hr
 
 theorem md : ModelDescAt c.nmem (c.nreg MD₁) (Qof P) (chainModel J.left) ∧
     ModelDescWF P (c.nreg ALLOC) c.nmem (c.nreg MD₁) ∧ c.nmem (c.nreg MD₁) = 0 ∧
@@ -105,7 +107,9 @@ theorem ctxW' : ChainCtx P W c (sw 2) J.whole :=
 
 theorem gw' : c.nreg cGW = gW J := (hI.hin _ (by unfold IFix cGW sw; omega)).trans E.hgw
 
-theorem tb' : c.nreg cTB = c₀.nreg cTB := hI.hin _ (by unfold IFix cTB sw; omega)
+omit E hI in
+theorem tb' (_E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂)
+    (hI : IInv W c₀ c) : c.nreg cTB = c₀.nreg cTB := hI.hin _ (by unfold IFix cTB sw; omega)
 
 theorem nw₂' : NFWithin c.nmem (c.nreg (sw 4)) (c.nreg ALLOC) N₂ := by
   rw [hI.hin _ (by unfold IFix sw; omega)]

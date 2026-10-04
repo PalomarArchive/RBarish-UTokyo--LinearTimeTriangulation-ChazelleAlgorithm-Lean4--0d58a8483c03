@@ -93,7 +93,7 @@ theorem wr_candB : wr (fun r => decide (212107 ≤ r ∧ r ≤ 212112)) candB = 
 /-! ## Mathematics of the bits -/
 
 /-- **The candidate condition on the bits.** -/
-theorem cand_iff_bits {Q : Polygon} {i q d : ℕ} (hq : q < Q.n) (hd : d ≤ 1)
+theorem cand_iff_bits {Q : Polygon} {i q d : ℕ} (hq : q < Q.n) (_hd : d ≤ 1)
     {b0 b1 b2 b3 b4 : Prop}
     (h0 : b0 ↔ (Q.vtx q).2 < (Q.vtx i).2) (h1 : b1 ↔ (Q.vtx i).2 < (Q.vtx ((q + 1) % Q.n)).2)
     (h2 : b2 ↔ (Q.vtx ((q + 1) % Q.n)).2 < (Q.vtx i).2) (h3 : b3 ↔ (Q.vtx i).2 < (Q.vtx q).2)
@@ -103,17 +103,17 @@ theorem cand_iff_bits {Q : Polygon} {i q d : ℕ} (hq : q < Q.n) (hd : d ≤ 1)
   rw [h0, h1, h2, h3, h4]
   unfold sgnD
   by_cases h : d = 0
-  · simp only [h, if_true, one_mul, sub_pos]; tauto
-  · simp only [h, if_false, neg_one_mul, neg_pos, sub_neg]; tauto
+  · simp only [h, ite_true, one_mul, sub_pos]; tauto
+  · simp only [h, ite_false, neg_one_mul, neg_pos, sub_neg]; tauto
 
 /-- The σ-order of two crossings on the bits. -/
-theorem nearer_iff {Q : Polygon} {i q q' d : ℕ} (hd : d ≤ 1) {b : Prop}
+theorem nearer_iff {Q : Polygon} {i q q' d : ℕ} (_hd : d ≤ 1) {b : Prop}
     (hb : b ↔ (if d = 0 then edgeXAt Q q i < edgeXAt Q q' i else edgeXAt Q q' i < edgeXAt Q q i)) :
     b ↔ sgnD d * edgeXAt Q q i < sgnD d * edgeXAt Q q' i := by
   rw [hb]; unfold sgnD
   by_cases h : d = 0
   · simp [h]
-  · simp only [h, if_false, neg_one_mul, neg_lt_neg_iff]
+  · simp only [h, ite_false, neg_one_mul, neg_lt_neg_iff]
 
 section exec
 
@@ -137,11 +137,11 @@ theorem wS_exec (c : Config) (hw : WordsBounded W c) {n st u : ℕ} (hn : c.nreg
     have ex : Exec P W wS c _ (1 + (1 + 2)) :=
       .seq e₁ (.ifLtN_false (by rw [v₁, n₁]; exact h) e₂)
     refine ⟨_, _, ex, by omega, ?_, exec_frameB ex (by decide)⟩
-    simp only [Config.nreg_mk, Machine.upd_same]
+    simp only [Machine.upd_same]
     rw [v₁, n₁, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
 
 theorem qS_exec (c : Config) (hw : WordsBounded W c) {n w : ℕ} {li : Bool}
-    (hn : c.nreg 212010 = n) (hn2 : 2 ≤ n) (hwr : c.nreg 212094 = w) (hwn : w < n)
+    (hn : c.nreg 212010 = n) (_hn2 : 2 ≤ n) (hwr : c.nreg 212094 = w) (hwn : w < n)
     (hli : c.nreg 212011 = if li then 1 else 0)
     (c0 : c.nreg 212000 = 1) (c1 : c.nreg 212001 = 0) (c2 : c.nreg 212002 = 2) (hW : n + 1 ≤ W) :
     ∃ c' k, Exec P W qS c c' k ∧ k ≤ 6 ∧ c'.nreg 212095 = qE li n w ∧
@@ -192,7 +192,7 @@ theorem q1S_exec (c : Config) (hw : WordsBounded W c) {n q : ℕ} (hn : c.nreg 2
     have ex : Exec P W q1S c _ (1 + (1 + 2)) :=
       .seq e₁ (.ifLtN_false (by rw [v₁, n₁]; exact h) e₂)
     refine ⟨_, _, ex, by omega, ?_, exec_frameB ex (by decide)⟩
-    simp only [Config.nreg_mk, Machine.upd_same]
+    simp only [Machine.upd_same]
     rw [show q + 1 = n by omega, Nat.mod_self]
 
 /-- **The walk edge and its edge of `Q`.** -/
@@ -327,14 +327,14 @@ theorem candS_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (c : Config) (hw : Word
         (by norm_num) o70 oe o70 (d := 212104) c₄ e₄.wb_right (by simp [Src.pt, SymPt.Lt, r70', hin])
         (by simp [Src.pt, SymPt.Lt, r95', r70', hqn, hin]) (by simp [Src.pt, SymPt.Lt, r70', hin])
       refine ⟨c₅, k₅ + 2, .ifLtN_false (by rw [r01, r86, h0]; omega) e₅, by omega, f₅, b₅, ?_⟩
-      rw [t₅, if_pos h0]
+      rw [t₅, ite_eq_left h0]
       simp [SignTest, Src.pt, SymPt.eval, r70', r95']
     · obtain ⟨c₅, k₅, e₅, hk₅, f₅, b₅, t₅⟩ := Brute.testS_exec (P := P) hG hW (op := 0)
         (by norm_num) oe o70 o70 (d := 212104) c₄ e₄.wb_right
         (by simp [Src.pt, SymPt.Lt, r95', r70', hqn, hin]) (by simp [Src.pt, SymPt.Lt, r70', hin])
         (by simp [Src.pt, SymPt.Lt, r70', hin])
       refine ⟨c₅, k₅ + 1, .ifLtN_true (by rw [r01, r86]; omega) e₅, by omega, f₅, b₅, ?_⟩
-      rw [t₅, if_neg h0]
+      rw [t₅, ite_eq_right h0]
       simp [SignTest, Src.pt, SymPt.eval, r70', r95']
   have k₅' : ∀ r, (r < 10000 ∨ 10500 ≤ r) → r ≠ 212104 → c₅.nreg r = c₄.nreg r :=
     fun r h h' => keep_bt f₅ h h'
@@ -385,7 +385,6 @@ theorem candB_exec (c : Config) (hw : WordsBounded W c) (hW : 2 ≤ W) (c0 : c.n
     unfold candB
     exec_block
     all_goals try (config_simp; omega)
-    all_goals (refine ⟨rfl, ?_, ?_⟩ <;> config_simp <;> (try rw [c0]) <;> omega)
   exact ⟨c', k, ex, hk, v1, v2, exec_frameB ex wr_candB⟩
 
 theorem wr_setB : wr (fun r => decide (212097 ≤ r ∧ r ≤ 212099)) setB = true := by decide
@@ -463,14 +462,14 @@ theorem updS_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (c : Config) (hw : Words
             (by simp [Src.pt, SymPt.Lt, hbq, hi, hbn, hin]) (by simp [Src.pt, SymPt.Lt, hi, hin])
           refine ⟨c₁, k₁ + 2, .ifLtN_false (by rw [c1, hd, h0]; omega) e₁, by omega, f₁, b₁, ?_⟩
           rw [t₁, ← nearer_iff (Q := Qof P) (i := i) (q := q) (q' := bq) hd1
-            (b := edgeXAt (Qof P) q i < edgeXAt (Qof P) bq i) (by rw [if_pos h0])]
+            (b := edgeXAt (Qof P) q i < edgeXAt (Qof P) bq i) (by rw [ite_eq_left h0])]
           simp [SignTest, Src.pt, SymPt.eval, hq, hbq, hi]
         · obtain ⟨c₁, k₁, e₁, hk₁, f₁, b₁, t₁⟩ := Brute.testS_exec (P := P) hG hW (op := 0)
             (by norm_num) ob oe o70 (d := 212105) c hw (by simp [Src.pt, SymPt.Lt, hbq, hi, hbn, hin])
             (by simp [Src.pt, SymPt.Lt, hq, hi, hqn, hin]) (by simp [Src.pt, SymPt.Lt, hi, hin])
           refine ⟨c₁, k₁ + 1, .ifLtN_true (by rw [c1, hd]; omega) e₁, by omega, f₁, b₁, ?_⟩
           rw [t₁, ← nearer_iff (Q := Qof P) (i := i) (q := q) (q' := bq) hd1
-            (b := edgeXAt (Qof P) bq i < edgeXAt (Qof P) q i) (by rw [if_neg h0])]
+            (b := edgeXAt (Qof P) bq i < edgeXAt (Qof P) q i) (by rw [ite_eq_right h0])]
           simp [SignTest, Src.pt, SymPt.eval, hq, hbq, hi]
       have k₁' : ∀ r, (r < 10000 ∨ 10500 ≤ r) → r ≠ 212105 → c₁.nreg r = c.nreg r :=
         fun r h h' => keep_bt f₁ h h'
@@ -587,7 +586,7 @@ theorem visitS_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (hW2 : 2 * P.n + 2 ≤
   · refine fbTrans (fbTrans (fbTrans (fbTrans (fbMono f₁ ?_) (fbMono f₂ bvis_cs)) (fbMono f₃ ?_))
       (fbMono f₄ bup_vis)) (fbMono f₅ ?_) <;> intro r h <;> simp only [decide_eq_true_eq] at h <;>
       exact bvis_of (by omega)
-  · simp only [Machine.upd_apply, if_true, u91, u00]
+  · simp only [Machine.upd_apply, ite_true, u91, u00]
   · intro h
     have h' : c₃.nreg 212107 = 1 ∧ (c₃.nreg 212099 = 0 ∨
         sgnD d * edgeXAt (Qof P) q i < sgnD d * edgeXAt (Qof P) (c.nreg 212098) i) := by

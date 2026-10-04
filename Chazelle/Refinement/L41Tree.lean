@@ -88,7 +88,7 @@ theorem tree_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 ≤
       rw [ht]; unfold lvTgt; split_ifs <;> omega
     have htot : totCost κ F G H Gl (f + 1) ns γ₀' = lvCost κ F G H ns γ₀' + 2 +
         totCost κ F G H Gl f (pairUp ns t) t := by
-      rw [totCost, ite_cond_eq_false _ _ (eq_false hlen)]
+      rw [totCost, ite_eq_right_of_eq_false _ _ (eq_false hlen)]
     have hbud' : c.nreg ALLOC + lvCost κ F G H ns γ₀' ≤ W := by omega
     have cv : ∀ r, (r < 160035 ∨ (160067 < r ∧ r < 160090)) → 160000 ≤ r →
         r ≠ 160014 → r ≠ 160033 → r ≠ 160034 → c.nreg r = cs.nreg r :=
@@ -129,7 +129,7 @@ theorem tree_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 ≤
         fun r h1 h2 h3 => by rw [lr r h1 h2 h3]; exact hr r h1 h2 h3,
         fun r h1 h2 => by rw [lrr r h1 h2]; exact hrr r h1 h2, lX, by rw [lcap, hcap']⟩
       · rw [nd_pairUp_merge ns t 0 (by omega)]
-        simp only [ht]; unfold lvTgt; rw [if_pos (by omega)]
+        simp only [ht]; unfold lvTgt; rw [ite_eq_left (by omega)]
       · rw [hlen']
         rw [ht]; unfold lvTgt; split_ifs with h3
         · have : (ns.length + 1) / 2 = 1 := by omega

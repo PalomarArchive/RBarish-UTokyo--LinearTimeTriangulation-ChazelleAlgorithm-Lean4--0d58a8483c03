@@ -58,8 +58,8 @@ theorem sideE_succ' {m u : ℕ} (hu : u < 2 * m) :
     sideE m (u + 1) = kNext (decide (u < m)) (sideE m u) := by
   unfold sideE kNext
   by_cases h : u < m
-  · rw [decide_eq_true h]; simp only [if_true]; split_ifs <;> omega
-  · rw [decide_eq_false h]; simp only [Bool.false_eq_true, if_false]; split_ifs <;> omega
+  · rw [decide_eq_true h]; simp only [ite_true]; split_ifs <;> omega
+  · rw [decide_eq_false h]; simp only [Bool.false_eq_true, ite_false]; split_ifs <;> omega
 
 /-- **The tour vertex at the end of walk edge `p`.** -/
 theorem walk_next (hs : C.s = 0) (hm : C.m + 1 = C.P.n) (β : Bool) {p : ℕ} (h6 : 6 ≤ p)
@@ -78,8 +78,8 @@ theorem sideE_pred' {m u : ℕ} (hu0 : 1 ≤ u) (hu : u < 2 * m) (hum : u ≠ m)
     sideE m (u - 1) = kPrev (decide (u < m)) (sideE m u) := by
   unfold sideE kPrev
   by_cases h : u < m
-  · rw [decide_eq_true h]; simp only [if_true]; split_ifs <;> omega
-  · rw [decide_eq_false h]; simp only [Bool.false_eq_true, if_false]; split_ifs <;> omega
+  · rw [decide_eq_true h]; simp only [ite_true]; split_ifs <;> omega
+  · rw [decide_eq_false h]; simp only [Bool.false_eq_true, ite_false]; split_ifs <;> omega
 
 theorem mod_pred {x M : ℕ} (hM : 0 < M) (hx : 1 ≤ x % M) : (x - 1) % M = x % M - 1 := by
   have h1 := Nat.div_add_mod x M
@@ -213,7 +213,7 @@ theorem walk_sector_vtx (hP : C.P.Simple) (hs : C.s = 0) (hm : C.m + 1 = C.P.n) 
 
 /-- **The points of the box and slit edges** (and of the slit above the top vertex) are outside
 the square of the coordinates of `C.P`, or above all its vertices. -/
-theorem walk_box (β : Bool) {p : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
+theorem walk_box (β : Bool) {p : ℕ} {t : ℝ} (_ht0 : 0 ≤ t) (ht1 : t < 1)
     (hp : p ≤ 5 ∨ (p = 2 * C.m + 6 ∧ 0 < t)) :
     Chazelle.Jordan.coordBound C.P < |(sidePt (C.sideWalk β) p t).1| ∨
       Chazelle.Jordan.coordBound C.P < |(sidePt (C.sideWalk β) p t).2| ∨

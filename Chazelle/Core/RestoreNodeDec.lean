@@ -295,7 +295,7 @@ theorem end_info (hE : FGood E c₀) (hS : Stretch E.M Cα g g' L) (hGα : GoodM
     have hX0 : (0 : ℝ) < dX := by exact_mod_cast hD.hX0
     have hXL : (dX : ℝ) < L := by exact_mod_cast hD.hXL
     exact hOX ((αarr (by rw [hα]; exact hX0) (by rw [hα]; exact hXL)).symm.trans hα)
-  obtain ⟨-, -, hside, hrot⟩ := end_gend (Q := Qof E.P) hS (walkAx_of_goodModel hGα) hM hE.hNF.1.2.1 hE.hNF.1.1
+  obtain ⟨-, -, hside, hrot⟩ := end_gend hS (walkAx_of_goodModel hGα) hM hE.hNF.1.2.1 hE.hNF.1.1
     (family_ne hE.hNF hE.hr hD.hch) hD.hAi hD.hAj hD.hij hcA hAO hd ht0 ht1 hdt hσ' hL₀ hceq hoO
     hkopen hD.hsetD hT'' hdomM hposf hadm'' hA1 hA2 (hD.hAin d hd tE ht0 ht1 hdt) hbad hex'
     hD.hXL hX hX' hXX' hkxa hkx' hgood hxa hxa'

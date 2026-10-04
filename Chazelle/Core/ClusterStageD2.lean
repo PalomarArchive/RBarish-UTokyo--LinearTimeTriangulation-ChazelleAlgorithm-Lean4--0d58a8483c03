@@ -70,7 +70,7 @@ theorem placeB_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
   · config_simp; rw [r74, h63]; omega
   · config_simp; rw [r72, r65, h65, hb, hq, r1]; omega
   · refine ⟨rfl, ‹_›, ⟨fun r hr => ?_, rfl, rfl, rfl, fun a ha => ?_⟩, by config_simp, ?_⟩
-    · simp only [Config.nreg_mk]; unfold PLRG at hr
+    · simp only; unfold PLRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     · config_simp; unfold PlMem at ha
       rw [r74, r73, r72, r65, h65, hb, hq, h63]
@@ -101,7 +101,7 @@ theorem lightB_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
     · config_simp; rw [r66, r33, h63, hlev]; omega
     · refine ⟨rfl, ‹_›, ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩, ?_, ?_, ?_,
         by config_simp, rfl⟩
-      · simp only [Config.nreg_mk]; unfold PLRG at hr
+      · simp only; unfold PLRG at hr
         repeat (rw [Machine.upd_other _ _ _ (by omega)])
       · config_simp; rw [r33, h63, hlev]
       · config_simp; rw [r66, r33, h63, hlev, hh]
@@ -115,11 +115,11 @@ theorem lightB_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
       (by rw [hm1]; exact hb) (hbμ hne) (by rw [hm1]; exact hq) (hqμ hne) hW
     refine ⟨c2, k1 + (k2 + 1), .seq e1 (.ifLtN_true (by rw [h66, r1']; exact hp) e2), by omega,
       hw2, hf1.trans hf2, by rw [h60', h60], ?_⟩
-    rw [if_pos hne, hm2, hm1]
+    rw [ite_eq_left hne, hm2, hm1]
   · have he : h = 1 := by omega
     refine ⟨c1, k1 + (0 + 2), .seq e1 (.ifLtN_false (by rw [h66, r1']; exact hp) (.skip hw1)),
       by omega, hw1, hf1, h60, ?_⟩
-    rw [if_neg (by omega), hm1]
+    rw [ite_eq_right (by omega), hm1]
 
 set_option maxHeartbeats 2000000 in
 /-- **One placement step.** -/
@@ -151,7 +151,7 @@ theorem placeBody_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g 
     · config_simp; rw [r23, r62, h60, hinv]; omega
     · config_simp; rw [r30, r23, r62, h60, hinv, hvert]; omega
     · refine ⟨rfl, ‹_›, ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩, ?_, ?_, ?_, ?_, rfl⟩
-      · simp only [Config.nreg_mk]; unfold PLRG at hr
+      · simp only; unfold PLRG at hr
         repeat (rw [Machine.upd_other _ _ _ (by omega)])
       · config_simp; rw [r62, h60, hinv]
       · config_simp; rw [r23, r62, h60, hinv, hvert]
@@ -166,12 +166,12 @@ theorem placeBody_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g 
     by_cases h1 : f < gg
     · refine ⟨c1, 0 + 1, .ifLtN_true (by rw [h64, h62]; exact h1) (.skip hw1), by omega, hw1,
         PFr.refl c1, h60', ?_⟩
-      rw [if_neg (by omega), hm1]
+      rw [ite_eq_right (by omega), hm1]
     by_cases h2 : gg < f
     · refine ⟨c1, (0 + 1) + 2, .ifLtN_false (by rw [h64, h62]; exact h1)
         (.ifLtN_true (by rw [h64, h62]; exact h2) (.skip hw1)), by omega, hw1,
         PFr.refl c1, h60', ?_⟩
-      rw [if_neg (by omega), hm1]
+      rw [ite_eq_right (by omega), hm1]
     have hfg : f = gg := by omega
     obtain ⟨c3, k3, e3, hk3, hw3, hf3, h603, hm3⟩ := lightB_exec (P := P) hw1 hG1 h63 hv
       (by rw [hm1]; exact hlev hfg) (hl hfg) (by rw [hm1]; exact hh hfg) (hh1 hfg)
@@ -181,15 +181,15 @@ theorem placeBody_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g 
       by rw [h603]; exact h60', ?_⟩
     rw [hm3, hm1]
     by_cases hh' : h ≠ 1
-    · rw [if_pos hh', if_pos ⟨hfg, hh'⟩]
-    · rw [if_neg hh', if_neg (fun hc => hh' hc.2)]
+    · rw [ite_eq_left hh', ite_eq_left ⟨hfg, hh'⟩]
+    · rw [ite_eq_right hh', ite_eq_right (fun hc => hh' hc.2)]
   have r1' : c2.nreg 130001 = 1 := by
     rw [hf2.1 _ (by unfold PLRG; omega), hf1.1 _ (by unfold PLRG; omega)]; exact r1
   have e3 := Exec.addN (P := P) hw2 130860 130860 130001 (by rw [h60'', r1']; omega)
   refine ⟨_, k1 + (k2 + 1), .seq e1 (.seq e2 e3), by omega, e3.wb_right,
     (hf1.trans hf2).trans ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩, ?_, hm2⟩
-  · simp only [Config.nreg_mk, Machine.upd_other _ _ _ (show r ≠ 130860 by unfold PLRG at hr; omega)]
-  · simp only [Config.nreg_mk, Machine.upd_same]; rw [h60'', r1']
+  · simp only [Machine.upd_other _ _ _ (show r ≠ 130860 by unfold PLRG at hr; omega)]
+  · simp only [Machine.upd_same]; rw [h60'', r1']
 
 end proofs
 

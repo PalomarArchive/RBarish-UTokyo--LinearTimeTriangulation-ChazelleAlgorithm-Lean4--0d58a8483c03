@@ -40,7 +40,7 @@ theorem RegI.load {E : REnv} {c₀ : Config} {newL : List (ℕ × (ℕ × ℕ ×
     RegI E c₀ newL { c with nreg := upd c.nreg 216032 v } := by
   have g : ∀ q, q ≠ 216032 → (upd c.nreg 216032 v) q = c.nreg q := fun q hq => by simp [hq]
   refine ⟨Machine.WordsBounded.upd_nreg hI.wb hv c.pc, ?_, ?_, ?_, hI.hgood, hI.hbk, ?_, ?_, ?_,
-    hI.list, hI.low, fun q hq => ?_, ?_, ?_, ?_⟩ <;> simp only [Config.nreg_mk]
+    hI.list, hI.low, fun q hq => ?_, ?_, ?_, ?_⟩ <;> simp only
   · rw [g _ (by norm_num)]; exact hI.r_le
   · rw [g _ (by norm_num), g _ (by norm_num)]; exact hI.ptr
   · rw [g _ (by norm_num)]; exact hI.hfst
@@ -95,7 +95,7 @@ theorem regBody_step {E : REnv} {c₀ : Config} (hE : RGood E c₀)
         .ifLtN_true (by rw [c04, d1]; exact hhigh) e₂, by omega,
         RF₂.mono subset_rfl (by omega), ⟨?_, ?_, hbk, ?_, ?_, ?_, hlist, hlow, hreg, hctx, w₂⟩,
         h30, h31⟩
-      · rw [List.map_append, hI.hfst, hrd, Restore.highList_succ, if_pos hhigh]; rfl
+      · rw [List.map_append, hI.hfst, hrd, Restore.highList_succ, ite_eq_left hhigh]; rfl
       · intro p hp
         rcases List.mem_append.1 hp with hp | hp
         · exact hI.hgood p hp
@@ -105,7 +105,7 @@ theorem regBody_step {E : REnv} {c₀ : Config} (hE : RGood E c₀)
       · rw [h22, List.length_append, List.length_singleton]
     · refine ⟨c₁, 2, newL, .ifLtN_false (by rw [c04, d1]; exact hhigh) (.skip e₁.wb_right),
         by unfold REnv.Bf; omega, Restore.RF.refl _ _,
-        ⟨by rw [hI.hfst, hrd, Restore.highList_succ, if_neg hhigh, List.append_nil], hI.hgood,
+        ⟨by rw [hI.hfst, hrd, Restore.highList_succ, ite_eq_right hhigh, List.append_nil], hI.hgood,
           hI₁.hbk, hI₁.cnt, hI₁.dst, hI₁.dstB, hI₁.list, fun _ _ => rfl, fun _ _ => rfl, rfl,
           e₁.wb_right⟩, r1, rfl⟩
   obtain ⟨hfst₂, hgood₂, hbk₂, h20, h21, h22, hlist₂, hlow₂, hreg₂, hctx₂, w₂⟩ := hI₂'

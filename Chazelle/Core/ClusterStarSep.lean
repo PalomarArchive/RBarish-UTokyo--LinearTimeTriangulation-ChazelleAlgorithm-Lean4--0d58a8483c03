@@ -29,22 +29,25 @@ open Chazelle.Separator Chazelle.Separator.CombMap Equiv
 variable {V F D : Type*} [Fintype V] [DecidableEq V] [Fintype F] [DecidableEq F] [Fintype D]
   [DecidableEq D] {M : CombMap V F D} (T : SpanTree M) (a : F → D) (ha : ∀ g, M.face (a g) = g)
 
+omit [Fintype V] [Fintype F] [DecidableEq D] in
 theorem starTree_parent_inl (v : V) :
     (starTree T a ha).parent (.inl v) = .inl (T.parent v) := by
   unfold SpanTree.parent
   by_cases hv : v = T.root
   · subst hv; simp [starTree]
   · have : (Sum.inl v : V ⊕ F) ≠ (starTree T a ha).root := by simp [starTree, hv]
-    rw [if_neg this, if_neg hv]
+    rw [ite_eq_right this, ite_eq_right hv]
     rfl
 
+omit [Fintype V] [Fintype F] [DecidableEq D] in
 theorem starTree_parent_inr (g : F) :
     (starTree T a ha).parent (.inr g) = .inl (M.vert (a g)) := by
   unfold SpanTree.parent
   have : (Sum.inr g : V ⊕ F) ≠ (starTree T a ha).root := by simp [starTree]
-  rw [if_neg this]
+  rw [ite_eq_right this]
   rfl
 
+omit [Fintype V] [Fintype F] [DecidableEq D] in
 theorem starTree_iterate_inl (n : ℕ) (v : V) :
     (starTree T a ha).parent^[n] (.inl v) = .inl (T.parent^[n] v) := by
   induction n generalizing v with
@@ -52,6 +55,7 @@ theorem starTree_iterate_inl (n : ℕ) (v : V) :
   | succ n ih =>
     rw [Function.iterate_succ_apply, starTree_parent_inl, ih, Function.iterate_succ_apply]
 
+omit [Fintype V] [Fintype F] [DecidableEq D] in
 /-- Ancestry between real vertices is ancestry in `T`. -/
 theorem starTree_isAnc_inl (v u : V) :
     (starTree T a ha).IsAnc (.inl v) (.inl u) ↔ T.IsAnc v u := by
@@ -62,6 +66,7 @@ theorem starTree_isAnc_inl (v u : V) :
   · rintro ⟨n, hn⟩
     exact ⟨n, by rw [starTree_iterate_inl, hn]⟩
 
+omit [Fintype V] [Fintype F] [DecidableEq D] in
 /-- A real vertex is an ancestor of a centre iff it is an ancestor of its corner. -/
 theorem starTree_isAnc_inr (v : V) (g : F) :
     (starTree T a ha).IsAnc (.inl v) (.inr g) ↔ T.IsAnc v (M.vert (a g)) := by
@@ -81,6 +86,7 @@ def starDarts (f : D) : ℕ → D ⊕ D ⊕ D
   | 1 => .inr (.inr (M.fperm f))
   | _ => .inr (.inl f)
 
+omit [Fintype V] [DecidableEq V] [Fintype F] [DecidableEq F] [DecidableEq D] in
 /-- The darts of the star face `f` are the three `starDarts f t`. -/
 theorem star_face_iff (f : D) (e : D ⊕ D ⊕ D) :
     (star M).face e = f ↔ ∃ t, t < 3 ∧ starDarts (M := M) f t = e := by
@@ -96,12 +102,14 @@ theorem star_face_iff (f : D) (e : D ⊕ D ⊕ D) :
   · rintro ⟨t, ht, rfl⟩
     rcases (show t = 0 ∨ t = 1 ∨ t = 2 by omega) with rfl | rfl | rfl <;> simp [starDarts]
 
+omit [Fintype V] [DecidableEq V] [Fintype F] [DecidableEq F] [Fintype D] [DecidableEq D] in
 theorem starDarts_inj (f : D) {t t' : ℕ} (ht : t < 3) (ht' : t' < 3)
     (h : starDarts (M := M) f t = starDarts (M := M) f t') : t = t' := by
   rcases (show t = 0 ∨ t = 1 ∨ t = 2 by omega) with rfl | rfl | rfl <;>
     rcases (show t' = 0 ∨ t' = 1 ∨ t' = 2 by omega) with rfl | rfl | rfl <;>
     simp_all [starDarts]
 
+omit [DecidableEq D] in
 /-- **The separator of a star face**, restricted to real vertices. -/
 theorem star_mem_sepSet_inl (f : D) (v : V) :
     (Sum.inl v : V ⊕ F) ∈ (starTree T a ha).sepSet f ↔

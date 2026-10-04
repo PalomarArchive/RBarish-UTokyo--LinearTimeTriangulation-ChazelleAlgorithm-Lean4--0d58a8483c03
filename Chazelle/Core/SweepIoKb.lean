@@ -150,8 +150,8 @@ theorem callKb_irs {a b op o : ℕ} (hop : op ≤ 3) (hI : IInv W c₀ c) (hG : 
     (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> exact bSign_oracle (by norm_num) (by norm_num))
     (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]; omega)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]; omega)
+    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq]; omega)
+    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq]; omega)
     (fun c₁ hm hA e1 e2 => by
       simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at e1
       obtain ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8⟩ := e1

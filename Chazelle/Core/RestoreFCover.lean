@@ -28,15 +28,15 @@ theorem wrapK_bounds {n x : ℝ} (h0 : 0 ≤ x) (h1 : x < 2 * n) :
     0 ≤ wrapK n x ∧ wrapK n x < n := by
   unfold wrapK; split_ifs with h <;> constructor <;> linarith
 
-theorem unwrapK_wrapK {n l x : ℝ} (hl : 0 ≤ l ∧ l < n) (h0 : l ≤ x) (h1 : x < l + n) :
+theorem unwrapK_wrapK {n l x : ℝ} (_hl : 0 ≤ l ∧ l < n) (h0 : l ≤ x) (h1 : x < l + n) :
     unwrapK n l (wrapK n x) = x := by
   unfold wrapK unwrapK
-  split_ifs with h2 h3 h3 <;> linarith
+  split_ifs with h2 h3 <;> linarith
 
 /-- **An edge of the unwrapped interval `[⌊a⌋, P)` meets the interval `(a, b)`.** -/
 theorem meets_of_unwrapped {M : Model} {a b : ℝ} (ha : 0 ≤ a ∧ a < M.W.n)
     (hb : 0 ≤ b ∧ b < M.W.n) (hab : a < unwrapK M.W.n a b) {j : ℕ} (hja : (j : ℝ) + 1 > a)
-    (hjb : (j : ℝ) + 1 ≤ unwrapK M.W.n a b) (hjn : (j : ℝ) < a + M.W.n) :
+    (hjb : (j : ℝ) + 1 ≤ unwrapK M.W.n a b) (_hjn : (j : ℝ) < a + M.W.n) :
     MeetsArc M a b (j % M.W.n) := by
   set n := M.W.n
   have hn : (0 : ℝ) < n := by linarith [ha.1, ha.2]
@@ -70,7 +70,7 @@ theorem meets_of_unwrapped {M : Model} {a b : ℝ} (ha : 0 ≤ a ∧ a < M.W.n)
       have : y < n := by
         have : (j : ℝ) + 1 ≤ n := by exact_mod_cast hj
         linarith
-      rw [if_pos this]; ring
+      rw [ite_eq_left this]; ring
     · have hj2 : j - n < n := by
         have : (j : ℝ) < 2 * n := by linarith
         have : j < 2 * n := by exact_mod_cast this
@@ -79,7 +79,7 @@ theorem meets_of_unwrapped {M : Model} {a b : ℝ} (ha : 0 ≤ a ∧ a < M.W.n)
       have : ¬ y < n := by
         have : (n : ℝ) ≤ j := by exact_mod_cast (by omega : n ≤ j)
         linarith
-      rw [if_neg this, Nat.cast_sub (by omega)]; ring
+      rw [ite_eq_right this, Nat.cast_sub (by omega)]; ring
   rw [e]; exact hin
 
 /-- **The walk vertices of a light closed key interval** are within `9` steps of its start edge. -/
@@ -170,7 +170,7 @@ theorem light_cover {M : Model} {Q : Polygon} {n0 : ℕ}
     · rintro x ⟨⟨d, hd, rfl⟩, hc⟩
       exact ⟨Nat.mod_lt _ hnN, hc⟩
     · exact (Set.finite_Iio n).subset (fun x hx => hx.1)
-  have h3 := Set.ncard_inter_add_ncard_diff_eq_ncard S {p | M.counted p} hSf
+  have h3 := Set.ncard_inter_add_ncard_sdiff_eq_ncard S {p | M.counted p} hSf
   refine ⟨t, by omega, ?_⟩
   rw [htdef, show s.edge + (Pn - s.edge) = Pn by omega, hPmod]
 
@@ -264,7 +264,7 @@ theorem steps_le {M : Model} {Q : Polygon} {n0 : ℕ}
     · rintro x ⟨⟨d, hd, rfl⟩, hc⟩
       exact ⟨Nat.mod_lt _ hnN, hc⟩
     · exact (Set.finite_Iio n).subset (fun x hx => hx.1)
-  have h3 := Set.ncard_inter_add_ncard_diff_eq_ncard S {p | M.counted p} hSf
+  have h3 := Set.ncard_inter_add_ncard_sdiff_eq_ncard S {p | M.counted p} hSf
   refine ⟨t, by omega, ?_, ?_⟩
   · rw [htdef, show s.edge + (Pn - s.edge) = Pn by omega, hPmod]
   · rw [htdef, show s.edge + (Pn - s.edge) = Pn by omega, hPn]

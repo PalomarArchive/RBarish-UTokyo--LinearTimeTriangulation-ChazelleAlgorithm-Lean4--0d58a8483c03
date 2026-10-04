@@ -101,9 +101,9 @@ theorem ext_iff' (u v w : ℝ) : 0 < (u - v) * (w - v) ↔ (v < u ∧ v < w) ∨
   constructor
   · intro h
     rcases lt_trichotomy u v with h1 | h1 | h1
-    · right; refine ⟨h1, ?_⟩; by_contra h2; push_neg at h2; nlinarith
+    · right; refine ⟨h1, ?_⟩; by_contra h2; push Not at h2; nlinarith
     · subst h1; simp at h
-    · left; refine ⟨h1, ?_⟩; by_contra h2; push_neg at h2; nlinarith
+    · left; refine ⟨h1, ?_⟩; by_contra h2; push Not at h2; nlinarith
   · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩) <;> nlinarith
 
 theorem nearU_iff' {u v w : ℝ} (h : (v < u ∧ v < w) ∨ (u < v ∧ w < v)) :
@@ -139,32 +139,32 @@ theorem capLoad_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
   obtain ⟨c₂, k₂, e₂, hk₂, f₂, hE₂, su, iu, lu, vu⟩ := cvLoad_exec _ hE₁ (k := k - 1)
     (by simp [h201, hE.r32]) (by omega) (dst := 50130) (by norm_num)
   have r₂ : ∀ r, 50200 ≤ r → c₂.nreg r = c.nreg r := fun r hr => by
-    rw [keep200 f₂ (by norm_num) (by norm_num) r hr]; simp only [Config.nreg_mk]
+    rw [keep200 f₂ (by norm_num) (by norm_num) r hr]; simp only
     rw [upd_other _ _ _ (by omega)]
   have e₃ := Exec.copyN (P := P) e₂.wb_right 50120 50201
   have hE₃ := hE₂.step e₃ (by decide)
   obtain ⟨c₄, k₄, e₄, hk₄, f₄, hE₄, sv, iv, lv, vv⟩ := cvLoad_exec _ hE₃ (k := k)
-    (by simp only [Config.nreg_mk, upd_same]; rw [r₂ 50201 (by norm_num), h201]) (by omega)
+    (by simp only [upd_same]; rw [r₂ 50201 (by norm_num), h201]) (by omega)
     (dst := 50133) (by norm_num)
   have r₄ : ∀ r, 50200 ≤ r → c₄.nreg r = c.nreg r := fun r hr => by
-    rw [keep200 f₄ (by norm_num) (by norm_num) r hr]; simp only [Config.nreg_mk]
+    rw [keep200 f₄ (by norm_num) (by norm_num) r hr]; simp only
     rw [upd_other _ _ _ (by omega), r₂ r hr]
   have iu₄ : SymPtIn c₄ 50130 su := symPtIn_keep (symPtIn_of_eq iu fun j h1 h2 => by
-    simp only [upd]; rw [if_neg (by omega)]) f₄ (by intro j h1 h2; interval_cases j <;> decide)
+    simp only [upd]; rw [ite_eq_right (by omega)]) f₄ (by intro j h1 h2; interval_cases j <;> decide)
   have e₅ := Exec.addN (P := P) e₄.wb_right 50120 50201 50032
     (by rw [r₄ _ (by norm_num), h201, hE₄.r32]; have := hE₄.NW; have := C.m_lt;
         have := hE₄.n_eq; omega)
   have hE₅ := hE₄.step e₅ (by decide)
   obtain ⟨c₆, k₆, e₆, hk₆, f₆, hE₆, sw, iw, lw, vw⟩ := cvLoad_exec _ hE₅ (k := k + 1)
-    (by simp only [Config.nreg_mk, upd_same]; rw [r₄ 50201 (by norm_num), h201, hE₄.r32])
+    (by simp only [upd_same]; rw [r₄ 50201 (by norm_num), h201, hE₄.r32])
     (by omega) (dst := 50136) (by norm_num)
   have r₆ : ∀ r, 50200 ≤ r → c₆.nreg r = c.nreg r := fun r hr => by
-    rw [keep200 f₆ (by norm_num) (by norm_num) r hr]; simp only [Config.nreg_mk]
+    rw [keep200 f₆ (by norm_num) (by norm_num) r hr]; simp only
     rw [upd_other _ _ _ (by omega), r₄ r hr]
   have iu₆ : SymPtIn c₆ 50130 su := symPtIn_keep (symPtIn_of_eq iu₄ fun j h1 h2 => by
-    simp only [upd]; rw [if_neg (by omega)]) f₆ (by intro j h1 h2; interval_cases j <;> decide)
+    simp only [upd]; rw [ite_eq_right (by omega)]) f₆ (by intro j h1 h2; interval_cases j <;> decide)
   have iv₆ : SymPtIn c₆ 50133 sv := symPtIn_keep (symPtIn_of_eq iv fun j h1 h2 => by
-    simp only [upd]; rw [if_neg (by omega)]) f₆ (by intro j h1 h2; interval_cases j <;> decide)
+    simp only [upd]; rw [ite_eq_right (by omega)]) f₆ (by intro j h1 h2; interval_cases j <;> decide)
   have ex : Exec P W capLoad c c₆ (1 + (k₂ + (1 + (k₄ + (1 + k₆))))) :=
     .seq e₁ (.seq e₂ (.seq e₃ (.seq e₄ (.seq e₅ e₆))))
   exact ⟨c₆, _, ex, by omega, hE₆, r₆, su, sv, sw, iu₆, iv₆, iw, lu, lv, lw, vu, vv, vw⟩
@@ -436,16 +436,16 @@ theorem capTail_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
     have hselE : sel ↔ |U.2 - V.2| < |X.2 - V.2| := (nearU_iff' ((ext_iff' _ _ _).1 hext)).symm
     rw [q12, c59, Nat.add_sub_cancel, ← eval_snd_shv, hsnE]
     by_cases hs : sel
-    · rw [if_pos hs, if_pos (hselE.1 hs), hU]
-    · rw [if_neg hs, if_neg (fun h => hs (hselE.2 h)), hX]
+    · rw [ite_eq_left hs, ite_eq_left (hselE.1 hs), hU]
+    · rw [ite_eq_right hs, ite_eq_right (fun h => hs (hselE.2 h)), hX]
   · intro hext hUX
     have hselE : sel ↔ |U.2 - V.2| < |X.2 - V.2| := (nearU_iff' ((ext_iff' _ _ _).1 hext)).symm
     refine (pos_bit.of_eq (by rw [q13])).congr ?_
     have hext' := (ext_iff' _ _ _).1 hext
     by_cases hs : sel
     · have hn : |U.2 - V.2| < |X.2 - V.2| := hselE.1 hs
-      simp only [if_pos hn]
-      rw [hdt, hsnE, hsfE, if_pos hs, if_pos hs, hU, hX]
+      simp only [ite_eq_left hn]
+      rw [hdt, hsnE, hsfE, ite_eq_left hs, ite_eq_left hs, hU, hX]
       have hne : X.2 ≠ V.2 := by rcases hext' with ⟨-, h⟩ | ⟨-, h⟩ <;> [exact ne_of_gt h; exact ne_of_lt h]
       rw [capx_iff V X U hne]
       constructor
@@ -458,8 +458,8 @@ theorem capTail_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
         · left; exact ⟨h3, h4⟩
         · right; exact ⟨h3, h4, h5⟩
     · have hn : ¬ |U.2 - V.2| < |X.2 - V.2| := fun h => hs (hselE.2 h)
-      simp only [if_neg hn]
-      rw [hdt, hsnE, hsfE, if_neg hs, if_neg hs, hU, hX]
+      simp only [ite_eq_right hn]
+      rw [hdt, hsnE, hsfE, ite_eq_right hs, ite_eq_right hs, hU, hX]
       have hne : U.2 ≠ V.2 := by rcases hext' with ⟨h, -⟩ | ⟨h, -⟩ <;> [exact ne_of_gt h; exact ne_of_lt h]
       rw [capx_iff V U X hne]
       constructor
@@ -514,7 +514,7 @@ theorem hvPrim_meets : Meets hvPrim primBands (PrimPre HvIn) (PrimPost HvOut)
   have e₁ := Exec.copyN (P := P) hE.wb 50120 50201
   have hE₁ := hE.step e₁ (by decide)
   obtain ⟨c₂, k₂, e₂, hk₂, f₂, hE₂, sp, isp, lsp, vsp⟩ := cvLoad_exec _ hE₁ (k := c₀.nreg 50201)
-    (by simp only [Config.nreg_mk, upd_same]; exact h201) hk (dst := 50130) (by norm_num)
+    (by simp only [upd_same]; exact h201) hk (dst := 50130) (by norm_num)
   have h32 := hE₂.r32
   have hlen := hE.hlen
   have hw₂ := e₂.wb_right

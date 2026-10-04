@@ -108,7 +108,7 @@ noncomputable def supR (M : Model) (G : Set (Set Point)) (U : Set Point) : Set P
 theorem supR_spec {M : Model} {G : Set (Set Point)} {U : Set Point}
     (h : ∃ Z ∈ M.regions G, U ⊆ Z) : supR M G U ∈ M.regions G ∧ U ⊆ supR M G U := by
   unfold supR
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 theorem supR_eq {M : Model} {G : Set (Set Point)} {U Z : Set Point} (hU : U.Nonempty)
@@ -346,11 +346,11 @@ theorem gw_eq (hE : E.Good) (h : StatOK E st) {a b : ℕ} (ha : a < E.A) (hb : b
     refine ⟨fun hc => ?_, fun hc => ?_⟩
     · unfold bump
       by_cases hz : E.par b = 0
-      · rw [if_neg (by rw [hz]; exact lt_irrefl 0)]
+      · rw [ite_eq_right (by rw [hz]; exact lt_irrefl 0)]
         by_contra h'
         have : st.pz b = 1 := by omega
         exact (hpz.1 this).2 hz
-      · rw [if_pos (lt_of_le_of_ne pb0 (Ne.symm hz))]
+      · rw [ite_eq_left (lt_of_le_of_ne pb0 (Ne.symm hz))]
         exact (hpz.2 ⟨hc, hz⟩).symm
     · by_contra h'
       exact hc (hpz.1 (by omega)).1
@@ -361,11 +361,11 @@ theorem gw_eq (hE : E.Good) (h : StatOK E st) {a b : ℕ} (ha : a < E.A) (hb : b
   by_cases hab : a = b
   · subst hab; simp
   have hk : E.key a ≠ E.key b := fun e => hab (key_inj hE ha hb e)
-  rw [if_neg hab, if_neg hk]
+  rw [ite_eq_right hab, ite_eq_right hk]
   by_cases hlt : a < b
   · have hkl := key_strict hE hlt hb
     have hle := edge_mono hE ha hb hkl
-    rw [if_pos hlt, if_pos hkl]
+    rw [ite_eq_left hlt, ite_eq_left hkl]
     cases hch : E.ch with
     | false =>
       have hc : E.M.counted (E.edge b) := hcnt.2 (Or.inl hch)
@@ -390,7 +390,7 @@ theorem gw_eq (hE : E.Good) (h : StatOK E st) {a b : ℕ} (ha : a < E.A) (hb : b
   · have hlt' : b < a := by omega
     have hkl := key_strict hE hlt' ha
     have hle := edge_mono hE hb ha hkl
-    rw [if_neg hlt, if_neg (not_lt.2 hkl.le)]
+    rw [ite_eq_right hlt, ite_eq_right (not_lt.2 hkl.le)]
     cases hch : E.ch with
     | false =>
       have hc : E.M.counted (E.edge b) := hcnt.2 (Or.inl hch)
@@ -427,7 +427,7 @@ theorem size_eq (hE : E.Good) : E.M.size = cntIn E.ch E.m 0 E.n := by
 /-! ## The end of the run -/
 
 /-- **With an empty worklist the current submap is γ-granular with degrees `≤ D`.** -/
-theorem Inv.final (hE : E.Good) (h : Inv E st) (htop : st.top = 0) :
+theorem Inv.final (_hE : E.Good) (h : Inv E st) (htop : st.top = 0) :
     E.M.Granular (st.F E) E.γ ∧ E.M.DegLe (st.F E) E.D := by
   refine ⟨⟨h.semi, ?_⟩, h.degLe⟩
   have : Merge.ContractionCondIn E.M.D E.M.weight (st.F E) E.γ := by

@@ -51,7 +51,7 @@ accumulator. -/
 def SRegOK (r : ℕ) : Prop :=
   240000 ≤ r ∧ r < 250000 ∧ (r < 241300 ∨ 241600 ≤ r) ∧ (r < 242000 ∨ 242012 < r)
 
-theorem sPrepL_val (m f : ℕ → ℕ) {md base cnt : ℕ} (h1 : md < 241300 ∨ 241309 < md)
+theorem sPrepL_val (m f : ℕ → ℕ) {md base cnt : ℕ} (_h1 : md < 241300 ∨ 241309 < md)
     (h2 : base < 241300 ∨ 241309 < base) (h3 : cnt < 241300 ∨ 241309 < cnt) :
     regB m (sPrepL md base cnt) f 241300 = f md ∧ regB m (sPrepL md base cnt) f 241301 = f base ∧
     regB m (sPrepL md base cnt) f 241302 = f cnt ∧ regB m (sPrepL md base cnt) f 241303 = f sO ∧
@@ -65,7 +65,7 @@ theorem sPrepL_val (m f : ℕ → ℕ) {md base cnt : ℕ} (h1 : md < 241300 ∨
     rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [dstI] <;>
       omega)⟩ <;>
   · simp only [sPrepL, regB, regI, upd, sO, qD, sw]
-    simp (disch := omega) only [if_neg, if_pos, if_true, ite_true, Nat.reduceAdd]
+    simp (disch := omega) only [ite_eq_right, ite_true, Nat.reduceAdd]
 
 theorem sPrepL_ok (m f : ℕ → ℕ) (md base cnt : ℕ) (hW : 0 ≤ W) : okB W m (sPrepL md base cnt) f := by
   simp only [sPrepL, okB, okI]

@@ -60,9 +60,9 @@ theorem ray_lt_iff {a : Point} {b : ℕ} (hb : b ≤ 1) {τ₁ τ₂ : ℝ} :
     (if b = 1 then (rayPt a (dirOf b) τ₁).1 < (rayPt a (dirOf b) τ₂).1
       else (rayPt a (dirOf b) τ₂).1 < (rayPt a (dirOf b) τ₁).1) ↔ τ₁ < τ₂ := by
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hb with rfl | rfl
-  · rw [if_neg (by norm_num), rayPt_fst, rayPt_fst, dirOf_zero]
+  · rw [ite_eq_right (by norm_num), rayPt_fst, rayPt_fst, dirOf_zero]
     constructor <;> intro h <;> linarith
-  · rw [if_pos rfl, rayPt_fst, rayPt_fst, dirOf_one]
+  · rw [ite_eq_left rfl, rayPt_fst, rayPt_fst, dirOf_one]
     constructor <;> intro h <;> linarith
 
 theorem winCmp_irs (hI : IInv W c₀ c) (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (hK : Consts c)
@@ -119,12 +119,12 @@ theorem winCmp_irs (hI : IInv W c₀ c) (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (h
     refine (copy1_irs hI₂ ⟨by unfold wBit sw; omega, by unfold wBit sw; omega⟩).mono le_rfl ?_
     rintro c' ⟨a1, a2, a3⟩
     refine ⟨by rw [a1, c2C1]; exact hb1.1, ?_, fr c' a2 a3⟩
-    rw [a1, c2C1, if_pos hb1']; exact hb1.2
+    rw [a1, c2C1, ite_eq_left hb1']; exact hb1.2
   · have hb0 : b ≠ 1 := by rw [c2K0, c2B] at h; omega
     refine (copy1_irs hI₂ ⟨by unfold wBit sw; omega, by unfold wBit sw; omega⟩).mono le_rfl ?_
     rintro c' ⟨a1, a2, a3⟩
     refine ⟨by rw [a1]; exact hb2.1, ?_, fr c' a2 a3⟩
-    rw [a1, if_neg hb0]; exact hb2.2
+    rw [a1, ite_eq_right hb0]; exact hb2.2
 
 /-! ## The selected position -/
 

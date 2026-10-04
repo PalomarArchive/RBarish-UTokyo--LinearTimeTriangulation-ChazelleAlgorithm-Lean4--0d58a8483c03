@@ -143,7 +143,7 @@ theorem tour_pt (i : ℕ) (hi : i < 2 * C.m) (t : ℝ) :
     rw [lerp_zero, lerp_zero, sE3 j (by omega)]
   · simp only
     rw [Geometry.lerp_symm, sE3 (j + 1) (by omega), sE3 j (by omega)]
-    congr 2 <;> omega
+    congr 2; omega
 
 /-- **Two tour positions have the same point iff their tour coordinates are equal or opposite.** -/
 theorem same_point (hP : C.P.Simple) {i i' : ℕ} (hi : i < 2 * C.m) (hi' : i' < 2 * C.m) {t t' : ℝ}

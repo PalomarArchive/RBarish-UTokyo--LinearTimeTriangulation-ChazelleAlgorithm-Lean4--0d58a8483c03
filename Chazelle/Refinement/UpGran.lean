@@ -47,7 +47,6 @@ theorem granCall_sub {sG : Stmt} (hsG : NoHook sG) {κG : ℕ → ℕ} (hGr : Gr
   have eH := ExecH.ofExec_noHook (R := fun _ _ _ => False)
     (.seq noHook_mdB (.seq (NoHook.of_hookFreeB (by decide)) (.seq hsG
       (NoHook.of_hookFreeB (by decide))))) e
-  unfold granCall at eH
   obtain ⟨c1, k1, kr1, L1, Lr1, x1, y1, -, -⟩ := eH.seqInv
   obtain ⟨c2, k2, kr2, L2, Lr2, x2, y2, -, -⟩ := y1.seqInv
   obtain ⟨c3, k3, k4, L3, L4, x3, x4, -, -⟩ := y2.seqInv
@@ -67,13 +66,12 @@ theorem granCall_sub {sG : Stmt} (hsG : NoHook sG) {κG : ℕ → ℕ} (hGr : Gr
       (∀ r, r ≠ 90000 → r ≠ 90001 → r ≠ 90002 → r ≠ 90003 → c2.nreg r = c1.nreg r) ∧
       c2.nmem = c1.nmem ∧ c2.rreg = c1.rreg ∧ c2.rmem = c1.rmem ∧ c2.output = c1.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp; exact m170,
       by config_simp; rw [g1 _ (by decide) (by decide)]; exact h31,
       by config_simp; rw [g1 _ (by decide) (by decide)]; exact h25,
       by config_simp; rw [g1 _ (by decide) (by decide)]; exact h11,
       fun r a1 a2 a3 a4 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨rfl, -⟩ := e2.det e2'
   have hA2 : c2.nreg ALLOC = MD + 6 := by
@@ -141,9 +139,8 @@ theorem granCall_sub {sG : Stmt} (hsG : NoHook sG) {κG : ℕ → ℕ} (hGr : Gr
       c4.nmem = c3.nmem ∧ c4.rreg = c3.rreg ∧ c4.rmem = c3.rmem ∧ c4.output = c3.output := by
     have hw3 := e3.wb_right
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨rfl, -⟩ := e4.det e4'
   refine ⟨N', ?_, hsub⟩

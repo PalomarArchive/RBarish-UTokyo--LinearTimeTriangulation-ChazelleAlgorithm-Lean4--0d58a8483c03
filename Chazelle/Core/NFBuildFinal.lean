@@ -96,7 +96,7 @@ noncomputable def dnC (M : Model) (Q : Polygon) (L : List (ℕ × ℕ × ℕ)) (
 
 theorem arcList_pos (hK : L.length ≠ 0) :
     arcList M Q L E = (gapStarts M Q L E).map (arcRec M Q L E) := by
-  unfold arcList; rw [if_neg hK]
+  unfold arcList; rw [ite_eq_right hK]
 
 theorem arcList_getD (hK : L.length ≠ 0) {j : ℕ} (hj : j < (gapStarts M Q L E).length) :
     (arcList M Q L E).getD j ⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩ = arcRec M Q L E ((gapStarts M Q L E).getD j 0) := by

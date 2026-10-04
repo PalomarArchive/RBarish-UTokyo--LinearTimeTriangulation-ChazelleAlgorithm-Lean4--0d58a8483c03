@@ -57,7 +57,7 @@ theorem stp_iter_keep (hI : IterRel P J N₁ N₂ c cw cs co c') {k : ℕ}
 
 /-- The memory beyond the table, below the allocator, up to the configuration after the
 origins. -/
-theorem stp_co_mem (L : LoopInv P J N₁ N₂ c₀ c) (hI : IterRel P J N₁ N₂ c cw cs co c') :
+theorem stp_co_mem (_L : LoopInv P J N₁ N₂ c₀ c) (hI : IterRel P J N₁ N₂ c cw cs co c') :
     ∀ x, x < c.nreg ALLOC → c.nreg cTB + 6 * N₂.nChords ≤ x → co.nmem x = c.nmem x := by
   obtain ⟨hW, hAl, hR, hB, -⟩ := hI
   obtain ⟨hkp, hmem, -, -⟩ := stp_pre_frame hW hR
@@ -116,7 +116,7 @@ theorem stp_stopEH_co (L : LoopInv P J N₁ N₂ c₀ c) (hI : IterRel P J N₁ 
   exact ⟨rfl, rfl⟩
 
 /-- **The next key**: beyond the key, a word position, one of the possible keys. -/
-theorem stp_next_key (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (L : LoopInv P J N₁ N₂ c₀ c)
+theorem stp_next_key (_E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (L : LoopInv P J N₁ N₂ c₀ c)
     (hI : IterRel P J N₁ N₂ c cw cs co c') (hd : c'.nreg dF = 0) :
     keyOff P J c < keyOff P J c' ∧ PosW P J (c'.nreg kE) (c'.nreg kH) ∧
       keyOff P J c' ∈ keyS P J N₁ N₂ := by

@@ -361,7 +361,7 @@ theorem slKLoop_irs {J : Merge.Junction} {N₂ : NF} {c₁ M1 : Config} {o : Stm
     exact hS'
 
 
-theorem slp_clog_le {K L : ℕ} (hL : L = Nat.clog 2 K) (hK : 1 ≤ K) {x : ℕ} (hx : x ≤ 16 * K) :
+theorem slp_clog_le {K L : ℕ} (hL : L = Nat.clog 2 K) (_hK : 1 ≤ K) {x : ℕ} (hx : x ≤ 16 * K) :
     Nat.clog 2 x ≤ L + 4 := by
   have h1 : K ≤ 2 ^ L := by rw [hL]; exact Nat.le_pow_clog (by norm_num) K
   have h2 : x ≤ 2 ^ (L + 4) := by rw [pow_add]; norm_num; omega
@@ -475,11 +475,11 @@ theorem stopTask_of (hO : OrgTask) (hS : SortTask) : StopTask := by
   have hctxM : MCtx P W J.right N₂ (c₀.nreg TBR) gMD2 gCD2 (sw 4) M1 := by
     refine hctx₁.transport (fun r hr => ?_) (fun a _ => by rw [v7]) (by rw [hAM])
     rcases hr with rfl | rfl | rfl | rfl | rfl <;>
-      exact v6 _ (by simp only [gRB, gRC, slN, slV, slK, gMD2, gCD2, TBR, TLR, sw]; omega)
-        (by simp only [gRB, gRC, slN, slV, slK, gMD2, gCD2, TBR, TLR, sw]; omega)
-        (by simp only [gRB, gRC, slN, slV, slK, gMD2, gCD2, TBR, TLR, sw]; omega)
-        (by simp only [gRB, gRC, slN, slV, slK, gMD2, gCD2, TBR, TLR, sw]; omega)
-        (by simp only [gRB, gRC, slN, slV, slK, gMD2, gCD2, TBR, TLR, sw]; omega)
+      exact v6 _ (by simp only [gRB, gMD2, gCD2, TBR, TLR, sw]; omega)
+        (by simp only [gRC, gMD2, gCD2, TBR, TLR, sw]; omega)
+        (by simp only [slN, gMD2, gCD2, TBR, TLR, sw]; omega)
+        (by simp only [slV, gMD2, gCD2, TBR, TLR, sw]; omega)
+        (by simp only [slK, gMD2, gCD2, TBR, TLR, sw]; omega)
   -- the raw array
   refine IRS.seq (K₂ := R3) (slAlloc_irs hK hIM v5 (by rw [v4]; omega)) ?_ |>.mono
     (by rw [v4, hR2]) (fun _ h => h)

@@ -40,8 +40,8 @@ theorem midT_desc {C : Chain} {m : ℕ → ℕ} {B : ℕ} {Q : Polygon} {H : Hos
   rw [h2, h3]
   unfold midT
   by_cases hb : C.sideBeta = true
-  · rw [if_pos (h4.2 hb), if_pos hb]
-  · rw [if_neg (fun h => hb (h4.1 h)), if_neg hb]
+  · rw [ite_eq_left (h4.2 hb), ite_eq_left hb]
+  · rw [ite_eq_right (fun h => hb (h4.1 h)), ite_eq_right hb]
 
 /-- The cost constant. -/
 def kIn (κL : ℕ) : ℕ := 30000 + 2 * κL
@@ -149,12 +149,12 @@ theorem initPart (hL : LSearchSpec) : InitPartSpec := by
   refine ⟨_, k₁ + 1, ex, by omega, ?_, fun j hj hj' => ?_, ?_⟩
   · refine ⟨fun r hr hra => ?_, fun r hr => rr₁ r hr, fun a ha => hI₁.hm a ha,
       fun a ha => hI₁.hrm a ha, o₁, ?_, ?_⟩
-    · simp only [Config.nreg_mk]
+    · simp only
       rw [upd_other _ _ _ (nS r hr)]
       exact r₁ r hr hra
-    · simp only [Config.nreg_mk]; rw [upd_other _ _ _ hsA]; exact a₁
-    · simp only [Config.nreg_mk]; rw [upd_other _ _ _ hsA]; omega
-  · simp only [Config.nreg_mk]
+    · simp only; rw [upd_other _ _ _ hsA]; exact a₁
+    · simp only; rw [upd_other _ _ _ hsA]; omega
+  · simp only
     rw [upd_other _ _ _ (by unfold sB sw; omega)]
     exact hI₁.hin _ (by unfold IFix sw; omega)
   · apply aux_of_core
@@ -169,15 +169,15 @@ theorem initPart (hL : LSearchSpec) : InitPartSpec := by
     have htw := hA.htabw
     simp only [rd_sw] at hlog hst htw
     refine auxCore_of_sinv ?_ ?_ ?_ ?_ ?_
-    · simp only [Config.nreg_mk]
+    · simp only
       rw [hB, hAl, fx 301 (by norm_num) (by norm_num)]; exact q2
-    · simp only [Config.nreg_mk]
+    · simp only
       rw [hAl, fx 300 (by norm_num) (by norm_num), fx 301 (by norm_num) (by norm_num)]; omega
-    · simp only [Config.nreg_mk]
+    · simp only
       rw [hAl, fx 200 (by norm_num) (by norm_num), fx 201 (by norm_num) (by norm_num)]; omega
-    · simp only [Config.nreg_mk]
+    · simp only
       rw [hAl, fx 302 (by norm_num) (by norm_num)]; omega
-    · simp only [Config.nreg_mk, Config.nmem_mk]
+    · simp only
       rw [hB, fx 200 (by norm_num) (by norm_num), fx 201 (by norm_num) (by norm_num),
         fx 300 (by norm_num) (by norm_num), fx 301 (by norm_num) (by norm_num),
         fx 302 (by norm_num) (by norm_num)]

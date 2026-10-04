@@ -118,7 +118,7 @@ theorem tK_le {m T : ℕ} (β : Bool) (hm : 1 ≤ m) (p : ℕ) : tK m T β p ≤
   Chazelle.Chain.sideE_le (tU_lt β hm p).le
 
 theorem tK_eq_of_lt {m T : ℕ} {β : Bool} {p : ℕ} (h : tU m T β p < m) : tK m T β p = tU m T β p := by
-  unfold tK sideE; rw [if_pos h.le]
+  unfold tK sideE; rw [ite_eq_left h.le]
 
 theorem tK_eq_of_ge {m T : ℕ} {β : Bool} {p : ℕ} (h : m ≤ tU m T β p) :
     tK m T β p = 2 * m - tU m T β p := by
@@ -144,16 +144,16 @@ theorem tK_last (m T : ℕ) (β : Bool) : tK m T β (2 * m + 6) = tK m T β 6 :=
 
 /-- `ivB` is an involution. -/
 theorem ivB_ivB (li : Bool) {n p : ℕ} (hp : p < n) : ivB li n (ivB li n p) = p := by
-  unfold ivB; cases li <;> simp <;> omega
+  unfold ivB; cases li <;> simp; omega
 
 /-- `qE` is an involution. -/
 theorem qE_qE (li : Bool) {n e : ℕ} (he : e < n) : qE li n (qE li n e) = e := by
   unfold qE
   cases li
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     by_cases h : e + 1 < n
-    · rw [if_pos h, if_pos (by omega)]; omega
-    · rw [if_neg h, if_neg (by omega)]; omega
+    · rw [ite_eq_left h, ite_eq_left (by omega)]; omega
+    · rw [ite_eq_right h, ite_eq_right (by omega)]; omega
   · simp
 
 end

@@ -103,7 +103,7 @@ theorem length_idx (E : List (ℕ × ℕ)) (v : ℕ) : ∀ o,
   | nil => intro o; rfl
   | cons e E ih =>
     intro o
-    by_cases h : e.1 = v <;> simp [idx, List.countP_cons, h, ih]
+    by_cases h : e.1 = v <;> simp [idx, h, ih]
 
 /-- Listed positions are positions of the list. -/
 theorem idx_lt {E : List (ℕ × ℕ)} {v j : ℕ} (h : j ∈ idx E v 0) : j < E.length := by
@@ -225,7 +225,7 @@ theorem trapPairs_take_succ (Q : Polygon) {T : TrapTable} {j : ℕ} (hj : j < T.
     trapPairs Q (T.take (j + 1)) = trapPairs Q (T.take j) ++
       (if TrapRec.nonAdj Q.n T[j] then [(T[j].top, T[j].bot)] else []) := by
   unfold trapPairs
-  rw [List.take_succ, List.getElem?_eq_getElem hj, Option.toList_some, List.filter_append,
+  rw [List.take_add_one, List.getElem?_eq_getElem hj, Option.toList_some, List.filter_append,
     List.map_append]
   congr 1
   simp only [List.filter_cons, List.filter_nil]
@@ -235,7 +235,7 @@ theorem trapPairs_take_succ (Q : Polygon) {T : TrapTable} {j : ℕ} (hj : j < T.
 theorem chordPairs_take_succ {C : List ChordRec} {j : ℕ} (hj : j < C.length) :
     chordPairs (C.take (j + 1)) = chordPairs (C.take j) ++ [(C[j].src, C[j].dst)] := by
   unfold chordPairs
-  rw [List.take_succ, List.getElem?_eq_getElem hj, Option.toList_some, List.map_append]
+  rw [List.take_add_one, List.getElem?_eq_getElem hj, Option.toList_some, List.map_append]
   rfl
 
 /-- The trapezoid pairs of a prefix are trapezoid pairs. -/
@@ -311,7 +311,7 @@ section Ins
 variable {P : Polygon} {W : ℕ}
 
 /-- The invariant of the scan. -/
-def ScanInvD (W DB SB : ℕ) (E : List (ℕ × ℕ)) (lo hi : ℕ) (c₀ c : Config) : Prop :=
+def ScanInvD (W _DB SB : ℕ) (E : List (ℕ × ℕ)) (lo hi : ℕ) (c₀ c : Config) : Prop :=
   WordsBounded W c ∧ (∀ r, (r < 215 ∨ 219 < r) → c.nreg r = c₀.nreg r) ∧ c.rreg = c₀.rreg ∧
     c.nmem = c₀.nmem ∧ c.rmem = c₀.rmem ∧ c.output = c₀.output ∧
     ∃ done rest, (idx E lo 0).reverse = done ++ rest ∧ Chain c.nmem SB (c.nreg 216) rest ∧
@@ -363,14 +363,14 @@ theorem scanBody_inv {DB HB SB n : ℕ} {E : List (ℕ × ℕ)} {lo hi : ℕ} {c
     intro c₁ hw₁
     by_cases h1 : c₁.nreg 219 < c₁.nreg 214
     · refine spec_ifLtN_true h1 (spec_skip hw₁ ?_)
-      exact ⟨by omega, by rw [if_neg (by omega)], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
+      exact ⟨by omega, by rw [ite_eq_right (by omega)], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
     · refine spec_ifLtN_false h1 ?_
       by_cases h2 : c₁.nreg 214 < c₁.nreg 219
       · refine spec_ifLtN_true h2 (spec_skip hw₁ ?_)
-        exact ⟨by omega, by rw [if_neg (by omega)], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
+        exact ⟨by omega, by rw [ite_eq_right (by omega)], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
       · refine spec_ifLtN_false h2 (spec_instr (Exec.constN hw₁ 215 1 (by
           have := hw₁.1 205; have := hw.1 205; rw [e205] at this; exact this)) fun _ => ?_)
-        refine ⟨by omega, by rw [if_pos (by omega)]; simp, fun r hr => by simp [hr], rfl, rfl,
+        refine ⟨by omega, by rw [ite_eq_left (by omega)]; simp, fun r hr => by simp [hr], rfl, rfl,
           rfl, rfl⟩
   refine spec_seq (spec_use (hcmp _ ‹_›) ?_)
   rintro c₂ k₂ hk₂ hw₂ ⟨h215₂, hfn₂, hfr₂, hnm₂, hrm₂, hout₂⟩
@@ -401,7 +401,6 @@ theorem scanBody_inv {DB HB SB n : ℕ} {E : List (ℕ × ℕ)} {lo hi : ℕ} {c
     · exact h01
   · config_simp
     rw [h215₂]
-    config_simp
     split_ifs with hx
     · simp only [true_iff]
       exact ⟨z, by simp, hx⟩
@@ -437,7 +436,7 @@ theorem dRel_emit {mem : ℕ → ℕ} {DB HB SB n : ℕ} {E : List (ℕ × ℕ)}
     · have hj' : j < L := by omega
       rw [List.getD_append _ _ _ _ hj']
       have hb := hD.band j hj'
-      refine ⟨?_, ?_⟩ <;> split_ifs <;> first | omega | exact hb.1 | exact hb.2
+      refine ⟨?_, ?_⟩ <;> split_ifs <;> first | omega
   · have hsib : ∀ z ∈ (idx E v 0).reverse, upd (upd (upd (upd mem (DB + L + L) lo)
         (DB + L + L + 1) hi) (SB + L) (mem (HB + lo))) (HB + lo) (L + 1) (SB + z) =
         mem (SB + z) := by
@@ -449,21 +448,21 @@ theorem dRel_emit {mem : ℕ → ℕ} {DB HB SB n : ℕ} {E : List (ℕ × ℕ)}
     rw [idx_append_single]
     by_cases hvl : v = lo
     · subst hvl
-      rw [if_pos rfl, Nat.zero_add, List.reverse_append, List.reverse_singleton,
+      rw [ite_eq_left rfl, Nat.zero_add, List.reverse_append, List.reverse_singleton,
         List.singleton_append]
-      refine ⟨by simp [Machine.upd_apply, hL], ?_⟩
+      refine ⟨by simp [hL], ?_⟩
       have e : upd (upd (upd (upd mem (DB + L + L) v) (DB + L + L + 1) hi) (SB + L)
           (mem (HB + v))) (HB + v) (L + 1) (SB + L) = mem (HB + v) := by
-        simp only [Machine.upd_apply]; split_ifs <;> first | omega | rfl
+        simp only [Machine.upd_apply]; split_ifs <;> first | omega
       rw [e]
       exact chain_congr (fun z hz => by
         have := idx_lt (List.mem_reverse.1 hz)
         simp only [Machine.upd_apply]
-        split_ifs <;> first | omega | rfl) (hD.chain v hv)
-    · rw [if_neg (Ne.symm hvl), List.append_nil]
+        split_ifs <;> first | omega) (hD.chain v hv)
+    · rw [ite_eq_right (Ne.symm hvl), List.append_nil]
       have e : upd (upd (upd (upd mem (DB + L + L) lo) (DB + L + L + 1) hi) (SB + L)
           (mem (HB + lo))) (HB + lo) (L + 1) (HB + v) = mem (HB + v) := by
-        simp only [Machine.upd_apply]; split_ifs <;> first | omega | rfl
+        simp only [Machine.upd_apply]; split_ifs <;> first | omega
       rw [e]
       exact hc
 
@@ -492,7 +491,7 @@ theorem emitBlock_exec {DB HB SB n : ℕ} {E : List (ℕ × ℕ)} {lo hi : ℕ} 
         (SB + E.length) (c.nmem (HB + lo))) (HB + lo) (E.length + 1) := by
     congr 2
     simp only [Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   refine ⟨by omega, ?_, ?_, fun r h1 h2 h3 h4 => ?_, rfl, fun t ht => ?_, rfl, rfl⟩
   · config_simp
     simp only [h200, h201, h202, h205, h206, h213, h214]
@@ -504,7 +503,7 @@ theorem emitBlock_exec {DB HB SB n : ℕ} {E : List (ℕ × ℕ)} {lo hi : ℕ} 
     simp only [h200, h201, h202, h205, h206, h213, h214]
     have : t ≠ HB + lo := by omega
     simp only [Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
 
 /-- **Spec of the insertion.**  From a configuration holding `E` (`DRel`, `nreg 206 = |E|`)
 and the pair `(a, b) = (nreg 211, nreg 212)` of vertices `< n`, `insStmt` leaves `ins E (a, b)`,
@@ -556,7 +555,7 @@ theorem insStmt_exec {DB HB SB n : ℕ} {E : List (ℕ × ℕ)} {a b : ℕ} (c :
   have hmem₃ : c₃.nmem = c.nmem := by rw [hc₃]; config_simp; exact hnm₂
   have hreg₃ : ∀ r, r ≠ 213 → r ≠ 214 → r ≠ 215 → r ≠ 216 → r ≠ 218 → c₃.nreg r = c.nreg r := by
     intro r a1 a2 a3 a4 a5
-    rw [hc₃]; config_simp; simp only [Machine.upd_apply, a3, a4, a5, if_false]; exact g r a1 a2
+    rw [hc₃]; config_simp; simp only [Machine.upd_apply, a3, a4, a5, ite_false]; exact g r a1 a2
   have e200 : c₃.nreg 200 = DB := by rw [hreg₃ 200 (by decide) (by decide) (by decide) (by decide)
     (by decide), h200]
   have e202 : c₃.nreg 202 = SB := by rw [hreg₃ 202 (by decide) (by decide) (by decide) (by decide)
@@ -606,7 +605,7 @@ theorem insStmt_exec {DB HB SB n : ℕ} {E : List (ℕ × ℕ)} {a b : ℕ} (c :
   · -- already present: skip
     have hf : c₄.nreg 215 = 1 := hmemb.2 hin
     refine spec_ifLtN_false (by rw [hf, hreg₄ 205 (by omega), h205]; omega) (spec_skip hw₄ ?_)
-    have hins : ins E (a, b) = E := by unfold ins; rw [hsp, if_pos hin]
+    have hins : ins E (a, b) = E := by unfold ins; rw [hsp, ite_eq_left hin]
     rw [hins]
     refine ⟨?_, by rw [hmem₄]; exact hD, by rw [hreg₄ 206 (by omega), h206], fun r _ hr => hreg₄ r hr,
       by rw [hfr₄, hc₃]; config_simp; exact hfr₂, fun t _ => by rw [hmem₄],
@@ -624,7 +623,7 @@ theorem insStmt_exec {DB HB SB n : ℕ} {E : List (ℕ × ℕ)} {a b : ℕ} (c :
       (by rw [hreg₄ 206 (by omega), h206]) (by rw [hfn₄ 213 (by omega), e213])
       (by rw [hfn₄ 214 (by omega), e214]) hlon (by rw [hmem₄]; exact hD) hl1 hl2 hW) ?_
     rintro c₅ k₅ hk₅ hw₅ ⟨hD₅, h206₅, hfn₅, hfr₅, hnm₅, hrm₅, hout₅⟩
-    have hins : ins E (a, b) = E ++ [(lo, hi)] := by unfold ins; rw [hsp, if_neg hin]
+    have hins : ins E (a, b) = E ++ [(lo, hi)] := by unfold ins; rw [hsp, ite_eq_right hin]
     rw [hins]
     refine ⟨?_, hD₅, by rw [h206₅, List.length_append, List.length_singleton], fun r h1 hr => ?_,
       ?_, fun t ht => ?_, ?_, ?_⟩
@@ -662,17 +661,17 @@ theorem neqFlag_exec (r a b : ℕ) (hra : r ≠ a) (hrb : r ≠ b) (c : Config) 
   by_cases h1 : c.nreg a < c.nreg b
   · refine spec_ifLtN_true (by config_simp; simpa [Ne.symm hra, Ne.symm hrb] using h1)
       (spec_skip hw₁ ?_)
-    exact ⟨by omega, by config_simp; rw [if_neg (by omega)], fun r' h => by simp [h], rfl, rfl,
+    exact ⟨by omega, by config_simp; rw [ite_eq_right (by omega)], fun r' h => by simp [h], rfl, rfl,
       rfl, rfl⟩
   · refine spec_ifLtN_false (by config_simp; simpa [Ne.symm hra, Ne.symm hrb] using h1) ?_
     by_cases h2 : c.nreg b < c.nreg a
     · refine spec_ifLtN_true (by config_simp; simpa [Ne.symm hra, Ne.symm hrb] using h2)
         (spec_skip hw₁ ?_)
-      exact ⟨by omega, by config_simp; rw [if_neg (by omega)], fun r' h => by simp [h], rfl, rfl,
+      exact ⟨by omega, by config_simp; rw [ite_eq_right (by omega)], fun r' h => by simp [h], rfl, rfl,
         rfl, rfl⟩
     · refine spec_ifLtN_false (by config_simp; simpa [Ne.symm hra, Ne.symm hrb] using h2)
         (spec_instr (Exec.constN hw₁ r 0 (Nat.zero_le _)) fun _ => ?_)
-      exact ⟨by omega, by config_simp; rw [if_pos (by omega)], fun r' h => by simp [h], rfl, rfl,
+      exact ⟨by omega, by config_simp; rw [ite_eq_left (by omega)], fun r' h => by simp [h], rfl, rfl,
         rfl, rfl⟩
 
 /-- Spec of `wrapZero`: cost `≤ 3`, `nreg r` is reset to `0` unless `nreg r < nreg m`. -/
@@ -684,9 +683,9 @@ theorem wrapZero_exec (r m : ℕ) (c : Config) (hc : WordsBounded W c) :
   unfold wrapZero
   by_cases h : c.nreg r < c.nreg m
   · refine spec_ifLtN_true h (spec_skip hc ?_)
-    exact ⟨by omega, by rw [if_pos h], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
+    exact ⟨by omega, by rw [ite_eq_left h], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
   · refine spec_ifLtN_false h (spec_instr (Exec.constN hc r 0 (Nat.zero_le _)) fun _ => ?_)
-    exact ⟨by omega, by config_simp; rw [if_neg h], fun r' h' => by simp [h'], rfl, rfl, rfl, rfl⟩
+    exact ⟨by omega, by config_simp; rw [ite_eq_right h], fun r' h' => by simp [h'], rfl, rfl, rfl, rfl⟩
 
 end Kernels
 
@@ -760,7 +759,7 @@ theorem trapBody_inv (hQ : Q.Simple) (hQn : Q.n = P.n) {T : TrapTable} {C : List
   unfold trapBody
   refine spec_seq ?_
   exec_block
-  · config_simp; rw [hptr, h224]; omega
+  · rw [hptr, h224]; omega
   · config_simp; rw [hptr, h225]; omega
   · config_simp; rw [hptr, h224, h205, m2]; omega
   · config_simp; rw [hptr, h225, h205, m3]; omega
@@ -813,11 +812,11 @@ theorem trapBody_inv (hQ : Q.Simple) (hQn : Q.n = P.n) {T : TrapTable} {C : List
   have hna : TrapRec.nonAdj Q.n r = true ↔ (0 < c₅.nreg 222 ∧ 0 < c₅.nreg 227) := by
     rw [f1, f2, TrapRec.nonAdj, decide_eq_true_iff, hQn]
     constructor
-    · rintro ⟨h1, h2⟩; rw [if_neg h1, if_neg h2]; omega
+    · rintro ⟨h1, h2⟩; rw [ite_eq_right h1, ite_eq_right h2]; omega
     · rintro ⟨h1, h2⟩
       refine ⟨fun h => ?_, fun h => ?_⟩
-      · rw [if_pos h] at h1; omega
-      · rw [if_pos h] at h2; omega
+      · rw [ite_eq_left h] at h1; omega
+      · rw [ite_eq_left h] at h2; omega
   -- the conditional insertion
   have hlenLt : E.length + 1 ≤ M := by omega
   have hcond : ∃ c₆ k₆, Exec P W (.ifLtN 204 222 (.ifLtN 204 227
@@ -839,7 +838,7 @@ theorem trapBody_inv (hQ : Q.Simple) (hQn : Q.n = P.n) {T : TrapTable} {C : List
     rw [key]
     by_cases hnaj : TrapRec.nonAdj Q.n r = true
     · obtain ⟨p1, p2⟩ := hna.1 hnaj
-      rw [if_pos hnaj]
+      rw [ite_eq_left hnaj]
       refine spec_ifLtN_true (by rw [e204₅]; exact p1) (spec_ifLtN_true (by rw [e204₅]; exact p2) ?_)
       refine spec_seq ?_
       exec_block
@@ -868,7 +867,7 @@ theorem trapBody_inv (hQ : Q.Simple) (hQn : Q.n = P.n) {T : TrapTable} {C : List
         rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega)]
       · rw [hnm₆ t (by omega)]
     · have hz : ¬ (0 < c₅.nreg 222 ∧ 0 < c₅.nreg 227) := fun h => hnaj (hna.2 h)
-      rw [if_neg hnaj]
+      rw [ite_eq_right hnaj]
       have hDs : DState DB HB SB P.n L c₅ := by
         refine ⟨by rw [hmem₅]; exact hD, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
           (rw [hstate _ (by simp)]; assumption)
@@ -1069,7 +1068,7 @@ theorem headBody_inv {HB n : ℕ} {c₀ : Config} (h201 : c₀.nreg 201 = HB) (h
     split_ifs with h
     · rfl
     · exact hz v (by omega)
-  · config_simp; simp only [Machine.upd_apply, h1, h2, if_false]; exact hfn r h1 h2
+  · config_simp; simp only [Machine.upd_apply, h1, h2, ite_false]; exact hfn r h1 h2
   · config_simp
     rw [e201, Machine.upd_other _ _ _ (by omega)]
     exact hnm t ht'

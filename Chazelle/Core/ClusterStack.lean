@@ -475,7 +475,7 @@ theorem SInv.final {act : ℕ → ℕ} {fin : Finset (ℕ × ℕ)} {D : Finset �
     intro v hv h1 h2
     obtain ⟨p, hp, hvp⟩ := hI.cover v hv h1 h2
     have hex : ∃ p, p ∈ fin ∧ v ∈ items act p := ⟨p, (hLv p).mp hp, hvp⟩
-    simp only [cl, dif_pos hex]
+    simp only [cl, dite_eq_left hex]
     exact hex.choose_spec
   have huniq : ∀ v p, p ∈ fin → v ∈ items act p → v < μ → v ∉ H → v ∉ D → cl v = p := by
     intro v p hp hvp hv h1 h2

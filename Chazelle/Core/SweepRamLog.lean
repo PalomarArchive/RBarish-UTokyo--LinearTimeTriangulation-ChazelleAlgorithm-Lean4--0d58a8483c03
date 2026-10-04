@@ -39,7 +39,7 @@ variable {M : Model}
 
 /-- **A region faced just after a position is faced at nearby later non-cut positions.** -/
 theorem faces_near_after (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Adm)
-    (hfin : F.Finite) {p : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) {U : Set Point}
+    (hfin : F.Finite) {p : ℕ} {t : ℝ} (_ht0 : 0 ≤ t) (ht1 : t < 1) {U : Set Point}
     (hW : AfterFaces M p t U) {ε : ℝ} (hε : 0 < ε) :
     ∃ s, 0 < s ∧ s < ε ∧ t + s < 1 ∧ ¬ M.IsCut F ((p : ℝ) + (t + s)) ∧ M.Faces p (t + s) U := by
   obtain ⟨δ, hδ, hW'⟩ := hW
@@ -77,7 +77,7 @@ theorem off_before_vertex {n g p : ℕ} (hg : g < n) (hp : p < n) {s : ℝ} (hs0
       have : 0 < g := Nat.pos_of_ne_zero (Ne.symm hpg)
       exact_mod_cast this
     have hgn : (g : ℝ) + 1 ≤ n := by exact_mod_cast hg
-    rw [if_pos (by linarith), if_neg (by push_cast; linarith)]
+    rw [ite_eq_left (by linarith), ite_eq_right (by push_cast; linarith)]
     push_cast; ring
   · have e : (p + n - 1) % n = p - 1 := by
       rw [show p + n - 1 = (p - 1) + n by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
@@ -87,9 +87,9 @@ theorem off_before_vertex {n g p : ℕ} (hg : g < n) (hp : p < n) {s : ℝ} (hs0
     unfold off
     rcases lt_or_gt_of_ne hpg with h | h
     · have h' : (p : ℝ) + 1 ≤ g := by exact_mod_cast h
-      rw [if_neg (by linarith), if_neg (by linarith)]; ring
+      rw [ite_eq_right (by linarith), ite_eq_right (by linarith)]; ring
     · have h' : (g : ℝ) + 1 ≤ p := by exact_mod_cast h
-      rw [if_pos (by linarith), if_pos (by linarith)]; ring
+      rw [ite_eq_left (by linarith), ite_eq_left (by linarith)]; ring
 
 /-- The offset of a position before `(p, t)` on the same edge. -/
 theorem off_before_edge {n g p : ℕ} (hg : g < n) (hp : p < n) {t s : ℝ} (hs0 : 0 < s)
@@ -162,7 +162,7 @@ theorem faces_near_before (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Ad
     refine ⟨q, 1 - s, hqn, ⟨by linarith, by linarith⟩, ?_, hW0 rfl s hs0 (by linarith),
       by rw [hoff]; linarith, by rw [hoff]; linarith⟩
     have hns := hsub ⟨hs0, show s < δ₁ by linarith⟩
-    simp only [Set.mem_setOf_eq, Set.mem_ofPred_eq] at hns
+    simp only [mem_ofPred_eq] at hns
     rcases hkey s with h | h <;> rw [h]
     · exact hns.1
     · exact hns.2

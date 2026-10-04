@@ -65,7 +65,7 @@ theorem save_val (m f : ℕ → ℕ) {F : ℕ} (hF : 244000 ≤ F ∧ F + 6 < 25
   have eA : accA = 242000 := rfl
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, fun q hq => ?_⟩ <;>
     simp only [saveL, regB, regI, upd, eA] <;>
-    simp (disch := omega) only [if_true, if_false, if_neg, if_pos, ite_true, ite_false]
+    simp (disch := omega) only [ite_true, ite_eq_right]
 
 /-- **Saving a local hit**: a candidate of the first hit. -/
 theorem save_irs (hI : IInv W c₀ c) {F : ℕ} (hF : 244000 ≤ F ∧ F + 6 < 250000) {C : Chain}

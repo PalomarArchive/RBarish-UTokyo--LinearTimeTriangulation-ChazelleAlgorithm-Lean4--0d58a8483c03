@@ -130,13 +130,13 @@ theorem swSet_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
   exec_block
   all_goals try omega
   refine ⟨rfl, fun j hj => ?_, ?_, ?_, ?_, ?_, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-  · interval_cases j <;> simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
-      Machine.upd_other, Nat.add_zero] <;> rfl
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  · interval_cases j <;> simp (disch := omega) only [Machine.upd_same,
+      Machine.upd_other, Nat.add_zero]
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other])
   · have : r < 240000 ∨ 250000 ≤ r := by
       unfold bandOf bSweep at h1; omega
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-- The bands of the fusion. -/
 def FB : Finset ℕ := fuseBands ∪ oracleBands
@@ -219,7 +219,7 @@ theorem swStage_exec {mk : Stmt} {κs F : ℕ → ℕ} {X : MemCtx} {Ok : Polygo
       c₃.rmem = c₂.rmem ∧ c₃.output = c₂.output := by
     exec_block
     refine ⟨rfl, ?_, fun r h => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
   have hRBA : RB ≠ ALLOC := by unfold ALLOC; omega
   have F₃ : Frame FB c₂ c₃ k₃ := ⟨fun r hr ha => tr r (fun h => hr (by
       rw [h]; unfold bandOf; rw [show RB / 10000 = 7 by omega]; exact band7)),

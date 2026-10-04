@@ -89,8 +89,8 @@ theorem bstart_all {n A : ℕ} (hA : ∀ q, q < n → bk q ≤ A) : bstart bk n 
     have ih' := ih fun q hq => hA q (by omega)
     unfold bstart at ih' ⊢
     simp only [bcnt_succ, Finset.sum_add_distrib, ih']
-    rw [Finset.sum_eq_single (bk n) (fun b _ hb => if_neg (Ne.symm hb))
-      (fun h => absurd (Finset.mem_range.2 (by have := hA n (by omega); omega)) h), if_pos rfl]
+    rw [Finset.sum_eq_single (bk n) (fun b _ hb => ite_eq_right (Ne.symm hb))
+      (fun h => absurd (Finset.mem_range.2 (by have := hA n (by omega); omega)) h), ite_eq_left rfl]
 
 /-- The first `b` buckets. -/
 def bktPre (bk : ℕ → ℕ) (n b base : ℕ) : List ℕ :=
@@ -130,7 +130,7 @@ theorem bfilt_getD {n q b : ℕ} (hq : q < n) (hb : bk q = b) :
         exact ⟨t ++ (if bk m = b then [m] else []), by simp⟩
       · have hqm : q = m := by omega
         subst hqm
-        exact ⟨[], by rw [bfilt_succ, if_pos hb]⟩
+        exact ⟨[], by rw [bfilt_succ, ite_eq_left hb]⟩
   obtain ⟨t, ht⟩ := hsplit n hq
   unfold bcnt
   rw [ht, getD_append_right' le_rfl, Nat.sub_self]
@@ -157,7 +157,7 @@ theorem bktList_getD_slot {n A base q : ℕ} (hq : q < n) (hA : bk q ≤ A) :
   rw [bktPre_length, show slot bk n q - bstart bk n (bk q) = bcnt bk q (bk q) by unfold slot; omega]
   have hlt : bcnt bk q (bk q) < (bfilt bk n (bk q)).length := by
     have h1 := bcnt_mono (bk := bk) (show q + 1 ≤ n by omega) (bk q)
-    rw [bcnt_succ, if_pos rfl] at h1
+    rw [bcnt_succ, ite_eq_left rfl] at h1
     unfold bcnt at h1 ⊢; omega
   rw [List.getD_append _ _ _ _ (by rw [List.length_map]; exact hlt)]
   rw [List.getD_eq_getElem _ _ (by rw [List.length_map]; exact hlt), List.getElem_map]
@@ -168,7 +168,7 @@ theorem bktList_getD_slot {n A base q : ℕ} (hq : q < n) (hA : bk q ≤ A) :
 /-- The slot is below `n`. -/
 theorem slot_lt {n A q : ℕ} (hq : q < n) (hA : ∀ q, q < n → bk q ≤ A) : slot bk n q < n := by
   have h1 := bcnt_mono (bk := bk) (show q + 1 ≤ n by omega) (bk q)
-  rw [bcnt_succ, if_pos rfl] at h1
+  rw [bcnt_succ, ite_eq_left rfl] at h1
   have h2 := bstart_mono (bk := bk) n (show bk q + 1 ≤ A + 1 by have := hA q hq; omega)
   rw [bstart_succ, bstart_all hA] at h2
   unfold slot; omega
@@ -177,7 +177,7 @@ theorem slot_lt {n A q : ℕ} (hq : q < n) (hA : ∀ q, q < n → bk q ≤ A) : 
 theorem slot_range {n q : ℕ} (hq : q < n) :
     bstart bk n (bk q) ≤ slot bk n q ∧ slot bk n q < bstart bk n (bk q + 1) := by
   have h1 := bcnt_mono (bk := bk) (show q + 1 ≤ n by omega) (bk q)
-  rw [bcnt_succ, if_pos rfl] at h1
+  rw [bcnt_succ, ite_eq_left rfl] at h1
   rw [bstart_succ]; unfold slot; omega
 
 /-- Slots are injective. -/
@@ -193,10 +193,10 @@ theorem slot_inj {n q q' : ℕ} (hq : q < n) (hq' : q' < n) (h : slot bk n q = s
   have hc : bcnt bk q (bk q) = bcnt bk q' (bk q) := by unfold slot at h; rw [hb] at h ⊢; omega
   rcases Nat.lt_trichotomy q q' with hl | he | hl
   · have := bcnt_mono (bk := bk) (show q + 1 ≤ q' by omega) (bk q)
-    rw [bcnt_succ, if_pos rfl] at this; omega
+    rw [bcnt_succ, ite_eq_left rfl] at this; omega
   · exact he
   · have := bcnt_mono (bk := bk) (show q' + 1 ≤ q by omega) (bk q)
-    rw [bcnt_succ, if_pos hb.symm] at this; omega
+    rw [bcnt_succ, ite_eq_left hb.symm] at this; omega
 
 /-- Every position below `n` is a slot. -/
 theorem exists_slot {n A p : ℕ} (hA : ∀ q, q < n → bk q ≤ A) (hp : p < n) :

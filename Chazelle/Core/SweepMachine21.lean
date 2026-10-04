@@ -45,7 +45,7 @@ theorem dirOf_cases (v : ℕ) : dirOf v = 1 ∨ dirOf v = -1 := by
   unfold dirOf; split_ifs <;> simp
 
 /-- The chain of side `0` is `C₁`. -/
-theorem sideChain_zero : sideChain J 0 = J.left := if_pos rfl
+theorem sideChain_zero : sideChain J 0 = J.left := ite_eq_left rfl
 
 /-- A query of side `0` is not above the top of `C₁`. -/
 theorem query_below (Q : Polygon) {q : ℕ × ℕ × ℕ} (hq : QueryOK J Q 0 q) :

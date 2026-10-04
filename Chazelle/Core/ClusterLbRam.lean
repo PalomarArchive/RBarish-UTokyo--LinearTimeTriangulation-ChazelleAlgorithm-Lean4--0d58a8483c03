@@ -127,7 +127,7 @@ theorem lbBody_exec {c : Config} (hw : WordsBounded W c) {lo hi key bACT bFIRST 
       · refine ⟨rfl, ‹_›, rfl, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
         · config_simp; rw [hR1.rFPRE, hR1.rFIRST, hR1.rACT, ht1, hR1.one,
             show bACT + (pos + 2 ^ j) - 1 = bACT + (pos + 2 ^ j - 1) by omega]; rfl
-        · simp only [Machine.upd_apply, h1, h2, if_false]
+        · simp only [Machine.upd_apply, h1, h2, ite_false]
     subst hk1 hk2'
     have hkey2 : c2.nreg 130310 = key := by rw [hr2 _ (by decide) (by decide)]; exact hR1.rkey
     have hkk : c2.nreg 130315 = keyOf c.nmem bACT bFIRST bFPRE (pos + 2 ^ j - 1) := by
@@ -149,7 +149,7 @@ theorem lbBody_exec {c : Config} (hw : WordsBounded W c) {lo hi key bACT bFIRST 
       · simp [hrm2, hrm1]
       · simp [ho2, ho1]
       · simp only [Machine.upd_apply]
-        rw [if_neg (by decide), hr2 _ (by decide) (by decide), hj1]
+        rw [ite_eq_right (by decide), hr2 _ (by decide) (by decide), hj1]
       · simp only [Machine.upd_same]
         rw [hr2 _ (by decide) (by decide), ht1]
     · refine ⟨c2, 4 + ((7 + (0 + 2)) + 2), .seq e1 (.ifLtN_false (by rw [hR1.rhi, ht1]; exact hbig)
@@ -240,7 +240,7 @@ def cntIn (κ : ℕ → ℕ) (lo hi a b : ℕ) : ℕ :=
   ((Finset.Ico lo hi).filter (fun i => a ≤ κ i ∧ κ i < b)).card
 
 /-- Counting a key interval with two partition points. -/
-theorem cntIn_eq {κ : ℕ → ℕ} {lo hi a b p1 p2 : ℕ} (hab : a ≤ b)
+theorem cntIn_eq {κ : ℕ → ℕ} {lo hi a b p1 p2 : ℕ} (_hab : a ≤ b)
     (h1 : lo ≤ p1 ∧ p1 ≤ hi) (h2 : lo ≤ p2 ∧ p2 ≤ hi)
     (b1 : ∀ i, lo ≤ i → i < p1 → κ i < a) (a1 : ∀ i, p1 ≤ i → i < hi → a ≤ κ i)
     (b2 : ∀ i, lo ≤ i → i < p2 → κ i < b) (a2 : ∀ i, p2 ≤ i → i < hi → b ≤ κ i) :
@@ -313,7 +313,7 @@ theorem goodStmt_exec {c : Config} (hw : WordsBounded W c)
     · rw [hR.rFPRE, hR.rz]; exact hwz1
     · refine ⟨rfl, ‹_›, rfl, by config_simp; rw [hR.rFPRE, hR.rz], fun r h1 h2 => ?_, rfl, rfl,
         rfl⟩
-      simp only [Machine.upd_apply, h1, h2, if_false]
+      simp only [Machine.upd_apply, h1, h2, ite_false]
   have hR1 : GoodRegs c1 lo hi z bACT bFIRST bFPRE bPOW LP bFSZ :=
     hR.of_frame (fun r hr => hr1 r (fun e => hr (by rw [e]; unfold GoodRG; omega))
       (fun e => hr (by rw [e]; unfold GoodRG; omega)))
@@ -342,7 +342,7 @@ theorem goodStmt_exec {c : Config} (hw : WordsBounded W c)
     · refine ⟨rfl, ‹_›, by rw [hm2, hm1], by config_simp; rfl, ?_, fun r h1 h2 h3 h4 => ?_, rfl,
         rfl, rfl⟩
       · config_simp; rw [hkey2, hR2.rFSZ, hR2.rz, hm2, hm1]
-      · simp only [Machine.upd_apply, h1, h2, h3, h4, if_false]
+      · simp only [Machine.upd_apply, h1, h2, h3, h4, ite_false]
   have hR3 : GoodRegs c3 lo hi z bACT bFIRST bFPRE bPOW LP bFSZ :=
     hR2.of_frame (fun r hr => hr3 r (fun e => hr (by rw [e]; unfold GoodRG; omega))
       (fun e => hr (by rw [e]; unfold GoodRG; omega)) (fun e => hr (by rw [e]; unfold GoodRG; omega))
@@ -371,7 +371,7 @@ theorem goodStmt_exec {c : Config} (hw : WordsBounded W c)
     exec_block
     · config_simp; rw [hs4]; omega
     · refine ⟨rfl, ‹_›, rfl, by config_simp; rw [hs4]; omega, fun r h1 => ?_, rfl, rfl, rfl⟩
-      simp only [Machine.upd_apply, h1, if_false]
+      simp only [Machine.upd_apply, h1, ite_false]
   have hW5 : c5.nreg 130302 = hi - lo := by
     rw [hr5 _ (by decide)]; exact hR4.rW
   have hframe : ∀ c6 : Config, (∀ r, r ≠ 130331 → c6.nreg r = c5.nreg r) →
@@ -532,7 +532,7 @@ theorem climbBody_exec {c : Config} (hw : WordsBounded W c)
     · refine ⟨rfl, ‹_›, rfl, by config_simp; rw [hj, hC.one]; omega,
         by config_simp; rw [hb, hC.rN, hbj], ?_, fun r h1 h2 h3 h4 => ?_, rfl, rfl, rfl⟩
       · config_simp; rw [hb, hC.rN, hx, hbj, htab]
-      · simp only [Machine.upd_apply, h1, h2, h3, h4, if_false]
+      · simp only [Machine.upd_apply, h1, h2, h3, h4, ite_false]
   have hC1 : ClimbCtx c1 lo hi bACT bFIRST bFPRE bPOW LP bFSZ bUP L N :=
     hC.of_frame (fun r hr => hr1 r (fun e => hr (by rw [e]; unfold ClimbRG; omega))
       (fun e => hr (by rw [e]; unfold ClimbRG; omega))
@@ -597,7 +597,7 @@ theorem climbStmt_exec {c : Config} (hw : WordsBounded W c)
   have hC0 : ClimbCtx c0 lo hi bACT bFIRST bFPRE bPOW LP bFSZ bUP L N :=
     hC.of_frame (fun r hr => by
       simp only [c0, Machine.upd_apply]
-      rw [if_neg (fun e => hr (by rw [e]; unfold ClimbRG; omega))])
+      rw [ite_eq_right (fun e => hr (by rw [e]; unfold ClimbRG; omega))])
   have hz0 : c0.nreg 130330 = y := by simp [c0, hy]
   obtain ⟨c1, k1, e1, hk1, hm1, hr1, hrr1, hrm1, ho1, hle1, hg1⟩ :=
     good_in_ctx (P := P) e0.wb_right hC0 (by simpa [c0] using hM) hz0 hyN
@@ -611,7 +611,7 @@ theorem climbStmt_exec {c : Config} (hw : WordsBounded W c)
     intro r hr
     rw [hr1 r (fun h => hr (Or.inl h))]
     simp only [c0, Machine.upd_apply]
-    rw [if_neg (fun e => hr (by rw [e]; unfold ClimbRG; omega))]
+    rw [ite_eq_right (fun e => hr (by rw [e]; unfold ClimbRG; omega))]
   have hone1 := hC1.one
   have hup_lt : ∀ n g, g < N → up^[n] g < N := by
     intro n; induction n with
@@ -631,7 +631,7 @@ theorem climbStmt_exec {c : Config} (hw : WordsBounded W c)
       exec_block
       refine ⟨rfl, ‹_›, rfl, by config_simp; exact hy1, by config_simp; exact hC1.rL,
         by config_simp; exact hC1.rUPE, fun r h1 h2 h3 => ?_, rfl, rfl, rfl⟩
-      simp only [Machine.upd_apply, h1, h2, h3, if_false]
+      simp only [Machine.upd_apply, h1, h2, h3, ite_false]
     have hC2 : ClimbCtx c2 lo hi bACT bFIRST bFPRE bPOW LP bFSZ bUP L N :=
       hC1.of_frame (fun r hr => hr2 r (fun e => hr (by rw [e]; unfold ClimbRG; omega))
         (fun e => hr (by rw [e]; unfold ClimbRG; omega))
@@ -685,7 +685,7 @@ theorem climbStmt_exec {c : Config} (hw : WordsBounded W c)
       · rw [hC3.rUP, hx3]; exact hwx
       · refine ⟨rfl, ‹_›, rfl, by config_simp; rw [hC3.rUP, hx3, hm3, htab], fun r h1 h2 => ?_,
           rfl, rfl, rfl⟩
-        simp only [Machine.upd_apply, h1, h2, if_false]
+        simp only [Machine.upd_apply, h1, h2, ite_false]
     subst hk2 hk4
     refine ⟨c4, _, .seq e0 (.seq e1 (.ifLtN_true hbad
       (.seq e2 (.seq e3 e4)))), ?_, hm4.trans hm3, fun r hr => ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -714,7 +714,7 @@ theorem climbStmt_exec {c : Config} (hw : WordsBounded W c)
       omega
     · intro r hr
       simp only [Machine.upd_apply]
-      rw [if_neg (fun e => hr (by rw [e]; unfold ClimbRG; omega))]
+      rw [ite_eq_right (fun e => hr (by rw [e]; unfold ClimbRG; omega))]
       exact hframe1 r hr
     · exact hrr1
     · exact hrm1

@@ -69,14 +69,14 @@ theorem next_sub_pt (W : Polygon) (p : ℕ) (t : ℝ) :
 theorem prev_sub_pt (W : Polygon) (p : ℕ) {t : ℝ} (ht : t ≠ 0) :
     sidePrev W p t - sidePt W p t = (-t) • (W.vtx ((p + 1) % W.n) - W.vtx p) := by
   unfold sidePrev sidePt
-  rw [if_neg ht]
+  rw [ite_eq_right ht]
   apply Prod.ext <;> simp [Geometry.lerp]
 
 theorem prev_sub_pt_zero (W : Polygon) (p : ℕ) :
     sidePrev W p 0 - sidePt W p 0 =
       (-1 : ℝ) • (W.vtx p - W.vtx ((p + W.n - 1) % W.n)) := by
   unfold sidePrev sidePt
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   apply Prod.ext <;> simp [Geometry.lerp]
 
 theorem prev_succ {n p : ℕ} (hp : p < n) : ((p + n - 1) % n + 1) % n = p := by

@@ -52,7 +52,7 @@ theorem outList_ok {E : Env} {st : St} (hE : E.Good) :
       ChordTriplesOK E.M E.Q (outList E.N st.live E.K) := by
   have hF : {c | ∃ x ∈ outList E.N st.live E.K, c = (recOf x).toSet E.M E.Q} = st.F E := by
     ext c
-    simp only [outList, List.mem_map, Set.mem_setOf_eq]
+    simp only [outList, List.mem_map, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨x, ⟨u, hu, rfl⟩, rfl⟩
       obtain ⟨h1, h2⟩ := mem_liveList.1 hu
@@ -102,10 +102,10 @@ theorem writeT_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
       (∀ r, r ≠ 90074 → r ≠ 90075 → r ≠ 90095 → r ≠ 90096 → c'.nreg r = c.nreg r) := by
   unfold writeT
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+  all_goals try (simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
     h71, h96, h95, h19, h21]; omega)
   refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 a4 => ?_⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, h71, h96, h95, h19, h21]
 
 /-! ## Lists -/

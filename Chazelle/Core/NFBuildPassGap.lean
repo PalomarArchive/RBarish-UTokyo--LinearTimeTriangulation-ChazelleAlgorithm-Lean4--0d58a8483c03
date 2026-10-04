@@ -192,8 +192,8 @@ theorem gapS_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (d : Config)
         (by norm_num) (by norm_num) (by norm_num) (by norm_num), h110, h111, e₂, h₂]
       have := keyDec_ev hL hc'K hcK
       by_cases hk : M.key (Qof P) (wposOf L c') ≤ M.key (Qof P) (wposOf L c)
-      · rw [if_pos (this.2 hk), if_pos hk]
-      · rw [if_neg (fun h => hk (this.1 h)), if_neg hk]
+      · rw [ite_eq_left (this.2 hk), ite_eq_left hk]
+      · rw [ite_eq_right (fun h => hk (this.1 h)), ite_eq_right hk]
     have G₃ : ∀ r, Bgap r = false → d₃.nreg r = d.nreg r := fun r hr => by
       obtain ⟨n1, n2, n3, n4, n5, n6, n7, -⟩ := ne_of_bgap hr
       rw [f₃.1 r (bhalf_of_bgap hr), G₂ r n1 n2 n3 n4 n5 n6 n7]
@@ -210,7 +210,7 @@ theorem gapS_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (d : Config)
           d₀ d' (2 + (k₂ + (k₃ + k))) := fun x => .seq X1 (.seq x₂ (.seq x₃ x))
     by_cases hg : M.key (Qof P) (wposOf L c) < M.key (Qof P) (wposOf L c')
     · -- a gap: the arc
-      have b0 : d₃.nreg 42117 = 0 := by rw [hbit, if_neg (not_le.2 hg)]
+      have b0 : d₃.nreg 42117 = 0 := by rw [hbit, ite_eq_right (not_le.2 hg)]
       have z1 := Exec.constN (P := P) w₃ 43120 1 (by have := hw.1 43011; omega)
       set d₄ : Config := { d₃ with nreg := upd d₃.nreg 43120 1 } with hd₄
       have g₄ : ∀ r, r ≠ 43120 → d₄.nreg r = d₃.nreg r := fun r hr => by rw [hd₄]; simp [hr]
@@ -230,7 +230,7 @@ theorem gapS_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (d : Config)
         (b := 42001) (by rw [v₀, g₀ _ (by norm_num), hN]; exact hlt) X)) wr_gapS,
         fun _ => ⟨v₅, pz, pz1, pziff, mm₅⟩, fun h => absurd (Or.inr hg) h⟩
     · -- no gap
-      have b1 : d₃.nreg 42117 = 1 := by rw [hbit, if_pos (not_lt.1 hg)]
+      have b1 : d₃.nreg 42117 = 1 := by rw [hbit, ite_eq_left (not_lt.1 hg)]
       have X := X0 (.ifLtN_false (a := 42117) (b := 43011) (t := .seq (.instr (.constN 43120 1)) arcS)
         (show ¬ d₃.nreg 42117 < d₃.nreg 43011 by rw [b1, o₃]; omega) (.skip w₃))
       refine ⟨d₃, _, X, by omega, exec_frameM (Exec.seq x₀ (Exec.ifLtN_true (a := 43106)

@@ -35,9 +35,9 @@ theorem ratio_mem_iff {a b y : ℝ} (hab : a ≠ b) :
     (0 ≤ ratio a b y ∧ ratio a b y < 1) ↔ (if a < b then a ≤ y ∧ y < b else b < y ∧ y ≤ a) := by
   unfold ratio
   rcases lt_or_gt_of_ne hab with h | h
-  · rw [if_pos h, le_div_iff₀ (by linarith), div_lt_one (by linarith)]
+  · rw [ite_eq_left h, le_div_iff₀ (by linarith), div_lt_one (by linarith)]
     constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
-  · rw [if_neg (not_lt.2 h.le), div_nonneg_iff, div_lt_one_of_neg (by linarith)]
+  · rw [ite_eq_right (not_lt.2 h.le), div_nonneg_iff, div_lt_one_of_neg (by linarith)]
     constructor
     · rintro ⟨h1 | h1, h2⟩
       · exfalso; linarith [h1.2]
@@ -58,9 +58,9 @@ theorem ratio_lt_iff {a b y y' : ℝ} (hab : a ≠ b) :
     ratio a b y < ratio a b y' ↔ (if a < b then y < y' else y' < y) := by
   unfold ratio
   rcases lt_or_gt_of_ne hab with h | h
-  · rw [if_pos h, div_lt_div_iff_of_pos_right (by linarith)]
+  · rw [ite_eq_left h, div_lt_div_iff_of_pos_right (by linarith)]
     constructor <;> intro h' <;> linarith
-  · rw [if_neg (not_lt.2 h.le), div_lt_div_right_of_neg (by linarith)]
+  · rw [ite_eq_right (not_lt.2 h.le), div_lt_div_right_of_neg (by linarith)]
     constructor <;> intro h' <;> linarith
 
 variable {C C' : Chain}
@@ -194,7 +194,7 @@ theorem param_lt_iff {Q : Polygon} {x x' : WPos} (hx : BandPos C C' Q x) (hx' : 
       exact ⟨fun h1 => absurd h1 (not_lt.2 hu'), fun h1 => absurd h1 (not_lt.2 hu)⟩
   by_cases h0 : (chainModel C).param Q x = 0 ∨ (chainModel C).param Q x' = 0
   · exact hzero _ _ _ _ hm.1 hm'.1 r1.1 r2.1 z1 z2 h0
-  push_neg at h0
+  push Not at h0
   rcases hx with hx0 | ⟨k, hk, hy⟩
   · exact absurd (by simp [Model.param, hx0]) h0.1
   rcases hx' with hx0 | ⟨k', hk', hy'⟩

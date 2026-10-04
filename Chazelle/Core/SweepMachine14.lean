@@ -36,7 +36,7 @@ theorem start_pt (hP : J.P.Simple) :
     rw [lL1_add_lL2]; unfold llen; have := J.one_le_m₁; split_ifs <;> omega
   rw [hC.sidePt_eq hd 0, Chazelle.Chain.sidePt_zero]
   unfold dq
-  rw [if_pos (by
+  rw [ite_eq_left (by
     unfold lL1; have := J.one_le_m₁; have := tpos_lt J.left J.m₁
     have hm : J.left.m = J.m₁ := rfl
     split_ifs <;> omega), add_zero]

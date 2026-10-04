@@ -62,7 +62,7 @@ theorem sortCore_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W 
       obtain ⟨d', k, e, hk, v1, v2⟩ : ∃ d' k, Exec P W (block [.addN 60016 30003 60020,
           .copyN 60017 60020]) d d' k ∧ k = 2 ∧ d'.nreg 60016 = A₀ + i ∧ d'.nreg 60017 = i := by
         exec_block
-        · config_simp; rw [g30, hri]; omega
+        · rw [g30, hri]; omega
         · exact ⟨rfl, by config_simp; rw [g30, hri], by config_simp; exact hri⟩
       exact ⟨d', k, e, by omega, exec_frameB e (by decide), v1, v2⟩)
     e₂.wb_right (JK.refl _ _ _) a6 a11 (by omega)
@@ -83,7 +83,7 @@ theorem sortCore_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W 
   have hm₄ : c₄.nmem = c₃.nmem :=
     (exec_frameB e₄ (B := fun r => decide (r = 30004 ∨ 115000 ≤ r ∧ r ≤ 115005)) (by decide)).2.2.1
   have R₄ : ∀ r, r ≠ 30004 → (r < 115000 ∨ 115005 < r) → c₄.nreg r = c₃.nreg r := fun r a b => by
-    rw [n₄]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₄]; simp only [upd]; split_ifs <;> first | omega
   have g9 : c₄.nreg 9999 = A₀ + n := by
     rw [R₄ _ (by decide) (by decide), R₃ _ (by decide) (by decide) (by decide), n₂]; config_simp
   have g30 : c₄.nreg 30003 = A₀ := by
@@ -134,7 +134,7 @@ theorem sortCore_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W 
         ⟨fun r hr => ?_, fun r hr => ?_, fun a ha => ?_, fun a ha => ?_, ?_⟩ (fun r hr => ?_) ?_
       · simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
         rw [R₄ r (by omega) (by omega), R₃ r (by omega) (by omega) (by omega), n₂]
-        simp only [upd]; split_ifs <;> first | omega | rfl
+        simp only [upd]; split_ifs <;> first | omega
       · have := (exec_frameB e₄ (B := fun r => decide (r = 30004 ∨ 115000 ≤ r ∧ r ≤ 115005))
           (by decide)).2.1 r (by simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr ⊢; omega)
         rw [this, rr₃ r (by simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr ⊢; omega),
@@ -168,7 +168,6 @@ theorem sortCore_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W 
     rw [hc₆]; config_simp
     rw [upd_other _ _ _ a, hF5 r hr, R₄ r (by unfold bandOf at hr; omega)
       (by unfold bandOf at hr; omega), R₃ r b c' d, n₂]
-    config_simp
     rw [upd_other _ _ _ (by unfold bandOf at hr; omega),
       upd_other _ _ _ (by unfold bandOf at hr; omega)]
   · rw [v7]; exact s₁
@@ -186,7 +185,7 @@ theorem sortCore_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W 
     · have := List.pairwise_iff_getElem.1 hpw t t' (by omega) (by omega) h
       rw [← NFLoc.getD_of_lt 0 (by omega), ← NFLoc.getD_of_lt 0 (by omega)] at this
       unfold lexLe at this
-      rw [if_pos hA, if_pos hB] at this
+      rw [ite_eq_left hA, ite_eq_left hB] at this
       simp only [decide_eq_true_eq] at this
       rw [(hc4 _ hA).1, (hc4 _ hB).1, (hc4 _ hA).2, (hc4 _ hB).2] at this
       exact this

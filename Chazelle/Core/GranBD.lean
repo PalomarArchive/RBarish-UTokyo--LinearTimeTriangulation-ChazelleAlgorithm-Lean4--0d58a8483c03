@@ -75,7 +75,7 @@ theorem F_of_map {M : Model} {Q : Polygon} {N : NF} {L : List (ℕ × ℕ × ℕ
     (h : N.chords.map (fun r => (r.h, r.lp, r.rp)) = L) : N.F M Q = lset M Q L := by
   subst h
   ext c
-  simp only [NF.F, lset, List.mem_map, Set.mem_setOf_eq]
+  simp only [NF.F, lset, List.mem_map, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨r, hr, rfl⟩; exact ⟨_, ⟨r, hr, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨r, hr, rfl⟩, rfl⟩; exact ⟨r, hr, rfl⟩
@@ -108,7 +108,7 @@ theorem copy3_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
       c'.nmem = c.nmem ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   exec_block
   refine ⟨rfl, ?_, ?_, ?_, fun r x1 x2 x3 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 theorem copy1_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (a b : ℕ) :
     ∃ c' k, Exec P W (block [.copyN a b]) c c' k ∧ k = 1 ∧ c'.nreg a = c.nreg b ∧
@@ -116,7 +116,7 @@ theorem copy1_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
       c'.nmem = c.nmem ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   exec_block
   refine ⟨rfl, ?_, fun r x1 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 theorem band_not {r b : ℕ} {B : Finset ℕ} (hr : bandOf r = b) (hb : b ∈ B) :
     ¬ bandOf r ∉ B := fun h => h (hr ▸ hb)

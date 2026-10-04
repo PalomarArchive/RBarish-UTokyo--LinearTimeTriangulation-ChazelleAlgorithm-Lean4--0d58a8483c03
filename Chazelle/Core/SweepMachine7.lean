@@ -69,16 +69,16 @@ theorem left_pos_cases {d : ℕ} (hd : d < lL1 J + lL2 J) :
   by_cases hA : 2 * J.whole.m - tpos J.whole (J.m₁ + 2 * J.m₂) < 2 * J.m₁
   · exact Or.inr hA
   · left
-    simp only [if_neg hA] at hd ⊢
+    simp only [ite_eq_right hA] at hd ⊢
     rw [hn₁]
     by_cases hN : 2 * J.m₁ ≤ 2 * J.left.m - tpos J.left J.m₁
-    · simp only [if_pos hN] at hd ⊢
+    · simp only [ite_eq_left hN] at hd ⊢
       rw [hm1] at hN
       have hτ0 : tpos J.left J.m₁ = 0 := by omega
       refine ⟨d, by omega, ?_⟩
       rw [hτ0]
       split_ifs <;> (rw [Nat.mod_eq_of_lt (by omega)]; ring)
-    · simp only [if_neg hN] at hd ⊢
+    · simp only [ite_eq_right hN] at hd ⊢
       rw [hm1] at hN hd ⊢
       split_ifs with hdl
       · exact ⟨tpos J.left J.m₁ + d, by omega, by rw [Nat.mod_eq_of_lt (by omega)]; ring⟩
@@ -219,7 +219,7 @@ theorem off_right_pt (hP : J.P.Simple)
   have h2 := J.one_le_m₂
   unfold VNotTop at hv
   have hrl : rL1 J + rL2 J = 2 * J.m₂ := by
-    rw [rL1_add_rL2]; unfold rlen; rw [if_neg (by omega)]
+    rw [rL1_add_rL2]; unfold rlen; rw [ite_eq_right (by omega)]
   have hT2' : tpos J.whole (J.m₁ + 2 * J.m₂) = 2 * J.m₂ ∨
       tpos J.whole (J.m₁ + 2 * J.m₂) = 0 := by
     rw [tpos_second J]
@@ -228,7 +228,7 @@ theorem off_right_pt (hP : J.P.Simple)
     · left; rw [h, zero_add, Nat.mod_eq_of_lt (by omega)]
     · right; rw [h, Nat.mod_self]
   have hll : lL1 J + lL2 J = 2 * J.m₁ := by
-    rw [lL1_add_lL2]; unfold llen; rw [if_neg (by omega)]
+    rw [lL1_add_lL2]; unfold llen; rw [ite_eq_right (by omega)]
   -- no box position carries a point of the chain
   have hbox : ¬ (p ≤ 5 ∨ (p = 2 * J.whole.m + 6 ∧ 0 < t)) := fun hb =>
     (J.whole.sideWalk_box_pt J.whole.sideBeta hb ht0 ht1).1 (J.right_set_subset hx)

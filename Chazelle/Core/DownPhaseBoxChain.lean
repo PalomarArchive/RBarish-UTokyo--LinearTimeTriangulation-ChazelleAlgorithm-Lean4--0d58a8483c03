@@ -67,7 +67,7 @@ include h
 theorem set_eq : C.set = C'.set := by
   have hm := h.m_eq
   ext p
-  simp only [Chain.set, mem_setOf_eq]
+  simp only [Chain.set, mem_ofPred_eq]
   constructor
   · rintro ⟨k, hk, hp⟩
     refine ⟨k, h.m_eq ▸ hk, ?_⟩
@@ -106,13 +106,16 @@ theorem phi_fix {p : Point} (hp : p ∈ C.set) : phi C C' p = p := by
   have := h.abs_le_of_mem hp
   exact stretchPt_of_le bnd_nonneg (by linarith [this.1]) (by linarith [this.2])
 
-theorem stretch_fix {x : ℝ} (hx : |x| ≤ bnd C C') : stretch (bnd C C') (kk C C') x = x :=
+omit h in
+theorem stretch_fix (_h : Twin C C') {x : ℝ} (hx : |x| ≤ bnd C C') : stretch (bnd C C')
+    (kk C C') x = x :=
   stretch_of_abs_le bnd_nonneg hx
 
 theorem top_abs : |C.top.1| ≤ bnd C C' - 1 / 2 ∧ |C.top.2| ≤ bnd C C' - 1 / 2 :=
   h.abs_le_of_mem C.top_mem_set
 
-theorem stretch_radius_eq : stretch (bnd C C') (kk C C') C.radius = C'.radius :=
+omit h in
+theorem stretch_radius_eq (_h : Twin C C') : stretch (bnd C C') (kk C C') C.radius = C'.radius :=
   stretch_radius bnd_nonneg bnd_lt
 
 theorem stretch_neg_radius_eq : stretch (bnd C C') (kk C C') (-C.radius) = -C'.radius := by
@@ -122,10 +125,13 @@ theorem phi_slitTop : phi C C' C.slitTop = C'.slitTop := by
   unfold phi stretchPt Chain.slitTop
   rw [h.stretch_fix (by linarith [h.top_abs.1]), h.stretch_radius_eq, h.top_eq]
 
-theorem stretch_inj {x y : ℝ} (hxy : stretch (bnd C C') (kk C C') x = stretch (bnd C C') (kk C C') y) :
+omit h in
+theorem stretch_inj (_h : Twin C C') {x y : ℝ} (hxy : stretch (bnd C C')
+    (kk C C') x = stretch (bnd C C') (kk C C') y) :
     x = y := (stretch_strictMono bnd_nonneg kk_pos).injective hxy
 
-theorem stretch_le_iff {x y : ℝ} :
+omit h in
+theorem stretch_le_iff (_h : Twin C C') {x y : ℝ} :
     stretch (bnd C C') (kk C C') x ≤ stretch (bnd C C') (kk C C') y ↔ x ≤ y :=
   (stretch_strictMono bnd_nonneg kk_pos).le_iff_le
 
@@ -163,12 +169,14 @@ theorem phi_mem_slit_iff (p : Point) : phi C C' p ∈ C'.slit ↔ p ∈ C.slit :
     · rw [← ht2]; exact h.stretch_le_iff.2 e2
     · rw [← h.stretch_radius_eq]; exact h.stretch_le_iff.2 e3
 
-theorem phi_mem_box_iff (p : Point) : phi C C' p ∈ box C'.radius ↔ p ∈ box C.radius :=
+omit h in
+theorem phi_mem_box_iff (_h : Twin C C')
+    (p : Point) : phi C C' p ∈ box C'.radius ↔ p ∈ box C.radius :=
   stretchPt_mem_box_iff bnd_nonneg bnd_lt bnd_lt' p
 
 /-- **The stretch maps the domain of `C` onto the domain of `C'`.** -/
 theorem phi_mem_dom_iff (p : Point) : phi C C' p ∈ C'.dom ↔ p ∈ C.dom := by
-  simp only [Chain.dom, Chain.obstacle, mem_diff, mem_union, h.phi_mem_box_iff,
+  simp only [Chain.dom, Chain.obstacle, mem_sdiff, mem_union, h.phi_mem_box_iff,
     h.phi_mem_set_iff, h.phi_mem_slit_iff]
 
 /-! ## The walks -/
@@ -187,7 +195,7 @@ theorem sideIdx_eq (i : ℕ) : C.sideIdx C.sideBeta i = C'.sideIdx C'.sideBeta i
       cases C.sideBeta <;> cases C'.sideBeta <;> simp [Nat.add_mod_left]
     · rw [h0]
       cases C.sideBeta <;> cases C'.sideBeta <;> simp [show 2 * C.m - C.m = C.m by omega]
-  · push_neg at hend
+  · push Not at hend
     have hbeta : C.sideBeta = C'.sideBeta := by
       unfold Chain.sideBeta
       rw [← h.top_eq, ← hT, ← h.vtx_eq _ (by omega), ← h.vtx_eq _ (by omega)]
@@ -223,7 +231,8 @@ theorem sideIdx_eq (i : ℕ) : C.sideIdx C.sideBeta i = C'.sideIdx C'.sideBeta i
            · right; nlinarith)
     rw [hbeta]
 
-theorem sideIdx_le (i : ℕ) : C.sideIdx C.sideBeta i ≤ C.m := by
+omit h in
+theorem sideIdx_le (_h : Twin C C') (i : ℕ) : C.sideIdx C.sideBeta i ≤ C.m := by
   unfold Chain.sideIdx
   exact sideE_le (Nat.mod_lt _ (by have := C.one_le; omega)).le
 

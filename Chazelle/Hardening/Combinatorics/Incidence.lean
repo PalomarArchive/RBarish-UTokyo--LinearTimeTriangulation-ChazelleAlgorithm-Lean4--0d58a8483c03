@@ -251,7 +251,7 @@ theorem boundary_sides_eq (hP : P.Simple) (hT : P.Triangulates T) :
 /-- The closed segment of an unordered index pair. -/
 noncomputable def sideSeg (P : Polygon) (e : Sym2 ℕ) : Set Point :=
   Sym2.lift ⟨fun a b => Chazelle.segment (P.vtx a) (P.vtx b),
-    fun a b => Chazelle.Geometry.segment_comm _ _⟩ e
+    fun _a _b => Chazelle.Geometry.segment_comm _ _⟩ e
 
 theorem sideSeg_cycleEdge (P : Polygon) (k : ℕ) : sideSeg P (P.cycleEdge k) = P.edge k := by
   simp [sideSeg, Polygon.cycleEdge, Sym2.lift_mk, Polygon.edge]
@@ -260,7 +260,7 @@ theorem sideSeg_cycleEdge (P : Polygon) (k : ℕ) : sideSeg P (P.cycleEdge k) = 
 theorem union_boundary_sides (hP : P.Simple) (hT : P.Triangulates T) :
     {p | ∃ e ∈ sideList T, (sideList T).count e = 1 ∧ p ∈ sideSeg P e} = P.boundary := by
   ext p
-  simp only [Set.mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   constructor
   · rintro ⟨e, he, h1, hp⟩
     have hmem : e ∈ (sideList T).toFinset.filter (fun e => (sideList T).count e = 1) :=
@@ -334,7 +334,7 @@ theorem dualGraph_connected (hP : P.Simple) (hT : P.Triangulates T) : (dualGraph
     · exact Or.inr (mem_iUnion₂.2 ⟨⟨k, hk⟩, hkA, hxt⟩)
   have hempty : (P.filled \ P.boundary) ∩ (UA ∩ UB) = ∅ := by
     ext x
-    simp only [Set.mem_inter_iff, Set.mem_diff, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_inter_iff, mem_sdiff, Set.mem_empty_iff_false, iff_false]
     rintro ⟨⟨-, hxb⟩, hxA, hxB⟩
     obtain ⟨k₁, hk₁, hx₁⟩ := mem_iUnion₂.1 hxA
     obtain ⟨k₂, hk₂, hx₂⟩ := mem_iUnion₂.1 hxB
@@ -487,11 +487,11 @@ theorem card_edgeSet_dualGraph (hP : P.Simple) (hT : P.Triangulates T) :
     obtain ⟨hq, hq1, hq2⟩ := hf e heI
     have hj1 : j₁ = (f e heI).1 ∨ j₁ = (f e heI).2 := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact not_three_pos hP hT hq (Ne.symm hc.1) (Ne.symm hc.2) hq1 hq2 h1
     have hj2 : j₂ = (f e heI).1 ∨ j₂ = (f e heI).2 := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact not_three_pos hP hT hq (Ne.symm hc.1) (Ne.symm hc.2) hq1 hq2 h2
     rcases hj1 with h | h <;> rcases hj2 with h' | h'
     · exact absurd (h.trans h'.symm) hne

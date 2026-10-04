@@ -100,7 +100,7 @@ theorem fpN_spec' {M : ℕ} {G s : ℕ → ℕ} {t : ℕ} (ht : t < M) :
   classical
   have hex : ∃ t', t' < M ∧ G (s t') = G (s t) := ⟨t, ht, rfl⟩
   unfold fpN
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   obtain ⟨a, b⟩ := Nat.find_spec hex
   exact ⟨a, b, fun t' ht' e => Nat.find_min' hex ⟨ht', e⟩⟩
 
@@ -116,7 +116,7 @@ theorem fpN_congr {M : ℕ} {G s G' s' : ℕ → ℕ} (h : ∀ t, t < M → G (s
     exact le_antisymm (a3 _ b1 (by rw [h _ b1, b2, e]))
       (b3 _ a1 (by rw [← h _ a1, a2, e]))
   · have hex' : ¬ ∃ t, t < M ∧ G' (s' t) = v := fun ⟨t, ht, e⟩ => hex ⟨t, ht, by rw [h t ht]; exact e⟩
-    unfold fpN; rw [dif_neg hex, dif_neg hex']
+    unfold fpN; rw [dite_eq_right hex, dite_eq_right hex']
 
 /-- **The first-position array** holds `fpN`. -/
 theorem fp_scat {M FPb : ℕ} {G s g : ℕ → ℕ} (hg : ∀ i, i < M → g i = FPb + G (s (M - 1 - i)))
@@ -139,8 +139,8 @@ theorem rotN_congr {M : ℕ} {G s G' s' : ℕ → ℕ} (hs : ∀ t, t < M → s 
   have e1 := fpN_congr h (G (s t))
   have hf := (fpN_spec' (G := G) (s := s) ht).1
   by_cases hc : t + 1 < M ∧ G (s (t + 1)) = G (s t)
-  · rw [if_pos hc, if_pos ⟨hc.1, by rw [← h _ hc.1, ← h _ ht]; exact hc.2⟩, hs _ hc.1]
-  · rw [if_neg hc, if_neg (fun hc' => hc ⟨hc'.1, by rw [h _ hc'.1, h _ ht]; exact hc'.2⟩),
+  · rw [ite_eq_left hc, ite_eq_left ⟨hc.1, by rw [← h _ hc.1, ← h _ ht]; exact hc.2⟩, hs _ hc.1]
+  · rw [ite_eq_right hc, ite_eq_right (fun hc' => hc ⟨hc'.1, by rw [h _ hc'.1, h _ ht]; exact hc'.2⟩),
       ← h _ ht, ← e1, hs _ hf]
 
 theorem scat_congr {m : ℕ → ℕ} {g f g' f' : ℕ → ℕ} {n : ℕ} (hg : ∀ i, i < n → g i = g' i)
@@ -204,7 +204,7 @@ theorem rPre_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, a, b, d, e⟩
   unfold rPre
   exec_block
-  · config_simp; rw [h7, hi]; omega
+  · rw [h7, hi]; omega
   · config_simp; rw [h7, hi, h62]; omega
   · config_simp; rw [h7, hi, h50]; omega
   · config_simp; rw [hi, h1]; omega
@@ -224,7 +224,7 @@ theorem rNext_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, x, y⟩
   unfold rNext
   exec_block
-  · config_simp; rw [h66, h1]; omega
+  · rw [h66, h1]; omega
   · config_simp; rw [h66, h1, h50]; omega
   · exact ⟨rfl, by config_simp; rw [h66, h1], by config_simp; rw [h66, h1, h50]⟩
 
@@ -241,7 +241,7 @@ theorem rFb_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, x⟩
   unfold rFb
   exec_block
-  · config_simp; rw [h61, h67]; omega
+  · rw [h61, h67]; omega
   · config_simp; rw [h61, h67, h7]; omega
   · exact ⟨rfl, by config_simp; rw [h61, h67, h7]⟩
 
@@ -315,19 +315,19 @@ theorem rotBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c
     rcases lt_trichotomy (m₁ (VT + m₁ (Sb + (t + 1)))) (m₁ (VT + m₁ (Sb + t))) with h | h | h
     · obtain ⟨c₃, k₃, e₃, hk₃, v64, v65⟩ := fb c₂ e₂.wb_right hm₂ b7 b61 b67 b64
       refine ⟨c₃, _, .seq e₁ (.ifLtN_true hc1 (.seq e₂ (.ifLtN_true (by rw [x70, b67]; exact h)
-        e₃))), by omega, v64, by rw [v65, hrot, if_neg (by omega)]⟩
+        e₃))), by omega, v64, by rw [v65, hrot, ite_eq_right (by omega)]⟩
     · refine ⟨c₂, _, .seq e₁ (.ifLtN_true hc1 (.seq e₂ (.ifLtN_false (by rw [x70, b67]; omega)
         (.ifLtN_false (by rw [x70, b67]; omega) (.skip e₂.wb_right))))), by omega, b64,
-        by rw [x65, hrot, if_pos h]⟩
+        by rw [x65, hrot, ite_eq_left h]⟩
     · obtain ⟨c₃, k₃, e₃, hk₃, v64, v65⟩ := fb c₂ e₂.wb_right hm₂ b7 b61 b67 b64
       refine ⟨c₃, _, .seq e₁ (.ifLtN_true hc1 (.seq e₂ (.ifLtN_false (by rw [x70, b67]; omega)
         (.ifLtN_true (by rw [x70, b67]; exact h) e₃)))), by omega, v64,
-        by rw [v65, hrot, if_neg (by omega)]⟩
+        by rw [v65, hrot, ite_eq_right (by omega)]⟩
   · have hc1 : ¬ c₁.nreg 60069 < c₁.nreg 60060 := by rw [p69, K₁ _ (by omega), a60]; exact hn
     obtain ⟨c₃, k₃, e₃, hk₃, v64, v65⟩ := fb c₁ e₁.wb_right m₁e
       (by rw [K₁ _ (by omega), a7]) (by rw [K₁ _ (by omega), a61]) p67 p64
     refine ⟨c₃, _, .seq e₁ (.ifLtN_false hc1 e₃), by omega, v64, ?_⟩
-    rw [v65]; unfold rotN; rw [if_neg (by omega)]
+    rw [v65]; unfold rotN; rw [ite_eq_right (by omega)]
 
 /-- **The rotation**: a scatter over the positions. -/
 def rotS : Stmt := scatS 60063 60060 120011 60064 60065 rotBody

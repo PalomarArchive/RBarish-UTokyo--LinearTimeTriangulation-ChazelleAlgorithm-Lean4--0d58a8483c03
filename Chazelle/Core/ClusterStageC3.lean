@@ -88,10 +88,10 @@ theorem lvBody_exec {g : GV} {c2 : Config} (hw2 : WordsBounded W c2) (hG2 : GR g
     all_goals try (config_simp; simp only [r65, r66, r67, r68, h40, h41, h39]; omega)
     refine ⟨rfl, ‹_›, ⟨fun r hr => ?_, rfl, rfl, rfl, fun a ha => ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_⟩
-    · simp only [Config.nreg_mk]; unfold LVRG at hr
+    · simp only; unfold LVRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     · unfold LvMem at ha
-      config_simp; simp only [r65, r66, r67, r68, h40, h41, h39, h42]
+      config_simp; simp only [r65, r67, r68, h40, h41, h39, h42]
       rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega),
         Machine.upd_other _ _ _ (by omega)]
     all_goals (config_simp; simp only [r65, r66, r67, r68, h40, h41, h39, h42, r1, r0, rk])
@@ -105,23 +105,23 @@ theorem lvBody_exec {g : GV} {c2 : Config} (hw2 : WordsBounded W c2) (hG2 : GR g
     · have e := Exec.storeN (P := P) hw3 130843 130009
       refine ⟨_, 1 + 1, .ifLtN_true hp e, by omega, e.wb_right,
         ⟨fun r _ => rfl, rfl, rfl, rfl, fun a ha => ?_⟩, ?_⟩
-      · simp only [Config.nmem_mk]; rw [h43, Machine.upd_other _ _ _ (by unfold LvMem at ha; omega)]
+      · simp only; rw [h43, Machine.upd_other _ _ _ (by unfold LvMem at ha; omega)]
       · rw [h41', h39'] at hp
         refine ⟨?_, rfl⟩
-        simp only [Config.nmem_mk]; rw [h43, h0', hhl, if_pos hp]
+        simp only; rw [h43, h0', hhl, ite_eq_left hp]
     · have e := Exec.storeN (P := P) hw3 130843 130001
       refine ⟨_, 1 + 2, .ifLtN_false hp e, by omega, e.wb_right,
         ⟨fun r _ => rfl, rfl, rfl, rfl, fun a ha => ?_⟩, ?_⟩
-      · simp only [Config.nmem_mk]; rw [h43, Machine.upd_other _ _ _ (by unfold LvMem at ha; omega)]
+      · simp only; rw [h43, Machine.upd_other _ _ _ (by unfold LvMem at ha; omega)]
       · rw [h41', h39'] at hp
         refine ⟨?_, rfl⟩
-        simp only [Config.nmem_mk]; rw [h43, h1', hhl, if_neg hp]
+        simp only; rw [h43, h1', hhl, ite_eq_right hp]
   -- the step of the residue
   have e5 := Exec.addN (P := P) hw4 130841 130841 130001 (by rw [hr4, h41', h1']; omega)
   set c5 := { c4 with nreg := upd c4.nreg 130841 (c4.nreg 130841 + c4.nreg 130001) } with hc5
   have h5t : c5.nreg 130841 = (j + cs) % g.k' + 1 := by simp [c5, hr4, h41', h1']
   have h5r : ∀ r, r ≠ 130841 → c5.nreg r = c3.nreg r := fun r hr => by
-    simp only [c5, Config.nreg_mk, Machine.upd_other _ _ _ hr, hr4]
+    simp only [c5, Machine.upd_other _ _ _ hr, hr4]
   obtain ⟨c6, k6, e6, hk6, hw6, hm6, h6t, h6b, h6r, h6rr, h6rm, h6o⟩ : ∃ c6 k6, Exec P W
       (.ifLtN 130841 130015 .skip (block [.constN 130841 0, .addN 130842 130842 130001])) c5 c6 k6
       ∧ k6 ≤ 4 ∧ WordsBounded W c6 ∧ c6.nmem = c5.nmem ∧ c6.nreg 130841 = (j + 1 + cs) % g.k' ∧
@@ -132,25 +132,25 @@ theorem lvBody_exec {g : GV} {c2 : Config} (hw2 : WordsBounded W c2) (hG2 : GR g
     · rw [h5t, h5r _ (by omega), hk'] at hp
       refine ⟨c5, 0 + 1, .ifLtN_true (by rw [h5t, h5r _ (by omega), hk']; exact hp) (.skip e5.wb_right),
         by omega, e5.wb_right, rfl, ?_, ?_, fun _ _ _ => rfl, rfl, rfl, rfl⟩
-      · rw [h5t, hmod, if_pos hp]
-      · rw [h5r _ (by omega), h42', hdiv, if_pos hp]
+      · rw [h5t, hmod, ite_eq_left hp]
+      · rw [h5r _ (by omega), h42', hdiv, ite_eq_left hp]
     · have hp' := hp
       rw [h5t, h5r _ (by omega), hk'] at hp'
       have e7 := Exec.constN (P := P) e5.wb_right 130841 0 (by omega)
       have e8 := Exec.addN (P := P) e7.wb_right 130842 130842 130001 (by
-        simp only [Config.nreg_mk, Machine.upd_other _ _ _ (show (130842 : ℕ) ≠ 130841 by omega),
+        simp only [Machine.upd_other _ _ _ (show (130842 : ℕ) ≠ 130841 by omega),
           Machine.upd_other _ _ _ (show (130001 : ℕ) ≠ 130841 by omega)]
         rw [h5r _ (by omega), h5r _ (by omega), h42', h1']; omega)
       refine ⟨_, (1 + (1 + 0)) + 2, .ifLtN_false hp (.seq e7 (.seq e8 (.skip e8.wb_right))),
         by omega, e8.wb_right, rfl, ?_, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
-      · simp only [Config.nreg_mk, Machine.upd_other _ _ _ (show (130841 : ℕ) ≠ 130842 by omega),
+      · simp only [Machine.upd_other _ _ _ (show (130841 : ℕ) ≠ 130842 by omega),
           Machine.upd_same]
-        rw [hmod, if_neg hp']
-      · simp only [Config.nreg_mk, Machine.upd_same,
+        rw [hmod, ite_eq_right hp']
+      · simp only [Machine.upd_same,
           Machine.upd_other _ _ _ (show (130842 : ℕ) ≠ 130841 by omega),
           Machine.upd_other _ _ _ (show (130001 : ℕ) ≠ 130841 by omega)]
-        rw [h5r _ (by omega), h5r _ (by omega), h42', h1', hdiv, if_neg hp']
-      · simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+        rw [h5r _ (by omega), h5r _ (by omega), h42', h1', hdiv, ite_eq_right hp']
+      · simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
   have h6l : c6.nreg 130840 = j := by rw [h6r _ (by omega) (by omega), h5r _ (by omega), h40']
   have h61 : c6.nreg 130001 = 1 := by rw [h6r _ (by omega) (by omega), h5r _ (by omega), h1']
   have e9 := Exec.addN (P := P) hw6 130840 130840 130001 (by rw [h6l, h61]; omega)
@@ -161,13 +161,13 @@ theorem lvBody_exec {g : GV} {c2 : Config} (hw2 : WordsBounded W c2) (hG2 : GR g
     e9.wb_right, hf3.trans (hf4.trans ⟨fun r hr => ?_, h6rr, h6rm, h6o, fun a ha => ?_⟩), ?_, ?_, ?_,
     ?_, fun a h1 h2 h3 h4 => ?_⟩
   · unfold LVRG at hr
-    simp only [Config.nreg_mk, Machine.upd_other _ _ _ (show r ≠ 130840 by omega)]
+    simp only [Machine.upd_other _ _ _ (show r ≠ 130840 by omega)]
     rw [h6r _ (by omega) (by omega), h5r _ (by omega), hr4]
   · show c6.nmem a = c4.nmem a; rw [hm6]
-  · simp only [Config.nreg_mk, Machine.upd_same, h6l, h61]
-  · simp only [Config.nreg_mk, Machine.upd_other _ _ _ (show (130841 : ℕ) ≠ 130840 by omega)]
+  · simp only [Machine.upd_same, h6l, h61]
+  · simp only [Machine.upd_other _ _ _ (show (130841 : ℕ) ≠ 130840 by omega)]
     exact h6t
-  · simp only [Config.nreg_mk, Machine.upd_other _ _ _ (show (130842 : ℕ) ≠ 130840 by omega)]
+  · simp only [Machine.upd_other _ _ _ (show (130842 : ℕ) ≠ 130840 by omega)]
     exact h6b
   · rw [hmfin]
     refine ⟨?_, ?_, ?_, ?_⟩
@@ -204,7 +204,7 @@ theorem lvS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) (hk
     · config_simp
     · config_simp; rw [hG.rk', hG.one, hrho, Nat.mod_eq_of_lt hc]
     · config_simp; rw [Nat.div_eq_of_lt hc]
-    · simp only [Config.nreg_mk]; unfold StCRG at hr
+    · simp only; unfold StCRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hG1 : GR g c1 := hG.frame (fun r hr => hf1.1 r (by unfold GRReg at hr; unfold StCRG; omega))
   obtain ⟨c', k, e, hk', hw', hi', hn', h41', h42', h39', h38', hf', hm'⟩ := forN (P := P) (W := W)

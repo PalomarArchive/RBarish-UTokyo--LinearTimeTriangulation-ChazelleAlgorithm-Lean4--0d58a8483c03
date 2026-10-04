@@ -129,7 +129,7 @@ theorem wTry_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) {c' : C
     simp only [okB, okI, regI, upd]
     refine ⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩),
       ⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), ?_⟩, trivial⟩
-    simp only [if_true, show (81012 : ℕ) ≠ 81180 by norm_num, if_false, k1, ep, e31]
+    simp only [ite_true, show (81012 : ℕ) ≠ 81180 by norm_num, ite_false, k1, ep, e31]
     omega
   refine FRS.seq (K₂ := wcK) (FRS.block hB _ hI ok) (fun c₁ hI₁ hA₁ h₁ => ?_)
   have e₁ : ∀ q, c₁.nreg q = regB c'.nmem [.subN 81180 p 81131, .addN 81180 81180 81012]

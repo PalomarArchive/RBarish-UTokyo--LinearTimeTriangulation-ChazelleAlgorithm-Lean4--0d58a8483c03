@@ -132,9 +132,9 @@ theorem strLabTask : StrLabTask := by
           ((chainModel J.right).key (Qof P) ⟨c₂.nreg fqE, c₂.nreg fqH⟩))) := by
     rw [v3, v4]
     by_cases hH' : H = 0
-    · rw [if_pos hH', if_pos hH']
+    · rw [ite_eq_left hH', ite_eq_left hH']
       exact ⟨hcpBn, hppB, Or.inl rfl⟩
-    · rw [if_neg hH', if_neg hH']
+    · rw [ite_eq_right hH', ite_eq_right hH']
       have htp : 0 < t := by
         rcases hcases with h | h
         · exact absurd (hH0.2 (by rw [← h])) hH'
@@ -149,9 +149,9 @@ theorem strLabTask : StrLabTask := by
     fun r hr hS hrA => ?_⟩
   · rw [hcpA, v2, hpar] at f3; exact f3
   · have hH' : H ≠ 0 := fun h => htp.ne' (hH0.1 h)
-    rw [hv3, v4, if_neg hH', if_neg hH', hpar] at f4; exact f4
+    rw [hv3, v4, ite_eq_right hH', ite_eq_right hH', hpar] at f4; exact f4
   · have hH' : H = 0 := hH0.2 ht0
-    rw [hv3, v4, if_pos hH', if_pos hH'] at f4; exact f4
+    rw [hv3, v4, ite_eq_left hH', ite_eq_left hH'] at f4; exact f4
   · rw [f5 a (by rw [kA]; omega), kp.2, n5 a ha]
   · rw [kA] at f6; omega
   · have hS' : ¬ (FRR r ∨ (sw 4096 ≤ r ∧ r < sw 4100) ∨ (sw 4110 ≤ r ∧ r < sw 4200)) := hS

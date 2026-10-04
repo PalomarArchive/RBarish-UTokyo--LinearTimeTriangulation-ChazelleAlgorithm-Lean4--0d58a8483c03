@@ -81,8 +81,8 @@ theorem wedgeSign_cases_aux (c a₁ a₂ : ℝ)
     (a₂ = 0 ∧ 0 ≤ a₁ * c) ∨ (a₁ = 0 ∧ 0 ≤ a₂ * c) := by
   rcases lt_trichotomy c 0 with hc | rfl | hc
   · have hc' : 0 < -c := by linarith
-    rw [if_neg (by linarith), if_pos hc] at h₁
-    rw [if_pos hc'] at h₂
+    rw [ite_eq_right (by linarith), ite_eq_left hc] at h₁
+    rw [ite_eq_left hc'] at h₂
     push Not at h₁ h₂
     by_cases hL : a₂ = 0
     · exact Or.inl ⟨hL, by nlinarith⟩
@@ -90,10 +90,10 @@ theorem wedgeSign_cases_aux (c a₁ a₂ : ℝ)
       have ha₁ : a₁ = 0 :=
         le_antisymm h₁.1 (by by_contra h; push Not at h; linarith [h₂ (by linarith)])
       exact Or.inr ⟨ha₁, by nlinarith⟩
-  · simp only [lt_irrefl, if_false, neg_zero] at h₁ h₂
+  · simp only [lt_irrefl, ite_false, neg_zero] at h₁ h₂
     exact Or.inl ⟨by linarith, by simp⟩
-  · rw [if_pos hc] at h₁
-    rw [if_neg (by linarith), if_pos (by linarith)] at h₂
+  · rw [ite_eq_left hc] at h₁
+    rw [ite_eq_right (by linarith), ite_eq_left (by linarith)] at h₂
     push Not at h₁ h₂
     by_cases hL : a₂ = 0
     · exact Or.inl ⟨hL, by nlinarith⟩
@@ -197,14 +197,14 @@ theorem sector_spec {s : ℝ} (hs : s = 1 ∨ s = -1) :
   have hSc : IsPreconnected S := by
     by_cases hc : 0 < s * det p a q
     · have e : S = ball a r ∩ ({x | 0 < s * det p a x} ∩ {x | 0 < s * det a q x}) := by
-        ext x; simp only [hS, mem_inter_iff, Set.mem_ofPred_eq, wedgeTest, hc, if_true]
+        ext x; simp only [hS, mem_inter_iff, Set.mem_ofPred_eq, wedgeTest, hc, ite_true]
       rw [e]
       exact ((convex_ball a r).inter ((convex_det_pos p a s).inter
         (convex_det_pos a q s))).isPreconnected
     · by_cases hc' : s * det p a q < 0
       · have e : S = (ball a r ∩ {x | 0 < s * det p a x}) ∪ (ball a r ∩ {x | 0 < s * det a q x}) := by
           ext x; simp only [hS, mem_inter_iff, mem_union, Set.mem_ofPred_eq, wedgeTest, hc, hc',
-            if_true, if_false]
+            ite_true, ite_false]
           tauto
         rw [e]
         -- a common point of the two half-disks
@@ -226,7 +226,7 @@ theorem sector_spec {s : ℝ} (hs : s = 1 ∨ s = -1) :
         · show 0 < s * det a q (a + ε • ((a - p) - (q - a)))
           rw [e2]; nlinarith
       · have e : S = ball a r ∩ {x | 0 < s * det a q x} := by
-          ext x; simp only [hS, mem_inter_iff, Set.mem_ofPred_eq, wedgeTest, hc, hc', if_false]
+          ext x; simp only [hS, mem_inter_iff, Set.mem_ofPred_eq, wedgeTest, hc, hc', ite_false]
         rw [e]
         exact ((convex_ball a r).inter (convex_det_pos a q s)).isPreconnected
   -- a point of the sector whose membership is known

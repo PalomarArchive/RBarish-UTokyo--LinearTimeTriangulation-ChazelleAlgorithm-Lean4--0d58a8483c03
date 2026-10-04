@@ -193,7 +193,7 @@ theorem code_next {t : ℕ} (ht : t < R) (htop : IsTop pch σ.rem t) (hact : σ.
       rfl
 
 /-- The pending chord's child tops, as the chord pass computes them. -/
-theorem pend_child {e s t : ℕ} (he : e < K) (hp : σ.pend e = 1) (ht : t < R)
+theorem pend_child {e s t : ℕ} (he : e < K) (hp : σ.pend e = 1) (_ht : t < R)
     (htop : IsTop pch σ.rem t)
     (hsub : sub R prg pch σ.rem t = gc e ∩ sideSet R prg pch isdn chOf s e) :
     (if (isdn (chOf e) = 1 ↔ s = 0) then chOf e else top (prg (chOf e))) = t := by

@@ -95,7 +95,7 @@ theorem symInt_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
     hE₄.r32 i₁' i₂ l₁ l₂
   have q02 : c₅.nreg 50202 = hc := by
     rw [r₅ _ (by decide) (by decide) (by decide), f₄.1 _ (by decide), hc₃]
-    simp only [Config.nreg_mk]
+    simp only
     rw [upd_other _ _ _ (by decide), f₂.1 _ (by decide), r₁ _ (by decide) (by decide), h02]
   have q32 : c₅.nreg 50032 = 1 := by
     rw [r₅ _ (by decide) (by decide) (by decide), hE₄.r32]

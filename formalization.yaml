@@ -5,15 +5,19 @@ version: "v0.4"
 project:
   name: "ChazelleTriangulation"
   description: >-
-    A Lean 4 / Mathlib proof of Chazelle's theorem that every simple polygon
-    can be triangulated in linear time (B. Chazelle, Triangulating a simple
-    polygon in linear time, Discrete & Computational Geometry 6 (1991),
-    485-524, Theorem 4.3).  The theorem is stated for an explicit exact real
-    RAM: there are one fixed program and constants C, K > 0 such that on every
-    simple polygon with n vertices the run, with natural-number words at most
-    K(n+1), halts within C(n+1) steps and outputs a conforming triangulation
-    with exactly n - 2 triangles on the input vertices.  No general-position
-    assumption is made.  The proof is a verified RAM program that follows the
+    A formalization and provably correct implementation of a linear-time
+    algorithm for triangulating a simple polygon.  The implementation is a
+    concrete program for an explicit exact real RAM.  Lean proves that on
+    every simple polygon with n vertices the program halts within C(n+1)
+    steps, with natural-number words at most K(n+1), and outputs a conforming
+    triangulation with exactly n - 2 triangles on the input vertices.  No
+    general-position assumption is made.  The proofs use exactly Lean's three
+    standard axioms (propext, Classical.choice, Quot.sound), with no sorry
+    and no native_decide.  They are checked by the Lean kernel and replayed
+    by independent kernels.  The algorithm is a variant of Chazelle's
+    (B. Chazelle, Triangulating a simple polygon in linear time, Discrete &
+    Computational Geometry 6 (1991), 485-524), and the main theorem is the
+    triangulation conclusion of his Theorem 4.3.  The program follows the
     structure of Chazelle's algorithm: visibility maps of polygonal chains,
     merging with conformality restoration and granularity enforcement,
     ray-shooting and arc-cutting oracles built with planar separators, the up
@@ -21,10 +25,10 @@ project:
     the triangulation.  It departs from the paper's algorithm in documented
     ways; in particular its down phase recurses only for n >= 2^30 + 2.  The
     running-time bound is proved for this program, not for the algorithm as
-    the paper describes it.  The program is also given
-    by name with explicit (very large) constants, and a merge-level refinement
-    theorem shows that its run follows an abstract model of the algorithm
-    written from the paper.
+    the paper describes it.  The program is also given by name with explicit
+    (very large) constants, and a merge-level refinement theorem shows that
+    its run follows an abstract model of the algorithm written from the
+    paper.
   authors:
     - "Robert D. Barish"
   license: "Apache-2.0"
@@ -110,9 +114,12 @@ status:
     Formalized and proved: the specification (simple polygons with all
     degeneracies, filled region, conforming triangulations, an exact real RAM
     with bounded natural words and unit cost per instruction) and the main
-    theorem Chazelle.linear_time_triangulation, whose proof is a verified RAM
-    program following Chazelle's algorithm, with explicit cost bounds for that
-    program (the departures from the paper are documented).  Also proved: the program given by name
+    theorem Chazelle.linear_time_triangulation, whose proof is a provably
+    correct implementation of a linear-time triangulation algorithm (a
+    variant of Chazelle's, with documented departures from the paper) as a
+    RAM program, with explicit cost bounds for that program.  The proofs use
+    exactly the axioms propext, Classical.choice and Quot.sound.  Also proved:
+    the program given by name
     (Chazelle.Hardening.Program.chazelleProgram) with explicit constants and
     certified bounds on their size; safety of every run on a valid input; a
     merge-level refinement theorem

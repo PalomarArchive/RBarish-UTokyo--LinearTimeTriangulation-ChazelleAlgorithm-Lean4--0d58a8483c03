@@ -105,7 +105,7 @@ theorem weight_restrict {M : Model} (hM : WalkAx M) (hT : T ⊆ M.Adm) (hfin : T
       have hHT : H ⊆ T := union_subset hGT (insert_subset hcT fun d hd => (hKsub hd).1)
       have hHd : H \ {c} = G ∪ K := by
         ext d
-        simp only [hH, mem_diff, mem_union, mem_insert_iff, mem_singleton_iff]
+        simp only [hH, Set.mem_sdiff, mem_union, mem_insert_iff, mem_singleton_iff]
         constructor
         · rintro ⟨h1 | rfl | h1, h2⟩
           · exact Or.inl h1

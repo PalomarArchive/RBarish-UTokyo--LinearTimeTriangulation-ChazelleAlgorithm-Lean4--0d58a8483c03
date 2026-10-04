@@ -151,7 +151,7 @@ theorem param_code (M : Model) (Q : Polygon) {y : WPos} {h : ℕ}
     | zero => rfl
     | succ g =>
       show 0 = (if (M.wa e).2 = (M.wb e).2 then 0 else _)
-      rw [if_pos hz]
+      rw [ite_eq_left hz]
   · rw [div_eq_iff (sub_ne_zero.2 (Ne.symm hz))]
     linarith
 

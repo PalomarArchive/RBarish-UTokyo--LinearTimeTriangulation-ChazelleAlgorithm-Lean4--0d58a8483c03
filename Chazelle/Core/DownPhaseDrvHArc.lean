@@ -123,10 +123,9 @@ theorem ldS_exec (d : Config) (hw : WordsBounded W d) {n : ℕ} {N : NF} {r : �
       refine spec_ifLtN_true (by config_simp; simp only [h41, K.one, hE.aR]; omega) ?_
       refine spec_skip ‹_› ?_
       exec_block
-      all_goals try (config_simp; (try simp only [h41, K.one, K.three, b1, c1, add_5, add_1_1,
-        add_2_1, add_3_1]); omega)
+      all_goals try (config_simp; (try simp only [h41, K.one, K.three, b1, c1, add_5, add_1_1]); omega)
       refine ⟨by omega, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩ <;> config_simp <;>
-        simp only [h41, K.one, K.three, b1, c1, add_5, add_1_1, add_2_1, add_3_1, p3, p4, q1, q2,
+        simp only [h41, K.one, K.three, b1, c1, add_5, add_1_1, p3, p4, q1, q2,
           q3, q4]
     exact ⟨d', k, ex, hk, h1, h2, h3, h4, h5, h6, hm, exec_frameM ex wrM_ldS⟩
   · simp only [hlt, ↓reduceIte]
@@ -150,9 +149,9 @@ theorem ldS_exec (d : Config) (hw : WordsBounded W d) {n : ℕ} {N : NF} {r : �
       refine spec_ifLtN_false (by config_simp; simp only [h41, K.one, hE.aR]; omega) ?_
       exec_block
       all_goals try (config_simp; (try simp only [h41, K.one, K.three, b1, c1, add_5, add_1_1,
-        add_2_1, add_3_1, Nat.add_zero]); omega)
+        Nat.add_zero]); omega)
       refine ⟨by omega, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩ <;> config_simp <;>
-        simp only [h41, K.one, K.three, b1, c1, add_5, add_1_1, add_2_1, add_3_1, p3, p4, q1, q2,
+        simp only [h41, K.one, K.three, b1, c1, add_5, add_1_1, p3, p4, q1, q2,
           q3, q4, Nat.add_zero]
     exact ⟨d', k, ex, hk, h1, h2, h3, h4, h5, h6, hm, exec_frameM ex wrM_ldS⟩
 

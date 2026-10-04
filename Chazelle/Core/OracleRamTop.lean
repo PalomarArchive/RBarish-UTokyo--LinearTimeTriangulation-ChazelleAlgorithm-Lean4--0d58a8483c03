@@ -139,7 +139,7 @@ theorem degS_exec {P : Polygon} {W : ℕ} (hW : 8 * P.n + 32 ≤ W) {C : Chain} 
         ∀ r, r ≠ 120120 → r ≠ 120121 → c₁.nreg r = c.nreg r) := by
     exec_block
     exact ⟨rfl, by config_simp; exact h142 hf, by config_simp; exact hq.hz,
-      fun r h1 h2 => by config_simp <;> upd_solve⟩
+      fun r h1 h2 => by config_simp; upd_solve⟩
   obtain ⟨x120, x121, r₁⟩ := v₁
   have hq₁ : QConst P V c₁ := hq.congr fun r h1 h2 => r₁ r (by omega) (by omega)
   obtain ⟨c₂, k₂, e₂, hk₂, f₂, v₂, s₂⟩ := xpS_exec (P := P) (by omega) hv c₁ e₁.wb_right hq₁
@@ -192,7 +192,7 @@ theorem selOf_congr {C : Chain} {V : QV} {bD : Option ℕ} {f f' : Prop} {w w' :
   · have h' : f' := hf.1 h
     rw [hw h, propext (hcb h), propext hf]
   · have h' : ¬ f' := fun x => h (hf.2 x)
-    rw [if_neg (fun x => h x.1), if_neg (fun x => h' x.1)]
+    rw [ite_eq_right (fun x => h x.1), ite_eq_right (fun x => h' x.1)]
 
 /-- The partition point of the chord search. -/
 def PartC (P : Polygon) (C : Chain) (V : QV) (m : ℕ → ℕ) (t : ℕ) : Prop :=

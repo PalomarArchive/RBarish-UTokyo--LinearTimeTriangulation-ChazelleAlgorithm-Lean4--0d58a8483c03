@@ -37,7 +37,7 @@ namespace Sweep
 /-! ## Walk order in offsets -/
 
 /-- The complementary cyclic interval in offsets. -/
-theorem sideInArc_rev_iff_off {n g u w x : ℝ} (hg : 0 ≤ g) (hgn : g < n) (hu : 0 ≤ u)
+theorem sideInArc_rev_iff_off {n g u w x : ℝ} (_hg : 0 ≤ g) (_hgn : g < n) (hu : 0 ≤ u)
     (hun : u < n) (hw : 0 ≤ w) (hwn : w < n) (hx : 0 ≤ x) (hxn : x < n)
     (huw : off n g u < off n g w) :
     sideInArc w u x ↔ off n g x < off n g u ∨ off n g w < off n g x := by
@@ -45,10 +45,9 @@ theorem sideInArc_rev_iff_off {n g u w x : ℝ} (hg : 0 ≤ g) (hgn : g < n) (hu
   unfold sideInArc
   split_ifs at * <;> constructor <;>
     first
-    | (rintro ⟨h1, h2⟩; first | (left; linarith) | (right; linarith) | (exfalso; linarith))
+    | (rintro ⟨h1, h2⟩; first | (left; linarith) | (right; linarith))
     | (rintro (h1 | h1) <;>
-        first | (left; linarith) | (right; linarith) | (constructor <;> linarith) |
-          (exfalso; linarith))
+        first | (left; linarith) | (right; linarith) | (constructor <;> linarith))
 
 /-- **Non-crossing in offsets.**  If one attachment of a chord `d` lies strictly between the two
 attachments of a chord `c` (in offsets from `g`), so does (weakly) every other attachment of
@@ -305,7 +304,7 @@ theorem other_not_btw (hC : Corr0 M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d
     have h2 := hend y hy hyD
     have h3 := hend _ hyb hybD
     rcases h1 with rfl | rfl <;> rcases h2 with rfl | rfl <;> rcases h3 with h3 | h3 <;>
-      first | exact absurd rfl hyq | exact h3.symm | exact absurd h3 hqB | (exfalso; exact hab₀ rfl)
+      first | exact absurd rfl hyq | exact h3.symm | exact absurd h3 hqB
   by_cases hsplit : t₃ = 0 ∧ d₃ = L1
   · -- the second attachment is at the split vertex
     obtain ⟨ht₃, hd₃L⟩ := hsplit
@@ -334,7 +333,7 @@ theorem other_not_btw (hC : Corr0 M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d
       have hk : k < L1 := by
         have : (k : ℝ) < L1 := by linarith [hs.1]
         exact_mod_cast this
-      unfold dq; rw [if_pos hk]; exact h
+      unfold dq; rw [ite_eq_left hk]; exact h
     have hx_side' : ∀ {k : ℕ} {s : ℝ}, s ∈ Ioo (0 : ℝ) 1 → (L1 : ℝ) < k + s →
         (L1 : ℝ) + δ < ((dq L1 δ k : ℕ) : ℝ) + s := by
       intro k s hs h
@@ -342,7 +341,7 @@ theorem other_not_btw (hC : Corr0 M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d
         have : (L1 : ℝ) < k + 1 := by linarith [hs.2]
         have : L1 < k + 1 := by exact_mod_cast this
         omega
-      unfold dq; rw [if_neg (by omega)]; push_cast
+      unfold dq; rw [ite_eq_right (by omega)]; push_cast
       have : (L1 : ℝ) ≤ k := by exact_mod_cast hk
       linarith [hs.1]
     obtain ⟨hpbe, hob⟩ := hC.decomp₂ hB.1 hB.2.1 hB.2.2.1
@@ -388,12 +387,12 @@ theorem other_not_btw (hC : Corr0 M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d
         · rw [off_key hC.hg' (by have := hC.hL₂; omega) le_rfl zero_lt_one]; simpa using hL1pos
         · rw [off_key hC.hg' (by have := hC.hL₂; omega) le_rfl zero_lt_one]
           have : (0 : ℝ) < L2 := by exact_mod_cast hL2
-          push_cast; linarith
+          linarith
         · rw [Chazelle.Chain.sidePt_zero, ← hpt₃, ← hyb₃, ← hpbe, h0.1, h0.2, add_zero,
             Nat.mod_eq_of_lt hC.hg', Chazelle.Chain.sidePt_zero]
       · have hsec : tb = 0 → db ≠ 0 ∧ db ≠ L1 := fun htb =>
           ⟨fun hdb0 => h0 ⟨hdb0, htb⟩, by omega⟩
-        have hdq : dq L1 δ db = db := by unfold dq; rw [if_pos hdb]
+        have hdq : dq L1 δ db = db := by unfold dq; rw [ite_eq_left hdb]
         obtain ⟨h1, -⟩ := key db (by omega) hsec (by rw [hdq]; exact hpbe)
         omega
     · have hdb : L1 + δ ≤ db := by
@@ -411,7 +410,7 @@ theorem other_not_btw (hC : Corr0 M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d
         rw [htb, add_zero] at hhigh
         have : L1 + δ < db := by exact_mod_cast hhigh
         constructor <;> omega
-      have hdq : dq L1 δ (db - δ) = db := by unfold dq; rw [if_neg (by omega)]; omega
+      have hdq : dq L1 δ (db - δ) = db := by unfold dq; rw [ite_eq_right (by omega)]; omega
       obtain ⟨h1, h2⟩ := key (db - δ) (by omega) hsec (by rw [hdq]; exact hpbe)
       rw [h2, add_zero] at hhigh
       have : (db : ℝ) = L1 + δ := by
@@ -496,7 +495,7 @@ theorem mirror (hC : Corr0 M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d < L1 +
     · exact hC.other_not_btw hd hd' ht ht' hc hB hout he hec (by rw [← hptq]; exact hpte) hqD
         (Ne.symm hAB) hA₃ (by rw [← hptq]; exact hne₃)
   by_cases hA1 : da < L1
-  · have hdq : dq L1 δ da = da := by unfold dq; rw [if_pos hA1]
+  · have hdq : dq L1 δ da = da := by unfold dq; rw [ite_eq_left hA1]
     refine Or.inl (trans_case da (by omega) (fun h0 => ⟨fun hz => ?_, by omega⟩)
       (by rw [hdq]; exact hpae) ?_)
     · have := hoab.1; rw [h0, hz] at this; simp at this
@@ -507,7 +506,7 @@ theorem mirror (hC : Corr0 M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d < L1 +
       by_contra hlt; push Not at hlt
       have : (da : ℝ) + 1 ≤ L1 + δ := by exact_mod_cast hlt
       linarith [hA.2.2.1]
-    have hdq : dq L1 δ (da - δ) = da := by unfold dq; rw [if_neg (by omega)]; omega
+    have hdq : dq L1 δ (da - δ) = da := by unfold dq; rw [ite_eq_right (by omega)]; omega
     have hdan : da < L1 + δ + L2 := by
       have : (da : ℝ) < L1 + δ + L2 := by linarith [hA.2.1, hoab.2]
       exact_mod_cast this
@@ -735,8 +734,8 @@ theorem gapS_of (hC : Corr0 M M₂ F S g g' L1 L2 δ) (hG : CorrGap M M₂ F S g
     · exact h
   have hfull := hC.hfull hδ
   have hL1n : L1 < M₂.W.n := by omega
-  have hdq : dq L1 δ d = d := by unfold dq; rw [if_pos hdL]
-  have hdq' : dq L1 δ d' = d' + δ := by unfold dq; rw [if_neg (by omega)]
+  have hdq : dq L1 δ d = d := by unfold dq; rw [ite_eq_left hdL]
+  have hdq' : dq L1 δ d' = d' + δ := by unfold dq; rw [ite_eq_right (by omega)]
   have hout' : ¬ Btw ((d : ℝ) + t) ((d' : ℝ) + δ + t') (off M₂.W.n g' (pb + tb)) := by
     have := hout; rw [hdq, hdq'] at this; push_cast at this; exact this
   have hdLr : (d : ℝ) + t < L1 := by
@@ -799,7 +798,7 @@ theorem gapS_of (hC : Corr0 M M₂ F S g g' L1 L2 δ) (hG : CorrGap M M₂ F S g
           have : (dOf M₂.W.n g' pa₁ : ℝ) < L1 := by linarith [hA₁.2.1]
           exact_mod_cast this
         have hdqa : dq L1 δ (dOf M₂.W.n g' pa₁) = dOf M₂.W.n g' pa₁ := by
-          unfold dq; rw [if_pos hdaL]
+          unfold dq; rw [ite_eq_left hdaL]
         have hsec : ta₁ = 0 → dOf M₂.W.n g' pa₁ ≠ 0 ∧ dOf M₂.W.n g' pa₁ ≠ L1 := by
           intro h0
           refine ⟨fun hz => ?_, by omega⟩
@@ -831,7 +830,7 @@ theorem gapS_of (hC : Corr0 M M₂ F S g g' L1 L2 δ) (hG : CorrGap M M₂ F S g
             rw [off_key hC.hg' hL1n le_rfl one_pos]
           · linarith
           · have : (0 : ℝ) < L2 := by exact_mod_cast hL2
-            push_cast; linarith
+            linarith
         obtain ⟨e', he', hqe', hec'⟩ := hC.trans c' hc' _ hA₁.2.2.2.1 hqD₀ hnoV
         have hA₁P : SideAttach M₂.W c' ((g' + L1) % M₂.W.n) 0 := by
           have := hA₁; rw [hp1, ht1] at this; exact this
@@ -928,8 +927,8 @@ theorem gapE_of (hC : Corr0 M M₂ F S g g' L1 L2 δ) (hG : CorrGap M M₂ F S g
     · exact h
   have hfull := hC.hfull hδ
   have hL1n : L1 < M₂.W.n := by omega
-  have hdq : dq L1 δ d = d := by unfold dq; rw [if_pos hdL]
-  have hdq' : dq L1 δ d' = d' + δ := by unfold dq; rw [if_neg (by omega)]
+  have hdq : dq L1 δ d = d := by unfold dq; rw [ite_eq_left hdL]
+  have hdq' : dq L1 δ d' = d' + δ := by unfold dq; rw [ite_eq_right (by omega)]
   have hout' : ¬ Btw ((d : ℝ) + t) ((d' : ℝ) + δ + t') (off M₂.W.n g' (pb + tb)) := by
     have := hout; rw [hdq, hdq'] at this; push_cast at this; exact this
   have hdLr : (d : ℝ) + t < L1 := by
@@ -962,7 +961,7 @@ theorem gapE_of (hC : Corr0 M M₂ F S g g' L1 L2 δ) (hG : CorrGap M M₂ F S g
   have hsε₀ : s < ε₀ := lt_of_lt_of_le hsε (min_le_left _ _)
   have hnc : ¬ M₂.IsCut S ((Q₀ : ℝ) + (1 - s)) := by
     have := hsub ⟨hs0, hsε₀⟩
-    simp only [mem_setOf_eq] at this
+    simp only [mem_ofPred_eq] at this
     rwa [show (Q₀ : ℝ) + 1 - s = Q₀ + (1 - s) by ring] at this
   have hs' : 1 - s ∈ Ioo (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
   obtain ⟨V'', hV'', hfV''⟩ := hC.hM₂.exists_faces_of_not_cut hC.hS hC.hSfin
@@ -1017,7 +1016,7 @@ theorem gapE_of (hC : Corr0 M M₂ F S g g' L1 L2 δ) (hG : CorrGap M M₂ F S g
         have hdbn : db < L1 + δ + L2 := by
           have : (db : ℝ) < L1 + δ + L2 := by linarith [hA₁.2.1]
           exact_mod_cast this
-        have hdqa : dq L1 δ (db - δ) = db := by unfold dq; rw [if_neg (by omega)]; omega
+        have hdqa : dq L1 δ (db - δ) = db := by unfold dq; rw [ite_eq_right (by omega)]; omega
         have hsec : ta₁ = 0 → db - δ ≠ 0 ∧ db - δ ≠ L1 := by
           intro h0
           refine ⟨by omega, fun hz => ?_⟩
@@ -1192,10 +1191,10 @@ theorem label_gen3 (hC : Corr0 M M₂ F S g g' L1 L2 δ) (hG : 0 < δ → CorrGa
     constructor
     · intro hk
       have : (k : ℝ) + 1 ≤ L1 := by exact_mod_cast hk
-      unfold dq; rw [if_pos hk]; linarith [hs.2]
+      unfold dq; rw [ite_eq_left hk]; linarith [hs.2]
     · intro hk
       have : (L1 : ℝ) ≤ k := by exact_mod_cast hk
-      unfold dq; rw [if_neg (by omega)]; push_cast; linarith [hs.1]
+      unfold dq; rw [ite_eq_right (by omega)]; push_cast; linarith [hs.1]
   obtain ⟨hg1, hg2⟩ := hgap
   rcases lt_or_ge d L1 with hdL | hdL
   · have hLd : L1 ≤ d' := by

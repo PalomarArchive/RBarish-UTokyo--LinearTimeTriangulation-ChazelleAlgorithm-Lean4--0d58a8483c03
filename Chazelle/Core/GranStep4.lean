@@ -166,14 +166,14 @@ theorem ring_rm (μ : ℕ) :
   have hR1 : RingOK Lv1 E.A r1.1 r1.2 := by
     by_cases d1 : st.cnt (st.nd0 c) = 1
     · have hd1 : st.dd c (st.nd0 c) = true := (h.dd_iff hE hc (Or.inl rfl)).2 d1
-      have e1 : r1 = St.unl (st.nxt, st.prv) (st.nd0 c) := if_pos d1
+      have e1 : r1 = St.unl (st.nxt, st.prv) (st.nd0 c) := ite_eq_left d1
       rw [e1]
       refine (ringOK_unl (r := (st.nxt, st.prv)) h.ring hn1.1 hn1.2.1
         ⟨a, b, ha, hb, haL, hbL, (hdead _ hd1).1, (hdead _ hd1).2, hab⟩).congr
         (fun j _ => ?_) (fun _ _ _ => rfl) (fun _ _ _ => rfl)
       simp only [Lv1]
       exact ⟨fun h' => ⟨h'.1, h'.2 d1⟩, fun h' => ⟨h'.1, fun _ => h'.2⟩⟩
-    · have e1 : r1 = (st.nxt, st.prv) := if_neg d1
+    · have e1 : r1 = (st.nxt, st.prv) := ite_eq_right d1
       rw [e1]
       exact h.ring.congr (fun j _ => by simp only [Lv1]; exact ⟨fun h' => h'.1,
         fun h' => ⟨h', fun e => absurd e d1⟩⟩) (fun _ _ _ => rfl) (fun _ _ _ => rfl)
@@ -186,13 +186,13 @@ theorem ring_rm (μ : ℕ) :
     rw [hring2]
     by_cases d2 : st.cnt (st.nd1 c) = 1
     · have hd2 : st.dd c (st.nd1 c) = true := (h.dd_iff hE hc (Or.inr rfl)).2 d2
-      rw [if_pos d2]
+      rw [ite_eq_left d2]
       have hn2L : Lv1 (st.nd1 c) := ⟨hn2.2.1, fun _ e => hne e.symm⟩
       refine (ringOK_unl hR1 hn2.1 hn2L
         ⟨a, b, ha, hb, hLv1a, hLv1b, (hdead _ hd2).1, (hdead _ hd2).2, hab⟩).congr
         (fun j _ => ?_) (fun _ _ _ => rfl) (fun _ _ _ => rfl)
       exact ⟨fun h' => ⟨h'.1, h'.2 d2⟩, fun h' => ⟨h'.1, fun _ => h'.2⟩⟩
-    · rw [if_neg d2]
+    · rw [ite_eq_right d2]
       exact hR1.congr (fun j _ => ⟨fun h' => h'.1, fun h' => ⟨h', fun e => absurd e d2⟩⟩)
         (fun _ _ _ => rfl) (fun _ _ _ => rfl)
   refine hfin.congr (fun j hj => ?_) (fun _ _ _ => rfl) (fun _ _ _ => rfl)
@@ -240,7 +240,7 @@ theorem Inv.remove (hE : E.Good) (h : Inv E st) (htop : 0 < st.top)
     · rw [Function.update_of_ne hic]; exact h.live01 i hi
   · -- the number of live chords
     show st.nlive - 1 = (st'.L E).ncard
-    rw [hL', Set.ncard_diff_singleton_of_mem hc, h.nlive]
+    rw [hL', ncard_sdiff_singleton_of_mem hc, h.nlive]
   · -- degrees
     rw [hF']
     intro Z hZ
@@ -298,7 +298,7 @@ theorem Inv.remove (hE : E.Good) (h : Inv E st) (htop : 0 < st.top)
       refine hno (st.top - 1 + k) (by show _ < st.top - 1 + (st.newEx c).length; omega) ?_
       show (if st.top - 1 ≤ st.top - 1 + k ∧ st.top - 1 + k < st.top - 1 + (st.newEx c).length
         then (st.newEx c).getD (st.top - 1 + k - (st.top - 1)) 0 else st.stk _) = i
-      rw [if_pos ⟨by omega, by omega⟩, show st.top - 1 + k - (st.top - 1) = k by omega,
+      rw [ite_eq_left ⟨by omega, by omega⟩, show st.top - 1 + k - (st.top - 1) = k by omega,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hk]
       exact hki
     -- `i` was not on the old worklist
@@ -311,7 +311,7 @@ theorem Inv.remove (hE : E.Good) (h : Inv E st) (htop : 0 < st.top)
         intro e
         apply this
         show (if st.top - 1 ≤ t ∧ t < st.top - 1 + (st.newEx c).length then _ else st.stk t) = i
-        rw [if_neg (by omega)]; exact e
+        rw [ite_eq_right (by omega)]; exact e
     have hnr := h.work i hiL hold
     rw [hF']
     intro hr

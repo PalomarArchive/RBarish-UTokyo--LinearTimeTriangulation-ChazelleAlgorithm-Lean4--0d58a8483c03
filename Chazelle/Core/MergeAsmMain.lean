@@ -114,7 +114,7 @@ theorem oracle_pos_merge {sh cu : Stmt} {Bs Bc : Finset ℕ} {F G H : ℕ → �
   have hmem : ∀ a, ĉ.nmem a = if a = A then 0 else if A < a ∧ a < A + 6 then
       c.nmem (bw + (a - A - 1)) else c.nmem a := fun a => by simp only [ĉ, withDesc, hAd]
   have he : ∀ a, a < A → ĉ.nmem a = c.nmem a := fun a ha => by
-    rw [hmem, if_neg (by omega), if_neg (by omega)]
+    rw [hmem, ite_eq_right (by omega), ite_eq_right (by omega)]
   have hbA := hwf.1
   have hw' : WordsBounded (W + 6) ĉ := by
     refine ⟨fun r => ?_, fun a => ?_⟩
@@ -127,9 +127,9 @@ theorem oracle_pos_merge {sh cu : Stmt} {Bs Bc : Finset ℕ} {F G H : ℕ → �
       · omega
       · have := hw.2 (bw + (a - A - 1)); omega
       · have := hw.2 a; omega
-  have h0 : ĉ.nmem A = 0 := by rw [hmem, if_pos rfl]
+  have h0 : ĉ.nmem A = 0 := by rw [hmem, ite_eq_left rfl]
   have hc : ∀ j, j < 5 → ĉ.nmem (A + 1 + j) = c.nmem (bw + j) := fun j hj => by
-    rw [hmem, if_neg (by omega), if_pos (by omega), show A + 1 + j - A - 1 = j by omega]
+    rw [hmem, ite_eq_right (by omega), ite_eq_left (by omega), show A + 1 + j - A - 1 = j by omega]
   obtain ⟨hMD, hMWF⟩ := modelDesc_copy hwf hC le_rfl he h0 hc (E' := A + 6) le_rfl
   have hCd : ChainDescAt ĉ.nmem (A + 1) (Qof P) Hs C := by
     obtain ⟨-, -, hEb, -⟩ := hwf.2 Hs C hC

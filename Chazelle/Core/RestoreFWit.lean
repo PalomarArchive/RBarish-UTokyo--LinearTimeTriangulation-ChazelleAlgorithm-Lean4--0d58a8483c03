@@ -205,7 +205,7 @@ theorem wPos_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : F
       have e' : ∀ q, c'.nreg q = regB c₁.nmem [.addN 81182 81130 81180] c₁.nreg q :=
         fun q => by rw [h']
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]⟩
-      rw [e']; simp only [regB, regI, upd, if_true]
+      rw [e']; simp only [regB, regI, upd, ite_true]
       rw [w30, w80, Nat.mod_eq_of_lt (by rw [v88, w80] at hc; omega)]
     · have okc : okB E.W c₁.nmem [.subN 81182 81180 81188] c₁.nreg := by
         simp only [okB, okI]; exact ⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), trivial⟩
@@ -213,7 +213,7 @@ theorem wPos_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : F
       have e' : ∀ q, c'.nreg q = regB c₁.nmem [.subN 81182 81180 81188] c₁.nreg q :=
         fun q => by rw [h']
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]⟩
-      rw [e']; simp only [regB, regI, upd, if_true]
+      rw [e']; simp only [regB, regI, upd, ite_true]
       rw [v88, w80] at hc ⊢
       have e2 : c.nreg 81130 + c.nreg 81180 = (c.nreg 81180 - (n - c.nreg 81130)) + n := by omega
       rw [e2, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
@@ -226,13 +226,13 @@ theorem wPos_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : F
   have e' : ∀ q, c'.nreg q = regB c₂.nmem [.addN 81183 81131 81180] c₂.nreg q :=
     fun q => by rw [h']
   refine ⟨by rw [e']; simp [regB, regI, upd]; exact u2, ?_, fun q h1 h2 h3 => ?_⟩
-  · rw [e']; simp only [regB, regI, upd, if_true]
+  · rw [e']; simp only [regB, regI, upd, ite_true]
     rw [f₂ _ (by norm_num), f₂ _ (by norm_num), w31, w80]
   · rw [e']; simp [regB, regI, upd, h2]; rw [f₂ q h1, f₁ q h3]
 
 theorem neEnd_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FInv E.W c₀ c)
     {s p o : ℕ} (ho : SReg o) (hs1 : c.nreg s ≤ 1) (hos : o ≠ s) (hop : o ≠ p)
-    (ho83 : o ≠ 81183) (ho7 : o ≠ s + 7) (ho11 : o ≠ 81011) :
+    (ho83 : o ≠ 81183) (ho7 : o ≠ s + 7) (_ho11 : o ≠ 81011) :
     FRS B E.P E.W c₀ (neEnd s p o) c 10 (fun c' =>
       BitIs c' o (¬ (c.nreg s = 1 ∧ c.nreg 81183 = c.nreg p ∧ c.nreg (s + 7) = 0)) ∧
       ∀ q, q ≠ o → c'.nreg q = c.nreg q) := by

@@ -68,8 +68,8 @@ variable {P : Polygon} {W : ℕ}
 theorem bit_eq {b : ℕ} {p : Prop} [Decidable p] (hb : b ≤ 1) (h : b = 1 ↔ p) :
     b = if decide p then 1 else 0 := by
   by_cases hp : p
-  · simp only [hp, decide_true, if_true]; exact h.2 hp
-  · simp only [hp, decide_false, Bool.false_eq_true, if_false]
+  · simp only [hp, decide_true, ite_true]; exact h.2 hp
+  · simp only [hp, decide_false, Bool.false_eq_true, ite_false]
     by_contra hb0; exact hp (h.1 (by omega))
 
 set_option maxHeartbeats 8000000 in
@@ -127,10 +127,10 @@ theorem transSpec_of {X : MemCtx} {cnt : ℕ → ℕ} (hcnt : TransCnt cnt) :
     refine ⟨by rw [m₄, fD0], ?_, rfl⟩
     rw [m₄, fD1]
     cases h : li
-    · simp only [Bool.false_eq_true, if_false]
+    · simp only [Bool.false_eq_true, ite_false]
       exact ⟨fun h0 => absurd h0 (by norm_num), fun h1 => by
         have := hli.2 h1; rw [h] at this; exact absurd this (by simp)⟩
-    · simp only [if_true]
+    · simp only [ite_true]
       exact ⟨fun _ => hli.1 h, fun _ => trivial⟩
   obtain ⟨c₅, k₅, e₅, hk₅, ⟨E, hperm, hsort, hE1, hE2, hNB, hNF⟩, g₅, F₅⟩ :=
     buildT_exec hG hWh c₄ e₄.wb_right (M := interiorModel (Qof P)) (L := L) (D := A)

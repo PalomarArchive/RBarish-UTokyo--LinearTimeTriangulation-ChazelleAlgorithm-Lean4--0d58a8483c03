@@ -128,7 +128,7 @@ theorem roundsS_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB R
   have hf3 : DFr (A + 12) (A + 12 + 19 * R) c c3 :=
     DFr.nreg _ fun r hr _ => by
       unfold Prot at hr
-      simp only [hc3, hc2, hc1]; config_simp
+      simp only [hc2, hc1]
       rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega),
         Machine.upd_other _ _ _ (by omega)]
   have m3 : c3.nmem = c.nmem := rfl

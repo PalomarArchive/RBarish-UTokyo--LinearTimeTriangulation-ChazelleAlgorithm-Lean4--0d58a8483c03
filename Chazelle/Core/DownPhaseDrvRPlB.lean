@@ -130,7 +130,7 @@ theorem plRun_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw : 
       (∀ x, (x < ptr ∨ ptr + 3 * (runLeaves n C p a ℓ).length ≤ x) → d'.nmem x = d.nmem x) ∧
       FrameM Brun d d' := by
   by_cases h3 : ℓ < 3
-  · have hrl : runLeaves n C p a ℓ = [] := by unfold runLeaves; rw [if_pos h3]
+  · have hrl : runLeaves n C p a ℓ = [] := by unfold runLeaves; rw [ite_eq_left h3]
     rw [hrl]
     refine ⟨d, 0 + 1, .ifLtN_true (by rw [h11, hK.r20]; exact h3) (.skip hw), by simp,
       by simp [h16], by simp [h04], fun i hi => by simp at hi, fun _ _ => rfl, FrameM.refl _ _⟩
@@ -157,11 +157,11 @@ theorem plRun_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw : 
         c₂.nreg 219022 = u ∧ (∀ r, r ≠ 219022 → c₂.nreg r = c₁.nreg r) ∧ c₂.nmem = c₁.nmem := by
       by_cases hlt : a + 1 < n
       · refine ⟨c₁, 0 + 1, .ifLtN_true (by rw [q22, q _ (by decide), hK.r01]; exact hlt)
-          (.skip e₁.wb_right), by omega, by rw [q22, hu, if_pos hlt], fun _ _ => rfl, rfl⟩
+          (.skip e₁.wb_right), by omega, by rw [q22, hu, ite_eq_left hlt], fun _ _ => rfl, rfl⟩
       · refine ⟨_, 1 + 2, .ifLtN_false (by rw [q22, q _ (by decide), hK.r01]; exact hlt)
           (Exec.constN (P := P) e₁.wb_right 219022 0 (by omega)), by omega, ?_,
           fun r hr => by simp [hr], rfl⟩
-        simp only [Machine.upd_same]; rw [hu, if_neg hlt]
+        simp only [Machine.upd_same]; rw [hu, ite_eq_right hlt]
     have w₂ := e₂.wb_right
     have b11 : c₂.nreg 219011 = ℓ := by rw [q' _ (by decide), q _ (by decide), h11]
     have b19 : c₂.nreg 219019 = 2 := by rw [q' _ (by decide), q _ (by decide), hK.r19]
@@ -177,7 +177,7 @@ theorem plRun_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw : 
       exec_block
       all_goals try (config_simp; (try simp only [b11, b19, q22', b07, b18]); omega)
       refine ⟨rfl, ?_, ?_, ?_, ?_, fun r h1 h2 h3 => ?_, rfl⟩ <;> config_simp <;>
-        (try simp only [b11, b19, q22', b07, b18]) <;> (try omega)
+        (try simp only [b11, b19, q22', b07, b18])
       try simp only [Config.nreg_mk]
       rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega),
         Machine.upd_other _ _ _ h3, Machine.upd_other _ _ _ h2]
@@ -201,7 +201,7 @@ theorem plRun_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw : 
   by_cases hnw : u + (ℓ - 2) < n
   · -- no wrap-around: one chunk loop
     have hrl : runLeaves n C p a ℓ = chunks C (p + 1) u (ℓ - 2) := by
-      unfold runLeaves; rw [if_neg h3, if_pos (by omega)]
+      unfold runLeaves; rw [ite_eq_right h3, ite_eq_left (by omega)]
     rw [hrl] at hWt hWk ⊢
     have e₂ := Exec.copyN (P := P) w₁ 219014 219023
     set d₂ : Config := { d₁ with nreg := upd d₁.nreg 219014 (d₁.nreg 219023) } with hd₂
@@ -224,7 +224,7 @@ theorem plRun_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw : 
     have hL1 : n - 1 - u + 1 + (ℓ - 2 - (n - u)) = ℓ - 2 := by omega
     have hrl : runLeaves n C p a ℓ = chunks C (p + 1) u (n - 1 - u) ++
         chunks C (p + 1 + (n - u)) 0 (ℓ - 2 - (n - u)) := by
-      unfold runLeaves; rw [if_neg h3, if_neg (by omega)]
+      unfold runLeaves; rw [ite_eq_right h3, ite_eq_right (by omega)]
     set ch₁ := chunks C (p + 1) u (n - 1 - u) with hch₁
     set ch₂ := chunks C (p + 1 + (n - u)) 0 (ℓ - 2 - (n - u)) with hch₂
     rw [hrl, List.length_append] at hWt hWk ⊢
@@ -261,8 +261,8 @@ theorem plRun_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw : 
       exec_block
       all_goals try (config_simp; (try simp only [q01, t22, t07, q18, q17, t23]); omega)
       refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, fun r h1 h2 => ?_, rfl⟩ <;> config_simp <;>
-        (try simp only [q01, t22, t07, q18, q17, t23, c16, c04]) <;> (try omega)
-      first | rfl | (simp only [Config.nreg_mk, Machine.upd_apply]; split_ifs <;> first | rfl | omega)
+        (try simp only [q01, t22, t07, q18, q17, t23, c16, c04])
+      first | rfl | (simp only [Machine.upd_apply]; split_ifs <;> first | rfl | omega)
     have kK₄ : PlConst n C d₄ := kK₃.keep fun r hr => gs r (by omega) (by omega)
     obtain ⟨d', j₅, e₅, hj₅, c16', c04', cL', cm', cf'⟩ := plCh_exec (P := P) hC
       (ℓ - 2 - (n - u)) d₄ (p + 1 + (n - u)) 0 (k + ch₁.length) (ptr + 3 * ch₁.length)

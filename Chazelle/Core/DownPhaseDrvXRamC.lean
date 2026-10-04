@@ -31,15 +31,15 @@ theorem seqs_one (s : Stmt) : seqs [s] = s := rfl
 theorem tS_le {m T : ℕ} (β : Bool) (hT : T ≤ m) : tS m T β ≤ 2 * m := by
   unfold tS; split_ifs <;> omega
 
-theorem red_red {x M : ℕ} (hM : 0 < M) (hx : x < 3 * M) :
+theorem red_red {x M : ℕ} (_hM : 0 < M) (hx : x < 3 * M) :
     (if (if x < M then x else x - M) < M then (if x < M then x else x - M)
       else (if x < M then x else x - M) - M) = x % M := by
   by_cases h1 : x < M
-  · rw [if_pos h1, if_pos h1, Nat.mod_eq_of_lt h1]
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1, ite_eq_left h1, Nat.mod_eq_of_lt h1]
+  · rw [ite_eq_right h1]
     by_cases h2 : x - M < M
-    · rw [if_pos h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h2]
-    · rw [if_neg h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_sub_mod (by omega),
+    · rw [ite_eq_left h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h2]
+    · rw [ite_eq_right h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_sub_mod (by omega),
         Nat.mod_eq_of_lt (by omega)]
 
 /-- The registers `clsS` writes. -/
@@ -149,8 +149,8 @@ theorem clsS_exec (d : Config) (hw : WordsBounded W d) {n m T HB h p : ℕ} {β 
     rw [n8.same, (f7.1 _ (by decide)).trans h44]
     revert enc7'
     cases hpt n H (tK m T β p) with
-    | vtx j => intro he; simp only [Enc] at he; rw [he.1, he.2, if_pos (by omega)]; rfl
-    | onEdge e h' => intro he; simp only [Enc] at he; rw [he.1, he.2.2, if_neg (by omega)]; rfl
+    | vtx j => intro he; simp only [Enc] at he; rw [he.1, he.2, ite_eq_left (by omega)]; rfl
+    | onEdge e h' => intro he; simp only [Enc] at he; rw [he.1, he.2.2, ite_eq_right (by omega)]; rfl
   -- `t0 := [h = hid]`
   obtain ⟨d9, k9, e9, hk9, n9⟩ := x_ifR (P := P) (W := W) (a := 217050) (b := 217066)
     (r := 217065) (t := block [.constN 217065 0])
@@ -224,8 +224,8 @@ theorem clsS_exec (d : Config) (hw : WordsBounded W d) {n m T HB h p : ℕ} {β 
   have hz1 : zb ≤ 1 := by rw [hzb]; split_ifs <;> omega
   have hzt : tZ n H m T β h p ↔ zb = 1 := by
     rw [hzb]; constructor
-    · intro hz; rw [if_pos hz]
-    · intro hz; by_contra hz'; rw [if_neg hz'] at hz; omega
+    · intro hz; rw [ite_eq_left hz]
+    · intro hz; by_contra hz'; rw [ite_eq_right hz'] at hz; omega
   have t65 : d12.nreg 217065 = zb := by
     rw [n12.other (by decide), n11.other (by decide), n10.other (by decide), v9, hzb]
   have t65' : d13.nreg 217065 = zb := by
@@ -242,7 +242,7 @@ theorem clsS_exec (d : Config) (hw : WordsBounded W d) {n m T HB h p : ℕ} {β 
     rw [n11.same, q60 f10, q41 f10, n10.same]
     split_ifs <;> omega
   have w12 : d12.nreg 217064 = if 6 ≤ p then 1 else 0 := by
-    rw [n12.same, q60 f11, q42 f11, w11, if_neg (show ¬ (2 * m + 6 < p) by omega)]
+    rw [n12.same, q60 f11, q42 f11, w11, ite_eq_right (show ¬ (2 * m + 6 < p) by omega)]
   have w13 : d13.nreg 217064 = if 6 ≤ p ∧ (p = 2 * m + 6 → zb = 1) then 1 else 0 := by
     rw [n13.same, q60 f12, q42 f12, w12, t65, q27 f12]
     split_ifs <;> omega

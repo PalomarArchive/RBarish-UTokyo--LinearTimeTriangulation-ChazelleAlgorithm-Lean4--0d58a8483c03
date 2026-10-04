@@ -134,7 +134,7 @@ theorem winVal_sem {J : Merge.Junction} {H : Host} (hI : IInv W c₀ c)
   unfold winVal
   split_ifs with h1 h2
   · have hM : ModB J (c.nreg bL) (c.nreg bR) (c.nreg (accA + 3)) = J.left := by
-      unfold ModB; rw [if_pos h1]
+      unfold ModB; rw [ite_eq_left h1]
     rw [hM] at hpp he hpos
     have hcls : PosClass J.left (Qof P) ⟨c.nreg (accA + 1), c.nreg (accA + 2)⟩ :=
       posClass_of he hpp.1 hpp.2.1
@@ -150,7 +150,7 @@ theorem winVal_sem {J : Merge.Junction} {H : Host} (hI : IInv W c₀ c)
       rr (sw 35) (by unfold sw; norm_num) (by unfold sw; norm_num)]
     exact ⟨a1, ⟨by rw [a2]; exact hpp.1, by rw [a2]; exact hpp.2.1, hpp.2.2⟩, by rw [a3, hpos]⟩
   · have hM : ModB J (c.nreg bL) (c.nreg bR) (c.nreg (accA + 3)) = J.right := by
-      unfold ModB; rw [if_neg h1, if_pos h2]
+      unfold ModB; rw [ite_eq_right h1, ite_eq_left h2]
     rw [hM] at hpp he hpos
     have hcls : PosClass J.right (Qof P) ⟨c.nreg (accA + 1), c.nreg (accA + 2)⟩ :=
       posClass_of he hpp.1 hpp.2.1
@@ -166,7 +166,7 @@ theorem winVal_sem {J : Merge.Junction} {H : Host} (hI : IInv W c₀ c)
       rr (sw 35) (by unfold sw; norm_num) (by unfold sw; norm_num)]
     exact ⟨a1, ⟨by rw [a2]; exact hpp.1, by rw [a2]; exact hpp.2.1, hpp.2.2⟩, by rw [a3, hpos]⟩
   · have hM : ModB J (c.nreg bL) (c.nreg bR) (c.nreg (accA + 3)) = J.whole := by
-      unfold ModB; rw [if_neg h1, if_neg h2]
+      unfold ModB; rw [ite_eq_right h1, ite_eq_right h2]
     rw [hM] at hpp he hpos
     exact ⟨he, hpp, hpos⟩
 
@@ -306,7 +306,7 @@ theorem qry_run {c0 c1 : Stmt} {X : MemCtx} {Ok : Polygon → Model → Prop}
     · rw [w1]; unfold mem4'; simp
     · rw [w1]; unfold mem4'
       simp only [upd]
-      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
       exact fr3.2.2 a ha
     · rw [w2 r (by rne)]
       exact fr3.1 r (not_oracle_sw (by unfold sw at h1; omega) (by unfold sw at h2; omega))
@@ -387,9 +387,9 @@ theorem qry_run {c0 c1 : Stmt} {X : MemCtx} {Ok : Polygon → Model → Prop}
       (fun c'' => CandOut P J z c₅ c'' ∧ CandFr c₅ c'') := by
     have hcand := hc c₅ hI₅ hQS q5J hend5 acc5 (by omega)
     rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hB.hi with h0 | h0
-    · rw [if_pos h0] at hcand
+    · rw [ite_eq_left h0] at hcand
       exact IRS.ifT (by rw [hside c₅ hI₅, hKc5.2.1, h0]; norm_num) hcand
-    · rw [if_neg (by omega)] at hcand
+    · rw [ite_eq_right (by omega)] at hcand
       exact IRS.ifF (by rw [hside c₅ hI₅, hKc5.2.1, h0]; norm_num) hcand
   refine (IRS.seq (K₂ := 35068) hdisp ?_).mono (by omega) (fun _ h => h)
   rintro c₆ hI₆ hA₆ hA₆' ⟨⟨Lc, hacc, hgood, hhit⟩, cf1, cf2, cf3⟩
@@ -412,7 +412,7 @@ theorem qry_run {c0 c1 : Stmt} {X : MemCtx} {Ok : Polygon → Model → Prop}
       by rw [q6bR, q5bR]; exact b3⟩ (fun t0 l1 => ?_) (fun t1 r1 => ?_)) ?_).mono (by omega)
     (fun _ h => h)
   · have hM : ModB J (c₆.nreg bL) (c₆.nreg bR) (c₆.nreg (accA + 3)) = J.left := by
-      unfold ModB; rw [if_pos ⟨t0, l1⟩]
+      unfold ModB; rw [ite_eq_left ⟨t0, l1⟩]
     rw [hM, cm_n] at we
     have t1 := tpos_lt J.left J.m₁
     have t2 := tpos_lt J.whole (J.m₁ + 2 * J.m₂)
@@ -422,7 +422,7 @@ theorem qry_run {c0 c1 : Stmt} {X : MemCtx} {Ok : Polygon → Model → Prop}
     simp only [cstL, List.getD_cons_zero, List.getD_cons_succ]
     refine ⟨by omega, by show 6 + tpos J.left J.m₁ < _; omega, by omega, by omega, by omega⟩
   · have hM : ModB J (c₆.nreg bL) (c₆.nreg bR) (c₆.nreg (accA + 3)) = J.right := by
-      unfold ModB; rw [if_neg (by omega), if_pos ⟨t1, r1⟩]
+      unfold ModB; rw [ite_eq_right (by omega), ite_eq_left ⟨t1, r1⟩]
     rw [hM, cm_n] at we
     have t1 := tpos_lt J.right 0
     have t2 := tpos_lt J.whole J.m₁
@@ -510,7 +510,7 @@ theorem qry_run {c0 c1 : Stmt} {X : MemCtx} {Ok : Polygon → Model → Prop}
   · rw [w1]; unfold mem4'; simp
   · rw [w1]; unfold mem4'
     simp only [upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
     exact fr.2.2 a ha
   · rw [w2 r (by rne)]
     exact fr.1 r (not_oracle_sw (by unfold sw at h1; omega) (by unfold sw at h2; omega))
@@ -540,17 +540,17 @@ theorem candK_le (κ0 κ1 F : ℕ → ℕ) (c₀ : Config) (J : Merge.Junction) 
   generalize hb : κ1 (c₀.nreg (sw 6)) = b
   have hX1 : 1 ≤ X := by omega
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hi with rfl | rfl
-  · simp only [↓reduceIte, if_neg (show ¬ ((0 : ℕ) = 1 ∧ BruteQ J N₂ j (qPt J P 0 L j)) from
+  · simp only [↓reduceIte, ite_eq_right (show ¬ ((0 : ℕ) = 1 ∧ BruteQ J N₂ j (qPt J P 0 L j)) from
       fun h => absurd h.1 (by norm_num))]
     nlinarith
   · by_cases hq : BruteQ J N₂ j (qPt J P 1 L j)
-    · simp only [if_neg (show ¬ ((1 : ℕ) = 0) by norm_num), if_pos hq,
-        if_pos (show (1 : ℕ) = 1 ∧ BruteQ J N₂ j (qPt J P 1 L j) from ⟨rfl, hq⟩)]
+    · simp only [ite_eq_right (show ¬ ((1 : ℕ) = 0) by norm_num), ite_eq_left hq,
+        ite_eq_left (show (1 : ℕ) = 1 ∧ BruteQ J N₂ j (qPt J P 1 L j) from ⟨rfl, hq⟩)]
       have h1 : b * A * G ≤ (a + b + 87100) * A * G := by
         apply Nat.mul_le_mul_right; apply Nat.mul_le_mul_right; omega
       nlinarith
-    · simp only [if_neg (show ¬ ((1 : ℕ) = 0) by norm_num), if_neg hq,
-        if_neg (show ¬ ((1 : ℕ) = 1 ∧ BruteQ J N₂ j (qPt J P 1 L j)) from fun h => hq h.2)]
+    · simp only [ite_eq_right (show ¬ ((1 : ℕ) = 0) by norm_num), ite_eq_right hq,
+        ite_eq_right (show ¬ ((1 : ℕ) = 1 ∧ BruteQ J N₂ j (qPt J P 1 L j)) from fun h => hq h.2)]
       nlinarith
 
 open Classical in
@@ -569,20 +569,20 @@ theorem qry_of_cands (h0 : Cand0Spec) (h1 : Cand1Spec) :
   intro c' hI' hQS hqJ hend hacc hroom'
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hB.hi with h0 | h0
   · subst h0
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have hk : candK κ0 κ1 F c₀ J P N₁ N₂ L 0 j =
         κ0 (c₀.nreg (sw 6)) * (F (c₀.nreg (sw 5)) + c₀.nreg TLR + 1) := by
-      unfold candK; rw [if_pos rfl]
+      unfold candK; rw [ite_eq_left rfl]
     rw [hk] at hroom' ⊢
     exact hC0 sh Bs F X Ok hsh hBs hXl P W c₀ c' J H N₁ N₂ E _ hB.hA (hB.hAux rfl) hI' hQS hacc
       hroom'
   · subst h0
-    rw [if_neg (by norm_num)]
+    rw [ite_eq_right (by norm_num)]
     have hk : candK κ0 κ1 F c₀ J P N₁ N₂ L 1 j =
         κ1 (c₀.nreg (sw 6)) * (F (c₀.nreg (sw 5)) + c₀.nreg TLR + 1) +
           (if BruteQ J N₂ (c'.nreg qJ) (qPt J P 1 L j) then
             κ1 (c₀.nreg (sw 6)) * (N₁.arcs.length + 1) * (F (c₀.nreg (sw 5)) + 1) else 0) := by
-      unfold candK; rw [if_neg (by norm_num), hqJ]
+      unfold candK; rw [ite_eq_right (by norm_num), hqJ]
     rw [hk] at hroom' ⊢
     exact hC1 sh Bs F X Ok hsh hBs hXl P W c₀ c' J H N₁ N₂ E _ hB.hA hI' hQS (hend rfl) hacc
       hroom'

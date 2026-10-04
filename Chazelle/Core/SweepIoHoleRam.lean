@@ -57,9 +57,9 @@ theorem condSub_exec (hw : WordsBounded W c) (dst a b : ℕ) :
   unfold condSub
   by_cases h : c.nreg a < c.nreg b
   · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.copyN hw dst a)
-    exact ⟨c', _, by omega, .ifLtN_true h e, by rw [v, if_pos h], o⟩
+    exact ⟨c', _, by omega, .ifLtN_true h e, by rw [v, ite_eq_left h], o⟩
   · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.subN hw dst a b)
-    exact ⟨c', _, by omega, .ifLtN_false h e, by rw [v, if_neg h], o⟩
+    exact ⟨c', _, by omega, .ifLtN_false h e, by rw [v, ite_eq_right h], o⟩
 
 /-! ## The tour step of a tour position -/
 
@@ -68,9 +68,9 @@ def candS (dst jr sr mr : ℕ) : Stmt :=
   .ifLtN jr sr (.seq (.instr (.subN dst mr sr)) (.instr (.addN dst dst jr)))
     (.instr (.subN dst jr sr))
 
-theorem candS_exec (hw : WordsBounded W c) {dst jr sr mr : ℕ} (hd1 : dst ≠ jr) (hd2 : dst ≠ sr)
-    (hd3 : dst ≠ mr) {m S j : ℕ} (hj : c.nreg jr = j) (hs : c.nreg sr = S)
-    (hm : c.nreg mr = 2 * m) (hS : S ≤ 2 * m) (hW : 2 * m ≤ W) (hjm : j ≤ 2 * m) :
+theorem candS_exec (hw : WordsBounded W c) {dst jr sr mr : ℕ} (hd1 : dst ≠ jr) (_hd2 : dst ≠ sr)
+    (_hd3 : dst ≠ mr) {m S j : ℕ} (hj : c.nreg jr = j) (hs : c.nreg sr = S)
+    (hm : c.nreg mr = 2 * m) (hS : S ≤ 2 * m) (hW : 2 * m ≤ W) (_hjm : j ≤ 2 * m) :
     ∃ c', ∃ k ≤ 4, Exec P W (candS dst jr sr mr) c c' k ∧ c'.nreg dst = candIdx m S j ∧
       Out c c' [dst] := by
   unfold candS
@@ -81,12 +81,12 @@ theorem candS_exec (hw : WordsBounded W c) {dst jr sr mr : ℕ} (hd1 : dst ≠ j
     refine ⟨c₂, _, by omega, .ifLtN_true h (.seq e₁ e₂), ?_, (o₁.trans o₂).mono (by simp)⟩
     rw [v₂, v₁, o₁.1 jr (by simp [hd1.symm]), hm, hs, hj]
     rw [hj, hs] at h
-    unfold candIdx; rw [if_pos h]; omega
+    unfold candIdx; rw [ite_eq_left h]; omega
   · obtain ⟨c₁, e₁, v₁, o₁⟩ := out_instr (P := P) (Exec.subN hw dst jr sr)
     refine ⟨c₁, _, by omega, .ifLtN_false h e₁, ?_, o₁⟩
     rw [v₁, hj, hs]
     rw [hj, hs] at h
-    unfold candIdx; rw [if_neg h]
+    unfold candIdx; rw [ite_eq_right h]
 
 /-! ## Wrapping a walk index -/
 
@@ -98,9 +98,9 @@ theorem nxtS_exec (hw : WordsBounded W c) (r nr : ℕ) :
       c'.nreg r = (if c.nreg r < c.nreg nr then c.nreg r else 0) ∧ Out c c' [r] := by
   unfold nxtS
   by_cases h : c.nreg r < c.nreg nr
-  · exact ⟨c, _, by omega, .ifLtN_true h (.skip hw), by rw [if_pos h], Out.refl _ _⟩
+  · exact ⟨c, _, by omega, .ifLtN_true h (.skip hw), by rw [ite_eq_left h], Out.refl _ _⟩
   · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.constN hw r 0 (Nat.zero_le _))
-    exact ⟨c', _, by omega, .ifLtN_false h e, by rw [v, if_neg h], o⟩
+    exact ⟨c', _, by omega, .ifLtN_false h e, by rw [v, ite_eq_right h], o⟩
 
 /-- The wrap of `q + 1` below `n` is `(q + 1) % n`. -/
 theorem wrap_succ {q n : ℕ} (hq : q < n) : (if q + 1 < n then q + 1 else 0) = (q + 1) % n := by
@@ -109,16 +109,16 @@ theorem wrap_succ {q n : ℕ} (hq : q < n) : (if q + 1 < n then q + 1 else 0) = 
   · rw [show q + 1 = n by omega, Nat.mod_self]
 
 /-- Two conditional subtractions of `2m` compute the tour position. -/
-theorem condSub2 {m S i : ℕ} (hm : 0 < m) (hS : S ≤ 2 * m) (hi : i ≤ 2 * m) :
+theorem condSub2 {m S i : ℕ} (_hm : 0 < m) (hS : S ≤ 2 * m) (hi : i ≤ 2 * m) :
     (let t := S + i; let t' := if t < 2 * m then t else t - 2 * m;
       if t' < 2 * m then t' else t' - 2 * m) = (S + i) % (2 * m) := by
   simp only
   by_cases h1 : S + i < 2 * m
-  · rw [if_pos h1, if_pos h1, Nat.mod_eq_of_lt h1]
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1, ite_eq_left h1, Nat.mod_eq_of_lt h1]
+  · rw [ite_eq_right h1]
     by_cases h2 : S + i - 2 * m < 2 * m
-    · rw [if_pos h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h2]
-    · rw [if_neg h2]
+    · rw [ite_eq_left h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h2]
+    · rw [ite_eq_right h2]
       have e : S + i = 2 * m + 2 * m := by omega
       rw [e, Nat.add_mod_right, Nat.mod_self]; omega
 

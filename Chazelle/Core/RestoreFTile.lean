@@ -77,7 +77,7 @@ theorem tile_mono (h : Tile n a b q s e) :
     exact this
 
 /-- **Every key of the closed arc lies in a closed piece.** -/
-theorem tile_cover (h : Tile n a b q s e) {x : ℝ} (hx : 0 ≤ x ∧ x < n)
+theorem tile_cover (h : Tile n a b q s e) {x : ℝ} (_hx : 0 ≤ x ∧ x < n)
     (hxa : a ≤ unwrapK n a x) (hxb : unwrapK n a x ≤ unwrapK n a b) :
     ∃ i, i < q ∧ unwrapK n a (s i) ≤ unwrapK n a x ∧ unwrapK n a x ≤ unwrapK n a (e i) := by
   have hm := tile_mono h
@@ -92,7 +92,7 @@ theorem tile_cover (h : Tile n a b q s e) {x : ℝ} (hx : 0 ≤ x ∧ x < n)
       hj.le ⟨hj, hj'⟩
   refine ⟨i, hi.1, hi.2, ?_⟩
   by_contra hc
-  push_neg at hc
+  push Not at hc
   by_cases hl : i + 1 < q
   · have hmax := Nat.le_findGreatest (P := fun i => i < q ∧ unwrapK n a (s i) ≤ unwrapK n a x)
       (m := i + 1) hl.le ⟨hl, by rw [← h.hse i hl]; exact hc.le⟩

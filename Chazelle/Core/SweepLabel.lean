@@ -252,23 +252,23 @@ theorem psi_dq {L1 δ d : ℕ} {t : ℝ} (ht : 0 ≤ t) (ht1 : t < 1) :
     psi L1 δ ((dq L1 δ d : ℕ) + t) = d + t := by
   unfold psi dq
   by_cases h : d < L1
-  · rw [if_pos h, if_pos]
+  · rw [ite_eq_left h, ite_eq_left]
     have : (d : ℝ) + 1 ≤ L1 := by exact_mod_cast h
     linarith
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     push_cast
     have hL : (L1 : ℝ) ≤ d := by exact_mod_cast (not_lt.1 h)
     by_cases h1 : (d : ℝ) + δ + t ≤ L1
-    · rw [if_pos h1]
+    · rw [ite_eq_left h1]
       have hδ : (0 : ℝ) ≤ δ := Nat.cast_nonneg _
       have : (d : ℝ) = L1 := by linarith
       rw [this]; linarith
-    · rw [if_neg h1]
+    · rw [ite_eq_right h1]
       by_cases h2 : (d : ℝ) + δ + t ≤ L1 + δ
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         have : (d : ℝ) = L1 ∧ t = 0 := ⟨by linarith, by linarith⟩
         rw [this.1, this.2]; ring
-      · rw [if_neg h2]; ring
+      · rw [ite_eq_right h2]; ring
 
 theorem psi_mono {L1 δ : ℕ} {o o' : ℝ} (h : o ≤ o') : psi L1 δ o ≤ psi L1 δ o' := by
   have hδ : (0 : ℝ) ≤ δ := Nat.cast_nonneg _
@@ -375,7 +375,7 @@ theorem other_not_btw (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d 
     have h2 := hend y hy hyD
     have h3 := hend _ hyb hybD
     rcases h1 with rfl | rfl <;> rcases h2 with rfl | rfl <;> rcases h3 with h3 | h3 <;>
-      first | exact absurd rfl hyq | exact h3.symm | exact absurd h3 hqB | (exfalso; exact hab₀ rfl)
+      first | exact absurd rfl hyq | exact h3.symm | exact absurd h3 hqB
   by_cases hsplit : t₃ = 0 ∧ d₃ = L1
   · -- the second attachment is at the split vertex
     obtain ⟨ht₃, hd₃L⟩ := hsplit
@@ -404,7 +404,7 @@ theorem other_not_btw (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d 
       have hk : k < L1 := by
         have : (k : ℝ) < L1 := by linarith [hs.1]
         exact_mod_cast this
-      unfold dq; rw [if_pos hk]; exact h
+      unfold dq; rw [ite_eq_left hk]; exact h
     have hx_side' : ∀ {k : ℕ} {s : ℝ}, s ∈ Ioo (0 : ℝ) 1 → (L1 : ℝ) < k + s →
         (L1 : ℝ) + δ < ((dq L1 δ k : ℕ) : ℝ) + s := by
       intro k s hs h
@@ -412,7 +412,7 @@ theorem other_not_btw (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d 
         have : (L1 : ℝ) < k + 1 := by linarith [hs.2]
         have : L1 < k + 1 := by exact_mod_cast this
         omega
-      unfold dq; rw [if_neg (by omega)]; push_cast
+      unfold dq; rw [ite_eq_right (by omega)]; push_cast
       have : (L1 : ℝ) ≤ k := by exact_mod_cast hk
       linarith [hs.1]
     obtain ⟨hpbe, hob⟩ := hC.decomp₂ hB.1 hB.2.1 hB.2.2.1
@@ -458,12 +458,12 @@ theorem other_not_btw (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d 
         · rw [off_key hC.hg' (by have := hC.hL₂; omega) le_rfl zero_lt_one]; simpa using hL1pos
         · rw [off_key hC.hg' (by have := hC.hL₂; omega) le_rfl zero_lt_one]
           have : (0 : ℝ) < L2 := by exact_mod_cast hL2
-          push_cast; linarith
+          linarith
         · rw [Chazelle.Chain.sidePt_zero, ← hpt₃, ← hyb₃, ← hpbe, h0.1, h0.2, add_zero,
             Nat.mod_eq_of_lt hC.hg', Chazelle.Chain.sidePt_zero]
       · have hsec : tb = 0 → db ≠ 0 ∧ db ≠ L1 := fun htb =>
           ⟨fun hdb0 => h0 ⟨hdb0, htb⟩, by omega⟩
-        have hdq : dq L1 δ db = db := by unfold dq; rw [if_pos hdb]
+        have hdq : dq L1 δ db = db := by unfold dq; rw [ite_eq_left hdb]
         obtain ⟨h1, -⟩ := key db (by omega) hsec (by rw [hdq]; exact hpbe)
         omega
     · have hdb : L1 + δ ≤ db := by
@@ -481,7 +481,7 @@ theorem other_not_btw (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d 
         rw [htb, add_zero] at hhigh
         have : L1 + δ < db := by exact_mod_cast hhigh
         constructor <;> omega
-      have hdq : dq L1 δ (db - δ) = db := by unfold dq; rw [if_neg (by omega)]; omega
+      have hdq : dq L1 δ (db - δ) = db := by unfold dq; rw [ite_eq_right (by omega)]; omega
       obtain ⟨h1, h2⟩ := key (db - δ) (by omega) hsec (by rw [hdq]; exact hpbe)
       rw [h2, add_zero] at hhigh
       have : (db : ℝ) = L1 + δ := by
@@ -566,7 +566,7 @@ theorem mirror (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d < L1 + 
     · exact hC.other_not_btw hd hd' ht ht' hc hB hout he hec (by rw [← hptq]; exact hpte) hqD
         (Ne.symm hAB) hA₃ (by rw [← hptq]; exact hne₃)
   by_cases hA1 : da < L1
-  · have hdq : dq L1 δ da = da := by unfold dq; rw [if_pos hA1]
+  · have hdq : dq L1 δ da = da := by unfold dq; rw [ite_eq_left hA1]
     refine trans_case da (by omega) (fun h0 => ⟨fun hz => ?_, by omega⟩) (by rw [hdq]; exact hpae)
       ?_
     · have := hoab.1; rw [h0, hz] at this; simp at this
@@ -577,7 +577,7 @@ theorem mirror (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d < L1 + 
       by_contra hlt; push Not at hlt
       have : (da : ℝ) + 1 ≤ L1 + δ := by exact_mod_cast hlt
       linarith [hA.2.2.1]
-    have hdq : dq L1 δ (da - δ) = da := by unfold dq; rw [if_neg (by omega)]; omega
+    have hdq : dq L1 δ (da - δ) = da := by unfold dq; rw [ite_eq_right (by omega)]; omega
     have hdan : da < L1 + δ + L2 := by
       have : (da : ℝ) < L1 + δ + L2 := by linarith [hA.2.1, hoab.2]
       exact_mod_cast this
@@ -604,8 +604,8 @@ theorem mirror (hC : Corr M M₂ F S g g' L1 L2 δ) {d d' : ℕ} (hd : d < L1 + 
   have hpsi : psi L1 δ ((da : ℝ) + ta) = L1 := by
     unfold psi
     by_cases h1 : (da : ℝ) + ta ≤ L1
-    · rw [if_pos h1]; linarith [hgap.1]
-    · rw [if_neg h1, if_pos hgap.2]
+    · rw [ite_eq_left h1]; linarith [hgap.1]
+    · rw [ite_eq_right h1, ite_eq_left hgap.2]
   rw [hpsi] at hbtw
   obtain ⟨e, he, hAe, hother⟩ := hC.box hδ
   obtain ⟨p₃, t₃, hA₃, hne₃⟩ := WalkAx.other_attach hC.hM (hC.hF he) hAe

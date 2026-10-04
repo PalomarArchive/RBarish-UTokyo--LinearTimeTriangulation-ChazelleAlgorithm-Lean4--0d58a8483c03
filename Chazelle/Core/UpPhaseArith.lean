@@ -72,7 +72,7 @@ theorem gradeLen_succ_two (hn : 2 ≤ n) (h : 2 * i + 1 < gradeCount n g) :
   · rw [min_eq_left (by omega)]; ring
 
 /-- **A single child.** -/
-theorem gradeLen_succ_one (hn : 2 ≤ n) (hi : i < gradeCount n (g + 1))
+theorem gradeLen_succ_one (hn : 2 ≤ n) (_hi : i < gradeCount n (g + 1))
     (h : gradeCount n g ≤ 2 * i + 1) : gradeLen n (g + 1) i = gradeLen n g (2 * i) := by
   unfold gradeLen gradeCount at *
   have hpos : 0 < 2 ^ g := by positivity
@@ -91,7 +91,7 @@ theorem gradeCount_top (hn : 2 ≤ n) : gradeCount n (topGrade n) = 1 := by
   have := Nat.le_pow_clog (b := 2) (by norm_num) (n - 1)
   rw [Nat.div_eq_of_lt (by omega)]
 
-theorem gradeLen_top (hn : 2 ≤ n) : gradeLen n (topGrade n) 0 = n - 1 := by
+theorem gradeLen_top (_hn : 2 ≤ n) : gradeLen n (topGrade n) 0 = n - 1 := by
   unfold gradeLen topGrade
   have := Nat.le_pow_clog (b := 2) (by norm_num) (n - 1)
   simp only [Nat.zero_mul, Nat.sub_zero]

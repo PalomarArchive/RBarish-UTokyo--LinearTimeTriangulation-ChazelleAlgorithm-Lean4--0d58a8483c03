@@ -30,7 +30,7 @@ open WalkEmbed
 namespace Sweep
 
 /-- Offsets along one walk edge. -/
-theorem off_add_small {n g : ℕ} (hg : g < n) {p : ℕ} (hp : p < n) {t s : ℝ} (ht : 0 ≤ t)
+theorem off_add_small {n g : ℕ} (_hg : g < n) {p : ℕ} (_hp : p < n) {t s : ℝ} (ht : 0 ≤ t)
     (hs : 0 ≤ s) (hts : t + s < 1) :
     off n g ((p : ℝ) + (t + s)) = off n g ((p : ℝ) + t) + s := by
   unfold off
@@ -39,8 +39,8 @@ theorem off_add_small {n g : ℕ} (hg : g < n) {p : ℕ} (hp : p < n) {t s : ℝ
     · left; exact_mod_cast h
     · right; exact_mod_cast h
   rcases hgp with h | h
-  · rw [if_pos (by linarith), if_pos (by linarith)]; ring
-  · rw [if_neg (by linarith), if_neg (by linarith)]; ring
+  · rw [ite_eq_left (by linarith), ite_eq_left (by linarith)]; ring
+  · rw [ite_eq_right (by linarith), ite_eq_right (by linarith)]; ring
 
 /-- A key whose offset is slightly above that of `(p, t)` (on the same edge) is the key
 `p + t + u`. -/

@@ -197,10 +197,10 @@ theorem tRegItem_exec {f tr : ℕ} (hf : f = 1 ∨ f = 3) (htr : InR tr) (hE : T
       rw [hm, q0, q1, q2, r02]
       have h5 := hb.2.2.2.1 _ hr
       rcases hf with rfl | rfl
-      · rw [if_pos rfl] at ht
+      · rw [ite_eq_left rfl] at ht
         have := hb.2.2.2.2.1 _ hr _ ht
         refine ⟨⟨by omega, by omega⟩, by omega, by omega⟩
-      · rw [if_neg (by decide)] at ht
+      · rw [ite_eq_right (by decide)] at ht
         have := hb.2.2.2.2.2 _ hr _ ht
         refine ⟨⟨by omega, by omega⟩, by omega, by omega⟩) hroom
   have q0 := h1 (50200, 83001) (by simp)
@@ -213,9 +213,9 @@ theorem tRegItem_exec {f tr : ℕ} (hf : f = 1 ∨ f = 3) (htr : InR tr) (hE : T
   rw [hm1, q0, q1, q2, r02]
   have hR := hNA.2.2.2.2.2.2.2.1 _ hr
   rcases hf with rfl | rfl
-  · rw [if_pos rfl] at ht ⊢
+  · rw [ite_eq_left rfl] at ht ⊢
     exact hR.2.2.2.1 _ ht
-  · rw [if_neg (by decide)] at ht ⊢
+  · rw [ite_eq_right (by decide)] at ht ⊢
     exact hR.2.2.2.2 _ ht
 
 /-- **Field `f` of chord `i` (register `ir`).** -/

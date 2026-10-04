@@ -37,10 +37,10 @@ theorem arc_int {N se ee w : ℕ} {a b : ℝ} (hse : se < N) (hee : ee < N) (ha0
     rw [this, Nat.mod_eq_of_lt hx]
   unfold arcCnt
   by_cases hsp : se = ee ∧ w = 0
-  · rw [if_pos hsp]
+  · rw [ite_eq_left hsp]
     have := Nat.mod_lt (x + N - se) (by omega : 0 < N)
     omega
-  rw [if_neg hsp]
+  rw [ite_eq_right hsp]
   have hxa : ∀ y : ℕ, (y : ℝ) = a → y = se := fun y h => by
     have h1 : (se : ℝ) ≤ y := h ▸ ha0
     have h2 : (y : ℝ) < se + 1 := h ▸ ha1

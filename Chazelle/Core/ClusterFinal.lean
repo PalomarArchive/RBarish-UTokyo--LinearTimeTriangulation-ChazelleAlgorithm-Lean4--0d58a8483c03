@@ -71,7 +71,7 @@ theorem mod_light {l k ρ : ℕ} (hk : 0 < k) (hρ : ρ < k) :
   · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]; omega
 
 /-- **The least frequent residue class is small.** -/
-theorem minres_card {μ k ρ : ℕ} {f : ℕ → ℕ} (hk : 0 < k) (hf : ∀ v, v < μ → f v < k)
+theorem minres_card {μ k ρ : ℕ} {f : ℕ → ℕ} (_hk : 0 < k) (hf : ∀ v, v < μ → f v < k)
     (hmin : ∀ r, r < k → cntBelow f μ ρ ≤ cntBelow f μ r) : k * cntBelow f μ ρ ≤ μ := by
   have hsum : ∑ r ∈ Finset.range k, cntBelow f μ r = μ := by
     rw [sum_cntBelow]; unfold cntLt

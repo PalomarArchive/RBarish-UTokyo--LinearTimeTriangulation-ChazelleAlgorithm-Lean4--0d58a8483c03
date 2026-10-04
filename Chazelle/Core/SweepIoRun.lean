@@ -252,7 +252,7 @@ theorem IRS.store {a v : ℕ} (hI : IInv W c₀ c) (ha : c₀.nreg ALLOC ≤ c.n
   refine ⟨_, 1, ex, le_rfl, ⟨ex.wb_right, hI.hin, hI.hA, fun b hb => ?_, hI.hrm⟩,
     ⟨fun _ _ _ => rfl, fun _ _ => rfl, rfl, le_rfl, Nat.le_add_right _ _⟩, rfl⟩
   simp only [upd]
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   exact hI.hm b hb
 
 /-- **A loop**: an invariant `I` and a measure `μ`; each iteration costs at most `Kb` and lowers

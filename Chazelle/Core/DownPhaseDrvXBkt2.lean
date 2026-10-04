@@ -42,14 +42,14 @@ theorem bktF_congr {A j : ℕ} {a a' b b' c c' : Prop} [Decidable a] [Decidable 
     (hc : c ↔ c') : bktF A j a b c = bktF A j a' b' c' := by
   unfold bktF
   by_cases h1 : a
-  · rw [if_pos h1, if_pos (ha.1 h1)]
-  · rw [if_neg h1, if_neg (fun h => h1 (ha.2 h))]
+  · rw [ite_eq_left h1, ite_eq_left (ha.1 h1)]
+  · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (ha.2 h))]
     by_cases h2 : b
-    · rw [if_pos h2, if_pos (hb.1 h2)]
-    · rw [if_neg h2, if_neg (fun h => h2 (hb.2 h))]
+    · rw [ite_eq_left h2, ite_eq_left (hb.1 h2)]
+    · rw [ite_eq_right h2, ite_eq_right (fun h => h2 (hb.2 h))]
       by_cases h3 : c
-      · rw [if_pos h3, if_pos (hc.1 h3)]
-      · rw [if_neg h3, if_neg (fun h => h3 (hc.2 h))]
+      · rw [ite_eq_left h3, ite_eq_left (hc.1 h3)]
+      · rw [ite_eq_right h3, ite_eq_right (fun h => h3 (hc.2 h))]
 
 instance (x y : WPos) : Decidable (PosEq x y) := by unfold PosEq; infer_instance
 
@@ -71,9 +71,9 @@ theorem onArc_iff {N : NF} {j : ℕ} {x : WPos} (hx : GoodPos Q x) (hs : GoodPos
   have h3 := key_lt_iff hli hdh hn hx.1 he.1 hx.2.1 he.2.1 hx.2.2
   unfold sideInArc
   by_cases hse : PosLt Q li (N.arc j).s (N.arc j).e
-  · rw [if_pos (h1.2 hse), h2, h3]
+  · rw [ite_eq_left (h1.2 hse), h2, h3]
     exact ⟨fun h => ⟨fun _ => h, fun h' => absurd hse h'⟩, fun h => h.1 hse⟩
-  · rw [if_neg (fun h => hse (h1.1 h)), h2, h3]
+  · rw [ite_eq_right (fun h => hse (h1.1 h)), h2, h3]
     exact ⟨fun h => ⟨fun h' => absurd h' hse, fun _ => h⟩, fun h => h.2 hse⟩
 
 open Classical in

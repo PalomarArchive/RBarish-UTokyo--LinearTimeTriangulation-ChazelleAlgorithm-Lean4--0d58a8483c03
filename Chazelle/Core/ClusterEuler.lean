@@ -86,7 +86,7 @@ theorem OK.pos_spec (hR : R.OK) {h : ℕ} (hh : h < R.n) : R.pos h < R.n ∧ R.q
   classical
   have hex := hR.surj hh
   unfold pos
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Nat.find_spec hex
 
 theorem OK.pos_q (hR : R.OK) {i : ℕ} (hi : i < R.n) : R.pos (R.q i) = i := by

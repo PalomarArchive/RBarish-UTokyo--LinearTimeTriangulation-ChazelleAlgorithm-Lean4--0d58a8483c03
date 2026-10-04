@@ -97,7 +97,7 @@ theorem stageD_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
     exec_block
     refine ⟨rfl, ‹_›, by config_simp; exact r59, by config_simp; exact r62, by config_simp; exact rN,
       ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩, rfl⟩
-    simp only [Config.nreg_mk]; unfold StDRG at hr
+    simp only; unfold StDRG at hr
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have f2 := f1.trans hf2
   have hG2 : GR g c2 := hG.frame (fun r hr => f2.1 r (by unfold GRReg at hr; unfold StDRG; omega))
@@ -170,8 +170,8 @@ theorem stageD_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
   · rw [k67 _ (by omega)]; exact hI6.full hnk hb
   · rw [k67 _ (by omega), hI6.pos v hv]
     by_cases h : bo v < g.μ
-    · rw [if_pos ⟨h, hnk v hv⟩, if_pos h]
-    · rw [if_neg (fun h' => h h'.1), if_neg h, k35 _ (by omega)]
+    · rw [ite_eq_left ⟨h, hnk v hv⟩, ite_eq_left h]
+    · rw [ite_eq_right (fun h' => h h'.1), ite_eq_right h, k35 _ (by omega)]
       rw [hf3.2.2.2.2 _ (by omega), hm2]
       exact hz1 v hv
   · have := plPos_lt_μ (key := key) hv hbv

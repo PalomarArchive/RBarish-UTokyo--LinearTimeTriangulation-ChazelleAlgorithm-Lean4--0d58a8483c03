@@ -45,8 +45,8 @@ def lastEnd : List (ℕ × ℕ × ℕ) → ℕ → ℕ
 
 theorem gapsLe_append {B : ℕ} : ∀ (L₁ L₂ : List (ℕ × ℕ × ℕ)) (e M M₁ : ℕ),
     GapsLe B L₁ e M₁ → GapsLe B L₂ (lastEnd L₁ e) M → GapsLe B (L₁ ++ L₂) e M
-  | [], L₂, e, M, M₁, _, h₂ => h₂
-  | x :: L₁, L₂, e, M, M₁, ⟨h1, h2, h3⟩, h₂ =>
+  | [], _L₂, _e, _M, _M₁, _, h₂ => h₂
+  | x :: L₁, L₂, _e, M, M₁, ⟨h1, h2, h3⟩, h₂ =>
     ⟨h1, h2, gapsLe_append L₁ L₂ (x.1 + x.2.1) M M₁ h3 h₂⟩
 
 theorem gapsLe_mono {B B' : ℕ} (hB : B ≤ B') : ∀ (L : List (ℕ × ℕ × ℕ)) (e M : ℕ),
@@ -94,20 +94,20 @@ theorem runLeaves_gaps {n C p a ℓ : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (hℓ :
         lastEnd (runLeaves n C p a ℓ) e ≤ p + ℓ - 1) := by
   have hu : (a + 1) % n < n := Nat.mod_lt _ (by omega)
   by_cases h3 : ℓ < 3
-  · left; exact ⟨by unfold runLeaves; rw [if_pos h3], Or.inl h3⟩
+  · left; exact ⟨by unfold runLeaves; rw [ite_eq_left h3], Or.inl h3⟩
   by_cases hdg : Degen n a ℓ
   · left
     refine ⟨?_, Or.inr hdg⟩
     obtain ⟨hl, hm⟩ := hdg
     unfold runLeaves
-    rw [if_neg h3, if_neg (by omega), hm, show n - 1 - (n - 1) = 0 by omega, chunks_zero,
+    rw [ite_eq_right h3, ite_eq_right (by omega), hm, show n - 1 - (n - 1) = 0 by omega, chunks_zero,
       show ℓ - 2 - (n - (n - 1)) = 0 by omega, chunks_zero]
     rfl
   right
   refine ⟨by omega, hdg, fun e he => ?_⟩
   have hDg : ¬ (ℓ = 3 ∧ (a + 1) % n = n - 1) := hdg
   unfold runLeaves
-  rw [if_neg h3]
+  rw [ite_eq_right h3]
   split_ifs with hw
   · obtain ⟨g1, g2⟩ := chunks_gaps hC (ℓ - 2) (p + 1) ((a + 1) % n) e (p + 2 - e) (by omega) he
       (by omega)
@@ -178,11 +178,11 @@ theorem hostLeaves_gapsG {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) : ∀ (H : Ho
       have hd : ℓ + 1 ≤ 3 + (if Degen n a ℓ then 1 else 0) := by
         rcases hsh with h | hdg'
         · split_ifs <;> omega
-        · rw [if_pos hdg']; have := hdg'.1; omega
+        · rw [ite_eq_left hdg']; have := hdg'.1; omega
       exact hostLeaves_gapsG hC hn H (p + ℓ + 1) e (k + 1) (d + if Degen n a ℓ then 1 else 0)
         hwf' (by omega) (by omega) (by omega) (by omega) (by omega)
     · obtain ⟨g1, g2, g3⟩ := hg e (by omega)
-      rw [if_neg hdg] at h4
+      rw [ite_eq_right hdg] at h4
       refine gapsLe_append _ _ e _ _ (gapsLe_mono (by omega) _ _ _ g1) ?_
       exact hostLeaves_gapsG hC hn H (p + ℓ + 1) _ 0 d hwf' (by omega) (by omega) (by omega)
         (by omega) (by omega)
@@ -209,10 +209,10 @@ theorem degCount_first (n : ℕ) : ∀ H : Host, 1 ≤ degCount n H →
   | .run a ℓ :: H, h => by
     simp only [degCount] at h ⊢
     by_cases hd : Degen n a ℓ
-    · exact ⟨[], a, ℓ, H, rfl, hd, by rw [if_pos hd]; omega⟩
-    · rw [if_neg hd] at h
+    · exact ⟨[], a, ℓ, H, rfl, hd, by rw [ite_eq_left hd]; omega⟩
+    · rw [ite_eq_right hd] at h
       obtain ⟨H₁, a', ℓ', H₂, e, hd', hc⟩ := degCount_first n H (by omega)
-      exact ⟨.run a ℓ :: H₁, a', ℓ', H₂, by rw [e]; rfl, hd', by rw [if_neg hd]; omega⟩
+      exact ⟨.run a ℓ :: H₁, a', ℓ', H₂, by rw [e]; rfl, hd', by rw [ite_eq_right hd]; omega⟩
 
 /-- **A simple host polygon has at most one degenerate run** (two would both contain the vertex
 `v_{n-1}`). -/

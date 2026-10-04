@@ -129,7 +129,7 @@ theorem orS_exec {P : Polygon} {W : ℕ} (hW : 2 ≤ W) (c : Config) (hw : Words
       simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
 
 theorem notS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
-    {d x : ℕ} (hd : d ≠ 180011) (h1 : c.nreg 180011 = 1) :
+    {d x : ℕ} (_hd : d ≠ 180011) (h1 : c.nreg 180011 = 1) :
     ∃ c' k, Exec P W (notS d x) c c' k ∧ k = 1 ∧ c'.nreg d = 1 - c.nreg x ∧
       FrameB (fun r => decide (r = d)) c c' := by
   unfold notS

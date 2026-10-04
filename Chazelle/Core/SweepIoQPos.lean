@@ -102,14 +102,14 @@ theorem posClass_pt {C : Chain} {Q : Polygon} {x : WPos} (hx : PosClass C Q x)
       one_pos
 
 /-- **The bottom corners of the box have no horizontal direction in their left sector.** -/
-theorem not_sideLeft_bottom (C : Chain) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {p : ℕ}
+theorem not_sideLeft_bottom (C : Chain) {σ : ℝ} (_hσ : σ = 1 ∨ σ = -1) {p : ℕ}
     (hp : p = 2 ∨ p = 3) :
     ¬ sideLeft (chainModel C).W p 0 (rayPt (sidePt (chainModel C).W p 0) σ 1) := by
   have hR := C.radius_pos
   have hn := cm_n C
   have hW : (chainModel C).W = C.sideWalk C.sideBeta := rfl
   unfold sideLeft sideLeftOf sidePrev sideNext sideCcw
-  rw [hW, Chazelle.Chain.sidePt_zero, if_pos rfl]
+  rw [hW, Chazelle.Chain.sidePt_zero, ite_eq_left rfl]
   rw [hW] at hn
   rcases hp with rfl | rfl
   · rw [show (2 + (C.sideWalk C.sideBeta).n - 1) % (C.sideWalk C.sideBeta).n = 1 by

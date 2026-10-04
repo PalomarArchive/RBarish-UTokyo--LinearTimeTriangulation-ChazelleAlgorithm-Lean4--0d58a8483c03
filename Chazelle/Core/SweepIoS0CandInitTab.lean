@@ -70,7 +70,7 @@ theorem tbHit_irs {lsS : Stmt} {κL : ℕ} (hls : LSBody lsS κL)
   unfold tbHit
   -- the chord and the end
   have hb1 := IRS.block (P := P) [.copyN oK ipJ, .copyN oS ipS] hI (by
-    simp [okB, okI, regI, upd, oK, oS, sw, IScr])
+    simp [okB, okI, oK, oS, sw, IScr])
   refine IRS.seq (K₁ := 2) (K₂ := kTb κL (c₀.nreg TLR) - 2) hb1 ?_ |>.mono
     (by unfold kTb; omega) (fun _ h => h)
   rintro c₁ hI₁ hA₁ hA₁' rfl
@@ -302,12 +302,12 @@ theorem tbB_irs {lsS : Stmt} {κL : ℕ} (hls : LSBody lsS κL)
       simp only [rd_sw] at *; omega⟩).mono le_rfl ?_
   rintro c' rfl
   refine ⟨?_, fun r hr hrJ => ?_, ?_, ?_⟩
-  · simp only [regI, Config.nreg_mk, upd_same]; rw [j2, hK₂.2.1]
-  · simp only [regI, Config.nreg_mk]
+  · simp only [regI, upd_same]; rw [j2, hK₂.2.1]
+  · simp only [regI]
     rw [upd_other _ _ _ hrJ, h1 r hr, g1 r hr]
-  · simp only [regI, Config.nreg_mk]
+  · simp only [regI]
     rw [upd_other _ _ _ (by unfold ALLOC ipJ sw; omega)]; omega
-  · simp only [Config.nmem_mk]
+  · simp only
     rw [show 2 * (c.nreg ipJ + 1) = 2 * c.nreg ipJ + 1 + 1 by ring]
     exact h3
 

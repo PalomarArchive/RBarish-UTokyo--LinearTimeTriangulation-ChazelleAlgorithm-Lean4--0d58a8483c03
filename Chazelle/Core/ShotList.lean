@@ -204,7 +204,7 @@ theorem shInit_exec {P : Polygon} {W : ℕ} {R : ℕ} (c : Config) (hw : WordsBo
       BitIs c' (R + 35) (c.nreg (R + 6) = 1) ∧ FrameB (Bmid R) c₃ c' := fun v hv hb => by
     have e := Exec.constN (P := P) w₃ (R + 35) v (by omega)
     refine ⟨_, 1, e, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ⟨?_, ?_⟩,
-      exec_frameB e (by simp [wr, wrOK, Bmid])⟩ <;> simp only [Config.nreg_mk, upd_same]
+      exec_frameB e (by simp [wr, wrOK, Bmid])⟩ <;> simp only [upd_same]
     all_goals first
       | exact hv | exact hb
       | (rw [upd_other _ _ _ (by omega), k3 _ (by omega)]; assumption)

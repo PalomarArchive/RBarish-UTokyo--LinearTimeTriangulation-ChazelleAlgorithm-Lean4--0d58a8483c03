@@ -203,8 +203,8 @@ theorem pz_exec {P : Polygon} {W : ℕ} {M : Model} (hG : GoodEnv P) (hW : P.n +
       unfold OutWalk.wv OutWalk.revOf
       rw [hQn]
       by_cases hl : Mountain.LeftInside (Qof P)
-      · rw [if_pos (hbit.2 hl)]; simp [hl]
-      · rw [if_neg (fun h' => hl (hbit.1 h'))]; simp [hl]
+      · rw [ite_eq_left (hbit.2 hl)]; simp [hl]
+      · rw [ite_eq_right (fun h' => hl (hbit.1 h'))]; simp [hl]
     rw [hwv] at key
     rw [key]
     simp only [interiorModel, true_and, and_self]

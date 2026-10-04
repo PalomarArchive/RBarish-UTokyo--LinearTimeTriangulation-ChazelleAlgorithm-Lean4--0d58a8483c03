@@ -28,6 +28,7 @@ def QC (m : ℕ → ℕ) (S : SS) (T : SpanTree M) (a : F → Fin N) (f : Fin N)
     (fun x => m (S.bFPAR + x)) (fun x => m (S.bFPRE + x)) (fun x => m (S.bFSZ + x)) 0
     (enc N (starDarts (M := M) f t)) f (m (S.bFPRE + m (S.bFIRST + v)))
 
+omit [Fintype F] [DecidableEq F] in
 /-- The star darts of `f`, as the RAM computes them. -/
 theorem starDarts_enc (f : Fin N) :
     enc N (starDarts (M := M) f 0) = f ∧
@@ -74,19 +75,19 @@ theorem sel_iff {S : SS} {A0 U : ℕ} {m : ℕ → ℕ} {lo hi : ℕ} {rest : Li
     intro x h1 h2
     show copyF _ S lo hi x = m x
     unfold copyF
-    rw [if_neg h2, hmo x h1]
+    rw [ite_eq_right h2, hmo x h1]
   have htmp : ∀ i, lo ≤ i → i < hi → m2 (S.bTMP + i) = m (S.bACT + i) := by
     intro i h1 h2
     show copyF _ S lo hi _ = _
     unfold copyF
-    rw [if_pos ⟨by omega, by omega⟩, hmo _ (by omega)]
+    rw [ite_eq_left ⟨by omega, by omega⟩, hmo _ (by omega)]
     congr 2; omega
   have hm2d : ∀ x, ¬ (S.bTMP + lo ≤ x ∧ x < S.bTMP + hi) →
       m2 x = marksF m S lo hi lbot ltop upT f x := by
     intro x h2
     show copyF _ S lo hi x = _
     unfold copyF
-    rw [if_neg h2]
+    rw [ite_eq_right h2]
   clear_value m2
   have hcp := hSF.cpMem
   -- the class reads
@@ -136,10 +137,10 @@ theorem sel_iff {S : SS} {A0 U : ℕ} {m : ℕ → ℕ} {lo hi : ℕ} {rest : Li
     rw [hm2 (S.bFPRE + _) (by omega) (by omega), hcls X hX]
     constructor
     · rintro ⟨hne, hc⟩
-      exact ⟨fun hmN => hne (by rw [if_pos ⟨hvi, hmN⟩]), hc⟩
+      exact ⟨fun hmN => hne (by rw [ite_eq_left ⟨hvi, hmN⟩]), hc⟩
     · rintro ⟨hne, hc⟩
       refine ⟨?_, hc⟩
-      rw [if_neg (fun h => hne h.2)]
+      rw [ite_eq_right (fun h => hne h.2)]
       intro h
       exact hnD ((hD.df _ hv).mp h)
   have hfp : m2 (S.bFP + f) = M.fperm f := by

@@ -73,7 +73,7 @@ theorem cand_of_sideL (hP : J.P.Simple) (hT1 : TopStrict J.left) {Q : Polygon}
     {S₁ : Set (Set Point)} (hS₁ : (chainModel J.left).ChordFamily Q S₁)
     (hF : (chainModel J.whole).ChordFamily Q (F₁plus J S₁)) {G L : Set Point}
     (hG : G ∈ (chainModel J.whole).regions (F₁plus J S₁))
-    (hL : L ∈ (chainModel J.left).regions S₁) (hvalid : ValidL J S₁ G L)
+    (_hL : L ∈ (chainModel J.left).regions S₁) (hvalid : ValidL J S₁ G L)
     (hlab : ∃ V₀ ∈ (chainModel J.left).regions S₁, LLabel J S₁ G V₀)
     {h : Set Point} (hh : h ∈ F₁plus J S₁) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (hS : SideOf (chainModel J.whole) σ h G) {pB : ℕ} {tB : ℝ}

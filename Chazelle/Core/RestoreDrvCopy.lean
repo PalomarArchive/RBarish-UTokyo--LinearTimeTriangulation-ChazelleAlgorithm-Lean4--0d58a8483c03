@@ -45,19 +45,19 @@ theorem copyBody_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W 
   unfold copyBody
   have hA' : c.nreg 9999 = a := hA
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h31, hA', h20, h22, ALLOC]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 => ?_, rfl, rfl, rfl⟩
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, h31, hA',
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, h31, hA',
       h20, h22, ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, h31, hA',
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, h31, hA',
       h20, h22, ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, h31, hA',
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, h31, hA',
       h20, h22, ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-      Machine.upd_other, h31, hA', h20, h22, ALLOC]
+  · simp (disch := omega) only [Machine.upd_same,
+      Machine.upd_other, h31, hA', h20, ALLOC]
   · have a4' : r ≠ 9999 := a4
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 set_option maxHeartbeats 2000000 in
 theorem copyBody_step {P : Polygon} {W K CB LB : ℕ} {c₀ c : Config}
@@ -169,14 +169,14 @@ theorem resBody_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c
   have hA' : c.nreg 9999 = a := hA
   unfold resBody
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA', h20, ALLOC]; omega)
   refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hA', h20,
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA', h20,
       ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, h20, ALLOC]
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, h20, ALLOC]
   · have a2' : r ≠ 9999 := a2
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-- **The reservation loop.** -/
 theorem res_exec {P : Polygon} {W R A A₀ : ℕ} {c₀ : Config} (hw : WordsBounded W c₀)

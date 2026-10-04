@@ -338,7 +338,7 @@ theorem pcS_execH {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ}
         obtain ⟨-, -, b3, -⟩ := envRegs_band q hq; omega)) (fun a ha => fr₃.2.2.1 a (by
           have := E₂.alloc; omega)) fr₃.2.2.2.2.2.1, ?_, fun q hq hq' => ?_, ?_,
       fun T hT st hst => ?_⟩
-    · rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega)]
       refine ⟨by rw [wq _ (by simp [bandOf, bDownDrv]) (by omega), A₂.r22], w12, w13,
         by rw [w10]; exact wA, by rw [w10]; have := E₂.alloc; omega,
         by have := E₂.alloc; omega, fun C hP hs' hm' => ?_⟩

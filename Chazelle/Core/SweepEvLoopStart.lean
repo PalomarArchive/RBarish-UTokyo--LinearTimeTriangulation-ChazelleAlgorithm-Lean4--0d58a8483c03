@@ -139,7 +139,7 @@ theorem loopStartTask : LoopStartTask := by
       have hl'' : l ∈ axLabs (ax.getD i d5) := by
         rw [List.getD_eq_getElem _ _ (show i < ax.length by omega)]
         unfold axLabs
-        rw [if_pos hia]
+        rw [ite_eq_left hia]
         rcases hl' with ⟨h0, rfl⟩ | ⟨h1, rfl⟩ | ⟨h2, rfl⟩ | ⟨h3, rfl⟩
         · simp [h0]
         · simp [h1]
@@ -150,7 +150,7 @@ theorem loopStartTask : LoopStartTask := by
         rw [List.getD_eq_getElem _ _ (by omega)]; exact hall i hi hik)
       refine ⟨regOf (chainModel J.right) (Qof P) N₂ (c'.nreg kL), hRC.1 _ h2, h3, ?_⟩
       ext V
-      simp only [curLab, labSet, h1, Set.mem_image, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [curLab, labSet, h1, Set.mem_image, mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨l, hl', rfl⟩
         rcases hl' with ⟨-, rfl⟩ | ⟨h, -⟩ | ⟨h, -⟩ | ⟨h, -⟩

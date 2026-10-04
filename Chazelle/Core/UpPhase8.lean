@@ -165,7 +165,7 @@ theorem nfU_gran {sB sL sG : Stmt} {κG : ℕ → ℕ}
     all_goals try (config_simp; (try simp only [h14, h35, h20]); omega)
     refine ⟨rfl, ‹_›, by config_simp; simp only [h14, h35, h20],
       by config_simp; simp only [h14, h35, h20, hF], fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have g1 : ∀ r, r ≠ 170034 → r ≠ 170031 → c1.nreg r = c.nreg r := fr1
   obtain ⟨c', k, e, hk, hw', a1, a2, hpost, m1, m2, o, fr, frr⟩ :=

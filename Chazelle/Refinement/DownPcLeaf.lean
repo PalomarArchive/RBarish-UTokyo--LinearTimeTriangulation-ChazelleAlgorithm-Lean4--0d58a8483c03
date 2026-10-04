@@ -171,7 +171,7 @@ theorem l41Call_execH {O : OracleIface} {R : Polygon → ℕ → Config → Conf
   refine ⟨c₄, _, _, ex, by omega, (G₁.trans (G₂.trans G₃)).mono (by simp) (by omega), ?_,
     CQ, N₀, g, hCQ, hCs, hCm, ?_, hcan, by omega, hgμ, hmg, rfl, fun T hT => ?_⟩
   · intro r hr h15 h19 h23
-    rw [r₄]; simp only [upd, if_neg h15]
+    rw [r₄]; simp only [upd, ite_eq_right h15]
     rw [F₃.1 r (by rw [hr]; exact band21_not_l41) (by unfold ALLOC bandOf at *; omega),
       r₂ r (by unfold bandOf at hr; omega), r₁ r h19 h23]
   · rw [r₄]; simp only [upd_same]
@@ -253,8 +253,8 @@ theorem nf0_execH {O : OracleIface} {R : Polygon → ℕ → Config → Config �
         have := gradeGran_ge_two hμ1; omega
     have hγ'' : γ' = if c.nreg 218002 = 1 then 1 else 2 := by
       rcases hγ' with ⟨h1, rfl⟩ | ⟨h2, rfl⟩
-      · rw [if_pos h1]
-      · rw [if_neg (by omega)]
+      · rw [ite_eq_left h1]
+      · rw [ite_eq_right (by omega)]
     have x₁ : ExecH P W (R P W) (bruteCall sB) c c₁ k₁ [] :=
       ExecH.ofExec_noHook (noHook_bruteCall hBh) e₁
     refine ⟨c₁, _, _, ExecH.ifLtN_true (by rw [h22]; exact h64) x₁, by omega,
@@ -265,7 +265,7 @@ theorem nf0_execH {O : OracleIface} {R : Polygon → ℕ → Config → Config �
     · have : 108360 ≤ 108360 * (lemma41Nat μ + 1) := Nat.le_mul_of_pos_right _ (by omega)
       omega
     · unfold Alg.LeafSrc
-      rw [if_pos h64]
+      rw [ite_eq_left h64]
       refine ⟨rfl, CQ, hCQ, hCs, hCm, ?_⟩
       rw [← hγ'']; exact ⟨hcan.1.1, hcan.2.1, hcan.2.2.1⟩
     · exact List.Forall₂.nil
@@ -296,7 +296,7 @@ theorem nf0_execH {O : OracleIface} {R : Polygon → ℕ → Config → Config �
     · obtain ⟨evs, hrun, hdec⟩ := hlog T hT
       refine ⟨evs, ?_, by simpa [Function.comp_def] using hdec⟩
       unfold Alg.LeafSrc
-      rw [if_neg h64, ← hgc]
+      rw [ite_eq_right h64, ← hgc]
       exact hrun
 
 /-- **The leaf part of a piece** (`DrvP.listS_exec`'s leaf branch facts): the chord list of a
@@ -355,7 +355,7 @@ theorem listS_execH {O : OracleIface} {R : Polygon → ℕ → Config → Config
       exec_block
       all_goals first | omega | skip
       refine ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => ?_⟩
-      simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2]
+      simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2]
     have x₁ : ExecH P W (R P W) connS c c₁ k₁ [] := ExecH.ofExec_noHook noHook_connS e₁
     have ex := ExecH.ifLtN_true (e := leafS sL sB) hk x₁
     obtain ⟨hok, hdeg, hwt⟩ := conn_list (P := P) hCHs (γ := c.nreg 218007) (by rw [hCm]; exact h2m)

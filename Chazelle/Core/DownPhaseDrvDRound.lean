@@ -162,7 +162,7 @@ theorem resS_exec {c : Config} (hw : WordsBounded W c) {R : ℕ} (h13 : c.nreg 2
       unfold resBody
       exec_block
       all_goals try (config_simp; (try simp only [h1, h3, h4']); omega)
-      refine ⟨rfl, ?_, ?_⟩ <;> config_simp <;> simp only [h1, h3, h4'] <;> omega
+      refine ⟨rfl, ?_, ?_⟩ <;> config_simp <;> simp only [h1, h3, h4']; omega
     have hf' : FrameB Bres e e' := exec_frameB ex (by decide)
     have hA' : e'.nreg ALLOC = e.nreg ALLOC + 5 := by
       show e'.nreg 9999 = e.nreg 9999 + 5

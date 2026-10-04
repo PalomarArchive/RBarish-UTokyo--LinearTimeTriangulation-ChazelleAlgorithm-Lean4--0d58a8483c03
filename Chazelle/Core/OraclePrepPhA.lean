@@ -110,8 +110,8 @@ theorem sS_of_desc {m : ℕ → ℕ} {D : ℕ} {Q : Polygon} {H : Host} {C : Cha
   obtain ⟨-, -, -, -, -, hd4⟩ := hD
   unfold Chain.sideS
   by_cases hb : C.sideBeta = true
-  · rw [if_pos (hd4.2 hb), if_pos hb]
-  · rw [if_neg (fun h => hb (hd4.1 h)), if_neg hb]
+  · rw [ite_eq_left (hd4.2 hb), ite_eq_left hb]
+  · rw [ite_eq_right (fun h => hb (hd4.1 h)), ite_eq_right hb]
 
 /-- The chord order only reads the chord area, the chain and the top vertex of the values. -/
 theorem chLe_V_congr {P : Polygon} {C : Chain} {V V' : QV} {m : ℕ → ℕ} {i j : ℕ}

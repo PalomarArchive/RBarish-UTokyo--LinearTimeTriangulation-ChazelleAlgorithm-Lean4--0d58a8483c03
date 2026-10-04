@@ -148,7 +148,7 @@ theorem dom_side (J : Merge.Junction) (i : ℕ) {x : Point} (hx : x ∈ J.whole.
 
 theorem lerp_rayPt (z : Point) (σ T s : ℝ) :
     Geometry.lerp z (rayPt z σ T) s = rayPt z σ (s * T) := by
-  apply Geometry.point_ext <;> simp [Geometry.lerp, rayPt] <;> ring
+  apply Geometry.point_ext <;> simp [Geometry.lerp, rayPt]; ring
 
 /-- **A free direction at a point of `Cᵢ` has a departure position** in the walk of `Cᵢ`
 (`arrivalPos` finds it): some position at the point has the direction in its left sector. -/
@@ -206,7 +206,7 @@ theorem param_of_point (M : Model) (Q : Polygon) (p h : ℕ) {t : ℝ}
     M.param Q ⟨p, h + 1⟩ = t := by
   unfold Model.param
   simp only
-  rw [if_neg hne, hy]
+  rw [ite_eq_right hne, hy]
   have : (M.wb p).2 - (M.wa p).2 ≠ 0 := sub_ne_zero.2 (Ne.symm hne)
   simp only [Geometry.lerp]
   field_simp

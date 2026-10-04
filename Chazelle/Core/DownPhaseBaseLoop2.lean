@@ -26,7 +26,7 @@ theorem dropE_take_succ {li : Bool} {n : ℕ} {L : List (ℕ × ℕ × ℕ)} {E 
   have he : E.getD t 0 = E[t] := by
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem ht, Option.getD_some]
   unfold dropE
-  rw [List.take_succ, List.getElem?_eq_getElem ht, Option.toList_some, List.filter_append,
+  rw [List.take_add_one, List.getElem?_eq_getElem ht, Option.toList_some, List.filter_append,
     List.map_append, he]
   congr 1
   simp only [List.filter_cons, List.filter_nil]
@@ -52,17 +52,17 @@ theorem mem2_keep {m₁ m : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
       mem2 m₁ li n L E SE' (t + 1) a := by
   rw [hm a]
   unfold mem2
-  rw [dropE_take_succ ht, if_pos hk, List.length_append, List.length_singleton]
+  rw [dropE_take_succ ht, ite_eq_left hk, List.length_append, List.length_singleton]
   set l := dropE li n L (E.take t)
   by_cases h1 : a = SE' + l.length
   · subst h1
-    rw [if_pos rfl, if_pos (by omega), show SE' + l.length - SE' = l.length by omega,
+    rw [ite_eq_left rfl, ite_eq_left (by omega), show SE' + l.length - SE' = l.length by omega,
       List.getD_append_right _ _ _ _ (le_refl _), Nat.sub_self]
     rfl
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     by_cases h2 : SE' ≤ a ∧ a < SE' + l.length
-    · rw [if_pos h2, if_pos (by omega), List.getD_append _ _ _ _ (by omega)]
-    · rw [if_neg h2, if_neg (by omega)]
+    · rw [ite_eq_left h2, ite_eq_left (by omega), List.getD_append _ _ _ _ (by omega)]
+    · rw [ite_eq_right h2, ite_eq_right (by omega)]
 
 theorem mem2_skip {m₁ m : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
     {SE' t : ℕ} (hm : ∀ a, m a = mem2 m₁ li n L E SE' t a) (ht : t < E.length)
@@ -113,9 +113,9 @@ theorem dBody2_exec {m₁ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
     exact List.getElem_mem ht
   have hc2 : c < E.length := by rw [hEl]; exact mem_lt hperm hcE
   have mSE : d.nmem (SE + t) = c := by
-    rw [hI.mem]; unfold mem2; rw [if_neg (by omega), hE t ht]
+    rw [hI.mem]; unfold mem2; rw [ite_eq_right (by omega), hE t ht]
   have mX : d.nmem (X + c) = tbl li n L c := by
-    rw [hI.mem]; unfold mem2; rw [if_neg (by omega), hX c hc2]
+    rw [hI.mem]; unfold mem2; rw [ite_eq_right (by omega), hX c hc2]
   -- the load block
   obtain ⟨d₁, k₁, e₁, hk₁, v32, v31, v35, v33, r₁, m₁', rr₁, rm₁, o₁⟩ : ∃ d₁ k₁, Exec P W
       (block [.loadN 200132 200131, .addN 200131 200131 200100, .addN 200135 200121 200132,
@@ -128,10 +128,10 @@ theorem dBody2_exec {m₁ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
     have h121 := hI.r121
     rw [← htdef] at h131
     exec_block
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, h131, h100, h121, mSE]; omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, h131, h100, h121, mSE, mX]
   have g1 : ∀ r, (r < 200130 ∨ 200135 < r ∨ r = 200130 ∨ r = 200134) →
       d₁.nreg r = d.nreg r := fun r hr => r₁ r (by omega) (by omega) (by omega) (by omega)
@@ -152,7 +152,7 @@ theorem dBody2_exec {m₁ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
     · have hv : d₁.nreg 200133 = 0 := by rw [v33, tbl, hk]; rfl
       have hn : ¬ d₁.nreg 200101 < d₁.nreg 200133 := by rw [h101, hv]; omega
       rw [hk] at hsucc
-      simp only [Bool.false_eq_true, if_false, List.append_nil] at hsucc
+      simp only [Bool.false_eq_true, ite_false, List.append_nil] at hsucc
       refine ⟨d₁, _, .ifLtN_false hn (.skip e₁.wb_right), le_rfl, by omega, fun _ _ _ => rfl,
         by rw [hsucc, h134], fun a => ?_, rfl, rfl, rfl⟩
       rw [m₁']
@@ -160,7 +160,7 @@ theorem dBody2_exec {m₁ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
     · have hv : d₁.nreg 200133 = newCode li n L c + 1 := by rw [v33, tbl, hk]; rfl
       have hp : d₁.nreg 200101 < d₁.nreg 200133 := by rw [h101, hv]; omega
       rw [hk] at hsucc
-      simp only [if_true] at hsucc
+      simp only [ite_true] at hsucc
       obtain ⟨d₂, k₂, e₂, hk₂, w134, r₂, mm₂, rr₂, rm₂, o₂⟩ : ∃ d₂ k₂, Exec P W
           (block [.subN 200133 200133 200100, .storeN 200134 200133,
             .addN 200134 200134 200100]) d₁ d₂ k₂ ∧ k₂ = 3 ∧
@@ -170,10 +170,10 @@ theorem dBody2_exec {m₁ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
           d₂.rreg = d₁.rreg ∧ d₂.rmem = d₁.rmem ∧ d₂.output = d₁.output := by
         have hw₁ := e₁.wb_right
         exec_block
-        all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+        all_goals try (simp (disch := omega) only [Machine.upd_same,
           Machine.upd_other, h134, h100, hv]; omega)
         refine ⟨rfl, ?_, fun r a1 a2 => ?_, fun a => ?_, rfl, rfl, rfl⟩
-        all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+        all_goals simp (disch := omega) only [Machine.upd_same,
           Machine.upd_other, h134, h100, hv, Machine.upd_apply]
         simp
       refine ⟨d₂, _, .ifLtN_true hp e₂, by omega, by omega, r₂,

@@ -145,14 +145,14 @@ theorem stOrg_irs (e : IE P W X Ok J H N₁ N₂ Eb c₀ rs ls) (hI : IInv W c�
   by_cases c0 : kind = 0
   · refine (IRS.ifT (K := 2) (by rw [hk1, k1, c0]; norm_num) (IRS.block _ hI ?_)).mono
       (by norm_num) ?_
-    · simp [okB, okI, regI, upd, ipE, ipH, sw, IScr]
+    · simp [okB, okI, ipE, ipH, sw, IScr]
     · rintro c' rfl
       refine ⟨?_, ?_, fun r _ _ h1 h2 _ => ?_, le_rfl, fun _ _ => rfl⟩
-      · simp only [regB, regI, Config.nreg_mk, upd_same, upd_other _ _ _ nE.symm]
+      · simp only [regB, regI, upd_same, upd_other _ _ _ nE.symm]
         rw [h41]; unfold stopPos; simp [c0]
-      · simp only [regB, regI, Config.nreg_mk, upd_same]
+      · simp only [regB, regI, upd_same]
         unfold stopPos; simp [c0]
-      · simp only [regB, regI, Config.nreg_mk]
+      · simp only [regB, regI]
         rw [upd_other _ _ _ h2, upd_other _ _ _ h1]
   refine (IRS.ifF (K := 11108) (by rw [hk1, k1]; omega) ?_).mono (by norm_num) (fun _ h => h)
   by_cases c1 : kind = 1
@@ -160,7 +160,7 @@ theorem stOrg_irs (e : IE P W X Ok J H N₁ N₂ Eb c₀ rs ls) (hI : IInv W c�
     refine (IRS.ifT (K := 11104) (by rw [hk1, k2]; norm_num) ?_).mono (by norm_num) (fun _ h => h)
     have hko := hkk rfl
     refine IRS.seq (K₁ := 2) (K₂ := 11102) (IRS.block [.copyN oK ipKk, .copyN oS ipS] hI ?_) ?_
-    · simp [okB, okI, regI, upd, oK, oS, sw, IScr]
+    · simp [okB, okI, oK, oS, sw, IScr]
     rintro c₁ hI₁ hA₁ hA₁' rfl
     have v1 : ∀ r, r ≠ oK → r ≠ oS → regB c.nmem [.copyN oK ipKk, .copyN oS ipS] c.nreg r =
         c.nreg r := fun r h1 h2 => by
@@ -170,42 +170,42 @@ theorem stOrg_irs (e : IE P W X Ok J H N₁ N₂ Eb c₀ rs ls) (hI : IInv W c�
     have vS : regB c.nmem [.copyN oK ipKk, .copyN oS ipS] c.nreg oS = sOf b := by
       simp only [regB, regI]; rw [upd_same, upd_other _ _ _ (by unfold oK ipS sw; omega), hb]
     refine IRS.seq (K₁ := 11100) (K₂ := 2) (orgHead_irs hI₁ e.hA.hK (e.hA.ctxR hI₁)
-      e.hA.hNF₂ (e.nw hI₁) le_rfl (by simp only [Config.nreg_mk]; rw [vK]; exact hko)
-      (by simp only [Config.nreg_mk]; rw [vS]; exact ini_sOf_le b) (by omega)) ?_
+      e.hA.hNF₂ (e.nw hI₁) le_rfl (by simp only; rw [vK]; exact hko)
+      (by simp only; rw [vS]; exact ini_sOf_le b) (by omega)) ?_
     rintro c₂ hI₂ hA₂ hA₂' ⟨-, -, -, -, vE, vC, -, -, fr₂, hAl₂, hm₂⟩
-    simp only [Config.nreg_mk] at vE vC fr₂ hAl₂ hm₂
+    simp only at vE vC fr₂ hAl₂ hm₂
     rw [vK, vS] at vE vC
     have eA : regB c.nmem [.copyN oK ipKk, .copyN oS ipS] c.nreg ALLOC = c.nreg ALLOC :=
       v1 _ (by unfold ALLOC oK sw; omega) (by unfold ALLOC oS sw; omega)
     rw [eA] at hAl₂ hm₂
     refine (IRS.block [.copyN ipE oE, .copyN ipH oC] hI₂ ?_).mono le_rfl ?_
-    · simp [okB, okI, regI, upd, ipE, ipH, sw, IScr]
+    · simp [okB, okI, ipE, ipH, sw, IScr]
     rintro c' rfl
     refine ⟨?_, ?_, fun r hr h1 h2 h3 h4 => ?_, ?_, fun a ha => ?_⟩
-    · simp only [regB, regI, Config.nreg_mk, upd_same, upd_other _ _ _ nE.symm]
+    · simp only [regB, regI, upd_same, upd_other _ _ _ nE.symm]
       rw [vE]; unfold stopPos; simp
-    · simp only [regB, regI, Config.nreg_mk, upd_same,
+    · simp only [regB, regI, upd_same,
         upd_other _ _ _ (show oC ≠ ipE by unfold oC ipE sw; omega)]
       rw [vC]; unfold stopPos; simp
-    · simp only [regB, regI, Config.nreg_mk]
+    · simp only [regB, regI]
       rw [upd_other _ _ _ h3, upd_other _ _ _ h2, fr₂ r hr (by unfold sw at *; omega) h4,
         v1 r (by unfold oK sw at *; omega) (by unfold oS sw at *; omega)]
-    · simp only [Config.nreg_mk, regB, regI]
+    · simp only [regB, regI]
       rw [upd_other _ _ _ (show ALLOC ≠ ipH by unfold ALLOC ipH sw; omega),
         upd_other _ _ _ (show ALLOC ≠ ipE by unfold ALLOC ipE sw; omega)]
       exact hAl₂
-    · simp only [Config.nmem_mk]; exact hm₂ a ha
+    · simp only; exact hm₂ a ha
   · have c2 : kind = 2 := by omega
     refine (IRS.ifF (K := 2) (by rw [hk1, k2]; omega) (IRS.block _ hI ?_)).mono
       (by norm_num) ?_
-    · simp [okB, okI, regI, upd, ipE, ipH, sw, IScr]
+    · simp [okB, okI, ipE, ipH, sw, IScr]
     · rintro c' rfl
       refine ⟨?_, ?_, fun r _ _ h1 h2 _ => ?_, le_rfl, fun _ _ => rfl⟩
-      · simp only [regB, regI, Config.nreg_mk, upd_same, upd_other _ _ _ nE.symm]
+      · simp only [regB, regI, upd_same, upd_other _ _ _ nE.symm]
         rw [k6]; unfold stopPos; simp [c2]
-      · simp only [regB, regI, Config.nreg_mk, upd_same]
+      · simp only [regB, regI, upd_same]
         unfold stopPos; simp [c2]
-      · simp only [regB, regI, Config.nreg_mk]
+      · simp only [regB, regI]
         rw [upd_other _ _ _ h2, upd_other _ _ _ h1]
 
 end env

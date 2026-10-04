@@ -67,15 +67,15 @@ theorem TL_countP (E : BEnv) (r s : ℕ) :
       have : (List.countP ((fun x : ℕ × (ℕ × ℕ × ℕ) => decide (x.1 = r)) ∘ fun x => (r, x))
           (E.recs r)) = (E.recs r).length := by
         rw [List.countP_eq_length]; intro x _; simp
-      rw [this, if_neg (lt_irrefl r), if_pos (Nat.lt_succ_self r)]
+      rw [this, ite_eq_right (lt_irrefl r), ite_eq_left (Nat.lt_succ_self r)]
       omega
     · have : (List.countP ((fun x : ℕ × (ℕ × ℕ × ℕ) => decide (x.1 = r)) ∘ fun x => (s, x))
           (E.recs s)) = 0 := by
         rw [List.countP_eq_zero]; intro x _; simp [Ne.symm hrs]
       rw [this, add_zero]
       by_cases h : r < s
-      · rw [if_pos h, if_pos (by omega)]
-      · rw [if_neg h, if_neg (by omega)]
+      · rw [ite_eq_left h, ite_eq_left (by omega)]
+      · rw [ite_eq_right h, ite_eq_right (by omega)]
 
 /-- The tags of `TL s` are below `s`. -/
 theorem TL_mem_lt (E : BEnv) {s : ℕ} {x : ℕ × (ℕ × ℕ × ℕ)} (hx : x ∈ E.TL s) : x.1 < s := by
@@ -183,7 +183,7 @@ theorem bktMath : BktMathSpec := by
           _ = 2 * TLk.countP (fun x => decide (x.1 = r₀)) := by
               rw [countP_half (fun i => decide ((TLk.getD i DrvD.dflt).1 = r₀)),
                 countP_range_getD TLk DrvD.dflt (fun x => decide (x.1 = r₀))]
-          _ = 2 * (E.recs r₀).length := by rw [hTLk, TL_countP, if_pos hr₀K]
+          _ = 2 * (E.recs r₀).length := by rw [hTLk, TL_countP, ite_eq_left hr₀K]
           _ ≤ 4 * MX := by
               have := regList_length_le (Q := E.Q) E.li (E.pts r₀)
               have := hMX r₀ hr₀K

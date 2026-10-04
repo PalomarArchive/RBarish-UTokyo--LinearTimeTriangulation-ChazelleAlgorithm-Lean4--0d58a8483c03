@@ -58,7 +58,7 @@ theorem rest_answer {B : BookData} (X : MainCtx P C V N B m) {z : Point} (hs : S
     refine ⟨fun hf => ?_, fun hf => ?_⟩
     · rw [o5] at hf
       obtain ⟨he, hlt⟩ := hb2 hf
-      have hbo : bestOf c' = some (c'.nreg 120052) := by unfold bestOf; rw [if_pos hf]
+      have hbo : bestOf c' = some (c'.nreg 120052) := by unfold bestOf; rw [ite_eq_left hf]
       have hfh := q1 _ hbo
       refine ⟨_, hfh, ?_, ?_⟩
       · rw [o6, he]; exact Nat.mod_lt _ (by have := hT.tv_lt; omega)
@@ -80,7 +80,7 @@ theorem rest_answer {B : BookData} (X : MainCtx P C V N B m) {z : Point} (hs : S
           have := C.add_one_le; have := C.one_le; rw [hv.CQ, hQn] at *; omega
         exact xe_mem_edge hT (Nat.mod_lt _ (by omega)) hsp hn2
     · rw [o5] at hf
-      have hbo : bestOf c' = none := by unfold bestOf; rw [if_neg hf]
+      have hbo : bestOf c' = none := by unfold bestOf; rw [ite_eq_right hf]
       exact q2 hbo
 
 end

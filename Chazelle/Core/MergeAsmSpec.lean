@@ -80,7 +80,7 @@ theorem mergeSpec_of (hF : FuseSpec) (hR : RestoreSpec) (hG : GranularizeSpec) :
   set L := Nat.clog 2 (m + 1)
   set Y := Fq * Gq * (Hq + L + 1) with hY
   have hY1 : 1 ≤ Y := by
-    have : 1 * 1 * 1 ≤ Fq * Gq * (Hq + L + 1) := by gcongr <;> omega
+    have : 1 * 1 * 1 ≤ Fq * Gq * (Hq + L + 1) := by gcongr; omega
     omega
   set kr := supTo (fun d => κR d D) (capF D)
   set cr := supTo (fun d => cR d D) (capF D)

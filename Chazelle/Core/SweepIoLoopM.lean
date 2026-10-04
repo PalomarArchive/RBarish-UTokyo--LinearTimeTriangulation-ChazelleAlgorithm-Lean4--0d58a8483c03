@@ -35,7 +35,7 @@ theorem qPt_end {J : Merge.Junction} {P : Polygon} {N₂ : NF} (hN : IsNF (chain
       from hj), Option.map_some, Option.getD_some]
   unfold qPt
   rw [hget]
-  have hsc : sideChain J 1 = J.right := by unfold sideChain; rw [if_neg (by norm_num)]
+  have hsc : sideChain J 1 = J.right := by unfold sideChain; rw [ite_eq_right (by norm_num)]
   rw [hsc]
   unfold endPos NF.chord CRec.lpos CRec.rpos
   by_cases h : j % 2 = 0 <;> simp [h]

@@ -51,7 +51,7 @@ theorem locZ_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : 
     refine ⟨rfl, ?_, rfl⟩
     config_simp; rw [h.rMD, h.rNB]
   have R₁ : ∀ r, (r < 50000 ∨ 50001 < r) → c₁.nreg r = c.nreg r :=
-    fun r a => by rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    fun r a => by rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have h₁ : ZEnv P W lo C N V c₁ := h.stable (fun r hr => R₁ r (by
       simp only [ZKeep, Bool.or_eq_true, decide_eq_true_eq] at hr; omega))
     (fun a _ => by rw [mm₁])
@@ -183,13 +183,13 @@ theorem tstS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : 
     refine (FrameB.mono f₄ fun r hr => ?_).trans (fr₅.trans ((FrameB.mono f₆ fun r hr => ?_).trans
       ((FrameB.mono f₇ fun r hr => ?_).trans (FrameB.mono f₈ fun r hr => ?_))))
     all_goals
-      simp only [BPA, Bool.or_eq_true, decide_eq_true_eq] at hr
+      simp only [BPA, decide_eq_true_eq] at hr
       simp only [BTS, Bool.or_eq_true, decide_eq_true_eq]
       omega
   · rw [e13, v₇]
     by_cases he : (chainModel C).key (Qof P) (endPos N d q0) = (chainModel C).key (Qof P) ⟨Yw, Yz⟩
-    · rw [if_pos (hkeq.1 he), if_pos he]
-    · rw [if_neg (fun h' => he (hkeq.2 h')), if_neg he]
+    · rw [ite_eq_left (hkeq.1 he), ite_eq_left he]
+    · rw [ite_eq_right (fun h' => he (hkeq.2 h')), ite_eq_right he]
   · rw [v₈, e13]
 
 theorem sideInArc_ne {s e x : ℝ} (h : sideInArc s e x) : x ≠ s ∧ x ≠ e := by
@@ -368,19 +368,19 @@ theorem kiS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : C
       convert before_of_loc hN hP hne hq0N hl1 loc2 using 1
       unfold adjN
       by_cases he : sk (chainModel C) (Qof P) N q0 = X
-      · rw [if_pos he, if_pos he]; simp [hA]
-      · rw [if_neg he, if_neg he]; simp
+      · rw [ite_eq_left he, ite_eq_left he]; simp [hA]
+      · rw [ite_eq_right he, ite_eq_right he]; simp
     · rw [v224, s₆]
       convert after_of_loc hN hP hne hq0N hl1 loc2 using 1
       unfold adjN
       by_cases he : ek (chainModel C) (Qof P) N q0 = X
-      · rw [if_pos he, if_pos he]; simp [hA]
-      · rw [if_neg he, if_neg he]; simp
+      · rw [ite_eq_left he, ite_eq_left he]; simp [hA]
+      · rw [ite_eq_right he, ite_eq_right he]; simp
     · rw [v228, v227, s₄, s₆]
       constructor
       · intro h0
-        have a : ¬ sk (chainModel C) (Qof P) N q0 = X := fun he => by rw [if_pos he] at h0; omega
-        have b : ¬ ek (chainModel C) (Qof P) N q0 = X := fun he => by rw [if_pos he] at h0; omega
+        have a : ¬ sk (chainModel C) (Qof P) N q0 = X := fun he => by rw [ite_eq_left he] at h0; omega
+        have b : ¬ ek (chainModel C) (Qof P) N q0 = X := fun he => by rw [ite_eq_left he] at h0; omega
         by_cases hc' : (chainModel C).IsCut (N.F (chainModel C) (Qof P)) (X : ℝ)
         · rcases loc2 hc' with e | e
           · exact absurd e a
@@ -388,7 +388,7 @@ theorem kiS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : C
         · exact hl1 hc'
       · intro hin
         obtain ⟨a, b⟩ := sideInArc_ne hin
-        rw [if_neg (fun e => a e.symm), if_neg (fun e => b e.symm)]
+        rw [ite_eq_right (fun e => a e.symm), ite_eq_right (fun e => b e.symm)]
     · have hqN : q < N.arcs.length := by rw [← hA]; exact hq
       have hnc := not_cut_of_int hN hne hqN hin
       rw [v227]

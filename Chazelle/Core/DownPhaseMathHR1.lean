@@ -31,8 +31,7 @@ open DrvR (walkItems regHost)
 
 /-- **H-R1 / H-R2.** -/
 theorem hostR1Spec : DrvR.HostR1Spec := by
-  intro P L E reg r hG hLne hL hperm hsort _hdeg hregs hr
-  intro Q N S
+  intro P L E reg r hG hLne hL hperm hsort _hdeg hregs hr Q N S
   classical
   have hQ : Q.Simple := (shearInvariance (epsOf P) P).1 hG.1
   have hdh : DistinctHeights Q := (goodShear_epsOf hG.2).2.1
@@ -61,8 +60,8 @@ theorem hostR1Spec : DrvR.HostR1Spec := by
   by_cases hLI : Mountain.LeftInside Q
   · -- counterclockwise
     have hl : li = true := hli.2 hLI
-    have hH : regHost li Q.n N r = walkItems li Q.n N r := by unfold regHost; rw [if_pos hl]
-    rw [if_pos hl] at hpts
+    have hH : regHost li Q.n N r = walkItems li Q.n N r := by unfold regHost; rw [ite_eq_left hl]
+    rw [ite_eq_left hl] at hpts
     have hpoly : (regHost li Q.n N r).poly Q = (hostPoly Q S (reg r)).rotate i0 := by
       rw [← hrot]; unfold Host.poly; rw [hpts]
     obtain ⟨hs, hint, hbd, hvx⟩ := polyFacts_rotate hQ hFam hne hR i0
@@ -80,7 +79,7 @@ theorem hostR1Spec : DrvR.HostR1Spec := by
     have hH : regHost li Q.n N r = (walkItems li Q.n N r).reverse := by
       unfold regHost; rw [hl]; rfl
     rw [hl] at hpts
-    simp only [Bool.false_eq_true, if_false] at hpts
+    simp only [Bool.false_eq_true, ite_false] at hpts
     rw [← hl] at hpts
     set P' := (regHost li Q.n N r).poly Q with hP'
     have hverts : P'.vertices = (WP.map (SymPt.eval Q)).reverse := by

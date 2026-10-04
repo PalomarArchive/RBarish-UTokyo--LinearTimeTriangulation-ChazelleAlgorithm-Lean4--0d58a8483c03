@@ -34,8 +34,8 @@ macro "cyc_close2" : tactic => `(tactic| (
   (casesm* _ ∧ _, _ ∨ _) <;>
   first
   | linarith
-  | (constructor <;> linarith)
-  | (left; constructor <;> linarith) | (right; constructor <;> linarith)
+  | (constructor! <;> linarith)
+  | (left; constructor! <;> linarith) | (right; constructor! <;> linarith)
   | (left; linarith) | (right; linarith)
   | (left; left; linarith) | (left; right; linarith)
   | (right; left; linarith) | (right; right; linarith)))
@@ -176,14 +176,14 @@ theorem semigranular_drop (hM : WalkAx M) {F F' : Set (Set Point)} (hF : F ⊆ M
       obtain ⟨X, hX, harcX⟩ := hM.arc_of_gap hF hfin hgK hfK (ne_of_gt hfg) (by
         intro k hk hc
         unfold sideInArc at hk
-        rw [if_neg (not_lt.2 hfg.le)] at hk
+        rw [ite_eq_right (not_lt.2 hfg.le)] at hk
         rcases hk with hk | hk
         · linarith [hgmax k hc]
         · linarith [hfmin k hc])
       have := (arcWt_le_of_sub (M := M) (a := 0) (b := 0) (a' := g) (b' := f)
         fun p hc t ht0 _ _ => by
           unfold sideInArc
-          rw [if_neg (not_lt.2 hfg.le)]
+          rw [ite_eq_right (not_lt.2 hfg.le)]
           left; linarith [hkey p t hc ht0, hgI.2]).trans (key X hX _ _ harcX)
       omega
 

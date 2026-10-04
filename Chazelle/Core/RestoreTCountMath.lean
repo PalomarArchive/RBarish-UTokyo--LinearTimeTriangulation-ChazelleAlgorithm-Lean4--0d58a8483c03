@@ -133,7 +133,7 @@ theorem sideExits_ncard (hGM : GoodModel M) (hNF : IsNF M (Qof P) N) {reg : ℕ 
   rw [← Set.ncard_coe_finset]
   congr 1
   ext t
-  simp [and_comm]
+  simp
 
 end
 

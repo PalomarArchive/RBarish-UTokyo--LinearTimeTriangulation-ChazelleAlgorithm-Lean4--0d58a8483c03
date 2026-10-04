@@ -78,12 +78,14 @@ noncomputable def cls (T : SpanTree M) (δ : V → D) (P : Finset V) (f : F) (x 
     (fun v => v ∉ T.sepSet f ∧ x t ∈ T.coDarts ∧ M.face (δ v) ∈ T.cross (x t))
   P.filter (fun v => v ∉ T.sepSet f ∧ x t ∈ T.coDarts ∧ M.face (δ v) ∈ T.cross (x t))
 
+omit [DecidableEq F] in
 theorem mem_cls {P : Finset V} {f : F} {x : ℕ → D} {t : ℕ} {v : V} :
     v ∈ cls T δ P f x t ↔
       v ∈ P ∧ v ∉ T.sepSet f ∧ x t ∈ T.coDarts ∧ M.face (δ v) ∈ T.cross (x t) := by
   unfold cls
   exact @Finset.mem_filter _ _ (Classical.decPred _) _ _
 
+omit [DecidableEq F] in
 /-- **The classes of a split.**  With the darts of `f` enumerated as `x 0, x 1, x 2`: every vertex
 of `P` off `sepSet f` is in a class, classes are disjoint, and no edge off `sepSet f` joins two
 classes. -/

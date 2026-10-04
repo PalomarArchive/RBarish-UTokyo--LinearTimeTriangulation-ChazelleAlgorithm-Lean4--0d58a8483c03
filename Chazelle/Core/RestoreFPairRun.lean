@@ -302,9 +302,9 @@ theorem pairBody_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
       by rw [rd1, ue]; exact hAi.se, by rw [rd3, ve]; exact hAi.ee,
       by rw [pu, rd2, upos]; exact hAi.sI, by rw [pv, rd4, vpos]; exact hAi.eI,
       by rw [pu, pv, ukey, vkey, rd9]; exact hAi.wt⟩
-    (by beta_reduce; rw [rd9]; omega) (fun h => hE.hB8 (hE.hBc h))
+    (by rw [rd9]; omega) (fun h => hE.hB8 (hE.hBc h))
   refine FRS.seq (K₁ := E.G E.γ) (K₂ := 3 + ((Kp + 22) * E.G E.γ + 2))
-    (hcall.mono (by beta_reduce; rw [rd9]) (fun _ h => h)) (fun c₅ hI₅ hA₅ h₅ => ?_) |>.mono
+    (hcall.mono (by rw [rd9]) (fun _ h => h)) (fun c₅ hI₅ hA₅ h₅ => ?_) |>.mono
     (by unfold pairK; omega) (fun _ h => h)
   obtain ⟨hpost, -, -, f₅⟩ := h₅
   -- the piece loop's start

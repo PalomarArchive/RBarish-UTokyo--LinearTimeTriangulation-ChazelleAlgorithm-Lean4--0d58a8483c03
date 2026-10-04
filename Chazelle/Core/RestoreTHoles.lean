@@ -190,26 +190,26 @@ theorem holeS_int (hE : TGood P W (interiorModel (Qof P)) N c₀) (hI : TInv W c
           rcases hE.hxc with h | h
           · exact h
           · exact absurd h0 h.ne'
-        rw [v10, v11, if_pos hg] at hmem; rw [hn]; exact hmem)
+        rw [v10, v11, ite_eq_left hg] at hmem; rw [hn]; exact hmem)
       (fun hpos => by
         have hg : c₀.nreg 83006 ≠ 0 := fun hg => by
           have : (interiorModel (Qof P)).param (Qof P) ⟨e, c₀.nreg 83006⟩ = 0 := by
             rw [hg]; rfl
           exact absurd this hpos.ne'
-        rw [v10, v11, if_neg hg] at hmem; rw [hn]; exact hmem) (Qof P)
+        rw [v10, v11, ite_eq_right hg] at hmem; rw [hn]; exact hmem) (Qof P)
   · intro g hg p' τ hp' h0 h1 hkk
     simp only [ShotList.holeList, List.mem_map, List.mem_range] at hg
     obtain ⟨q, hq, rfl⟩ := hg
     obtain rfl : q = 0 := by have : q < min (c'.nreg 84009) 3 := hq; omega
     rw [a0, v10, v11] at hkk
     by_cases hg0 : c₀.nreg 83006 = 0
-    · rw [if_pos hg0] at hkk
+    · rw [ite_eq_left hg0] at hkk
       have hv : vHole (interiorModel (Qof P)).W.n e = (⟨prevV P.n e, 0⟩, ⟨(e + 1) % P.n, 0⟩) := by
         rw [hn]; rfl
       refine near_vHole _ (Qof P) (by rw [hn]; exact hn3) (by rw [hn]; exact he) ?_ hp' h0 h1
         (by rw [hv]; exact hkk)
       rw [hg0, ← Chazelle.Chain.sidePt_zero]; rfl
-    · rw [if_neg hg0] at hkk
+    · rw [ite_eq_right hg0] at hkk
       have hv : eHole (interiorModel (Qof P)).W.n e = (⟨e, 0⟩, ⟨(e + 1) % P.n, 0⟩) := by
         rw [hn]; rfl
       exact near_eHole _ (Qof P) (by rw [hn]; exact he) ⟨_, hp.1, hp.2.1.le, rfl⟩ hp' h0 h1
@@ -219,8 +219,8 @@ theorem sOf_sideS {C : Chain} {b : ℕ} (hb : b = 1 ↔ C.sideBeta = true) :
     sOf C.m C.topIdx b = C.sideS C.sideBeta := by
   unfold sOf Chain.sideS
   by_cases h : b = 1
-  · rw [if_pos h, if_pos (hb.1 h)]
-  · rw [if_neg h, if_neg (fun h' => h (hb.2 h'))]
+  · rw [ite_eq_left h, ite_eq_left (hb.1 h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hb.2 h'))]
 
 theorem holeL_scr : ∀ r ∈ holeL, Scr r := by
   intro r hr
@@ -320,7 +320,7 @@ theorem holeS_chain (hE : TGood P W M N c₀) (hI : TInv W c₀ c) {C₀ : Chain
         rw [hn, w12, w13]
         exact ⟨by omega, Nat.mod_lt _ (by omega), vtx_hole_ne hb⟩
       · have ht : k = C.topIdx := by
-          by_contra hne; rw [w9, if_neg hne] at hq; omega
+          by_contra hne; rw [w9, ite_eq_right hne] at hq; omega
         obtain ⟨t14, t15⟩ := wtop ht
         show c₄.nreg 84014 < _ ∧ c₄.nreg 84015 < _ ∧ c₄.nreg 84014 ≠ c₄.nreg 84015
         rw [hn, t14, t15]
@@ -332,7 +332,7 @@ theorem holeS_chain (hE : TGood P W M N c₀) (hI : TInv W c₀ c) {C₀ : Chain
       refine cover_chain_vertex hsimp hk (by rw [va]; exact m0) (by rw [vb]; exact m1)
         (fun ht => ?_) (Qof P)
       obtain ⟨t14, t15⟩ := wtop ht
-      have h93 : c₄.nreg 84009 = 3 := by rw [w9, if_pos ht]
+      have h93 : c₄.nreg 84009 = 3 := by rw [w9, ite_eq_left ht]
       have m2 : (⟨c₄.nreg 84014, 0⟩, ⟨c₄.nreg 84015, 0⟩) ∈ ShotList.holeList c₄ 84000 :=
         hole_mem (c := c₄) (j := 2) (by omega) (by omega)
       rw [hn, show 2 * C.m + 6 = 2 * C.m + 6 from rfl, vHole_six (by omega), t14, t15,
@@ -364,7 +364,7 @@ theorem holeS_chain (hE : TGood P W M N c₀) (hI : TInv W c₀ c) {C₀ : Chain
         rw [e] at hkk
         exact near_vHole _ _ hn3 (by rw [hn]; omega) zb hp' h0 h1 hkk
       · have ht : k = C.topIdx := by
-          by_contra hne; rw [w9, if_neg hne] at hq'; omega
+          by_contra hne; rw [w9, ite_eq_right hne] at hq'; omega
         obtain ⟨t14, t15⟩ := wtop ht
         have e : ShotList.holeAt c₄ 84000 2 = vHole (chainModel C).W.n (2 * C.m + 6) := by
           rw [hn, vHole_six (by omega), Nat.mod_self]

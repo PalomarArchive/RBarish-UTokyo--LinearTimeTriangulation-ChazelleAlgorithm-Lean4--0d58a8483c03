@@ -234,7 +234,7 @@ theorem scBody_exec {H : Host} {m₀ : ℕ → ℕ} {HB s m : ℕ} (E : ScE P W 
     exec_block
     · config_simp; rw [hI.r01, hkdef]; have := E.hN; omega
     refine ⟨rfl, by config_simp; rw [hI.r01, hkdef], fun r hr => ?_, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg hr]
+    simp only [Config.nreg_mk, upd, ite_eq_right hr]
   have E₁ : HostEnv W HB H.length m₀ c₁ := ⟨e₁.wb_right, by rw [r₁ _ (by decide)]; exact hI.env.h60,
     by rw [r₁ _ (by decide)]; exact hI.env.h61, by rw [r₁ _ (by decide)]; exact hI.env.h67,
     by rw [r₁ _ (by decide)]; exact hI.env.h68, by rw [r₁ _ (by decide)]; exact hI.env.h69,
@@ -252,7 +252,7 @@ theorem scBody_exec {H : Host} {m₀ : ℕ → ℕ} {HB s m : ℕ} (E : ScE P W 
     exec_block
     refine ⟨rfl, symPtIn_copy s₂ (by config_simp) (by config_simp) (by config_simp),
       fun r h1 h2 h3 => ?_, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2, if_neg h3]
+    simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]
   have w₃ := e₃.wb_right
   have k₃' : ∀ r, 218000 ≤ r → r ≠ 218043 → r ≠ 218044 → r ≠ 218045 → c₃.nreg r = c.nreg r :=
     fun r h0 h1 h2 h3 => by rw [r₃ r h1 h2 h3, k₂' r h0]
@@ -309,16 +309,16 @@ theorem scBody_exec {H : Host} {m₀ : ℕ → ℕ} {HB s m : ℕ} (E : ScE P W 
       c₅.nmem = c₄.nmem := by
     by_cases hc : c₄.nreg 218020 < c₄.nreg 218046
     · have hy : Yh P H (s + b) < Yh P H (s + k) := t₄.1 (by omega)
-      rw [if_pos hy]
+      rw [ite_eq_left hy]
       refine spec_ifLtN_true hc ?_
       unfold scTake
       exec_block
       refine ⟨by omega, by config_simp; exact c431, symPtIn_copy sk₄ (by config_simp)
         (by config_simp) (by config_simp), fun r h1 h2 h3 h4 => ?_, rfl⟩
-      simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2, if_neg h3, if_neg h4]
+      simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
     · have hy : ¬ Yh P H (s + b) < Yh P H (s + k) := fun h => hc (by
         rw [c420]; have := t₄.2 h; omega)
-      rw [if_neg hy]
+      rw [ite_eq_right hy]
       exact spec_ifLtN_false hc (spec_skip w₄ ⟨by omega, c430, sb₄, fun r _ _ _ _ => rfl, rfl⟩)
   have w₅ := e₅.wb_right
   have k₅' : ∀ r, 218000 ≤ r → r ≠ 218030 → r ≠ 218040 → r ≠ 218041 → r ≠ 218042 →
@@ -343,10 +343,10 @@ theorem scBody_exec {H : Host} {m₀ : ℕ → ℕ} {HB s m : ℕ} (E : ScE P W 
   have k₆' : ∀ r, 218000 ≤ r → r ≠ 218030 → r ≠ 218031 → r ≠ 218040 → r ≠ 218041 →
       r ≠ 218042 → r ≠ 218043 → r ≠ 218044 → r ≠ 218045 → r ≠ 218046 → c₆.nreg r = c.nreg r :=
     fun r h0 h1 h1' h2 h3 h4 h5 h6 h7 h8 => by
-      rw [r₆]; simp only [upd, if_neg h1']; exact k₅' r h0 h1 h2 h3 h4 h5 h6 h7 h8
+      rw [r₆]; simp only [upd, ite_eq_right h1']; exact k₅' r h0 h1 h2 h3 h4 h5 h6 h7 h8
   have E₆ : HostEnv W HB H.length m₀ c₆ := by
     have g : ∀ r, 50060 ≤ r → r < 50070 → c₆.nreg r = c₄.nreg r := fun r h1 h2 => by
-      rw [r₆]; simp only [upd, if_neg (show r ≠ 218031 by omega)]
+      rw [r₆]; simp only [upd, ite_eq_right (show r ≠ 218031 by omega)]
       exact r₅ r (by omega) (by omega) (by omega) (by omega)
     exact ⟨w₆, by rw [g _ (by norm_num) (by norm_num)]; exact E₄.h60,
       by rw [g _ (by norm_num) (by norm_num)]; exact E₄.h61,
@@ -417,7 +417,7 @@ theorem scanS_exec {H : Host} {m₀ : ℕ → ℕ} {HB : ℕ} (E : ScE P W H m�
       c₁.nmem = c.nmem := by
     exec_block
     refine ⟨rfl, by config_simp; exact hs, fun r hr => ?_, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg hr]
+    simp only [Config.nreg_mk, upd, ite_eq_right hr]
   have E₁ : HostEnv W HB H.length m₀ c₁ := ⟨e₁.wb_right, by rw [r₁ _ (by decide)]; exact hE.h60,
     by rw [r₁ _ (by decide)]; exact hE.h61, by rw [r₁ _ (by decide)]; exact hE.h67,
     by rw [r₁ _ (by decide)]; exact hE.h68, by rw [r₁ _ (by decide)]; exact hE.h69,

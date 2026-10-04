@@ -89,14 +89,14 @@ theorem edge_keys (W : Polygon) {e : ℕ} (he : e < W.n) {p : ℕ} (hp : p < W.n
     rcases Nat.lt_or_ge (e + 1) W.n with hlt | hge
     · rw [Nat.mod_eq_of_lt hlt] at hin
       push_cast at hin
-      rw [if_pos (by linarith)] at hin
+      rw [ite_eq_left (by linarith)] at hin
       have := key_between h0 h1 hin.1 hin.2
       subst this
       exact ⟨τ, h0, h1, rfl⟩
     · have hn : e + 1 = W.n := by omega
       rw [hn, Nat.mod_self] at hin
       push_cast at hin
-      rw [if_neg (by have : (0 : ℝ) ≤ e := Nat.cast_nonneg _; linarith)] at hin
+      rw [ite_eq_right (by have : (0 : ℝ) ≤ e := Nat.cast_nonneg _; linarith)] at hin
       rcases hin with hin | hin
       · have hpe : p = e := by
           have a1 : (e : ℝ) < p + 1 := by linarith
@@ -121,7 +121,7 @@ theorem prevV_succ {n q : ℕ} (hn : 2 ≤ n) (hq : q < n) : (prevV n q + 1) % n
 
 /-- **The key interval of a vertex hole** is the union of those of its two walk edges. -/
 theorem vtx_keys_split {n q : ℕ} (hn : 3 ≤ n) (hq : q < n) {k : ℝ} (hk0 : 0 ≤ k)
-    (hkn : k ≤ n) (h : CIn ((prevV n q : ℕ) : ℝ) (((q + 1) % n : ℕ) : ℝ) k) :
+    (_hkn : k ≤ n) (h : CIn ((prevV n q : ℕ) : ℝ) (((q + 1) % n : ℕ) : ℝ) k) :
     CIn ((prevV n q : ℕ) : ℝ) (((prevV n q + 1) % n : ℕ) : ℝ) k ∨
       CIn (q : ℝ) (((q + 1) % n : ℕ) : ℝ) k := by
   have hpq : (prevV n q + 1) % n = q := prevV_succ (by omega) hq
@@ -136,8 +136,8 @@ theorem vtx_keys_split {n q : ℕ} (hn : 3 ≤ n) (hq : q < n) {k : ℝ} (hk0 : 
     rw [e1] at h ⊢
     push_cast at h ⊢
     have hn' : (3 : ℝ) ≤ n := by exact_mod_cast hn
-    rw [if_neg (by linarith)] at h
-    rw [if_neg (by linarith), if_pos (by linarith)]
+    rw [ite_eq_right (by linarith)] at h
+    rw [ite_eq_right (by linarith), ite_eq_left (by linarith)]
     rcases h with (h | h) | h | h
     · left; left; left; exact h
     · rcases lt_or_ge k 0 with h' | h'
@@ -155,8 +155,8 @@ theorem vtx_keys_split {n q : ℕ} (hn : 3 ≤ n) (hq : q < n) {k : ℝ} (hk0 : 
     · -- no wrap
       rw [Nat.mod_eq_of_lt hlt] at h ⊢
       push_cast at h ⊢
-      rw [if_pos (by linarith)] at h
-      rw [if_pos (by linarith), if_pos (by linarith)]
+      rw [ite_eq_left (by linarith)] at h
+      rw [ite_eq_left (by linarith), ite_eq_left (by linarith)]
       rcases h with ⟨ha, hb⟩ | h | h
       · rcases lt_trichotomy k q with h' | h' | h'
         · left; left; exact ⟨ha, h'⟩
@@ -169,8 +169,8 @@ theorem vtx_keys_split {n q : ℕ} (hn : 3 ≤ n) (hq : q < n) {k : ℝ} (hk0 : 
       rw [hq1, Nat.mod_self] at h ⊢
       push_cast at h ⊢
       have hq' : (q : ℝ) + 1 = n := by exact_mod_cast hq1
-      rw [if_neg (by linarith)] at h
-      rw [if_pos (by linarith), if_neg (by linarith)]
+      rw [ite_eq_right (by linarith)] at h
+      rw [ite_eq_left (by linarith), ite_eq_right (by linarith)]
       rcases h with (h | h) | h | h
       · rcases lt_trichotomy k q with h' | h' | h'
         · left; left; exact ⟨h, h'⟩

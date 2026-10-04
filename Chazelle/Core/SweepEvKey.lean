@@ -197,15 +197,15 @@ theorem before_region_exists' (hP : J.P.Simple) {S₂ : Set (Set Point)}
     intro s hs0 hs1 hst
     rcases ht0.lt_or_eq with htp | rfl
     · refine ⟨p, t - s, hp, ⟨by linarith [hst htp], by linarith⟩, ?_, ?_⟩
-      · rw [hX, if_pos (Or.inl htp)]; ring
+      · rw [hX, ite_eq_left (Or.inl htp)]; ring
       · exact off_before_edge hg hp hs0 (hst htp) ht1
     · refine ⟨(p + n - 1) % n, 1 - s, Nat.mod_lt _ hn0, ⟨by linarith, by linarith⟩, ?_,
         off_before_vertex hg hp hs0 hs1 hpos⟩
       rcases Nat.eq_zero_or_pos p with rfl | hp1
-      · rw [hX, if_neg (by simp), show (0 + n - 1) % n = n - 1 by
+      · rw [hX, ite_eq_right (by simp), show (0 + n - 1) % n = n - 1 by
           rw [Nat.mod_eq_of_lt (by omega)]; omega, Nat.cast_sub (by omega)]
         push_cast; ring
-      · rw [hX, if_pos (Or.inr (show 1 ≤ p by omega)), show (p + n - 1) % n = p - 1 by
+      · rw [hX, ite_eq_left (Or.inr (show 1 ≤ p by omega)), show (p + n - 1) % n = p - 1 by
           rw [show p + n - 1 = (p - 1) + n by omega, Nat.add_mod_right,
             Nat.mod_eq_of_lt (by omega)], Nat.cast_sub (by omega)]
         push_cast; ring
@@ -220,8 +220,8 @@ theorem before_region_exists' (hP : J.P.Simple) {S₂ : Set (Set Point)}
   have hδ3 : δ ≤ 1 := le_trans (min_le_right _ _) (min_le_left _ _)
   have hδ4 : 0 < t → δ ≤ t := fun h => by
     have := le_trans (min_le_right (min δ₀ ε) _) (min_le_right 1 (if 0 < t then t else 1))
-    rw [if_pos h] at this
-    rw [hδ, if_pos h]; exact this
+    rw [ite_eq_left h] at this
+    rw [hδ, ite_eq_left h]; exact this
   have hnc : ∀ s, 0 < s → s < δ → ∀ (q : ℕ) (u : ℝ), (q : ℝ) + u = X - s →
       ¬ (chainModel J.whole).IsCut (F₂plus J S₂) (q + u) := by
     intro s hs0 hs1 q u hqu

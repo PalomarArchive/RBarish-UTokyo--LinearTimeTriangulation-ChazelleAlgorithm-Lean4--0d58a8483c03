@@ -57,7 +57,7 @@ theorem mdS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {D
       · config_simp; rw [hA]
   have hr₁ : ∀ r, BMD r = false → c₁.nreg r = c.nreg r := fun r hr => by
     simp only [BMD, Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
-    rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have v₃₃ : c₁.nreg 110033 = A₀ + 1 := by rw [n₁]; config_simp
   have v₃₈ : c₁.nreg 110038 = 5 := by rw [n₁]; config_simp
   have v₁₃ : c₁.nreg 120013 = D := by rw [hr₁ _ (by decide), hD]
@@ -81,7 +81,7 @@ theorem mdS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {D
           d'.nreg 110037 = A₀ + 1 + i ∧ d'.nreg 110036 = c.nmem (D + i) := by
         unfold mdBody
         exec_block
-        · config_simp; rw [g13, hri]; omega
+        · rw [g13, hri]; omega
         · config_simp; rw [g33, hri]; omega
         · refine ⟨rfl, ?_, ?_⟩
           · config_simp; rw [g33, hri]
@@ -134,7 +134,7 @@ theorem posTS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
       config_simp; rw [hAl, hA]
   have hr₁ : ∀ r, BPT r = false → c₁.nreg r = c.nreg r := fun r hr => by
     simp only [BPT, Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
-    rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have v31 : c₁.nreg 120031 = A₀ := by rw [n₁]; config_simp
   have v46 : c₁.nreg 120046 = SB := by rw [hr₁ _ (by decide), hSB]
   have v30 : c₁.nreg 120030 = A := by rw [hr₁ _ (by decide), hA]
@@ -157,7 +157,7 @@ theorem posTS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
           d'.nreg 110047 = A₀ + σ i ∧ d'.nreg 110046 = i := by
         unfold posBody
         exec_block
-        · config_simp; rw [g46, hri]; omega
+        · rw [g46, hri]; omega
         · config_simp; rw [g31, g46, hri, gm]; omega
         · refine ⟨rfl, ?_, ?_⟩
           · config_simp; rw [g31, g46, hri, gm]
@@ -234,7 +234,7 @@ theorem tbS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {A
       config_simp; rw [hA, hK, h1, hAl]
   have hr₁ : ∀ r, BTB r = false → c₁.nreg r = c.nreg r := fun r hr => by
     simp only [BTB, Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
-    rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   -- the loop
   let I : Config → Prop := fun d => WordsBounded W d ∧ ∃ j, d.nreg 120042 = j ∧
     d.nreg 110040 = 2 ^ j ∧ j ≤ Lf ∧ (∀ t, t < j → d.nmem (A₀ + t) = 2 ^ t) ∧
@@ -260,7 +260,7 @@ theorem tbS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {A
             d'.output = d.output := by
           unfold tbBody
           exec_block
-          · config_simp; rw [g41, hj]; omega
+          · rw [g41, hj]; omega
           · config_simp; rw [hx]; omega
           · config_simp; rw [hj, g11]; omega
           · refine ⟨rfl, ?_, ?_, rfl, rfl, rfl⟩

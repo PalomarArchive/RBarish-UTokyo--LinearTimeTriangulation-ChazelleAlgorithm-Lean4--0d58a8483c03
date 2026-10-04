@@ -54,7 +54,7 @@ theorem tgood_of (hG : GoodEnv P) (hW : hostWords P.n ≤ W)
     (hh : c₀.nreg 83007 < P.n)
     (hy : ((Qof P).vtx (c₀.nreg 83007)).2 = (M.pos (Qof P) ⟨c₀.nreg 83005, c₀.nreg 83006⟩).2)
     (hσ : c₀.nreg 83008 ≤ 1) : TGood P W M N c₀ :=
-  ⟨hG, hW, hMD, hwf, hreg, hsimp, hkind, hGM, fun C hM => walk_le_W hMD hwf hW hM, hN, hNF, hr, hxe,
+  ⟨hG, hW, hMD, hwf, hreg, hsimp, hkind, hGM, fun _C hM => walk_le_W hMD hwf hW hM, hN, hNF, hr, hxe,
     hxp, hxc, hxC, hh, hy, hσ⟩
 
 /-- **The constants of a run.** -/

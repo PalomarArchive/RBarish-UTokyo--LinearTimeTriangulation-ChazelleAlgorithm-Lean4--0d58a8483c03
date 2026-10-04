@@ -47,7 +47,7 @@ theorem walkItems_length (li : Bool) (n : ℕ) (N : NF) (r : ℕ) :
     intro x hx
     obtain ⟨t, -, rfl⟩ := List.mem_map.1 hx
     exact arcItems_length _ _ _ _ _ _
-  have h := List.sum_le_card_nsmul _ 4 this
+  have h := List.sum_le_length_nsmul _ 4 this
   simp only [List.length_map, List.length_range, smul_eq_mul] at h
   omega
 
@@ -134,7 +134,7 @@ theorem runCnt_le (B : DrvB.BaseCtx Q L E reg li) {r : ℕ}
   have kb : (interiorModel Q).key Q e = e.edge + (interiorModel Q).param Q e := rfl
   have ka : (interiorModel Q).key Q s = s.edge + (interiorModel Q).param Q s := rfl
   by_cases hv : atVtx li Q.n e = true
-  · rw [if_pos hv] at hne ⊢
+  · rw [ite_eq_left hv] at hne ⊢
     by_cases hxy : s.edge < e.edge
     · rw [show e.edge + 0 + Q.n - 1 - s.edge = (e.edge - s.edge - 1) + Q.n by omega,
         Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
@@ -161,7 +161,7 @@ theorem runCnt_le (B : DrvB.BaseCtx Q L E reg li) {r : ℕ}
           rw [hA]; omega
         rw [← hjl, hsg, heg] at hne'
         exact hne' hxe
-  · rw [if_neg hv] at hne ⊢
+  · rw [ite_eq_right hv] at hne ⊢
     by_cases hxy : s.edge < e.edge
     · rw [show e.edge + 1 + Q.n - 1 - s.edge = (e.edge - s.edge) + Q.n by omega,
         Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]

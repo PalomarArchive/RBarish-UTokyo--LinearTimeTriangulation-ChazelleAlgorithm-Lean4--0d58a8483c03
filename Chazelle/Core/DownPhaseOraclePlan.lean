@@ -136,7 +136,7 @@ theorem param_pos_nh (hD : DistinctHeights Q) (hn : 2 ≤ Q.n) {e h : ℕ} (he :
   have hnh : nh Q e h = h := nh_zero_or.resolve_left h0
   rw [hnh] at h0 ⊢
   have hc : ¬ (h ≠ 0 ∧ h - 1 = iv Q e) := by
-    intro hc; unfold nh at hnh; rw [if_pos hc] at hnh; exact h0 hnh.symm
+    intro hc; unfold nh at hnh; rw [ite_eq_left hc] at hnh; exact h0 hnh.symm
   obtain ⟨h', rfl⟩ : ∃ h', h = h' + 1 := ⟨h - 1, by omega⟩
   have hne : h' ≠ iv Q e := fun hc' => hc ⟨h0, by simpa using hc'⟩
   rcases hp0.lt_or_eq with hlt | heq
@@ -161,7 +161,7 @@ theorem param_pos_nh (hD : DistinctHeights Q) (hn : 2 ≤ Q.n) {e h : ℕ} (he :
         rcases (show e + 1 < Q.n ∨ e + 1 = Q.n by omega) with h3 | h3
         · rw [Nat.mod_eq_of_lt h3] at hc2; omega
         · rw [h3, Nat.mod_self] at hc2; omega
-    rw [if_neg hnh', eq_comm, div_eq_zero_iff] at heq
+    rw [ite_eq_right hnh', eq_comm, div_eq_zero_iff] at heq
     rcases heq with heq | heq
     · rw [hwa] at heq
       exact hD _ _ (by omega) (iv_lt he) hne (by linarith)
@@ -190,8 +190,8 @@ theorem arcWt_around {e₁ : ℕ} (he₁ : e₁ < Q.n) {x t₂ : ℝ} (hx : x < 
     rw [mi_n] at hp ⊢; exact interiorModel_counted_iff Q p (by rw [mi_n]; exact hp)
   rw [(interiorModel Q).arcWt_closed hc le_rfl ⟨by linarith, hx⟩ ⟨ht0.le, by linarith⟩, mi_n]
   unfold arcWtNat keyCeil
-  rw [if_neg (by linarith), if_neg ht0.ne']
-  simp only [Nat.zero_max, min_eq_left he₁.le]
+  rw [ite_eq_right (by linarith), ite_eq_right ht0.ne']
+  simp only [min_eq_left he₁.le]
   omega
 
 /-- **The plan of an interior query** (with the normalized end). -/
@@ -226,22 +226,22 @@ theorem plan_arc (hn : 3 ≤ Q.n) {e₁ h₁ e₂ h₂ : ℕ} (he₁ : e₁ < Q.
     rw [heed]
     unfold eeOf
     by_cases h0 : WalkEmbed.dOf Q.n e₁ e₂ = 0
-    · rw [if_pos h0]
+    · rw [ite_eq_left h0]
       rw [h0, Nat.add_zero, Nat.mod_eq_of_lt he₁] at hd
       by_cases hlt : x < t₂
-      · rw [if_pos hlt]
+      · rw [ite_eq_left hlt]
         have h3 : (3 : ℝ) ≤ Q.n := by exact_mod_cast hn
         refine ⟨⟨by push_cast; linarith, by push_cast; linarith [hy.2, hx.1]⟩, by
           rw [Nat.add_zero, Nat.mod_eq_of_lt he₁, hd], by omega, fun _ hz => ?_⟩
         rw [hz] at ht₂
         have : t₂ = 0 := by rw [ht₂]; rfl
         linarith [hx.1]
-      · rw [if_neg hlt]
+      · rw [ite_eq_right hlt]
         push Not at hlt
         refine ⟨⟨by linarith [hy.1, hx.2, (show (1 : ℝ) ≤ Q.n by exact_mod_cast (show 1 ≤ Q.n by
           omega))], by linarith⟩, by rw [Nat.add_mod_right, Nat.mod_eq_of_lt he₁, hd], le_rfl,
           fun h => by omega⟩
-    · rw [if_neg h0]
+    · rw [ite_eq_right h0]
       have h1 : (1 : ℝ) ≤ WalkEmbed.dOf Q.n e₁ e₂ := by exact_mod_cast (show 1 ≤ _ by omega)
       have h2 : ((WalkEmbed.dOf Q.n e₁ e₂ : ℕ) : ℝ) + 1 ≤ Q.n := by exact_mod_cast hdl
       exact ⟨⟨by linarith [hx.2, hy.1], by linarith [hx.1, hy.2]⟩, hd, hdl.le, fun h => absurd h h0⟩
@@ -249,14 +249,14 @@ theorem plan_arc (hn : 3 ≤ Q.n) {e₁ h₁ e₂ h₂ : ℕ} (he₁ : e₁ < Q.
   have hsp : ((h₂ = 0 ∧ ee = spanL ee h₂) ∨ (h₂ ≠ 0 ∧ ee + 1 = spanL ee h₂ ∧ 0 < t₂)) := by
     unfold spanL
     by_cases h0 : h₂ = 0
-    · left; exact ⟨h0, by rw [if_pos h0]; rfl⟩
-    · right; exact ⟨h0, by rw [if_neg h0], hnz.resolve_left h0⟩
+    · left; exact ⟨h0, by rw [ite_eq_left h0]; rfl⟩
+    · right; exact ⟨h0, by rw [ite_eq_right h0], hnz.resolve_left h0⟩
   have hkc : keyCeil ee t₂ = spanL ee h₂ := by
     unfold keyCeil
     rcases hsp with ⟨h0, h1⟩ | ⟨h0, h1, h2⟩
     · have : t₂ = 0 := by rw [ht₂, h0]; rfl
-      rw [if_pos this]; exact h1
-    · rw [if_neg h2.ne']; exact h1
+      rw [ite_eq_left this]; exact h1
+    · rw [ite_eq_right h2.ne']; exact h1
   have hb : (interiorModel Q).key Q ⟨e₂, h₂⟩ = (((e₁ + ee) % Q.n : ℕ) : ℝ) + t₂ := by
     rw [hmod]; rfl
   have hu' : e₁ < (interiorModel Q).W.n := by rw [mi_n]; exact he₁
@@ -287,7 +287,7 @@ theorem plan_arc (hn : 3 ≤ Q.n) {e₁ h₁ e₂ h₂ : ℕ} (he₁ : e₁ < Q.
     · have hen : ee = Q.n := by omega
       rw [hen, Nat.add_mod_right, Nat.mod_eq_of_lt he₁] at hmod
       have htx : t₂ ≤ x := by
-        rw [hen] at hlap; push_cast at hlap; linarith
+        rw [hen] at hlap; linarith
       rw [key_eq, key_eq]
       show (interiorModel Q).arcWt ((e₁ : ℝ) + x) ((e₂ : ℝ) + t₂) = Q.n
       rw [← hmod]

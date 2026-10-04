@@ -76,7 +76,7 @@ theorem openList_snoc_open {u : List ℕ} {x : ℕ} (hx : u.count x = 0) :
     openList (u ++ [x]) = x :: openList u := by
   unfold openList
   rw [reverse_append, reverse_singleton, singleton_append, filter_cons,
-    if_pos (by simp [count_append, hx])]
+    ite_eq_left (by simp [count_append, hx])]
   congr 1
   apply filter_congr
   intro y hy
@@ -84,7 +84,7 @@ theorem openList_snoc_open {u : List ℕ} {x : ℕ} (hx : u.count x = 0) :
     rintro rfl
     rw [mem_reverse] at hy
     exact absurd (count_pos_iff.2 hy) (by omega)
-  simp [count_append, count_singleton, Ne.symm hyx]
+  simp [count_append, Ne.symm hyx]
 
 /-- **A closing event pops**: if `x` occurs once in `u` and is the latest open chord, reading it
 again removes it. -/
@@ -97,7 +97,7 @@ theorem openList_snoc_close {u : List ℕ} {x : ℕ} {rest : List ℕ} (hx : u.c
   have hxa : x ∉ a := fun h => by have := count_pos_iff.2 h; omega
   have hxb : x ∉ b := fun h => by have := count_pos_iff.2 h; omega
   unfold openList at hlist ⊢
-  rw [hab, filter_append, filter_cons, if_pos (by simpa using hx)] at hlist
+  rw [hab, filter_append, filter_cons, ite_eq_left (by simpa using hx)] at hlist
   -- the part before `x` contributes nothing
   have ha : a.filter (fun y => decide (u.count y = 1)) = [] := by
     rcases hfa : a.filter (fun y => decide (u.count y = 1)) with _ | ⟨z, zs⟩
@@ -108,8 +108,8 @@ theorem openList_snoc_close {u : List ℕ} {x : ℕ} {rest : List ℕ} (hx : u.c
       exact hxa (hlist.1 ▸ hz)
   rw [ha, nil_append, cons.injEq] at hlist
   rw [reverse_append, reverse_singleton, singleton_append, filter_cons,
-    if_neg (by simp [count_append, hx]), hab, filter_append, filter_cons,
-    if_neg (by simp [count_append, hx]), ← hlist.2]
+    ite_eq_right (by simp [count_append, hx]), hab, filter_append, filter_cons,
+    ite_eq_right (by simp [count_append, hx]), ← hlist.2]
   have hcongr : ∀ l : List ℕ, x ∉ l →
       l.filter (fun y => decide ((u ++ [x]).count y = 1)) =
         l.filter (fun y => decide (u.count y = 1)) := by
@@ -117,7 +117,7 @@ theorem openList_snoc_close {u : List ℕ} {x : ℕ} {rest : List ℕ} (hx : u.c
     apply filter_congr
     intro y hy
     have hyx : y ≠ x := fun h => hl (h ▸ hy)
-    simp [count_append, count_singleton, Ne.symm hyx]
+    simp [count_append, Ne.symm hyx]
   rw [hcongr a hxa, hcongr b hxb, ha, nil_append]
 
 /-- The latest open chord of a prefix, when the next letter closes a chord: in a parenthesis
@@ -167,7 +167,7 @@ theorem run_eq_openList {w : List ℕ} (htw : Twice w) (hnc : NoCross w) :
     · have h0' : u.count x = 0 := by omega
       rw [openList_snoc_open h0']
       unfold step
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       have := mem_openList.1 (mem_of_mem_head? h)
       omega

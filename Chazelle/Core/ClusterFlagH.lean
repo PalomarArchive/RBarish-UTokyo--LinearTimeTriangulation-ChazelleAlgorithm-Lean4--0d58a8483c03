@@ -75,7 +75,7 @@ theorem flagS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
         · config_simp; rw [r66, r33, hi3, ml]; omega
         · refine ⟨rfl, ‹_›, by config_simp; rw [r66, r33, hi3, ml, mh], by config_simp; exact hi3,
             fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-          simp only [Config.nreg_mk]; unfold FlRG at hr
+          simp only; unfold FlRG at hr
           repeat (rw [Machine.upd_other _ _ _ (by omega)])
       have r1' : c4.nreg 130001 = 1 := by rw [h4r _ (by unfold FlRG; omega)]; exact r1
       have r78' : c4.nreg 130078 = g.base 48 := by rw [h4r _ (by unfold FlRG; omega)]; exact r78
@@ -89,7 +89,7 @@ theorem flagS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
         by_cases hp : c4.nreg 130893 < c4.nreg 130001
         · refine ⟨c4, 0 + 1, .ifLtN_true hp (.skip hw4), by omega, hw4, fun r _ => rfl, h90, ?_,
             rfl, rfl, rfl⟩
-          rw [h93, r1'] at hp; rw [if_pos hp]
+          rw [h93, r1'] at hp; rw [ite_eq_left hp]
         · obtain ⟨c6, k6, e6, hk6, hw6, h6r, h690, hm6, hrr6, hrm6, ho6⟩ : ∃ c6 k6, Exec P W
               (block [.addN 130891 130078 130890, .storeN 130891 130001]) c4 c6 k6 ∧ k6 = 2 ∧
               WordsBounded W c6 ∧ (∀ r, ¬ FlRG r → c6.nreg r = c4.nreg r) ∧
@@ -99,33 +99,33 @@ theorem flagS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
             · rw [r78', h90]; omega
             · refine ⟨rfl, ‹_›, fun r hr => ?_, by config_simp; exact h90,
                 by config_simp; rw [r78', h90, r1'], rfl, rfl, rfl⟩
-              simp only [Config.nreg_mk]; unfold FlRG at hr
+              simp only; unfold FlRG at hr
               repeat (rw [Machine.upd_other _ _ _ (by omega)])
           refine ⟨c6, k6 + 2, .ifLtN_false hp e6, by omega, hw6, h6r, h690, ?_, hrr6, hrm6, ho6⟩
-          rw [h93, r1'] at hp; rw [if_neg hp, hm6]
+          rw [h93, r1'] at hp; rw [ite_eq_right hp, hm6]
       have e7 := Exec.addN (P := P) hw5 130890 130890 130001 (by
         rw [h590, h5r _ (by unfold FlRG; omega), r1']; omega)
       refine ⟨_, k4 + (k5 + 1), .seq e4 (.seq e5 e7), by omega, e7.wb_right, ?_, ?_, ?_, ?_⟩
-      · simp only [Config.nreg_mk, Machine.upd_same]
+      · simp only [Machine.upd_same]
         rw [h590, h5r _ (by unfold FlRG; omega), r1']
-      · simp only [Config.nreg_mk, Machine.upd_other _ _ _ (show (130011 : ℕ) ≠ 130890 by omega)]
+      · simp only [Machine.upd_other _ _ _ (show (130011 : ℕ) ≠ 130890 by omega)]
         rw [h5r _ (by unfold FlRG; omega), h4r _ (by unfold FlRG; omega)]; exact hn3
       · refine hf3.trans ⟨fun r hr => ?_, by simp only; rw [hrr5, hrr4],
           by simp only; rw [hrm5, hrm4], by simp only; rw [ho5, ho4], fun a ha => ?_⟩
-        · simp only [Config.nreg_mk]
+        · simp only
           rw [Machine.upd_other _ _ _ (by unfold FlRG at hr; omega), h5r r hr, h4r r hr]
-        · simp only [Config.nmem_mk]; rw [hm5, hm4]
+        · simp only; rw [hm5, hm4]
           split_ifs
           · rfl
           · rw [Machine.upd_other _ _ _ (by simp only [hAm] at ha; omega)]
       · intro v hv
-        simp only [Config.nmem_mk]; rw [hm5, hm4]
+        simp only; rw [hm5, hm4]
         by_cases hvj : v = j
         · subst hvj
-          rw [if_neg (show ¬ (v + 1 ≤ v) by omega)]
+          rw [ite_eq_right (show ¬ (v + 1 ≤ v) by omega)]
           by_cases hL : c.nmem (g.base 36 + c.nmem (g.base 3 + v)) < 1
-          · rw [if_pos hL, if_pos hL, hm3 v hv, if_pos le_rfl]
-          · rw [if_neg hL, if_neg hL, Machine.upd_same]
+          · rw [ite_eq_left hL, ite_eq_left hL, hm3 v hv, ite_eq_left le_rfl]
+          · rw [ite_eq_right hL, ite_eq_right hL, Machine.upd_same]
         · have e : (if c.nmem (g.base 36 + c.nmem (g.base 3 + j)) < 1 then c3.nmem else
               upd c3.nmem (g.base 48 + j) 1) (g.base 48 + v) = c3.nmem (g.base 48 + v) := by
             split_ifs
@@ -133,10 +133,10 @@ theorem flagS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
             · rw [Machine.upd_other _ _ _ (by omega)]
           rw [e, hm3 v hv]
           by_cases hjv : j + 1 ≤ v
-          · rw [if_pos (show j ≤ v by omega), if_pos hjv]
-          · rw [if_neg (show ¬ j ≤ v by omega), if_neg hjv])
+          · rw [ite_eq_left (show j ≤ v by omega), ite_eq_left hjv]
+          · rw [ite_eq_right (show ¬ j ≤ v by omega), ite_eq_right hjv])
     (j₀ := 0) ⟨e1.wb_right, by simp [c1], hG1.rμ, f1, fun v hv => by simp [c1]⟩ (Nat.zero_le _)
-  exact ⟨c', 1 + k, .seq e1 e, by omega, hw', hf', fun v hv => by rw [hm' v hv, if_neg (by omega)]⟩
+  exact ⟨c', 1 + k, .seq e1 e, by omega, hw', hf', fun v hv => by rw [hm' v hv, ite_eq_right (by omega)]⟩
 
 end proofs
 

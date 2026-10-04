@@ -54,7 +54,7 @@ theorem capx_iff (v f p : Point) (hne : f.2 ≠ v.2) :
         rcases mul_eq_zero.1 hc with h1 | h1 <;> [linarith; linarith]
     · rintro (⟨h1, -⟩ | ⟨-, h2, h3⟩)
       · linarith
-      · by_contra hc; push_neg at hc
+      · by_contra hc; push Not at hc
         rcases hc.lt_or_eq with hc | hc
         · exact h2 (by nlinarith)
         · exact h3 (by rw [hc]; ring)
@@ -62,7 +62,7 @@ theorem capx_iff (v f p : Point) (hne : f.2 ≠ v.2) :
     constructor
     · intro hp; left; exact ⟨h, by nlinarith⟩
     · rintro (⟨-, h2⟩ | ⟨h1, -⟩)
-      · by_contra hc; push_neg at hc; nlinarith
+      · by_contra hc; push Not at hc; nlinarith
       · linarith
 
 /-- The height index of a symbolic point. -/

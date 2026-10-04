@@ -287,12 +287,12 @@ theorem evCand_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
               (rayPt (s.eval (Qof P)) σ τ).1) ↔ τ < (Merge.rend ch).1 - (Merge.lend ch).1 := by
           rcases ha with ⟨h1, h2⟩ | ⟨h1, h2⟩
           · have hd1 : c.nreg oD = 1 := by
-              by_contra h; rw [hσd] at h1; unfold dirOf at h1; rw [if_neg h] at h1; norm_num at h1
-            rw [if_pos hd1, if_pos hd1, Visibility.rayPt_fst, h1, h2]
+              by_contra h; rw [hσd] at h1; unfold dirOf at h1; rw [ite_eq_right h] at h1; norm_num at h1
+            rw [ite_eq_left hd1, ite_eq_left hd1, Visibility.rayPt_fst, h1, h2]
             constructor <;> intro h <;> linarith
           · have hd1 : c.nreg oD ≠ 1 := by
-              intro h; rw [hσd] at h1; unfold dirOf at h1; rw [if_pos h] at h1; norm_num at h1
-            rw [if_neg hd1, if_neg hd1, Visibility.rayPt_fst, h1, h2]
+              intro h; rw [hσd] at h1; unfold dirOf at h1; rw [ite_eq_left h] at h1; norm_num at h1
+            rw [ite_eq_right hd1, ite_eq_right hd1, Visibility.rayPt_fst, h1, h2]
             constructor <;> intro h <;> linarith
         have hbFr := hbF'.congr hfarIff
         have k03 : c₃.nreg K0 = 0 := (E.hK.fix hI₃).1

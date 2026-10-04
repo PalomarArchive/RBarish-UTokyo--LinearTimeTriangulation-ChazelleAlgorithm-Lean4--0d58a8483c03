@@ -6,8 +6,9 @@ public import Chazelle.Core.SweepEvStopFin8
 /-!
 # The main theorem
 
-Chazelle's linear-time triangulation, assembled: the reduction `linear_of_fin` (down phase, up
-phase, sweep and stops all proved) applied to the last step of a stop origin `SweepEv.finTask`.
+Linear-time triangulation (Chazelle's theorem), by the program of this development, assembled:
+the reduction `linear_of_fin` (down phase, up phase, sweep and stops all proved) applied to the
+last step of a stop origin `SweepEv.finTask`.
 -/
 
 namespace Chazelle.Core

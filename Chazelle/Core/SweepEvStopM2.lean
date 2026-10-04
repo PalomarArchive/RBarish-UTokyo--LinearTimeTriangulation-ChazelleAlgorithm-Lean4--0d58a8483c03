@@ -60,7 +60,7 @@ theorem wall_j {k b : ℕ} (hb : b ≤ 1) :
     rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hb with rfl | rfl <;> norm_num [dirOf]]
 
 /-- **The admissible codes** of a stop record. -/
-def StOK (P : Polygon) (J : Merge.Junction) (N : NF) (kind k b : ℕ) : Prop :=
+def StOK (_P : Polygon) (J : Merge.Junction) (N : NF) (kind k b : ℕ) : Prop :=
   kind ≤ 2 ∧ b ≤ 1 ∧ (kind = 1 → k < N.nChords ∧ (endPos N k (1 - b)).edge < 6) ∧
     (kind = 2 → J.right.topIdx ≠ 0)
 
@@ -91,7 +91,7 @@ theorem not_mem_set_of_abs (C : Chain) {z : Point} (h : |z.1| = C.radius) : z �
 
 /-- **The end of a chord record off `C₂`**: its walk edge is below `6` (a vertical side of the
 box), and conversely; the end is a position of the class of `convS`. -/
-theorem end_off_iff (hP : J.P.Simple) {P : Polygon} {N : NF}
+theorem end_off_iff (_hP : J.P.Simple) {P : Polygon} {N : NF}
     (hN : IsNF (chainModel J.right) (Qof P) N) {k s : ℕ} (hk : k < N.nChords) :
     PosClass J.right (Qof P) (endPos N k s) ∧
     ((chainModel J.right).pos (Qof P) (endPos N k s) ∉ J.right.set ↔ (endPos N k s).edge < 6) := by
@@ -154,15 +154,15 @@ theorem stOrig_wall {Q : Polygon} {N : NF} (hN : IsNF (chainModel J.right) Q N) 
   have e2 : (2 * k + (1 - b)) % 2 = 1 - b := by omega
   rw [e1, e2] at hEO
   have hs : stOrig J Q N 1 k b = endOrigin J Q N (2 * k + (1 - b)) := by
-    unfold stOrig; rw [if_neg (by norm_num), if_pos rfl, wall_j hb]
+    unfold stOrig; rw [ite_eq_right (by norm_num), ite_eq_left rfl, wall_j hb]
   refine ⟨hs.trans hEO, ?_⟩
   rw [hs]
   unfold endOrigin
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hb with rfl | rfl
   · right; refine ⟨rfl, ?_⟩
-    rw [if_neg (by omega), show (2 * k + (1 - 0)) / 2 = k by omega]
+    rw [ite_eq_right (by omega), show (2 * k + (1 - 0)) / 2 = k by omega]
   · left; refine ⟨rfl, ?_⟩
-    rw [if_pos (by omega), show (2 * k + (1 - 1)) / 2 = k by omega]
+    rw [ite_eq_left (by omega), show (2 * k + (1 - 1)) / 2 = k by omega]
 
 /-- **The facts of an origin**: off the domain of `C`, not above the top of `C₂`, strictly inside
 the height band of the box, a point of `C` (shared vertex, top) or of a vertical side of the box
@@ -235,7 +235,7 @@ theorem stop_mem (hP : J.P.Simple) {P : Polygon} {N : NF}
   by_cases h0 : kind = 0
   · subst h0
     have hv : stOrig J (Qof P) N 0 k b = J.whole.vertex J.m₁ := by
-      unfold stOrig; rw [if_pos rfl]; rfl
+      unfold stOrig; rw [ite_eq_left rfl]; rfl
     rw [hv] at hf ⊢
     refine ⟨Or.inl (Or.inr ⟨dirOf b, hσ, (Merge.freeAt_vertex _ _ _).1 hf, rfl⟩),
       Or.inl (Or.inl ⟨dirOf b, hσ, hf, rfl⟩)⟩
@@ -257,14 +257,14 @@ theorem stop_mem (hP : J.P.Simple) {P : Polygon} {N : NF}
   · have h2 : kind = 2 := by omega
     subst h2
     have hv : stOrig J (Qof P) N 2 k b = J.whole.vertex (J.m₁ + J.right.topIdx) := by
-      unfold stOrig; rw [if_neg (by norm_num), if_neg (by norm_num), Merge.Junction.whole_vertex_add]
+      unfold stOrig; rw [ite_eq_right (by norm_num), ite_eq_right (by norm_num), Merge.Junction.whole_vertex_add]
       rfl
     have hf' := hf
     rw [hv] at hf'
     refine ⟨Or.inr ⟨dirOf b, hσ, (Merge.freeAt_vertex _ _ _).1 hf', by rw [hv]; rfl⟩,
       Or.inr ⟨dirOf b, hσ, ?_, ?_⟩⟩
-    · unfold stOrig at hf; rwa [if_neg (by norm_num), if_neg (by norm_num)] at hf
-    · unfold stOrig; rw [if_neg (by norm_num), if_neg (by norm_num)]
+    · unfold stOrig at hf; rwa [ite_eq_right (by norm_num), ite_eq_right (by norm_num)] at hf
+    · unfold stOrig; rw [ite_eq_right (by norm_num), ite_eq_right (by norm_num)]
 
 /-- A code `b ≤ 1` for a direction. -/
 theorem code_of_dir {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) :
@@ -292,8 +292,8 @@ theorem stop_complete (hP : J.P.Simple) {P : Polygon} {N : NF}
   · obtain ⟨b, hb, rfl⟩ := code_of_dir hσ
     refine ⟨0, 0, b, ⟨by norm_num, hb, fun h => absurd h (by norm_num), fun h => absurd h
       (by norm_num)⟩, ?_, ?_⟩
-    · unfold stOrig; rw [if_pos rfl]; exact hf
-    · rw [stopSet_eq]; unfold stOrig; rw [if_pos rfl]
+    · unfold stOrig; rw [ite_eq_left rfl]; exact hf
+    · rw [stopSet_eq]; unfold stOrig; rw [ite_eq_left rfl]
   · obtain ⟨k, hk, rfl⟩ := chord_of_mem hc
     have hσ : σ = 1 ∨ σ = -1 := by rcases ha with ⟨h, -⟩ | ⟨h, -⟩ <;> simp [h]
     obtain ⟨b, hb, rfl⟩ := code_of_dir hσ
@@ -315,11 +315,11 @@ theorem stop_complete (hP : J.P.Simple) {P : Polygon} {N : NF}
         rw [ht, ← Merge.Junction.whole_vertex_add, Nat.add_zero]; rfl
       refine ⟨0, 0, b, ⟨by norm_num, hb, fun h => absurd h (by norm_num), fun h => absurd h
         (by norm_num)⟩, ?_, ?_⟩
-      · unfold stOrig; rw [if_pos rfl, ← hv]; exact hf
-      · rw [stopSet_eq]; unfold stOrig; rw [if_pos rfl, hv]
+      · unfold stOrig; rw [ite_eq_left rfl, ← hv]; exact hf
+      · rw [stopSet_eq]; unfold stOrig; rw [ite_eq_left rfl, hv]
     · refine ⟨2, 0, b, ⟨le_rfl, hb, fun h => absurd h (by norm_num), fun _ => ht⟩, ?_, ?_⟩
-      · unfold stOrig; rw [if_neg (by norm_num), if_neg (by norm_num)]; exact hf
-      · rw [stopSet_eq]; unfold stOrig; rw [if_neg (by norm_num), if_neg (by norm_num)]
+      · unfold stOrig; rw [ite_eq_right (by norm_num), ite_eq_right (by norm_num)]; exact hf
+      · rw [stopSet_eq]; unfold stOrig; rw [ite_eq_right (by norm_num), ite_eq_right (by norm_num)]
 
 /-! ## The first hit of `C` -/
 

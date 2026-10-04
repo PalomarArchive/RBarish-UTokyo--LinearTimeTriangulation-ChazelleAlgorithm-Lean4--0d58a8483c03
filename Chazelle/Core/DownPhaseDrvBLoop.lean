@@ -86,8 +86,8 @@ theorem regInit_exec (c : Config) (hw : WordsBounded W c) {MD K H B₂ : ℕ}
       d1.nreg 212020 = c.nmem (MD + 1) ∧ d1.nreg 212011 = 0 := by
     unfold regInitB
     exec_block
-    all_goals (try (config_simp <;> simp (config := { failIfUnchanged := false }) only
-      [h01, h03, h05, h19] <;> omega))
+    all_goals (try (config_simp; simp (config := { failIfUnchanged := false }) only
+      [h01, h03, h05, h19]; omega))
     all_goals (try (refine ⟨by omega, ?_⟩))
     all_goals (repeat' apply And.intro)
     all_goals (config_simp <;> simp (config := { failIfUnchanged := false }) only
@@ -104,17 +104,17 @@ theorem regInit_exec (c : Config) (hw : WordsBounded W c) {MD K H B₂ : ℕ}
         d1 d2 k2 ∧ k2 ≤ 5 ∧ d2.nreg 212011 = (if c.nmem (MD + 1) = 1 then 1 else 0) := by
       by_cases c1 : d1.nreg 212020 < d1.nreg 212000
       · exact ⟨d1, 0 + 1, .ifLtN_true c1 (.skip hw1), by omega,
-          by rw [a11, if_neg (by omega)]⟩
+          by rw [a11, ite_eq_right (by omega)]⟩
       · by_cases c2 : d1.nreg 212000 < d1.nreg 212020
         · exact ⟨d1, 0 + 1 + 2, .ifLtN_false c1 (.ifLtN_true c2 (.skip hw1)), by omega,
-            by rw [a11, if_neg (by omega)]⟩
+            by rw [a11, ite_eq_right (by omega)]⟩
         · refine spec_ifLtN_false c1 ?_
           refine spec_ifLtN_false c2 ?_
           exec_block
           · omega
           · refine ⟨by omega, ?_⟩
             config_simp
-            rw [if_pos (by omega)]
+            rw [ite_eq_left (by omega)]
     exact ⟨d2, k2, e2, hk2, v, exec_frameB e2 (by decide)⟩
   have g : ∀ r, r ≠ 212011 → d2.nreg r = d1.nreg r := fun r hr =>
     f2.1 r (by simp only [decide_eq_false_iff_not]; exact hr)

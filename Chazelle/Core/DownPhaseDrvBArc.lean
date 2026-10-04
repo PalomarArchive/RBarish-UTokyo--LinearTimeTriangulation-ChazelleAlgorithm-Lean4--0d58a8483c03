@@ -162,9 +162,9 @@ theorem last_arc_edges (B : BaseCtx Q L E reg li) :
     show I.pos Q ⟨_, _⟩ = I.pos Q ⟨_, _⟩
     unfold CRec.lpos at w0
     unfold CRec.rpos at w1
-    simp only [Nat.zero_div, show (1 : ℕ) / 2 = 0 from rfl] at w0 w1 ⊢
+    simp only [show (1 : ℕ) / 2 = 0 from rfl] at w0 w1 ⊢
     rw [w0, w1]
-  simp only [Nat.zero_div, show (1 : ℕ) / 2 = 0 from rfl] at hpos
+  simp only [show (1 : ℕ) / 2 = 0 from rfl] at hpos
   rw [hpos] at hlt
   exact lt_irrefl _ hlt
 
@@ -201,7 +201,7 @@ theorem closedArc_range (B : BaseCtx Q L E reg li) {j : ℕ}
     rw [← hN, ← hsd, ← hed] at hk
     have hin : I.key Q s ≤ p + t ∧ p + t ≤ I.key Q e := by
       rcases hc with hc | hc | hc
-      · unfold sideInArc at hc; rw [if_pos hk] at hc; exact ⟨hc.1.le, hc.2.le⟩
+      · unfold sideInArc at hc; rw [ite_eq_left hk] at hc; exact ⟨hc.1.le, hc.2.le⟩
       · exact ⟨hc.ge, hc ▸ hk.le⟩
       · exact ⟨hc ▸ hk.le, hc.le⟩
     have h1 : s.edge ≤ p := by
@@ -234,7 +234,7 @@ theorem closedArc_range (B : BaseCtx Q L E reg li) {j : ℕ}
     have hor : I.key Q s ≤ p + t ∨ p + t ≤ I.key Q e := by
       rcases hc with hc | hc | hc
       · unfold sideInArc at hc
-        rw [if_neg (not_lt.2 hge)] at hc
+        rw [ite_eq_right (not_lt.2 hge)] at hc
         rcases hc with hc | hc
         · exact Or.inl hc.le
         · exact Or.inr hc.le

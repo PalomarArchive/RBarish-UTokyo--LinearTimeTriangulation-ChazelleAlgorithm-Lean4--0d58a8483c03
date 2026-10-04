@@ -55,7 +55,7 @@ theorem off_key {n g d : ℕ} (hg : g < n) (hd : d < n) {t : ℝ} (ht : 0 ≤ t)
   by_cases h : g + d < n
   · rw [Nat.mod_eq_of_lt h]
     push_cast
-    rw [if_pos (by linarith)]
+    rw [ite_eq_left (by linarith)]
     ring
   · obtain ⟨k, hk⟩ : ∃ k, g + d = n + k := ⟨g + d - n, by omega⟩
     have hkg : k + 1 ≤ g := by omega
@@ -64,7 +64,7 @@ theorem off_key {n g d : ℕ} (hg : g < n) (hd : d < n) {t : ℝ} (ht : 0 ≤ t)
     rw [e]
     have hlt' : (k : ℝ) + 1 ≤ g := by exact_mod_cast hkg
     have hk' : (g : ℝ) + d = n + k := by exact_mod_cast hk
-    rw [if_neg (by linarith)]
+    rw [ite_eq_right (by linarith)]
     linarith
 
 /-- The offset (as a natural number) of the walk vertex `p` from the walk vertex `g`. -/
@@ -94,78 +94,78 @@ theorem add_mod_inj {n g d d' : ℕ} (hd : d < n) (hd' : d' < n) (h : (g + d) % 
   rwa [Nat.mod_eq_of_lt hd, Nat.mod_eq_of_lt hd'] at h1
 
 /-- **Cyclic intervals are intervals of offsets** (measured from a base key outside them). -/
-theorem sideInArc_iff_off {n g u w x : ℝ} (hg : 0 ≤ g) (hgn : g < n) (hu : 0 ≤ u) (hun : u < n)
+theorem sideInArc_iff_off {n g u w x : ℝ} (_hg : 0 ≤ g) (_hgn : g < n) (hu : 0 ≤ u) (hun : u < n)
     (hw : 0 ≤ w) (hwn : w < n) (hx : 0 ≤ x) (hxn : x < n) (huw : off n g u < off n g w) :
     sideInArc u w x ↔ off n g u < off n g x ∧ off n g x < off n g w := by
   unfold off at *
   unfold sideInArc
   split_ifs at * <;> constructor <;>
     first
-    | (rintro ⟨h1, h2⟩; first | (constructor <;> linarith) | (left; linarith) | (right; linarith))
-    | (rintro (h1 | h1) <;> first | (constructor <;> linarith) | (exfalso; linarith))
+    | (rintro ⟨h1, h2⟩; first | (constructor! <;> linarith) | (right; linarith))
+    | (rintro (h1 | h1) <;> first | (constructor <;> linarith))
 
 /-- **Convexity**: a cyclic interval not containing the base `g` contains every key whose
 offset lies between the offsets of two of its keys. -/
-theorem sideInArc_convex {n g a b x y w : ℝ} (hg : 0 ≤ g) (hgn : g < n) (hx : 0 ≤ x)
-    (hxn : x < n) (hy : 0 ≤ y) (hyn : y < n) (hw : 0 ≤ w) (hwn : w < n)
+theorem sideInArc_convex {n g a b x y w : ℝ} (_hg : 0 ≤ g) (_hgn : g < n) (hx : 0 ≤ x)
+    (_hxn : x < n) (_hy : 0 ≤ y) (hyn : y < n) (hw : 0 ≤ w) (hwn : w < n)
     (hga : ¬ sideInArc a b g) (hxa : sideInArc a b x) (hya : sideInArc a b y)
     (h1 : off n g x < off n g w) (h2 : off n g w < off n g y) : sideInArc a b w := by
   by_cases hab : a < b
   · have hg' : g ≤ a ∨ b ≤ g := by
-      unfold sideInArc at hga; rw [if_pos hab] at hga
+      unfold sideInArc at hga; rw [ite_eq_left hab] at hga
       by_contra h; push Not at h; exact hga ⟨h.1, h.2⟩
-    unfold sideInArc at hxa hya ⊢; rw [if_pos hab] at hxa hya ⊢
+    unfold sideInArc at hxa hya ⊢; rw [ite_eq_left hab] at hxa hya ⊢
     unfold off at h1 h2
     rcases hg' with hg' | hg' <;> split_ifs at h1 h2 <;>
-      first | (constructor <;> linarith) | (exfalso; linarith)
+      first | (constructor <;> linarith)
   · have hg' : b ≤ g ∧ g ≤ a := by
-      unfold sideInArc at hga; rw [if_neg hab] at hga
+      unfold sideInArc at hga; rw [ite_eq_right hab] at hga
       push Not at hga; exact ⟨hga.2, hga.1⟩
-    unfold sideInArc at hxa hya ⊢; rw [if_neg hab] at hxa hya ⊢
+    unfold sideInArc at hxa hya ⊢; rw [ite_eq_right hab] at hxa hya ⊢
     unfold off at h1 h2
     rcases hxa with hxa | hxa <;> rcases hya with hya | hya <;> split_ifs at h1 h2 <;>
-      first | (left; linarith) | (right; linarith) | (exfalso; linarith)
+      first | (left; linarith) | (right; linarith)
 
 /-- If `z` is inside `(l, r)` and `x` is not (and `x ≠ r`), then `r` lies between `z` and `x`. -/
 theorem sideInArc_right {l r z x : ℝ} (hlr : l ≠ r) (hz : sideInArc l r z) (hx : ¬ sideInArc l r x)
     (hxr : x ≠ r) : sideInArc z x r := by
   rcases lt_or_gt_of_ne hlr with h | h
   · unfold sideInArc at *
-    rw [if_pos h] at hz hx
+    rw [ite_eq_left h] at hz hx
     have hx' : x ≤ l ∨ r < x := by
       by_contra hc; push Not at hc
       exact hx ⟨lt_of_le_of_ne' hc.1.le (by intro e; subst e; linarith [hc.1]),
         lt_of_le_of_ne hc.2 hxr⟩
     rcases hx' with hx' | hx'
-    · rw [if_neg (by linarith)]; left; linarith [hz.2]
-    · rw [if_pos (by linarith)]; exact ⟨hz.2, hx'⟩
+    · rw [ite_eq_right (by linarith)]; left; linarith [hz.2]
+    · rw [ite_eq_left (by linarith)]; exact ⟨hz.2, hx'⟩
   · unfold sideInArc at *
-    rw [if_neg (by linarith)] at hz hx
+    rw [ite_eq_right (by linarith)] at hz hx
     push Not at hx
     have hx' : r < x := lt_of_le_of_ne hx.2 (Ne.symm hxr)
     rcases hz with hz | hz
-    · rw [if_neg (by linarith)]; right; exact hx'
-    · rw [if_pos (by linarith)]; exact ⟨hz, hx'⟩
+    · rw [ite_eq_right (by linarith)]; right; exact hx'
+    · rw [ite_eq_left (by linarith)]; exact ⟨hz, hx'⟩
 
 /-- If `z` is inside `(l, r)` and `x` is not (and `x ≠ l`), then `l` lies between `x` and `z`. -/
 theorem sideInArc_left {l r z x : ℝ} (hlr : l ≠ r) (hz : sideInArc l r z) (hx : ¬ sideInArc l r x)
     (hxl : x ≠ l) : sideInArc x z l := by
   rcases lt_or_gt_of_ne hlr with h | h
   · unfold sideInArc at *
-    rw [if_pos h] at hz hx
+    rw [ite_eq_left h] at hz hx
     have hx' : x < l ∨ r ≤ x := by
       by_contra hc; push Not at hc
       exact hx ⟨lt_of_le_of_ne hc.1 (Ne.symm hxl), hc.2⟩
     rcases hx' with hx' | hx'
-    · rw [if_pos (by linarith [hz.1])]; exact ⟨hx', hz.1⟩
-    · rw [if_neg (by linarith [hz.2])]; right; exact hz.1
+    · rw [ite_eq_left (by linarith [hz.1])]; exact ⟨hx', hz.1⟩
+    · rw [ite_eq_right (by linarith [hz.2])]; right; exact hz.1
   · unfold sideInArc at *
-    rw [if_neg (by linarith)] at hz hx
+    rw [ite_eq_right (by linarith)] at hz hx
     push Not at hx
     have hx' : x < l := lt_of_le_of_ne hx.1 hxl
     rcases hz with hz | hz
-    · rw [if_pos (by linarith)]; exact ⟨hx', hz⟩
-    · rw [if_neg (by linarith)]; left; exact hx'
+    · rw [ite_eq_left (by linarith)]; exact ⟨hx', hz⟩
+    · rw [ite_eq_right (by linarith)]; left; exact hx'
 
 /-! ## Agreeing stretches of two walks -/
 
@@ -205,9 +205,9 @@ theorem sidePrev_eq (hA : Agree W W' g g' L) (hn : 0 < W.n) (hn' : 0 < W'.n) {d 
     sidePrev W ((g + d) % W.n) t = sidePrev W' ((g' + d) % W'.n) t := by
   unfold sidePrev
   by_cases h0 : t = 0
-  · rw [if_pos h0, if_pos h0, mod_pred_mod hn _ (ht h0), mod_pred_mod hn' _ (ht h0),
+  · rw [ite_eq_left h0, ite_eq_left h0, mod_pred_mod hn _ (ht h0), mod_pred_mod hn' _ (ht h0),
       hA (d - 1) (by omega)]
-  · rw [if_neg h0, if_neg h0, hA d hd.le]
+  · rw [ite_eq_right h0, ite_eq_right h0, hA d hd.le]
 
 /-- **Agreeing stretches have the same left sectors** at the same offset, away from the
 start. -/
@@ -270,7 +270,7 @@ theorem exists_arc_around {M : Model} (hM : GoodModel M) {Q : Polygon} {F : Set 
     rcases harc.2.2.2.2.1 with ⟨⟨c, hc, -⟩, -⟩ | ⟨-, rfl, rfl⟩
     · exact absurd hc (Set.notMem_empty c)
     · refine ⟨U, hU, 0, 0, harc, ?_⟩
-      unfold sideInArc; rw [if_neg (lt_irrefl _)]; exact Or.inl hx0
+      unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; exact Or.inl hx0
   · exact (walkAx_of_goodModel hM).arc_around hF.2.1 hF.1 hne hx
 
 /-- **The stretch bound (step (a) of the `γ + 1` bound).**  Let the counted edges and the cuts of
@@ -411,7 +411,7 @@ theorem arcWt_le_of_stretch {M M' : Model} (hM' : GoodModel M') {Q : Polygon}
         exact htransfer p p₀ t t₀ hpn hp₀n ht ht1 ht₀ ht₀1 hx hx₀ l' ⟨c, hc, pl, tl, hA, hl'eq⟩
           hl.1 hl.2
     · apply hnot
-      unfold sideInArc; rw [if_neg (lt_irrefl _)]; left; positivity
+      unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; left; positivity
   have hinj : Set.InjOn f (M.arcEdges a b) := by
     rintro p ⟨hpn, -, t, ht, ht1, hx⟩ q ⟨hqn, -, u, hu, hu1, hy⟩ hpq
     obtain ⟨hdpL, hp, -⟩ := hin p hpn t ht ht1 hx
@@ -425,7 +425,7 @@ theorem arcWt_le_of_stretch {M M' : Model} (hM' : GoodModel M') {Q : Polygon}
 
 /-! ## Covering a walk by pieces -/
 
-theorem off_inj {n g x y : ℝ} (hg : 0 ≤ g) (hgn : g < n) (hx : 0 ≤ x) (hxn : x < n) (hy : 0 ≤ y)
+theorem off_inj {n g x y : ℝ} (_hg : 0 ≤ g) (_hgn : g < n) (hx : 0 ≤ x) (hxn : x < n) (hy : 0 ≤ y)
     (hyn : y < n) (h : off n g x = off n g y) : x = y := by
   unfold off at h; split_ifs at h <;> linarith
 
@@ -486,13 +486,13 @@ theorem sideInArc_sub_left {a b k x : ℝ} (hk : sideInArc a b k) (hx : sideInAr
     sideInArc a b x := by
   unfold sideInArc at *
   by_cases hab : a < b
-  · rw [if_pos hab] at hk ⊢
-    rw [if_pos hk.1] at hx
+  · rw [ite_eq_left hab] at hk ⊢
+    rw [ite_eq_left hk.1] at hx
     exact ⟨hx.1, hx.2.trans hk.2⟩
-  · rw [if_neg hab] at hk ⊢
+  · rw [ite_eq_right hab] at hk ⊢
     by_cases hak : a < k
-    · rw [if_pos hak] at hx; exact Or.inl hx.1
-    · rw [if_neg hak] at hx
+    · rw [ite_eq_left hak] at hx; exact Or.inl hx.1
+    · rw [ite_eq_right hak] at hx
       rcases hk with hk | hk
       · exact absurd hk hak
       · rcases hx with hx | hx
@@ -503,13 +503,13 @@ theorem sideInArc_sub_right {a b k x : ℝ} (hk : sideInArc a b k) (hx : sideInA
     sideInArc a b x := by
   unfold sideInArc at *
   by_cases hab : a < b
-  · rw [if_pos hab] at hk ⊢
-    rw [if_pos hk.2] at hx
+  · rw [ite_eq_left hab] at hk ⊢
+    rw [ite_eq_left hk.2] at hx
     exact ⟨hk.1.trans hx.1, hx.2⟩
-  · rw [if_neg hab] at hk ⊢
+  · rw [ite_eq_right hab] at hk ⊢
     by_cases hkb : k < b
-    · rw [if_pos hkb] at hx; exact Or.inr hx.2
-    · rw [if_neg hkb] at hx
+    · rw [ite_eq_left hkb] at hx; exact Or.inr hx.2
+    · rw [ite_eq_right hkb] at hx
       rcases hk with hk | hk
       · rcases hx with hx | hx
         · exact Or.inl (hk.trans hx)
@@ -521,11 +521,11 @@ theorem sideInArc_before_cut {a b k q x : ℝ} (hk : sideInArc a b k) (hq : ¬ s
     (hkq : k < q) (hx : sideInArc k b x) : sideInArc k q x := by
   have hqk : ¬ sideInArc k b q := fun h => hq (sideInArc_sub_right hk h)
   unfold sideInArc at hqk hx ⊢
-  rw [if_pos hkq]
+  rw [ite_eq_left hkq]
   by_cases hkb : k < b
-  · rw [if_pos hkb] at hqk hx
+  · rw [ite_eq_left hkb] at hqk hx
     exact ⟨hx.1, lt_of_lt_of_le hx.2 (by by_contra h; push Not at h; exact hqk ⟨hkq, h⟩)⟩
-  · rw [if_neg hkb] at hqk
+  · rw [ite_eq_right hkb] at hqk
     exact absurd (Or.inl hkq) hqk
 
 /-- A cut `q` just before an inner key `k` bounds the part of the interval before `k`. -/
@@ -533,11 +533,11 @@ theorem sideInArc_after_cut {a b k q x : ℝ} (hk : sideInArc a b k) (hq : ¬ si
     (hqk' : q < k) (hx : sideInArc a k x) : sideInArc q k x := by
   have hqk : ¬ sideInArc a k q := fun h => hq (sideInArc_sub_left hk h)
   unfold sideInArc at hqk hx ⊢
-  rw [if_pos hqk']
+  rw [ite_eq_left hqk']
   by_cases hak : a < k
-  · rw [if_pos hak] at hqk hx
+  · rw [ite_eq_left hak] at hqk hx
     exact ⟨lt_of_le_of_lt (by by_contra h; push Not at h; exact hqk ⟨h, hqk'⟩) hx.1, hx.2⟩
-  · rw [if_neg hak] at hqk
+  · rw [ite_eq_right hak] at hqk
     exact absurd (Or.inr hqk') hqk
 
 /-- An interval inside one walk edge meets at most that edge. -/
@@ -548,7 +548,7 @@ theorem arcWt_le_one_of_within (M : Model) {k : ℕ} {a b : ℝ} (hab : a < b) (
         refine Set.ncard_le_ncard ?_ (Set.finite_singleton k)
         rintro p ⟨-, -, t, ht0, ht1, hx⟩
         unfold sideInArc at hx
-        rw [if_pos hab] at hx
+        rw [ite_eq_left hab] at hx
         have h1 : (p : ℝ) < k + 1 := by linarith [hx.1]
         have h2 : (k : ℝ) < p + 1 := by linarith [hx.2]
         have h1' : p < k + 1 := by exact_mod_cast h1

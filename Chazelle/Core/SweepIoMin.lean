@@ -64,7 +64,7 @@ theorem accOK_init (A : ℕ) (Mod : ℕ → Chain) (R₀ : ℝ) (z : Point) (σ 
   ⟨by omega, fun _ => rfl, fun h' => by omega⟩
 
 /-- The register effect of `takeL`. -/
-theorem takeL_val (m f : ℕ → ℕ) {A e h t : ℕ} (he : e < A ∨ A + 12 < e) (hh : h < A ∨ A + 12 < h)
+theorem takeL_val (m f : ℕ → ℕ) {A e h t : ℕ} (_he : e < A ∨ A + 12 < e) (hh : h < A ∨ A + 12 < h)
     (ht : t < A ∨ A + 12 < t) :
     regB m (takeL A e h t) f A = 1 ∧ regB m (takeL A e h t) f (A + 1) = f e ∧
     regB m (takeL A e h t) f (A + 2) = f h ∧ regB m (takeL A e h t) f (A + 3) = f t ∧
@@ -73,14 +73,14 @@ theorem takeL_val (m f : ℕ → ℕ) {A e h t : ℕ} (he : e < A ∨ A + 12 < e
     (∀ q, (q < A ∨ A + 7 < q) → regB m (takeL A e h t) f q = f q) := by
   simp only [takeL, regB, regI, upd]
   refine ⟨by simp, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun q hq => ?_⟩
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
-  · simp (disch := omega) only [if_neg, if_pos, if_true, ite_true]
+  · simp (disch := omega) only [ite_eq_right, ite_true]
+  · simp (disch := omega) only [ite_eq_right, ite_true]
+  · simp (disch := omega) only [ite_eq_right, ite_true]
+  · simp (disch := omega) only [ite_eq_right, ite_true]
+  · simp (disch := omega) only [ite_eq_right, ite_true]
+  · simp (disch := omega) only [ite_eq_right, ite_true]
+  · simp (disch := omega) only [ite_eq_right, ite_true]
+  · simp (disch := omega) only [ite_eq_right]
 
 /-- **Taking a candidate** that precedes every offered one. -/
 theorem take_irs {A e h t : ℕ} {Mod : ℕ → Chain} {R₀ : ℝ} {z : Point} {σ : ℝ} {L : Set ℝ}
@@ -104,7 +104,7 @@ theorem take_irs {A e h t : ℕ} {Mod : ℕ → Chain} {R₀ : ℝ} {z : Point} 
   rintro c' rfl
   obtain ⟨v0, v1, v2, v3, v4, v5, v6, v7, vo⟩ := takeL_val c.nmem c.nreg hout.1 hout.2.1 hout.2.2
   unfold AccOK
-  simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk]
+  simp only
   refine ⟨⟨by rw [v0], fun h0 => by rw [v0] at h0; omega, fun _ => ⟨τ, Set.mem_insert _ _,
     fun τ' hτ' => ?_, by rw [v3]; exact htag, by rw [v1, v2, v3]; exact hpp,
     by rw [v1, v3]; exact he, by rw [v1, v2, v3]; exact hpos, ?_⟩⟩, vo, trivial⟩
@@ -587,26 +587,26 @@ theorem offerF_irs {A dsc e h t dR nR o : ℕ} {Mod : ℕ → Chain} {R₀ : ℝ
           alg hm1' h' a' m'
       by_cases hb1 : upd c₁.nreg o (c₁.nreg e + c₁.nreg K1) o < upd c₁.nreg o (c₁.nreg e + c₁.nreg K1) nR
       · rw [upd_same, n2, hn, k1₁] at hb1
-        refine IRS.ifT (by simp only [Programs.Config.nreg_mk]; rw [upd_same, n2, hn, k1₁]; exact hb1)
+        refine IRS.ifT (by simp only; rw [upd_same, n2, hn, k1₁]; exact hb1)
           ((off2 ?_).mono le_rfl ?_) |>.mono (by omega) (fun _ h => h)
         · rw [← hpos1]
           exact walk_pos_good C (Qof P) he1 hpp1 (by show c₁.nreg e ≠ 5; omega)
             (fun h' => by change c₁.nreg e = 2 * C.m + 6 at h'; omega)
         · rintro c' ⟨hL', hk', ha', hm'⟩
           exact ⟨hL', finish c' hk' ha' hm'⟩
-      · refine IRS.ifF (by simp only [Programs.Config.nreg_mk]; exact hb1) ?_ |>.mono
+      · refine IRS.ifF (by simp only; exact hb1) ?_ |>.mono
           (K := offerK + 6) (by omega) (fun _ h => h)
         rw [upd_same, n2, hn, k1₁] at hb1
         by_cases hb2 : upd c₁.nreg o (c₁.nreg e + c₁.nreg K1) nR < upd c₁.nreg o (c₁.nreg e + c₁.nreg K1) o
         · rw [upd_same, n2, hn, k1₁] at hb2
-          refine IRS.ifT (by simp only [Programs.Config.nreg_mk]; rw [upd_same, n2, hn, k1₁]; exact hb2)
+          refine IRS.ifT (by simp only; rw [upd_same, n2, hn, k1₁]; exact hb2)
             ((off2 ?_).mono le_rfl ?_) |>.mono (by omega) (fun _ h => h)
           · rw [← hpos1]
             exact walk_pos_good C (Qof P) he1 hpp1 (by show c₁.nreg e ≠ 5; omega)
               (fun h' => by change c₁.nreg e = 2 * C.m + 6 at h'; omega)
           · rintro c' ⟨hL', hk', ha', hm'⟩
             exact ⟨hL', finish c' hk' ha' hm'⟩
-        · refine IRS.ifF (by simp only [Programs.Config.nreg_mk]; exact hb2) ?_ |>.mono
+        · refine IRS.ifF (by simp only; exact hb2) ?_ |>.mono
             (K := offerK + 4) (by omega) (fun _ h => h)
           rw [upd_same, n2, hn, k1₁] at hb2
           have hlast : c₁.nreg e = 2 * C.m + 6 := by rw [hm]; omega
@@ -619,9 +619,9 @@ theorem offerF_irs {A dsc e h t dR nR o : ℕ} {Mod : ℕ → Chain} {R₀ : ℝ
               hcase1.resolve_left (by omega)
             have habove := slit_above C (Qof P) hpp1 (Or.inr ⟨hlast, hpar⟩)
             rw [hpos1, hz2] at habove
-            refine IRS.ifT (by simp only [Programs.Config.nreg_mk]; rw [k0₂, h2]; exact hb3)
+            refine IRS.ifT (by simp only; rw [k0₂, h2]; exact hb3)
               (drop _ hI₂ alg hm1' fr2 a2 habove offerK)
-          · refine IRS.ifF (by simp only [Programs.Config.nreg_mk]; exact hb3)
+          · refine IRS.ifF (by simp only; exact hb3)
               ((off2 ?_).mono (by omega) ?_)
             · rw [k0₂, h2] at hb3
               rw [← hpos1]

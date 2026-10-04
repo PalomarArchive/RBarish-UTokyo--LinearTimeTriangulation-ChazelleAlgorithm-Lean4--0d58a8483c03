@@ -4900,7 +4900,7 @@ theorem side_dist_vert (x y e : ℝ) : dist ((x, y + e) : Point) (x, y) = |e| :=
 /-- The bottom midpoint of the box is the point of the position `(2, 1/2)`. -/
 theorem sidePt_bottom (β : Bool) : sidePt (C.sideWalk β) 2 (1 / 2) = (0, -C.radius) := by
   rw [(C.sidePt_box β (1 / 2)).2.2.1]
-  apply point_ext <;> simp only <;> ring
+  apply point_ext <;> simp only; ring
 
 /-- Just above the bottom midpoint of the box, the points are in the left sector of the
 position `(2, 1/2)`. -/

@@ -123,7 +123,7 @@ theorem mem1_keep {m₀ m : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
       else if a = B' + 3 * rankF (keepX li n) L i then (L.getD i (0, 0, 0)).1 else m a) =
       mem1 m₀ li n L B' X (i + 1) a := by
   have hr := rankF_succ (keepX li n) (0, 0, 0) hi
-  rw [if_pos hk] at hr
+  rw [ite_eq_left hk] at hr
   have hle := rankF_le (keepX li n) L i
   set j := rankF (keepX li n) L i with hj
   have hg := getD_keepL (li := li) (n := n) hi hk
@@ -137,14 +137,14 @@ theorem mem1_keep {m₀ m : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
   rw [hr]
   by_cases h1 : a = X + 2 * i + 1
   · subst h1
-    rw [if_pos rfl, if_neg (by omega), if_pos (by omega), show X + 2 * i + 1 - X = 2 * i + 1 by
-      omega, tbl, if_pos (hkc 1 (by norm_num)), hnc 1 (by norm_num)]
+    rw [ite_eq_left rfl, ite_eq_right (by omega), ite_eq_left (by omega), show X + 2 * i + 1 - X = 2 * i + 1 by
+      omega, tbl, ite_eq_left (hkc 1 (by norm_num)), hnc 1 (by norm_num)]
   by_cases h2 : a = X + 2 * i
   · subst h2
-    rw [if_neg h1, if_pos rfl, if_neg (by omega), if_pos (by omega), show X + 2 * i - X = 2 * i by
-      omega, tbl, show 2 * i = 2 * i + 0 by rfl, if_pos (hkc 0 (by norm_num)),
+    rw [ite_eq_right h1, ite_eq_left rfl, ite_eq_right (by omega), ite_eq_left (by omega), show X + 2 * i - X = 2 * i by
+      omega, tbl, show 2 * i = 2 * i + 0 by rfl, ite_eq_left (hkc 0 (by norm_num)),
       hnc 0 (by norm_num)]
-  rw [if_neg h1, if_neg h2]
+  rw [ite_eq_right h1, ite_eq_right h2]
   have htw : ∀ s, s < 3 → tw (keepL li n L) (3 * j + s) =
       if s = 0 then (L.getD i (0, 0, 0)).1 else if s = 1 then (L.getD i (0, 0, 0)).2.1
       else (L.getD i (0, 0, 0)).2.2 := fun s hs => by
@@ -152,20 +152,20 @@ theorem mem1_keep {m₀ m : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
     rw [show (3 * j + s) % 3 = s by omega, show (3 * j + s) / 3 = j by omega, hg]
   by_cases h3 : a = B' + 3 * j + 2
   · subst h3
-    rw [if_pos rfl, if_pos (by omega), show B' + 3 * j + 2 - B' = 3 * j + 2 by omega,
+    rw [ite_eq_left rfl, ite_eq_left (by omega), show B' + 3 * j + 2 - B' = 3 * j + 2 by omega,
       htw 2 (by norm_num)]
     simp
   by_cases h4 : a = B' + 3 * j + 1
   · subst h4
-    rw [if_neg h3, if_pos rfl, if_pos (by omega), show B' + 3 * j + 1 - B' = 3 * j + 1 by omega,
+    rw [ite_eq_right h3, ite_eq_left rfl, ite_eq_left (by omega), show B' + 3 * j + 1 - B' = 3 * j + 1 by omega,
       htw 1 (by norm_num)]
     simp
   by_cases h5 : a = B' + 3 * j
   · subst h5
-    rw [if_neg h3, if_neg h4, if_pos rfl, if_pos (by omega),
+    rw [ite_eq_right h3, ite_eq_right h4, ite_eq_left rfl, ite_eq_left (by omega),
       show B' + 3 * j - B' = 3 * j + 0 by omega, htw 0 (by norm_num)]
     simp
-  rw [if_neg h3, if_neg h4, if_neg h5]
+  rw [ite_eq_right h3, ite_eq_right h4, ite_eq_right h5]
   split_ifs <;> first | rfl | omega
 
 /-- The memory step of a dropped chord. -/
@@ -176,7 +176,7 @@ theorem mem1_drop {m₀ m : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
       mem1 m₀ li n L B' X (i + 1) a := by
   have hr := rankF_succ (keepX li n) (0, 0, 0) hi
   rw [hk] at hr
-  simp only [Bool.false_eq_true, if_false, Nat.add_zero] at hr
+  simp only [Bool.false_eq_true, ite_false, Nat.add_zero] at hr
   have hle := rankF_le (keepX li n) L i
   have hkc : ∀ s, s < 2 → keptC li n L (2 * i + s) = false := fun s hs => by
     unfold keptC; rw [show (2 * i + s) / 2 = i by omega]; exact hk
@@ -185,21 +185,21 @@ theorem mem1_drop {m₀ m : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
   rw [hr]
   by_cases h1 : a = X + 2 * i + 1
   · subst h1
-    rw [if_pos rfl, if_neg (by omega), if_pos (by omega), show X + 2 * i + 1 - X = 2 * i + 1 by
+    rw [ite_eq_left rfl, ite_eq_right (by omega), ite_eq_left (by omega), show X + 2 * i + 1 - X = 2 * i + 1 by
       omega, tbl, hkc 1 (by norm_num)]
     simp
   by_cases h2 : a = X + 2 * i
   · subst h2
-    rw [if_neg h1, if_pos rfl, if_neg (by omega), if_pos (by omega), show X + 2 * i - X = 2 * i + 0
+    rw [ite_eq_right h1, ite_eq_left rfl, ite_eq_right (by omega), ite_eq_left (by omega), show X + 2 * i - X = 2 * i + 0
       by omega, tbl, hkc 0 (by norm_num)]
     simp
-  rw [if_neg h1, if_neg h2]
+  rw [ite_eq_right h1, ite_eq_right h2]
   by_cases h6 : B' ≤ a ∧ a < B' + 3 * rankF (keepX li n) L i
-  · rw [if_pos h6, if_pos h6]
-  · rw [if_neg h6, if_neg h6]
+  · rw [ite_eq_left h6, ite_eq_left h6]
+  · rw [ite_eq_right h6, ite_eq_right h6]
     by_cases h7 : X ≤ a ∧ a < X + 2 * i
-    · rw [if_pos h7, if_pos (by omega)]
-    · rw [if_neg h7, if_neg (by omega)]
+    · rw [ite_eq_left h7, ite_eq_left (by omega)]
+    · rw [ite_eq_right h7, ite_eq_right (by omega)]
 
 /-! ## The pieces of one chord -/
 
@@ -219,10 +219,10 @@ theorem dLoad_exec (c : Config) (hw : WordsBounded W c) {a : ℕ} (h111 : c.nreg
   unfold dLoad
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h111, h100]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 a5 => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h111, h100]
 
 /-- The equality test of the flag. -/
@@ -233,18 +233,18 @@ theorem dEq_exec (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W) :
       (∀ r, r ≠ 200115 → c'.nreg r = c.nreg r) ∧ c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧
       c'.rmem = c.rmem ∧ c'.output = c.output := by
   by_cases h1 : c.nreg 200112 < c.nreg 200116
-  · exact ⟨c, _, .ifLtN_true h1 (.skip hw), by omega, by rw [if_neg (by omega)],
+  · exact ⟨c, _, .ifLtN_true h1 (.skip hw), by omega, by rw [ite_eq_right (by omega)],
       fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
   by_cases h2 : c.nreg 200116 < c.nreg 200112
   · exact ⟨c, _, .ifLtN_false h1 (.ifLtN_true h2 (.skip hw)), by omega,
-      by rw [if_neg (by omega)], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
+      by rw [ite_eq_right (by omega)], fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
   have e := Exec.constN (P := P) hw 200115 1 hW
   exact ⟨_, _, .ifLtN_false h1 (.ifLtN_false h2 e), by omega, by simp [show c.nreg 200112 =
     c.nreg 200116 by omega], fun r hr => by simp [hr], rfl, rfl, rfl, rfl⟩
 
 /-- **The start-vertex test.** -/
 theorem dTest_exec (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W) {li : Bool} {n p : ℕ}
-    (hp1 : p ≠ 200116) (h101 : c.nreg 200101 = 0)
+    (_hp1 : p ≠ 200116) (h101 : c.nreg 200101 = 0)
     (hbit : c.nreg 200103 = if li then 1 else 0) (h104 : c.nreg 200104 = n - 1) :
     ∃ c' k, Exec P W (dTest p) c c' k ∧ k ≤ 8 ∧
       c'.nreg 200115 = (if c.nreg 200112 = wStart li n (c.nreg p) then 1 else c.nreg 200115) ∧
@@ -281,13 +281,11 @@ theorem dKeep_exec (c : Config) (hw : WordsBounded W c) {w x j : ℕ} (h119 : c.
       c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   unfold dKeep
   exec_block
-  all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h119, h117, h118, h100]; omega)
   refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 a4 => ?_, fun a => ?_, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h119, h117, h118, h100]
-  all_goals try omega
   simp only [Machine.upd_apply]
   congr 1 <;> (try ring_nf)
 
@@ -301,11 +299,10 @@ theorem dDrop_exec (c : Config) (hw : WordsBounded W c) {x : ℕ} (h117 : c.nreg
       c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   unfold dDrop
   exec_block
-  all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h117, h100]; omega)
   refine ⟨rfl, ?_, fun r a1 => ?_, fun a => ?_, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h117, h100, h101]
   simp only [Machine.upd_apply]
 

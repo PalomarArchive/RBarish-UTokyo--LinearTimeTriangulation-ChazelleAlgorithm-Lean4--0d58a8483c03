@@ -24,7 +24,7 @@ variable (J : Junction)
 theorem left_vertex (k : ℕ) : J.left.vertex k = J.whole.vertex k := rfl
 
 theorem right_vertex (k : ℕ) : J.right.vertex k = J.whole.vertex (J.m₁ + k) := by
-  simp only [Chain.vertex, Chain.edgeIdx, Junction.left, Junction.right, Junction.whole,
+  simp only [Chain.vertex, Chain.edgeIdx, Junction.right, Junction.whole,
     Nat.add_assoc]
 
 /-- **The top index of the union.** -/
@@ -52,11 +52,11 @@ theorem whole_topIdx : J.whole.topIdx =
       · rw [e]; exact J.left.vertex_snd_le_top (by omega)
       · rw [e]; exact (J.right.vertex_snd_le_top (by omega)).trans hc
     · by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have := J.left.topIdx_min (j := J.whole.topIdx) (by omega) (fun i hi => by
         rw [left_vertex, left_vertex]; exact J.whole.vertex_snd_le_top (by omega))
       omega
-  · push_neg at hc
+  · push Not at hc
     apply le_antisymm
     · apply J.whole.topIdx_min (by omega)
       intro i hi
@@ -88,7 +88,7 @@ theorem whole_sideBeta : J.whole.sideBeta =
   split_ifs at hT ⊢ with hc
   · unfold Chain.sideBeta Chain.slitTop Chain.top Chain.radius
     rw [hT]; rfl
-  · push_neg at hc
+  · push Not at hc
     -- the top of `C₂` is not its first vertex (the shared vertex is a vertex of `C₁`)
     have h0 : 0 < J.right.topIdx := by
       by_contra h

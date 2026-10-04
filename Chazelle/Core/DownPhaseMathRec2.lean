@@ -128,8 +128,8 @@ theorem partner_spec {N : NF} {r : ℕ} {x : WPos}
     = some i₀ from h₀]
   simp only
   by_cases hl : (N.chord i₀).lpos = x
-  · left; rw [if_pos hl]; exact ⟨hl.symm, rfl⟩
-  · right; rw [if_neg hl]; exact ⟨(hpi.resolve_left hl).symm, rfl⟩
+  · left; rw [ite_eq_left hl]; exact ⟨hl.symm, rfl⟩
+  · right; rw [ite_eq_right hl]; exact ⟨(hpi.resolve_left hl).symm, rfl⟩
 
 /-! ## The arcs of a region record -/
 

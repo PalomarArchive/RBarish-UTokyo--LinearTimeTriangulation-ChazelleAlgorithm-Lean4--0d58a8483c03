@@ -150,7 +150,7 @@ theorem regOf_spec {M : Model} {Q : Polygon} {N : NF} (h : IsNF M Q N) :
       ∀ j, j < N.arcs.length → ProperPos M Q Q.n (N.arc j).s ∧ ProperPos M Q Q.n (N.arc j).e := by
   classical
   unfold regOf
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h.2.2.2
 
 /-! ## Memory layouts -/

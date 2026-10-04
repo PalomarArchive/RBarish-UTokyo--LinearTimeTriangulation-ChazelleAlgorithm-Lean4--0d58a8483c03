@@ -77,9 +77,9 @@ theorem keyBkt_mono (Q : Polygon) (N : NF) {x y : WPos}
         (p' := fun j => decide ((interiorModel Q).key Q (N.arc j).s < (interiorModel Q).key Q x))
         (fun i hi => by simp only [decide_eq_true_eq] at hi ⊢; linarith) hj
         (by simp only [decide_eq_true_eq]; linarith) (by simp [hjy])
-      rw [if_pos ⟨j, hj, hjy⟩]
+      rw [ite_eq_left ⟨j, hj, hjy⟩]
       split_ifs <;> omega
-    · rw [if_neg hex]
+    · rw [ite_eq_right hex]
       split_ifs <;> omega
   · unfold keyBkt; rw [h]
 
@@ -117,7 +117,6 @@ theorem bcnt_add (bk : ℕ → ℕ) (a c b : ℕ) :
   | zero => simp [bcnt, bfilt]
   | succ c ih =>
     rw [← Nat.add_assoc, DrvR.bcnt_succ, ih, DrvR.bcnt_succ (bk := fun q => bk (a + q))]
-    beta_reduce
     split_ifs <;> omega
 
 /-- The number of ends of `l` in bucket `b`. -/
@@ -195,7 +194,7 @@ end count
 /-! ## The order of the new codes -/
 
 /-- The positions of the new event codes. -/
-theorem wposOf_new' {L L₂ : List (ℕ × ℕ × ℕ)} {q : ℕ} (hq : q < 2 * L₂.length) :
+theorem wposOf_new' {L L₂ : List (ℕ × ℕ × ℕ)} {q : ℕ} (_hq : q < 2 * L₂.length) :
     wposOf (L ++ L₂) (2 * L.length + q) = DrvR.endPos L₂ q := by
   have e2 : (2 * L.length + q) / 2 = L.length + q / 2 := by omega
   have e3 : (2 * L.length + q) % 2 = q % 2 := by omega
@@ -248,7 +247,7 @@ theorem gs_of_mem {m : ℕ} (hm : m ∈ gapStarts (interiorModel Q) Q L E) :
   exact ⟨k, hk, by rw [DrvD.gs_eq hk]; exact hkm⟩
 
 theorem gs_strict {k k' : ℕ} (hk : k < (gapStarts (interiorModel Q) Q L E).length)
-    (hk' : k' < (gapStarts (interiorModel Q) Q L E).length)
+    (_hk' : k' < (gapStarts (interiorModel Q) Q L E).length)
     (h : DrvD.gs (interiorModel Q) Q L E k < DrvD.gs (interiorModel Q) Q L E k') : k < k' := by
   by_contra hc
   push Not at hc
@@ -267,8 +266,8 @@ theorem len_filter_lt (c A : ℕ) :
   | succ A ih =>
     rw [List.range_succ, List.filter_append, List.length_append, ih]
     by_cases h : A < c
-    · simp [h] <;> omega
-    · simp [h] <;> omega
+    · simp [h]; omega
+    · simp [h]; omega
 
 /-- The bucket of a key, from the number `c` of arc starts below it. -/
 theorem keyBkt_eq {x : WPos} {A c : ℕ}
@@ -293,11 +292,11 @@ theorem keyBkt_eq {x : WPos} {A c : ℕ}
   · intro hex
     unfold st at hex
     unfold keyBkt
-    rw [hf, len_filter_lt, hm, if_pos hex]
+    rw [hf, len_filter_lt, hm, ite_eq_left hex]
   · intro hex
     unfold st at hex
     unfold keyBkt
-    rw [hf, len_filter_lt, hm, if_neg hex, Nat.add_zero]
+    rw [hf, len_filter_lt, hm, ite_eq_right hex, Nat.add_zero]
 
 /-- The first arc of bucket `b` (`A` arcs). -/
 def arcA (A b : ℕ) : ℕ := if b = 0 then A - 1 else (b - 1) / 2
@@ -309,7 +308,9 @@ variable (hK : 0 < L.length) (hperm : E.Perm (List.range (2 * L.length)))
   (hsort : E.Pairwise (codeLe (interiorModel Q) Q L))
 include hK hperm hsort
 
-theorem hElen : 0 < E.length := by rw [hperm.length_eq, List.length_range]; omega
+omit hK hperm hsort in
+theorem hElen (hK : 0 < L.length) (hperm : E.Perm (List.range (2 * L.length)))
+    (_hsort : E.Pairwise (codeLe (interiorModel Q) Q L)) : 0 < E.length := by rw [hperm.length_eq, List.length_range]; omega
 
 /-- **The arc starts increase strictly.** -/
 theorem st_lt {i i' : ℕ} (hii : i < i') (hi' : i' < (BuildNF.buildNF (interiorModel Q) Q L E).arcs.length) :
@@ -398,21 +399,21 @@ theorem arc_of_bkt {j : ℕ} {x : WPos}
     have := (hkb j hj.le (fun i hi => ⟨fun h => by
         by_contra h'; have := hle j i (by omega) hi; linarith,
       fun h => by rw [hx]; exact hlt i j h hj⟩)).1 ⟨j, hj, hx.symm⟩
-    left; rw [this]; unfold arcA; rw [if_neg (by omega)]; omega
+    left; rw [this]; unfold arcA; rw [ite_eq_right (by omega)]; omega
   · rcases Nat.lt_or_ge (j + 1) A with hj1 | hj1
     · rw [hke.1 hj1] at hx
       have := (hkb (j + 1) hj1.le (fun i hi => ⟨fun h => by
           by_contra h'; have := hle (j + 1) i (by omega) hi; linarith,
         fun h => by rw [hx]; exact hlt i (j + 1) h hj1⟩)).1 ⟨j + 1, hj1, hx.symm⟩
-      right; rw [this]; unfold arcB; rw [if_neg (by omega)]; omega
+      right; rw [this]; unfold arcB; rw [ite_eq_right (by omega)]; omega
     · rw [hke.2 (by omega)] at hx
       have := (hkb 0 (Nat.zero_le _) (fun i hi => ⟨fun h => by
           have := hle 0 i (by omega) hi; linarith, fun h => by omega⟩)).1 ⟨0, by omega, hx.symm⟩
-      right; rw [this]; unfold arcB; rw [if_pos (by omega)]; omega
+      right; rw [this]; unfold arcB; rw [ite_eq_left (by omega)]; omega
   · rcases Nat.lt_or_ge (j + 1) A with hj1 | hj1
     · rw [hke.1 hj1] at hx
       unfold sideInArc at hx
-      rw [if_pos (hlt j (j + 1) (by omega) hj1)] at hx
+      rw [ite_eq_left (hlt j (j + 1) (by omega) hj1)] at hx
       have := (hkb (j + 1) hj1.le (fun i hi => ⟨fun h => by
           by_contra h'; have := hle (j + 1) i (by omega) hi; linarith,
         fun h => by have := hle i j (by omega) hj; linarith⟩)).2 (by
@@ -420,21 +421,21 @@ theorem arc_of_bkt {j : ℕ} {x : WPos}
           rcases Nat.lt_or_ge j i with hji | hji
           · have := hle (j + 1) i (by omega) hi; linarith
           · have := hle i j hji hj; linarith)
-      left; rw [this]; unfold arcA; rw [if_neg (by omega)]; omega
+      left; rw [this]; unfold arcA; rw [ite_eq_right (by omega)]; omega
     · rw [hke.2 (by omega)] at hx
       unfold sideInArc at hx
-      rw [if_neg (by have := hle 0 j (by omega) hj; linarith)] at hx
+      rw [ite_eq_right (by have := hle 0 j (by omega) hj; linarith)] at hx
       rcases hx with hx | hx
       · have := (hkb A le_rfl (fun i hi => ⟨fun _ => hi,
           fun _ => by have := hle i j (by omega) hj; linarith⟩)).2 (by
             rintro ⟨i, hi, hie⟩
             have := hle i j (by omega) hj; linarith)
-        left; rw [this]; unfold arcA; rw [if_neg (by omega)]; omega
+        left; rw [this]; unfold arcA; rw [ite_eq_right (by omega)]; omega
       · have := (hkb 0 (Nat.zero_le _) (fun i hi => ⟨fun h => by
             have := hle 0 i (by omega) hi; linarith, fun h => by omega⟩)).2 (by
             rintro ⟨i, hi, hie⟩
             have := hle 0 i (by omega) hi; linarith)
-        left; rw [this]; unfold arcA; rw [if_pos rfl]; omega
+        left; rw [this]; unfold arcA; rw [ite_eq_left rfl]; omega
 
 /-- **At most `4 M` ends per bucket.** -/
 theorem bcnt_le_four {reg : ℕ → Set Point}

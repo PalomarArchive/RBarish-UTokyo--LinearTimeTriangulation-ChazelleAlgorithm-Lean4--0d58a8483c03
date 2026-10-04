@@ -168,7 +168,7 @@ theorem asmK_exec (k : ℕ) (hk : k < 4) (c : Config) (hw : WordsBounded W c) {c
     obtain ⟨Va, Vb, hs⟩ := hok hf
     obtain ⟨hu, hLE, hq, hq1, hed⟩ := slotOK_edges hs
     set sl := slotAt c₀ k with hsld
-    have e : slotsOf c₀ (k + 1) = slotsOf c₀ k ++ [sl] := by rw [hsucc, if_pos hf]
+    have e : slotsOf c₀ (k + 1) = slotsOf c₀ k ++ [sl] := by rw [hsucc, ite_eq_left hf]
     have hlen : ((slotsOf c₀ (k + 1)).flatMap (slotPcs c₀.nmem n)).length =
         ((slotsOf c₀ k).flatMap (slotPcs c₀.nmem n)).length + sl.q := by
       rw [e, List.flatMap_append, List.length_append, List.flatMap_singleton, slotPcs_length]
@@ -224,7 +224,7 @@ theorem asmK_exec (k : ℕ) (hk : k < 4) (c : Config) (hw : WordsBounded W c) {c
   · -- the slot is free
     have hf0 : c₀.nreg (170200 + 5 * k) = 0 := by omega
     have hlt : c.nreg (170200 + 5 * k) < c.nreg 170011 := by rw [h0, hf0, h11]; omega
-    have e : slotsOf c₀ (k + 1) = slotsOf c₀ k := by rw [hsucc, if_neg hf, List.append_nil]
+    have e : slotsOf c₀ (k + 1) = slotsOf c₀ k := by rw [hsucc, ite_eq_right hf, List.append_nil]
     refine ⟨c, _, .ifLtN_true hlt (.skip hw), by rw [e]; omega, by rw [e]; omega,
       by rw [e]; exact hA, BuildRam.FrameM.refl _ _⟩
 

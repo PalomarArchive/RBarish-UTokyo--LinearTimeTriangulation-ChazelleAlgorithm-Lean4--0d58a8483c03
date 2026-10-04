@@ -53,7 +53,7 @@ theorem cand1Spec_of (hB : BruteSpec) (hT : TabStepSpec) (hS : ShrStepSpec) : Ca
   have hKB' : BruteQ J N₂ (c.nreg qJ) z →
       κB * (N₁.arcs.length + 1) * (F (c₀.nreg (sw 5)) + 1) ≤ KB := by
     intro h
-    rw [hKB, if_pos h]
+    rw [hKB, ite_eq_left h]
     exact Nat.mul_le_mul (Nat.mul_le_mul_right _ (by omega)) le_rfl
   have hLK := Cand1.lhsK_le (c₀.nreg TLR) (F (c₀.nreg (sw 5))) (c₀.nreg (sw 6))
   have h1 : κB + κT + κS + 30000 ≤

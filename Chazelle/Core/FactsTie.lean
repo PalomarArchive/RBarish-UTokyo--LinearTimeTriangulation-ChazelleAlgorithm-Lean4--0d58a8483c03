@@ -83,7 +83,6 @@ theorem ccw_ew {B A : Point} {s s' : ℝ} (hs : 0 < s) (hs' : 0 < s')
         | (simp at h; done)
         | (simp at h'; done)
         | nlinarith
-        | (simp at h h' <;> nlinarith)
   · rintro ⟨h1, h2⟩
     rcases hE with ⟨h, -⟩ | ⟨h, -⟩ | ⟨-, -, h⟩ | ⟨-, h, -⟩ <;>
       rcases hW with ⟨h', -⟩ | ⟨h', -⟩ | ⟨-, -, h'⟩ | ⟨-, h', -⟩ <;> nlinarith
@@ -173,7 +172,7 @@ theorem cyc_cover {a b c y : ℝ} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c
   rcases lt_or_gt_of_ne hab with hb | hb <;> rcases lt_or_gt_of_ne hac with hc | hc <;>
   rcases lt_or_gt_of_ne hbc with hbc' | hbc' <;>
   simp only [hb, hc, hbc', hy, not_lt.2 hb.le, not_lt.2 hc.le,
-    not_lt.2 hbc'.le, not_false_eq_true, true_and, and_true, not_and, not_or, not_lt] at h1 h2 h3 <;>
+    not_lt.2 hbc'.le, true_and, and_true] at h1 h2 h3 <;>
   first
     | linarith
     | (rcases lt_or_ge y b with h | h <;> rcases lt_or_ge y c with h' | h' <;>

@@ -177,7 +177,7 @@ theorem candL_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
     exec_block
     · config_simp; rw [hS.r11]; rw [hg0] at hlo; simp at hlo; omega
     refine ⟨by omega, ?_, fun r h1 h2 h3 => ?_, rfl⟩
-    · config_simp; rw [if_pos hg0, hS.r11]
+    · config_simp; rw [ite_eq_left hg0, hS.r11]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
   · refine spec_ifLtN_false hg ?_
     have hg1 : 1 ≤ c.nreg 170052 := by rw [hS.r11] at hg; omega
@@ -204,7 +204,7 @@ theorem candL_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
     all_goals first | (config_simp; rw [hS.r16, m1, m2']; omega) | skip
     all_goals first | (config_simp; rw [hS.r16, m1, m2', m3]; omega) | skip
     refine ⟨by omega, ?_, fun r h1 h2 h3 => ?_, rfl⟩
-    · config_simp; rw [if_neg (by omega), hS.r16, m1, m2', m3]
+    · config_simp; rw [ite_eq_right (by omega), hS.r16, m1, m2', m3]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
 
 /-- **The right candidate**: the start vertex `hi` of an edge (`g = 0`), else the top of the
@@ -227,7 +227,7 @@ theorem candR_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
     have hg0 : c.nreg 170052 = 0 := by rw [hS.r11] at hg; omega
     exec_block
     refine ⟨by omega, ?_, fun r h1 h2 h3 => ?_, rfl⟩
-    · config_simp; rw [if_pos hg0]
+    · config_simp; rw [ite_eq_left hg0]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
   · refine spec_ifLtN_false hg ?_
     have hg1 : 1 ≤ c.nreg 170052 := by rw [hS.r11] at hg; omega
@@ -254,7 +254,7 @@ theorem candR_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
     all_goals first | (config_simp; rw [hS.r16, m1, m2']; omega) | skip
     all_goals first | (config_simp; rw [hS.r16, m1, m2', m3]; omega) | skip
     refine ⟨by omega, ?_, fun r h1 h2 h3 => ?_, rfl⟩
-    · config_simp; rw [if_neg (by omega), hS.r16, m1, m2', m3]
+    · config_simp; rw [ite_eq_right (by omega), hS.r16, m1, m2', m3]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
 
 /-- **The running maximum.** -/
@@ -302,14 +302,14 @@ theorem cmpUpd_exec (c : Config) (hw : WordsBounded W c) (hS : SEnv P W O s c)
   · have hy : Y P (c.nreg 170046) < Y P (c.nreg 170059) := t₂.1 (by omega)
     have e₃ := exec_copyN_upd (P := P) w₂ 170046 170059
     refine ⟨_, _, .seq e₁ (.seq e₂ (.ifLtN_true hb e₃)), by omega, ?_, fun r h1 h2 h3 => ?_, ?_⟩
-    · simp only [upd_same]; rw [if_pos hy, c59]
-    · simp only [upd, if_neg h1]; exact hfr r h1 h2 h3
+    · simp only [upd_same]; rw [ite_eq_left hy, c59]
+    · simp only [upd, ite_eq_right h1]; exact hfr r h1 h2 h3
     · show c₂.nmem = c.nmem; rw [F₂.2.2.1, m₁]
   · have hy : ¬ Y P (c.nreg 170046) < Y P (c.nreg 170059) := fun h => by
       have := t₂.2 h; omega
     refine ⟨_, _, .seq e₁ (.seq e₂ (.ifLtN_false hb (.skip w₂))), by omega, ?_,
       fun r h1 h2 h3 => hfr r h1 h2 h3, ?_⟩
-    · rw [if_neg hy, c46]
+    · rw [ite_eq_right hy, c46]
     · rw [F₂.2.2.1, m₁]
 
 /-! ## The invariant of the cover -/
@@ -459,7 +459,7 @@ theorem stepL_exec {x y : ℕ} {G : ℕ → Prop} (c : Config) (hw : WordsBounde
     · config_simp; rw [k2' _ (by norm_num) (by norm_num), k2' _ (by norm_num) (by norm_num)]
       omega
     refine ⟨by omega, ⟨S₂.keep (fun r h1 h2 => by
-          simp only [Config.nreg_mk, upd]; rw [if_neg (by omega), if_neg (by omega)])
+          simp only [Config.nreg_mk, upd]; rw [ite_eq_right (by omega), ite_eq_right (by omega)])
         (fun a _ => rfl) (by simp [upd, ALLOC]), ?_, ?_, ?_, ?_, ?_, ?_, hI.yn, hI.cap, ?_, ?_, ?_,
         hI.good⟩, ?_, ?_, ?_, fun r h1 h2 => ?_, ?_, m₂.trans m₁⟩
     all_goals config_simp
@@ -489,7 +489,7 @@ theorem stepL_exec {x y : ℕ} {G : ℕ → Prop} (c : Config) (hw : WordsBounde
       · exact (hI.cov v (Or.inr ⟨hv2, hv.elim (fun h => by omega) (fun h => h.2)⟩)).trans (v46 ▸ hmx.1)
       · exact (hblkv v (by omega) (hv.elim (fun h => h.2) (fun h => by omega))).trans hmx.2
     · omega
-    · simp only [upd]; rw [if_neg (by omega), if_neg (by omega)]; exact k2 r h1 h2
+    · simp only [upd]; rw [ite_eq_right (by omega), ite_eq_right (by omega)]; exact k2 r h1 h2
     · rw [v46] at hmx; exact hmx.1
   · refine spec_ifLtN_false hodd ?_
     have h0 : c.nreg 170050 % 2 = 0 := by rw [hS.r12, hpar] at hodd; omega

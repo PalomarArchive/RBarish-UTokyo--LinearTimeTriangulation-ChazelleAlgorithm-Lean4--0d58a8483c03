@@ -74,9 +74,9 @@ theorem inputFacts {m : ℕ → ℕ} {A B μ E : ℕ}
     let m' : ℕ → ℕ := fun a => if a = B + i then Z else if Z ≤ a then X else m a
     obtain ⟨F', _, _, M', -, hA'⟩ := PlanarMapAt.exists_arrays (h m' (fun a ha => by
       simp only [m']
-      rw [if_neg (by omega), if_neg (by omega)]))
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]))
     have e1 : m' (B + i) = Z := by simp [m']
-    have e2 : m' (Z + 0) = X := by simp only [m']; rw [if_neg (by omega), if_pos (by omega)]
+    have e2 : m' (Z + 0) = X := by simp only [m']; rw [ite_eq_right (by omega), ite_eq_left (by omega)]
     rcases (show i = 0 ∨ i = 1 ∨ i = 2 by omega) with rfl | rfl | rfl
     · have := hA'.opp hN
       rw [show B + 0 = B by omega] at e1
@@ -100,9 +100,9 @@ theorem inputFacts {m : ℕ → ℕ} {A B μ E : ℕ}
     let m' : ℕ → ℕ := fun a => if a = m (B + i) + d then X else m a
     obtain ⟨F', _, _, M', -, hA'⟩ := PlanarMapAt.exists_arrays (h m' (fun a ha => by
       simp only [m']
-      rw [if_neg (by omega)]))
+      rw [ite_eq_right (by omega)]))
     have eB : ∀ j, j ≤ 2 → m' (B + j) = m (B + j) := fun j hj => by
-      simp only [m']; rw [if_neg (by omega)]
+      simp only [m']; rw [ite_eq_right (by omega)]
     have e2 : m' (m (B + i) + d) = X := by simp [m']
     have hd : d < 2 * E := by omega
     rcases (show i = 0 ∨ i = 1 ∨ i = 2 by omega) with rfl | rfl | rfl

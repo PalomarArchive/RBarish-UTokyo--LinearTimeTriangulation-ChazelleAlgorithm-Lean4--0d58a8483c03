@@ -141,13 +141,13 @@ theorem phase2a_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
     rw [hHv]
     rw [show (ssOf g).bDF = g.base 48 from rfl] at hdf
     by_cases hm : (T.level ⟨v, hv⟩ + cs) % g.k' < g.k' - 1
-    · rw [if_pos hm, if_pos (show (0 : ℕ) < 1 by norm_num), hdf]
+    · rw [ite_eq_left hm, ite_eq_left (show (0 : ℕ) < 1 by norm_num), hdf]
       constructor
       · intro h; exact Or.inl h
       · rintro (h | h)
         · exact h
         · omega
-    · rw [if_neg hm, if_neg (show ¬ (1 : ℕ) < 1 by norm_num)]
+    · rw [ite_eq_right hm, ite_eq_right (show ¬ (1 : ℕ) < 1 by norm_num)]
       simp only [true_iff]; right; omega
   -- the size of `D*`
   have hHcard : g.k' * H.card ≤ g.μ := by

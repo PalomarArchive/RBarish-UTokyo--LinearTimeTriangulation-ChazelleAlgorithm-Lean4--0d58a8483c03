@@ -29,16 +29,16 @@ open Finset
 
 /-- **The potential of the level loop**: `pot f λ = f λ + pot f (μ λ)` for `λ ≥ 16`, else `0`. -/
 noncomputable def pot (f : ℕ → ℕ) (lam : ℕ) : ℕ :=
-  if h : 16 ≤ lam then f lam + pot f (nextLvl lam) else 0
+  if _h : 16 ≤ lam then f lam + pot f (nextLvl lam) else 0
 termination_by lam
-decreasing_by exact nextLvl_lt h
+decreasing_by exact nextLvl_lt _h
 
 theorem pot_of_le {f : ℕ → ℕ} {lam : ℕ} (h : 16 ≤ lam) :
     pot f lam = f lam + pot f (nextLvl lam) := by
-  rw [pot, dif_pos h]
+  rw [pot, dite_eq_left h]
 
 theorem pot_of_lt {f : ℕ → ℕ} {lam : ℕ} (h : lam < 16) : pot f lam = 0 := by
-  rw [pot, dif_neg (by omega)]
+  rw [pot, dite_eq_right (by omega)]
 
 /-- **The potential is at most the sum of the per-level bounds** over `j ≤ λ`. -/
 theorem pot_le_sum (f : ℕ → ℕ) (B : ℕ → ℝ) (hB : ∀ j, 0 ≤ B j) (L₀ : ℕ)

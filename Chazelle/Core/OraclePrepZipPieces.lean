@@ -41,7 +41,7 @@ theorem arcPosS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c
       c'.nreg 110101 = c.nmem (AB + 5 * c.nmem (SB + p) + o + 1) := by
     unfold arcPosS
     exec_block
-    · config_simp; rw [hSB, hp]; omega
+    · rw [hSB, hp]; omega
     · config_simp; rw [hSB, hp]; omega
     · config_simp; rw [hSB, hp]; omega
     · config_simp; rw [hSB, hp]; omega
@@ -72,14 +72,14 @@ theorem eqS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) (h
   by_cases h1 : c.nreg 110212 = c.nreg 110210
   · by_cases h2 : c.nreg 110103 = c.nreg 110211
     · exact ⟨_, _, ifEq_eq_exec h1 (ifEq_eq_exec h2 (Exec.constN hw 110213 1 hW)), by omega,
-        by rw [if_pos ⟨h1, h2⟩]; config_simp⟩
+        by rw [ite_eq_left ⟨h1, h2⟩]; config_simp⟩
     · obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (P := P) (W := W) (S := .instr (.constN 110213 1)) h2
         (Exec.constN hw 110213 0 (Nat.zero_le _))
-      exact ⟨_, _, ifEq_eq_exec h1 e', by omega, by rw [if_neg (fun h => h2 h.2)]; config_simp⟩
+      exact ⟨_, _, ifEq_eq_exec h1 e', by omega, by rw [ite_eq_right (fun h => h2 h.2)]; config_simp⟩
   · obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (P := P) (W := W)
       (S := ifEq 110103 110211 (.instr (.constN 110213 1)) (.instr (.constN 110213 0))) h1
       (Exec.constN hw 110213 0 (Nat.zero_le _))
-    exact ⟨_, _, e', by omega, by rw [if_neg (fun h => h1 h.1)]; config_simp⟩
+    exact ⟨_, _, e', by omega, by rw [ite_eq_right (fun h => h1 h.1)]; config_simp⟩
 
 /-- The arc before (`true`) or after (`false`) the located arc, when the flag is set, into
 `110214`. -/
@@ -112,9 +112,9 @@ theorem adjS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) (
   unfold adjN
   by_cases he : c.nreg 110213 = 1
   · have he' : c.nreg 110213 = c.nreg 120011 := by rw [he, h1]
-    rw [if_pos he]
+    rw [ite_eq_left he]
     cases d
-    · simp only [Bool.false_eq_true, if_false]
+    · simp only [Bool.false_eq_true, ite_false]
       unfold adjS
       have e1 := Exec.addN (P := P) hw 110214 120170 120011 (by rw [hqd, h1]; omega)
       have w1 := e1.wb_right
@@ -124,24 +124,24 @@ theorem adjS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) (
             Config).nreg 110214 < ({ c with nreg := upd c.nreg 110214 (c.nreg 120170 +
             c.nreg 120011) } : Config).nreg 120030 := by config_simp; rw [hqd, h1, hA]; exact hs
         exact ⟨_, _, ifEq_eq_exec he' (.seq e1 (.ifLtN_true ht (.skip w1))), by omega,
-          by rw [if_pos hs]; config_simp; rw [hqd, h1]⟩
+          by rw [ite_eq_left hs]; config_simp; rw [hqd, h1]⟩
       · have ht : ¬ ({ c with nreg := upd c.nreg 110214 (c.nreg 120170 + c.nreg 120011) } :
             Config).nreg 110214 < ({ c with nreg := upd c.nreg 110214 (c.nreg 120170 +
             c.nreg 120011) } : Config).nreg 120030 := by config_simp; rw [hqd, h1, hA]; exact hs
         exact ⟨_, _, ifEq_eq_exec he' (.seq e1 (.ifLtN_false ht
           (Exec.constN w1 110214 0 (Nat.zero_le _)))), by omega,
-          by rw [if_neg hs]; config_simp⟩
-    · simp only [if_true]
+          by rw [ite_eq_right hs]; config_simp⟩
+    · simp only [ite_true]
       unfold adjS predP
       by_cases hz : q = 0
       · have ht : ¬ c.nreg 120012 < c.nreg 120170 := by rw [h0, hqd, hz]; exact Nat.lt_irrefl 0
         exact ⟨_, _, ifEq_eq_exec he' (.ifLtN_false ht (Exec.subN hw 110214 120030 120011)),
-          by omega, by rw [if_pos hz]; config_simp; rw [hA, h1]⟩
+          by omega, by rw [ite_eq_left hz]; config_simp; rw [hA, h1]⟩
       · have ht : c.nreg 120012 < c.nreg 120170 := by rw [h0, hqd]; omega
         exact ⟨_, _, ifEq_eq_exec he' (.ifLtN_true ht (Exec.subN hw 110214 120170 120011)),
-          by omega, by rw [if_neg hz]; config_simp; rw [hqd, h1]⟩
+          by omega, by rw [ite_eq_right hz]; config_simp; rw [hqd, h1]⟩
   · have he' : c.nreg 110213 ≠ c.nreg 120011 := by rw [h1]; exact he
-    rw [if_neg he]
+    rw [ite_eq_right he]
     cases d <;>
     · unfold adjS
       obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (P := P) (W := W) he' (Exec.copyN hw 110214 120170)
@@ -180,14 +180,14 @@ theorem normS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
       refine ⟨by omega, ?_, ?_, fun r h1 h2 => ?_⟩
       · config_simp; rw [ha, min_eq_left h.le]
       · config_simp; rw [hb, max_eq_right h.le]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
     · have ht : ¬ c.nreg 110299 < c.nreg 110214 := by rw [ha, hb]; exact h
       refine spec_ifLtN_false ht ?_
       exec_block
       refine ⟨by omega, ?_, ?_, fun r h1 h2 => ?_⟩
       · config_simp; rw [hb, min_eq_right (by omega)]
       · config_simp; rw [ha, max_eq_left (by omega)]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   have w₁ := e₁.wb_right
   have g1 : c₁.nreg 120011 = 1 := by rw [r₁ _ (by decide) (by decide), h1]
   have e₂ := Exec.addN (P := P) w₁ 110215 110291 120011 (by
@@ -203,8 +203,8 @@ theorem normS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     have ex := Exec.seq e₁ (Exec.seq e₂ (Exec.ifLtN_true (e := .instr (.constN 110290 0)) ht
       (Exec.constN w₂ 110290 1 (by omega))))
     refine ⟨_, _, ex, by omega, exec_frameB ex hwr, fun hn => ?_, fun x hx => ?_⟩
-    · unfold normP at hn; rw [if_pos hf] at hn; cases hn
-    · unfold normP at hx; rw [if_pos hf] at hx; cases hx
+    · unfold normP at hn; rw [ite_eq_left hf] at hn; cases hn
+    · unfold normP at hx; rw [ite_eq_left hf] at hx; cases hx
       refine ⟨by config_simp, ?_, ?_⟩
       · config_simp; exact x91
       · config_simp; exact x92
@@ -212,7 +212,7 @@ theorem normS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     have ex := Exec.seq e₁ (Exec.seq e₂ (Exec.ifLtN_false (t := .instr (.constN 110290 1)) ht
       (Exec.constN w₂ 110290 0 (Nat.zero_le _))))
     refine ⟨_, _, ex, by omega, exec_frameB ex hwr, fun _ => by config_simp, fun x hx => ?_⟩
-    unfold normP at hx; rw [if_neg hf] at hx; cases hx
+    unfold normP at hx; rw [ite_eq_right hf] at hx; cases hx
 
 end
 

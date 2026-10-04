@@ -67,9 +67,9 @@ theorem mdB_exec {c : Config} (hw : WordsBounded W c) {MD B : ℕ} (hA : c.nreg 
   · config_simp
     simp only [hA, h29, h30, h20, Machine.upd_apply]
     interval_cases j <;> (split_ifs <;> first | omega | rfl)
-  · config_simp; simp only [hA, h30, h20, Machine.upd_apply]; split_ifs <;> first | omega | rfl
+  · config_simp; simp only [hA, h30, h20, Machine.upd_apply]; split_ifs <;> first | omega
   · unfold MdRG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in
@@ -123,13 +123,12 @@ theorem granCall_exec {sG : Stmt} {κG : ℕ → ℕ}
       (∀ r, r ≠ 90000 → r ≠ 90001 → r ≠ 90002 → r ≠ 90003 → c2.nreg r = c1.nreg r) ∧
       c2.nmem = c1.nmem ∧ c2.rreg = c1.rreg ∧ c2.rmem = c1.rmem ∧ c2.output = c1.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp; exact m170,
       by config_simp; rw [g1 _ (by decide) (by decide)]; exact h31,
       by config_simp; rw [g1 _ (by decide) (by decide)]; exact h25,
       by config_simp; rw [g1 _ (by decide) (by decide)]; exact h11,
       fun r a1 a2 a3 a4 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hA2 : c2.nreg ALLOC = MD + 6 := by
     rw [fr2 _ (by rw [hAl]; decide) (by rw [hAl]; decide) (by rw [hAl]; decide)
@@ -207,9 +206,8 @@ theorem granCall_exec {sG : Stmt} {κG : ℕ → ℕ}
       c4.nreg 170031 = c3.nreg 90004 ∧ (∀ r, r ≠ 170031 → c4.nreg r = c3.nreg r) ∧
       c4.nmem = c3.nmem ∧ c4.rreg = c3.rreg ∧ c4.rmem = c3.rmem ∧ c4.output = c3.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hA4 : c4.nreg ALLOC = c3.nreg ALLOC := fr4 _ (by rw [hAl]; decide)
   have hbb : ∀ r, bandOf r ∉ granBands → r < 90000 ∨ 100000 ≤ r := by

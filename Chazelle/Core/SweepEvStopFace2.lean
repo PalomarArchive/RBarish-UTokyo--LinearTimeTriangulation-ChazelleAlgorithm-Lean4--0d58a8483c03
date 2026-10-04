@@ -99,10 +99,10 @@ theorem frLoc_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
   have hm2 : c₂.nmem = c.nmem := by rw [hc2]; exact hm1
   have c2NF : c₂.nreg lNF = c.nreg (sw 4) := by
     rw [hc2]; show regB c₁.nmem [.copyN lNF (sw 4)] c₁.nreg lNF = _
-    simp only [regB, regI, upd, if_true]; exact e4
+    simp only [regB, regI, upd, ite_true]; exact e4
   have c2r : ∀ r, r ≠ lNF → c₂.nreg r = c₁.nreg r := by
     intro r hr; rw [hc2]; show regB c₁.nmem [.copyN lNF (sw 4)] c₁.nreg r = _
-    simp only [regB, regI, upd, if_neg hr]
+    simp only [regB, regI, upd, ite_eq_right hr]
   have hK₂ := E.hK.fix hI₂
   -- 3. the header
   refine IRS.seq (IRS.block nbrHead hI₂ (nbrHead_ok _ _ hK₂.2.1 hK₂.2.2.2.1 hK₂.2.2.1

@@ -111,11 +111,11 @@ theorem md2Init_exec (c : Config) (hw : WordsBounded W c) (k0 : c.nreg 240610 = 
   refine ⟨rfl, by config_simp; omega, by config_simp, by config_simp; omega, fun r h1 h2 h3 h4 h5 => ?_,
     ?_, fun j hj => ?_, fun a ha => ?_, rfl, rfl, rfl⟩
   · config_simp; simp [upd, h1, h2, h3, h4, h5]
-  · config_simp; simp only [upd]; split_ifs <;> first | omega | simp_all
+  · config_simp; simp only [upd]; split_ifs <;> first | omega
   · config_simp
     simp only [upd]
-    interval_cases j <;> split_ifs <;> first | omega | (simp_all; done)
-  · config_simp; simp only [upd]; split_ifs <;> first | omega | rfl
+    interval_cases j <;> split_ifs <;> first | omega | (· simp_all)
+  · config_simp; simp only [upd]; split_ifs <;> first | omega
 
 /-- **The model descriptor of `C₂`** as a run step: the context of the model of `C₂` at
 `gMD2, gCD2, sw 4`. -/

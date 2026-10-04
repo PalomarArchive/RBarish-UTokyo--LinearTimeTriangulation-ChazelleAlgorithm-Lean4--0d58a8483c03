@@ -190,7 +190,7 @@ def cornerS : Stmt :=
     (.ifLtN 180030 180012 generalS (block [.constN 180041 0, .constN 180042 1]))
     (block [.constN 180041 1, .constN 180042 0])
 
-theorem emit_general {C : Chain} (hDH : DistinctHeights C.P) {i d : ℕ} (hi0 : 0 < i)
+theorem emit_general {C : Chain} (hDH : DistinctHeights C.P) {i d : ℕ} (_hi0 : 0 < i)
     (hi : i < 2 * C.m) {t1 t2 t3 : Prop} (h1 : t1 ↔ (vPt C i).2 < (prevPt C i).2)
     (h2 : t2 ↔ (vPt C i).2 < (nextPt C i).2)
     (h3 : t3 ↔ 0 < det (prevPt C i) (vPt C i) (nextPt C i)) :

@@ -47,7 +47,7 @@ theorem outS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {
   all_goals try (config_simp; (try simp only [h05, h14, h20]); omega)
   refine ⟨rfl, ‹_›, by config_simp; exact h05, by config_simp; simp only [h14, h20],
     fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 64000000 in

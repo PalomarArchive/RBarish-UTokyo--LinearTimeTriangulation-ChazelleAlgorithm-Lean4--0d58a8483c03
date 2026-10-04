@@ -56,7 +56,7 @@ namespace Sweep
 
 /-- The displacement of a ray point is a positive multiple of the direction. -/
 theorem rayPt_sub (w : Point) (τ s : ℝ) : rayPt w τ s - w = s • ((τ, 0) : Point) := by
-  apply point_ext <;> simp [rayPt] <;> ring
+  apply point_ext <;> simp [rayPt]; ring
 
 /-- A left sector is a cone: if one point of a horizontal ray from the point of a position is in
 it, every point of the ray is. -/
@@ -157,7 +157,7 @@ theorem sideInArc_eventually_add {a b x : ℝ} (h : sideInArc a b x) :
       right; linarith [hs.2]
 
 /-- The keys just before the end of an interval are inside it. -/
-theorem sideInArc_before_end {l r : ℝ} (hlr : l ≠ r) :
+theorem sideInArc_before_end {l r : ℝ} (_hlr : l ≠ r) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), sideInArc l r (r - ε) := by
   unfold sideInArc
   split_ifs with h
@@ -1010,7 +1010,7 @@ theorem local_shoot (C : Chain) (hP : C.P.Simple) {Q : Polygon} {F : Set (Set Po
   have hray := ray_subset_region C hFam.2.1 hU' hσ hT hdom hini
   have hnσ : -σ = 1 ∨ -σ = -1 := by rcases hσ with rfl | rfl <;> norm_num
   have hback : ∀ s, rayPt w (-σ) s = rayPt z σ (T - s) := by
-    intro s; apply point_ext <;> simp [rayPt, hw] <;> ring
+    intro s; apply point_ext <;> simp [rayPt, hw]; ring
   -- the height is inside the box
   have hzR : |z.2| < C.radius := by
     have := C.dom_subset_box (hdom (T / 2) (by linarith) (by linarith))
@@ -1048,7 +1048,7 @@ theorem local_shoot (C : Chain) (hP : C.P.Simple) {Q : Polygon} {F : Set (Set Po
   have hopen : ∀ s ∈ Ioo (0 : ℝ) 1, lerp w (rayPt w (-σ) (T / 2)) s ∈ C.dom := by
     intro s hs
     have e : lerp w (rayPt w (-σ) (T / 2)) s = rayPt z σ (T - s * (T / 2)) := by
-      apply point_ext <;> simp [lerp, rayPt, hw] <;> ring
+      apply point_ext <;> simp [lerp, rayPt, hw]; ring
     rw [e]
     exact hdom _ (by nlinarith [hs.2]) (by nlinarith [hs.1])
   obtain ⟨p, t, hp, ht, ht1, hpt, hl⟩ :=

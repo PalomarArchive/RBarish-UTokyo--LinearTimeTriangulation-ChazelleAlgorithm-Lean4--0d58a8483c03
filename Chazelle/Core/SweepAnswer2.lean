@@ -68,7 +68,7 @@ theorem genuine_of_region {F : Set (Set Point)} {U : Set Point}
     (hU : U ∈ regionsIn C.dom F) {z : Point} (hz : z.2 ≤ C.top.2) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hini : ∀ᶠ t in 𝓝[>] (0 : ℝ), rayPt z σ t ∈ U) :
     Genuine C z σ (C.hitParam z σ) :=
-  (genuine_iff C hz hσ).2 ⟨hini.mono fun t ht => (Chazelle.Chain.regionsIn_subset hU ht).1, rfl⟩
+  (genuine_iff C hz hσ).2 ⟨hini.mono fun _t ht => (Chazelle.Chain.regionsIn_subset hU ht).1, rfl⟩
 
 end ChainModel
 

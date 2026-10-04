@@ -92,21 +92,21 @@ theorem ssIdx_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
         have x₁ := Exec.addN (P := P) hwd srA srIB srI (by rw [dB, hi]; omega)
         have x₂ := Exec.storeN (P := P) x₁.wb_right srA srI
         have x₃ := Exec.addN (P := P) x₂.wb_right srI srI K1 (by
-          simp only [Config.nreg_mk]
+          simp only
           rw [upd_other _ _ _ (by ssoSrt), upd_other _ _ _ (by ssoSrt), hi, dK]; omega)
         refine ⟨_, Exec.block_cons x₁ (Exec.block_cons x₂ (Exec.block_cons x₃
           (Exec.block_nil x₃.wb_right))), x₃.wb_right, ?_, fun t ht' => ?_, fun a ha => ?_,
           fun r h1 h2 => ?_, rr, rm, o⟩
-        · simp only [Config.nreg_mk, upd_same]
+        · simp only [upd_same]
           rw [upd_other _ _ _ (by ssoSrt), upd_other _ _ _ (by ssoSrt), hi, dK]
-        · simp only [Config.nmem_mk, Config.nreg_mk, upd_same]
+        · simp only [upd_same]
           rw [upd_other _ _ _ (show srI ≠ srA by ssoSrt), dB, hi]
           rcases Nat.lt_or_ge t i with h | h
           · rw [upd_other _ _ _ (by omega)]; exact ht t h
           · rw [show t = i by omega, upd_same]
-        · simp only [Config.nmem_mk, Config.nreg_mk, upd_same]
+        · simp only [upd_same]
           rw [upd_other _ _ _ (by rw [dB, hi]; omega)]; exact hm a ha
-        · simp only [Config.nreg_mk]
+        · simp only
           rw [upd_other _ _ _ h1, upd_other _ _ _ h2]; exact hr r h1 h2)
       0 c₁ I₀ (Nat.zero_le _)
   have gA : c₂.nreg ALLOC = A := by rw [hr2 _ (by ssoSrt) (by ssoSrt), vA]
@@ -114,14 +114,14 @@ theorem ssIdx_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
   have x₄ := Exec.addN (P := P) w₂ ALLOC ALLOC gRC (by rw [gA, gS]; omega)
   refine ⟨_, _, .seq e₀ (.seq e₁ x₄), by simp [ssIdxHead]; ring, ?_, ?_, ?_, ?_, ?_,
     fun r h0 h1 h2 h3 h4 => ?_, rr2, rm2, o2⟩
-  · simp only [Config.nreg_mk, upd_same]; rw [gA, gS]
-  · simp only [Config.nreg_mk]
+  · simp only [upd_same]; rw [gA, gS]
+  · simp only
     rw [upd_other _ _ _ (by ssoSrt), hr2 _ (by ssoSrt) (by ssoSrt), v0]
-  · simp only [Config.nreg_mk]
+  · simp only
     rw [upd_other _ _ _ (by ssoSrt), hr2 _ (by ssoSrt) (by ssoSrt), vB]
   · intro i hi; exact ht2 i hi
   · intro a ha; exact hm2 a ha
-  · simp only [Config.nreg_mk]
+  · simp only
     rw [upd_other _ _ _ h0, hr2 r h3 h4, v1 r h1 h2 h3]
 
 set_option maxRecDepth 20000 in
@@ -138,7 +138,7 @@ theorem ssAllocL_val (m f : ℕ → ℕ) :
     Nat.reduceAdd, upd_same, ne_eq, upd_other, Nat.reduceEqDiff, not_false_eq_true]
   simp only [srSB, sB, srT, aB, ALLOC, sC, srJ, sw, Nat.reduceAdd] at a b d e g h i
   simp only [upd_apply]
-  repeat rw [if_neg (by omega)]
+  repeat rw [ite_eq_right (by omega)]
 
 set_option maxRecDepth 20000 in
 theorem ssAllocL_ok {W : ℕ} (m f : ℕ → ℕ)

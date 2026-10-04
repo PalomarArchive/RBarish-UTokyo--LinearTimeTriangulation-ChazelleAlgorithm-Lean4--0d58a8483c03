@@ -48,7 +48,7 @@ theorem cntS_mono {i i' : ℕ} (h : i ≤ i') : cntS sel lo i ≤ cntS sel lo i'
 theorem cntS_lt {i i' : ℕ} (hlo : lo ≤ i) (h : i < i') (hs : sel i) :
     cntS sel lo i < cntS sel lo i' := by
   have := cntS_succ (sel := sel) hlo
-  rw [if_pos hs] at this
+  rw [ite_eq_left hs] at this
   have := cntS_mono (sel := sel) (lo := lo) (show i + 1 ≤ i' by omega)
   omega
 
@@ -100,8 +100,8 @@ theorem passMem_act (j : ℕ)
       fun a b c => cntS_lt a b c
     rw [passMem_succ]
     by_cases hsj : sel (lo + j)
-    · rw [if_pos hsj]
-      rw [if_pos hsj] at hcm
+    · rw [ite_eq_left hsj]
+      rw [ite_eq_left hsj] at hcm
       simp only
       rcases Nat.lt_succ_iff_lt_or_eq.mp (show i < lo + j + 1 by omega) with hi | hi
       · have hlt := cntS_lt (sel := sel) h1 hi hs
@@ -112,8 +112,8 @@ theorem passMem_act (j : ℕ)
       · subst hi
         rw [Machine.upd_other _ _ _ (hdAP _ (by omega) (by omega) _ (by omega) (by omega)).symm,
           hp, Machine.upd_same]
-    · rw [if_neg hsj]
-      rw [if_neg hsj] at hcm
+    · rw [ite_eq_right hsj]
+      rw [ite_eq_right hsj] at hcm
       have hi : i < lo + j := by
         rcases Nat.lt_succ_iff_lt_or_eq.mp (show i < lo + j + 1 by omega) with hi | hi
         · exact hi
@@ -142,8 +142,8 @@ theorem passMem_pos (j : ℕ)
       fun a b c => cntS_lt a b c
     rw [passMem_succ]
     by_cases hsj : sel (lo + j)
-    · rw [if_pos hsj]
-      rw [if_pos hsj] at hcm
+    · rw [ite_eq_left hsj]
+      rw [ite_eq_left hsj] at hcm
       simp only
       rcases Nat.lt_succ_iff_lt_or_eq.mp (show i < lo + j + 1 by omega) with hi | hi
       · have hne : m0 (bTMP + i) ≠ m0 (bTMP + (lo + j)) := fun h =>
@@ -154,8 +154,8 @@ theorem passMem_pos (j : ℕ)
           (fun a b c d e' f => hinj a b c (by omega) e' (by omega)) i h1 hi hs
       · subst hi
         rw [Machine.upd_same, hp]
-    · rw [if_neg hsj]
-      rw [if_neg hsj] at hcm
+    · rw [ite_eq_right hsj]
+      rw [ite_eq_right hsj] at hcm
       have hi : i < lo + j := by
         rcases Nat.lt_succ_iff_lt_or_eq.mp (show i < lo + j + 1 by omega) with hi | hi
         · exact hi
@@ -178,12 +178,12 @@ theorem passMem_keep (j : ℕ) {x : ℕ}
     rw [show lo + (j + 1) = lo + j + 1 by omega, hcs] at hA
     rw [passMem_succ]
     by_cases hsj : sel (lo + j)
-    · rw [if_pos hsj] at hA ⊢
+    · rw [ite_eq_left hsj] at hA ⊢
       simp only
       rw [Machine.upd_other _ _ _ (hP _ (by omega) (by omega) hsj),
         Machine.upd_other _ _ _ (by rw [hp]; omega)]
       exact ih (by omega) (fun i a b c => hP i a (by omega) c)
-    · rw [if_neg hsj] at hA ⊢
+    · rw [ite_eq_right hsj] at hA ⊢
       exact ih (by omega) (fun i a b c => hP i a (by omega) c)
 
 /-- **Passes with the same selection on the segment agree.** -/
@@ -196,8 +196,8 @@ theorem passMem_congr_sel {sel sel' : ℕ → Prop} (j : ℕ)
   | succ j ih =>
     rw [passMem_succ, passMem_succ, ih (fun i a b => h i a (by omega))]
     by_cases hs : sel (lo + j)
-    · rw [if_pos hs, if_pos ((h _ (by omega) (by omega)).mp hs)]
-    · rw [if_neg hs, if_neg (fun h' => hs ((h _ (by omega) (by omega)).mpr h'))]
+    · rw [ite_eq_left hs, ite_eq_left ((h _ (by omega) (by omega)).mp hs)]
+    · rw [ite_eq_right hs, ite_eq_right (fun h' => hs ((h _ (by omega) (by omega)).mpr h'))]
 
 theorem cntS_congr {sel sel' : ℕ → Prop} {i : ℕ}
     (h : ∀ i', lo ≤ i' → i' < i → (sel i' ↔ sel' i')) : cntS sel lo i = cntS sel' lo i := by
@@ -223,9 +223,9 @@ theorem cntS_surj {sel : ℕ → Prop} {hi : ℕ} (hlh : lo ≤ hi) :
     · obtain ⟨i, a, b, c, d⟩ := ih r hr'
       exact ⟨i, a, by omega, c, d⟩
     · by_cases hs : sel n
-      · rw [if_pos hs] at hr
+      · rw [ite_eq_left hs] at hr
         exact ⟨n, hn, by omega, hs, by omega⟩
-      · rw [if_neg hs] at hr; omega
+      · rw [ite_eq_right hs] at hr; omega
 
 end
 

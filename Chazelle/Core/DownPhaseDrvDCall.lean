@@ -198,7 +198,7 @@ theorem appT_exec (c : Config) (hw : WordsBounded W c) {d n p LB : ℕ}
     exec_block
     all_goals try (config_simp; simp only [h21, h20, h02, h05, h31, h16]; omega)
     · config_simp
-      simp only [h21, h20, h02, h05, h31, h16, Machine.upd_apply]
+      simp only [h21, h02, h05, h31, h16, Machine.upd_apply]
       split_ifs <;> first | omega | (rw [show p - 2 + 1 = p - 1 by omega]; exact hLB)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals config_simp

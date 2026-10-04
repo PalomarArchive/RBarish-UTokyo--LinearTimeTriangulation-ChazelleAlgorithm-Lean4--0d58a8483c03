@@ -91,7 +91,7 @@ theorem sector_horiz {a v b : Point} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hb :
         · refine Or.inr ⟨by linarith, ?_⟩
           have hp := hdpos.1 h2
           rcases lt_or_gt_of_ne hB with hb' | hb' <;> rcases lt_or_gt_of_ne hA with ha' | ha' <;>
-            first | (left; nlinarith) | (right; nlinarith) | (exfalso; nlinarith)
+            first | (left; nlinarith) | (right; nlinarith)
       · rintro (⟨h1, -⟩ | ⟨-, h2⟩)
         · linarith
         · rcases lt_or_gt_of_ne (show B2 * A2 ≠ 0 from hBA) with hn | hp

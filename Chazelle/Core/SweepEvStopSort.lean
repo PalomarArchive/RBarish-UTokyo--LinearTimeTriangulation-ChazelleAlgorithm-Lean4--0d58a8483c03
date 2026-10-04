@@ -46,20 +46,20 @@ theorem ssLe_iff {P : Polygon} {J : Merge.Junction} {m : ℕ → ℕ} {RB S a b 
 
 theorem ssLe_in {P : Polygon} {J : Merge.Junction} {m : ℕ → ℕ} {RB S a b : ℕ} (ha : a < S)
     (hb : b < S) : ssLe P J m RB S a b = true ↔ KLe (ssKey P J m RB a) (ssKey P J m RB b) := by
-  rw [ssLe_iff, if_pos ha]; exact ⟨fun h => h hb, fun h _ => h⟩
+  rw [ssLe_iff, ite_eq_left ha]; exact ⟨fun h => h hb, fun h _ => h⟩
 
 theorem ssLe_trans {P : Polygon} {J : Merge.Junction} {m : ℕ → ℕ} {RB S : ℕ} (a b d : ℕ)
     (h1 : ssLe P J m RB S a b) (h2 : ssLe P J m RB S b d) : ssLe P J m RB S a d := by
   rw [ssLe_iff] at h1 h2 ⊢
   by_cases ha : a < S <;> by_cases hb : b < S <;> by_cases hd : d < S <;>
-    simp only [ha, hb, hd, if_true, if_false, true_implies, false_implies] at h1 h2 ⊢ <;>
+    simp only [ha, hb, hd, ite_true, ite_false, true_implies, false_implies] at h1 h2 ⊢ <;>
     first | trivial | omega | exact h1.trans h2
 
 theorem ssLe_total {P : Polygon} {J : Merge.Junction} {m : ℕ → ℕ} {RB S : ℕ} (a b : ℕ) :
     (ssLe P J m RB S a b || ssLe P J m RB S b a) = true := by
   rw [Bool.or_eq_true, ssLe_iff, ssLe_iff]
   by_cases ha : a < S <;> by_cases hb : b < S <;>
-    simp only [ha, hb, if_true, if_false, true_implies, false_implies, true_or, or_true] <;>
+    simp only [ha, hb, ite_true, ite_false, true_implies, false_implies, true_or, or_true] <;>
     first | omega | exact KLe.total _ _
 
 /-! ## Registers -/
@@ -141,7 +141,7 @@ theorem ssLd_val (m f : ℕ → ℕ) (h1 : f K1 = 1) :
   all_goals try (congr 1; ring)
   simp only [ALLOC] at j
   simp only [upd_apply]
-  repeat rw [if_neg (by omega)]
+  repeat rw [ite_eq_right (by omega)]
 
 /-- The offset of the stored position of a record. -/
 theorem off_eq_offK {P : Polygon} {J : Merge.Junction} (e h : ℕ) :
@@ -189,15 +189,15 @@ theorem ssCmp_ok {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ : �
     intro v hv hiff
     refine ⟨_, 1, ssBit_exec hw v hv hW1, le_rfl, ?_, ?_, fun r h1 h2 h3 _ => ?_,
       fun _ _ => rfl, rfl, rfl, rfl⟩
-    · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, jm⟩ <;> simp only [Config.nreg_mk] <;>
+    · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, jm⟩ <;> simp only <;>
         rw [upd_other _ _ _ (by simp [sw, cGW, gRB, gRC, K0, K1, srA0])] <;> assumption
-    · simp only [Config.nreg_mk, upd_same]
+    · simp only [upd_same]
       split_ifs with h
       · exact hiff.2 h
       · rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hv with h' | h'
         · exact h'
         · exact absurd (hiff.1 h') h
-    · simp only [Config.nreg_mk]; rw [upd_other _ _ _ h3]
+    · simp only; rw [upd_other _ _ _ h3]
   unfold ssCmp
   by_cases ha : d.nreg 30000 < d.nreg gRC
   · by_cases hb : d.nreg 30001 < d.nreg gRC
@@ -341,7 +341,7 @@ theorem ssCmp_ok {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ : �
       have keep : ∀ r, r ≠ 30002 → (bandOf r ∉ ssBc ∨ r = ALLOC) →
           ({ d₃ with nreg := upd d₃.nreg 30002 v } : Config).nreg r = d.nreg r := by
         intro r h2 h3
-        simp only [Config.nreg_mk]
+        simp only
         rw [upd_other _ _ _ h2]
         by_cases hrA : r = ALLOC
         · subst hrA; simp only [hd₃, upd_same]; exact hA₂
@@ -373,7 +373,7 @@ theorem ssCmp_ok {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ : �
       · intro a' ha'
         show d₂.nmem a' = _
         rw [fB.2.2.1]; exact jm a' ha'
-      · simp only [Config.nreg_mk, upd_same]
+      · simp only [upd_same]
         rw [had, hbd]
         split_ifs with h
         · exact hvi.2 (hiff.1 h)
@@ -390,15 +390,15 @@ theorem ssCmp_ok {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ : �
       · exact fB.2.2.2.1
       · exact fB.2.2.2.2
     · obtain ⟨c', k, ex, hk, rest⟩ := bit 1 le_rfl ⟨fun _ => by
-          rw [ssLe_iff, if_pos (by rw [← jS]; exact ha)]; intro h; rw [jS] at hb; omega,
+          rw [ssLe_iff, ite_eq_left (by rw [← jS]; exact ha)]; intro h; rw [jS] at hb; omega,
         fun _ => rfl⟩
       exact ⟨c', _, .ifLtN_true ha (.ifLtN_false hb ex), by omega, rest⟩
   · by_cases hb : d.nreg 30001 < d.nreg gRC
     · obtain ⟨c', k, ex, hk, rest⟩ := bit 0 (by omega) ⟨fun h => absurd h (by norm_num), fun h => by
-          rw [ssLe_iff, if_neg (by rw [← jS]; exact ha)] at h; rw [jS] at hb; omega⟩
+          rw [ssLe_iff, ite_eq_right (by rw [← jS]; exact ha)] at h; rw [jS] at hb; omega⟩
       exact ⟨c', _, .ifLtN_false ha (.ifLtN_true hb ex), by omega, rest⟩
     · obtain ⟨c', k, ex, hk, rest⟩ := bit 1 le_rfl ⟨fun _ => by
-          rw [ssLe_iff, if_neg (by rw [← jS]; exact ha)]; rw [jS] at hb; omega, fun _ => rfl⟩
+          rw [ssLe_iff, ite_eq_right (by rw [← jS]; exact ha)]; rw [jS] at hb; omega, fun _ => rfl⟩
       exact ⟨c', _, .ifLtN_false ha (.ifLtN_false hb ex), by omega, rest⟩
 
 end

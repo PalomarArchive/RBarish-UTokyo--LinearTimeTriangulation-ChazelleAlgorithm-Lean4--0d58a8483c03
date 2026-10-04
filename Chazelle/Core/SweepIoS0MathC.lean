@@ -138,7 +138,7 @@ theorem along_end {e : Set Point} (he : e ∈ Merge.augChords J.whole) {z o : Po
     · rw [rayPt_fst]
       rcases hd with rfl | rfl <;> rcases hzlr with ⟨rfl, h⟩ | ⟨rfl, h⟩ <;>
         rcases hoend with h' | h' <;> rcases hh1 with h'' | h'' <;>
-        first | (exfalso; exact hoz1 (by linarith)) | linarith | (exfalso; nlinarith)
+        first | (exfalso; exact hoz1 (by linarith)) | linarith
     · rw [rayPt_snd, hzy, hoy]
   have hdσ : d = -σ := by
     have h1 := congrArg Prod.fst hhz
@@ -197,7 +197,7 @@ theorem endOrigin_big (Q : Polygon) (N : NF) {j : ℕ} (hj : N.nChords ≤ j / 2
       rfl
     have hpar : (chainModel J.right).param Q ⟨0, 0 + 1⟩ = 0 := by
       show (if ((chainModel J.right).wa 0).2 = ((chainModel J.right).wb 0).2 then 0 else _) = _
-      rw [if_pos (by rw [hwa, hwb]; rfl)]
+      rw [ite_eq_left (by rw [hwa, hwb]; rfl)]
     unfold Model.pos
     simp only [hpar, Geometry.lerp_zero]
     exact hwa

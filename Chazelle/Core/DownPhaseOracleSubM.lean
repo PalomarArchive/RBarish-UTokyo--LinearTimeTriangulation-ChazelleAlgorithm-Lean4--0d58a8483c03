@@ -73,9 +73,9 @@ theorem of_rng2 {n cs L v : ℕ} (hcs : cs < n) (hL : L < n) (h1 : rX2 n cs L �
     (h2 : v ≤ rY2 n cs L) : InCh n cs L v := by
   unfold rX2 rY2 at *
   by_cases h : cs + L < n
-  · rw [if_pos h] at h1 h2
+  · rw [ite_eq_left h] at h1 h2
     exact ⟨0, by omega, by rw [Nat.add_zero, Nat.mod_eq_of_lt hcs]; omega⟩
-  · rw [if_neg h] at h1 h2
+  · rw [ite_eq_right h] at h1 h2
     refine ⟨v + n - cs, by omega, ?_⟩
     rw [show cs + (v + n - cs) = v + n by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
 
@@ -85,7 +85,7 @@ theorem rY1_lt {n cs L : ℕ} (hcs : cs < n) : rY1 n cs L < n := by
 theorem rY2_lt {n cs L : ℕ} (hcs : cs < n) (hL : L < n) : rY2 n cs L < n := by
   unfold rY2; split_ifs <;> omega
 
-theorem rX2_le {n cs L : ℕ} (hcs : cs < n) (hL : L < n) : rX2 n cs L ≤ rY2 n cs L := by
+theorem rX2_le {n cs L : ℕ} (_hcs : cs < n) (_hL : L < n) : rX2 n cs L ≤ rY2 n cs L := by
   unfold rX2 rY2; split_ifs <;> omega
 
 theorem cs_le_rY1 {n cs L : ℕ} (hcs : cs < n) : cs ≤ rY1 n cs L := by
@@ -173,14 +173,14 @@ def mod2 (L j : ℕ) : ℕ :=
   if 2 * L ≤ (if 2 * L ≤ j then j - 2 * L else j) then (if 2 * L ≤ j then j - 2 * L else j) - 2 * L
   else (if 2 * L ≤ j then j - 2 * L else j)
 
-theorem mod2_eq {L j : ℕ} (hL : 1 ≤ L) (hj : j < 6 * L) : mod2 L j = j % (2 * L) := by
+theorem mod2_eq {L j : ℕ} (_hL : 1 ≤ L) (hj : j < 6 * L) : mod2 L j = j % (2 * L) := by
   unfold mod2
   by_cases h1 : 2 * L ≤ j
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     by_cases h2 : 2 * L ≤ j - 2 * L
-    · rw [if_pos h2, Nat.mod_eq_sub_mod h1, Nat.mod_eq_sub_mod h2, Nat.mod_eq_of_lt (by omega)]
-    · rw [if_neg h2, Nat.mod_eq_sub_mod h1, Nat.mod_eq_of_lt (by omega)]
-  · rw [if_neg h1, if_neg h1, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_left h2, Nat.mod_eq_sub_mod h1, Nat.mod_eq_sub_mod h2, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h2, Nat.mod_eq_sub_mod h1, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h1, ite_eq_right h1, Nat.mod_eq_of_lt (by omega)]
 
 /-- The vertex index of `Q` at the walk vertex `6 + i` (`i ≤ 2L`) of the chain model. -/
 def cVtxV (n cs L S i : ℕ) : ℕ :=
@@ -205,12 +205,12 @@ noncomputable def hitSymV (n cs L S v e h : ℕ) : SymPt := by
       (.vtx (cVtxV n cs L S (e - 6 + 1)))) (h - 1)
 
 theorem hitSym_ch {C : Chain} {v : ℕ} (hv : v = (C.s + C.topIdx) % C.P.n) {e h : ℕ}
-    (he : e < 2 * C.m + 7) :
+    (_he : e < 2 * C.m + 7) :
     hitSym C e h = hitSymV C.P.n C.s C.m (sSV C.sideBeta C.topIdx C.m) v e h := by
   unfold hitSym hitSymV
   by_cases h6 : e < 6 ∨ 2 * C.m + 6 ≤ e
-  · rw [if_pos h6, if_pos h6, hv]
-  · rw [if_neg h6, if_neg h6]
+  · rw [ite_eq_left h6, ite_eq_left h6, hv]
+  · rw [ite_eq_right h6, ite_eq_right h6]
     have e1 : cVtx C e = cVtxV C.P.n C.s C.m (sSV C.sideBeta C.topIdx C.m) (e - 6) := by
       rw [← cVtx_ch (by omega), show e - 6 + 6 = e by omega]
     have e2 : cVtx C (e + 1) = cVtxV C.P.n C.s C.m (sSV C.sideBeta C.topIdx C.m) (e - 6 + 1) := by

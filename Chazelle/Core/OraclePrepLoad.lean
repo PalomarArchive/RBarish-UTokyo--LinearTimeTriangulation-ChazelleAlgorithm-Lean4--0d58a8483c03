@@ -125,12 +125,12 @@ theorem pLoad_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
       by_cases hb : c.nmem (D + 4) = 1
       · obtain ⟨cc, ec, vc, rc⟩ := copy_exec (P := P) w₂ 120021 120017
         exact ⟨cc, _, ifEq_eq_exec (by rw [b18, h11, hb]) ec, by omega,
-          by rw [vc, b17, if_pos hb], rc⟩
+          by rw [vc, b17, ite_eq_left hb], rc⟩
       · obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (S := .instr (.copyN 120021 120017))
           (show c₂.nreg 120018 ≠ c₂.nreg 120011 by rw [b18, h11]; exact hb)
           (Exec.subN (P := P) w₂ 120021 120019 120017)
         refine ⟨_, _, e', by omega, ?_, fun r hr => ?_⟩
-        · config_simp; rw [b19, b17, if_neg hb]
+        · config_simp; rw [b19, b17, ite_eq_right hb]
         · config_simp; rw [Machine.upd_other _ _ _ hr]
     have w₁' := e₁'.wb_right
     obtain ⟨cA, eA, vA, rA, mA⟩ := add_exec (P := P) w₁' 120022 120015 120017 (by
@@ -154,11 +154,11 @@ theorem pLoad_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     have h11 : c₃.nreg 120011 = 1 := by rw [r₃ _ (by decide) (by decide), g₂ _ (by decide)]; exact a11
     unfold pLoadD
     exec_block
-    · config_simp; rw [h14, h11]; omega
+    · rw [h14, h11]; omega
     · refine ⟨rfl, ?_, ?_, fun r h1 h2 h3 => ?_⟩
       · config_simp; rw [h14, h11, m₃, m₂]; exact hNF.2.1
       · config_simp; rw [h14, m₃, m₂]; exact hNF.1
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   have ex : Exec P W pLoad c c₄ _ := .seq e₁ (.seq e₂ (.seq e₃ e₄))
   -- the final values
   have R4 : ∀ r, r ≠ 120190 → r ≠ 120030 → r ≠ 120039 → r ≠ 120021 → r ≠ 120022 →

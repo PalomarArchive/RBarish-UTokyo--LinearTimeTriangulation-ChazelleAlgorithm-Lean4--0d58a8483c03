@@ -58,7 +58,7 @@ theorem found_sub {r : ℕ} {t : ℕ × ℕ × ℕ} (h : FoundOK M Q N reg r t) 
     (recOf t).toSet M Q ∩ M.D ⊆ reg r := h.2.2.2.2.1
 
 /-- **Distinct high regions get distinct chords** (and a chord determines its region). -/
-theorem found_region (hM : WalkAx M) (hN : IsNF M Q N) (hregs : NFRegs M Q N reg) {r r' : ℕ}
+theorem found_region (hM : WalkAx M) (_hN : IsNF M Q N) (hregs : NFRegs M Q N reg) {r r' : ℕ}
     (hr : r < N.nRegions) (hr' : r' < N.nRegions) {t t' : ℕ × ℕ × ℕ}
     (h : FoundOK M Q N reg r t) (h' : FoundOK M Q N reg r' t')
     (he : (recOf t).toSet M Q = (recOf t').toSet M Q) : r = r' := by
@@ -161,7 +161,7 @@ theorem round_lset {newL : List (ℕ × (ℕ × ℕ × ℕ))} :
     · exact ⟨_, Or.inr ⟨p, hp, rfl⟩, rfl⟩
 
 /-- **The new chords of a round are round data.** -/
-theorem round_data (hM : WalkAx M) (hN : IsNF M Q N) (hregs : NFRegs M Q N reg) {D : ℕ}
+theorem round_data (hM : WalkAx M) (_hN : IsNF M Q N) (hregs : NFRegs M Q N reg) {D : ℕ}
     {newL : List (ℕ × (ℕ × ℕ × ℕ))} (h : NewOK M Q N reg D newL) :
     RoundData M (N.F M Q) (newSet M Q newL) := by
   obtain ⟨hRC, -, -, -⟩ := hregs

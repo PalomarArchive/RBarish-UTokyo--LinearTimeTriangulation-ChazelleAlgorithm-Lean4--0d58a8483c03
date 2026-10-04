@@ -68,7 +68,7 @@ variable {W : ℕ}
 
 /-- One pass in the slot layout: its effect on `ACT`, `POS` and the rest. -/
 theorem pass_spec {S : SS} {A0 U : ℕ} (hL : S.Lay A0 U W) {m : ℕ → ℕ} {sel : ℕ → Prop}
-    {lo hi e : ℕ} (hlh : lo ≤ hi) (hhi : hi ≤ S.μ) (hloe : lo ≤ e)
+    {lo hi e : ℕ} (hlh : lo ≤ hi) (hhi : hi ≤ S.μ) (_hloe : lo ≤ e)
     (hit : ∀ i, lo ≤ i → i < hi → m (S.bTMP + i) < S.μ)
     (hinj : ∀ i i', lo ≤ i → i < hi → lo ≤ i' → i' < hi → m (S.bTMP + i) = m (S.bTMP + i') →
       i = i')

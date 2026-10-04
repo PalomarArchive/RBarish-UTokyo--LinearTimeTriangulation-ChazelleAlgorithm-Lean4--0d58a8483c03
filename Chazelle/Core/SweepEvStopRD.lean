@@ -100,7 +100,7 @@ theorem orgPos_v (P : Polygon) (N : NF) (k b : ℕ) :
   refine ⟨by rw [hn]; omega, ⟨by rw [hp0], by rw [hp0]; norm_num, Nat.zero_le _⟩,
     Or.inr (Or.inl ⟨by simp only; omega, by simp only; omega⟩), ?_, fun _ => ⟨rfl, by omega,
     by omega⟩, fun h => absurd h (by norm_num)⟩
-  rw [right_v_pos]; unfold stOrig; rw [if_pos rfl]
+  rw [right_v_pos]; unfold stOrig; rw [ite_eq_left rfl]
 
 theorem orgPos_t (P : Polygon) (N : NF) (k b : ℕ) : OrgPos P J N 2 k b 6 0 := by
   have hn := cm_n J.right
@@ -109,7 +109,7 @@ theorem orgPos_t (P : Polygon) (N : NF) (k b : ℕ) : OrgPos P J N 2 k b 6 0 := 
   refine ⟨by rw [hn]; omega, ⟨by rw [hp0], by rw [hp0]; norm_num, Nat.zero_le _⟩,
     Or.inr (Or.inl ⟨by simp only; omega, by simp only; omega⟩), ?_, fun _ => ⟨rfl, le_rfl,
     by omega⟩, fun h => absurd h (by norm_num)⟩
-  rw [right_top_pos]; unfold stOrig; rw [if_neg (by norm_num), if_neg (by norm_num)]
+  rw [right_top_pos]; unfold stOrig; rw [ite_eq_right (by norm_num), ite_eq_right (by norm_num)]
 
 theorem orgPos_w (hP : J.P.Simple) (hN : IsNF (chainModel J.right) (Qof P) N₂) {k b : ℕ}
     (hk : k < N₂.nChords) (hb : b ≤ 1) :
@@ -132,7 +132,7 @@ theorem ldRd_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk3 : f K3 = 3) :
   have e1 : f 240611 = 1 := hk1
   have e3 : f 240616 = 3 := hk3
   simp only [ldRd, regB, regI, upd, tX, oKk, tH, tL, tR, oPH, K1, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e3]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e3]
   refine ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem ldRd_other (m f : ℕ → ℕ) {q : ℕ} (h : q ≠ tX ∧ q ≠ tH ∧ q ≠ tL ∧ q ≠ tR ∧ q ≠ oPH) :
@@ -157,7 +157,7 @@ theorem ldRd_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk3 : f K3 = 3) (hb : f (s
       m (f 240004 + 3) + 5 * f 244011 := by ring
     rw [this]; exact hh
   simp only [ldRd, okB, okI, regI, upd, tX, oKk, tH, tL, tR, oPH, K1, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e3]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e3]
   refine ⟨⟨s 4092 (by norm_num) (by norm_num), by omega⟩, s 4092 (by norm_num) (by norm_num),
     ⟨s 4092 (by norm_num) (by norm_num), by omega⟩, ⟨s 4092 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 4092 (by norm_num) (by norm_num), by omega⟩, ⟨s 4092 (by norm_num) (by norm_num), by omega⟩,
@@ -186,14 +186,14 @@ theorem ldV_irs (hI : IInv W c₀ c) (hfx : Fx P W J c) {k b : ℕ} (hb : b ≤ 
     simp only [cstR, List.getD_cons_zero, List.getD_cons_succ] at g1
     have vE : regB c.nmem ldV c.nreg oPE = 6 + tpos J.right 0 := by
       simp only [ldV, regB, regI, upd, oPE, oPH, oAd, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
       exact g1
     have vH : regB c.nmem ldV c.nreg oPH = 0 := by
       simp only [ldV, regB, regI, upd, oPE, oPH, oAd, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
     have vA : regB c.nmem ldV c.nreg oAd = 1 := by
       simp only [ldV, regB, regI, upd, oPE, oPH, oAd, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
     refine ⟨fun q hq => ?_, rfl, by simp only; rw [vA], ⟨fun _ => ⟨by norm_num, hb,
       fun h => absurd h (by norm_num), fun h => absurd h (by norm_num)⟩, fun _ => by
         simp only; rw [vA]⟩, fun _ => by simp only; rw [vE, vH]; exact orgPos_v P N₂ k b⟩
@@ -215,12 +215,12 @@ theorem ldT_irs (hI : IInv W c₀ c) (hO : OrgK P J c) (hK : Consts c) {k b : �
   set c₁ : Config := { c with nreg := regB c.nmem [.constN oPE 6, .constN oPH 0] c.nreg } with hc₁
   have vE : c₁.nreg oPE = 6 := by
     simp only [hc₁, regB, regI, upd, oPE, oPH, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   have vH : c₁.nreg oPH = 0 := by
     simp only [hc₁, regB, regI, upd, oPE, oPH, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   have ko : ∀ q, q ≠ oPE → q ≠ oPH → c₁.nreg q = c.nreg q := fun q h1 h2 => by
-    simp only [hc₁, regB, regI, upd, if_neg h1, if_neg h2]
+    simp only [hc₁, regB, regI, upd, ite_eq_right h1, ite_eq_right h2]
   have k0 : c₁.nreg K0 = 0 := by rw [ko _ (by unfold K0 oPE sw; omega) (by unfold K0 oPH sw; omega)]; exact hK.1
   have kT : c₁.nreg cTop = J.right.topIdx := by
     rw [ko _ (by unfold cTop oPE sw; omega) (by unfold cTop oPH sw; omega)]; exact hO.top
@@ -291,13 +291,13 @@ theorem ldW_irs (hI : IInv W c₀ c) (hK : Consts c) (hP : J.P.Simple)
       refine ⟨?_, a2, a3⟩
       rw [a1]
       show regB c.nmem ldRd c.nreg tL = _
-      rw [vL, r1]; unfold endPos; rw [if_pos (by omega)]; rfl
+      rw [vL, r1]; unfold endPos; rw [ite_eq_left (by omega)]; rfl
     · refine (copy1_irs hI₁ ⟨by unfold oPE sw; omega, by unfold oPE sw; omega⟩).mono le_rfl ?_
       rintro c₂ ⟨a1, a2, a3⟩
       refine ⟨?_, a2, a3⟩
       rw [a1]
       show regB c.nmem ldRd c.nreg tR = _
-      rw [vR, r2]; unfold endPos; rw [if_neg (by omega)]; rfl
+      rw [vR, r2]; unfold endPos; rw [ite_eq_right (by omega)]; rfl
   refine (IRS.seq (K₁ := 3) (K₂ := 3) hpick ?_).mono (by norm_num) (fun _ h => h)
   rintro c₂ hI₂ - - ⟨e2, k2, m2⟩
   have c2K6 : c₂.nreg K6 = 6 := by rw [k2 _ (by unfold K6 oPE sw; omega), c1K6]

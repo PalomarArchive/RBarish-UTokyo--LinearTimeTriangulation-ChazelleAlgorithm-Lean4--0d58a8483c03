@@ -218,7 +218,7 @@ theorem round_ncard {M : Model} (hM : WalkAx M) {S E : Set (Set Point)} (hS : S 
   have hf : ∀ e ∈ E, f e ∈ regionsIn M.D S ∧ Restore.SplitsWell M S (f e) e := by
     intro e he
     have h := hE.split e he
-    simp only [f, dif_pos h]
+    simp only [f, dite_eq_left h]
     exact h.choose_spec
   have hE' : E.ncard ≤ (regionsIn M.D S).ncard :=
     Set.ncard_le_ncard_of_injOn f (fun e he => (hf e he).1)

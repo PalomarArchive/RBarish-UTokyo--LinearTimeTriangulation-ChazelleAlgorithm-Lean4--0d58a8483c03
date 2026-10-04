@@ -71,7 +71,7 @@ theorem leafShp_sum (lam b a : ℕ) :
   rw [← cover_sum (lam := lam) (b := b) a, leafShp, List.map_map]; rfl
 
 /-- **At least two leaves.** -/
-theorem two_le_cover {lam b a : ℕ} (hl : 1 ≤ lam) (h : 2 ^ (lam - 1) < b - a) :
+theorem two_le_cover {lam b a : ℕ} (_hl : 1 ≤ lam) (h : 2 ^ (lam - 1) < b - a) :
     2 ≤ (cover lam b a).length := by
   by_contra hc
   have hab : a < b := by have := Nat.one_le_two_pow (n := lam - 1); omega
@@ -100,7 +100,7 @@ set_option maxHeartbeats 8000000 in
 /-- **The leaves form a level.** -/
 theorem leaves_levelAt {O : OracleIface} {P : Polygon} {m0 m5 m6 m8 : ℕ → ℕ}
     {A h lam a b : ℕ} (hR : Robust A m0 fun m' => GradeRaw O P m' h A) (hn : 2 ≤ P.n)
-    (hlΛ : lam ≤ m0 h) (hl : 1 ≤ lam) (hab : a < b) (hbn : b + 1 ≤ P.n)
+    (hlΛ : lam ≤ m0 h) (hl : 1 ≤ lam) (_hab : a < b) (hbn : b + 1 ≤ P.n)
     (h5 : ∀ x, x < A → m5 x = m0 x) (hhost : HostAt m5 A (Host.whole P.n))
     (h6rec : ∀ k, k < (cover lam b a).length →
       RecAt m6 m5 (A + 7) A (m0 (h + 2)) ((cover lam b a).getD k (0, 0)) k)

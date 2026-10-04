@@ -69,7 +69,7 @@ theorem cutter_cost_pos {cu : Stmt} {B : Finset ℕ} {G H : ℕ → ℕ} {X : Me
 def withFlag (c : Config) (v : ℕ) : Config :=
   { c with nreg := upd c.nreg (bandReg bShoot 10) v }
 
-theorem withFlag_rd (c : Config) (v : ℕ) {i : ℕ} (hi : i ≠ 10) (hi' : i < 10000) :
+theorem withFlag_rd (c : Config) (v : ℕ) {i : ℕ} (hi : i ≠ 10) (_hi' : i < 10000) :
     rd (withFlag c v) bShoot i = rd c bShoot i := by
   unfold rd withFlag bandReg
   simp only

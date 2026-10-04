@@ -132,7 +132,7 @@ theorem tabStep : TabStepSpec := by
     have hf0 : c₀.nmem (rd c₀ bSweep 302 + 3 * j) ≠ 1 := by rw [← f1]; omega
     have hT2 := hT.2
     unfold Sweep.tabOf at hT2
-    rw [if_neg hf0] at hT2
+    rw [ite_eq_right hf0] at hT2
     rw [hz, hd] at hT2
     refine IRS.skip hI₁ ⟨⟨L, acc1, subset_rfl, fun τ h => Or.inl h, Or.inr hT2⟩,
       fun r _ _ _ h3 _ => fr1 r h3, by rw [a1], fun a _ => by rw [m1]⟩
@@ -141,7 +141,7 @@ theorem tabStep : TabStepSpec := by
     obtain ⟨hPe, hPp, -⟩ := hPW hf
     have hT2 := hT.2
     unfold Sweep.tabOf at hT2
-    rw [if_pos hf] at hT2
+    rw [ite_eq_left hf] at hT2
     obtain ⟨-, hpt, -⟩ := hT2
     rw [hz, hd] at hpt
     have hM2 : ModB J (c.nreg bL) (c.nreg bR) (c₁.nreg tbT) = J.whole := by

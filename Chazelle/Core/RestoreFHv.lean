@@ -97,7 +97,7 @@ theorem fHv_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FI
   · -- a chain model: `ptKey`
     refine (FRS.ifF (show ¬ c₁.nreg 81011 < c₁.nreg 81064 by rw [j11, r64, h0]; omega) ?_).mono (K := 15819) (by omega) (fun _ h => h)
     have ok : okB E.W c₁.nmem (hvChainL a) c₁.nreg := by
-      simp only [hvChainL, okB, okI, regI]
+      simp only [hvChainL, okB, okI]
       exact ⟨⟨fscr_5 (by norm_num) (by norm_num) |> Or.inl, by rw [j0, j12]; omega⟩,
         Or.inl (fscr_5 (by norm_num) (by norm_num)),
         ⟨Or.inl (fscr_5 (by norm_num) (by norm_num)), by omega⟩, trivial⟩
@@ -108,7 +108,7 @@ theorem fHv_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FI
       rw [e₂]; simp [hvChainL, regB, regI, upd, j0, j12]
     have s01 : c₂.nreg 50201 = c.nreg a := by
       rw [e₂, ← ea]
-      simp [hvChainL, regB, regI, upd, show a ≠ 50200 by omega, show a ≠ 50201 by omega]
+      simp [hvChainL, regB, regI, upd, show a ≠ 50200 by omega]
     have s02 : c₂.nreg 50202 = 0 := by rw [e₂]; simp [hvChainL, regB, regI, upd]
     have f₂ : ∀ q, 80000 ≤ q → c₂.nreg q = c₁.nreg q := fun q hq => by
       rw [e₂]
@@ -179,7 +179,7 @@ theorem fHv_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FI
   · -- the interior model: `iIdx bit n e`
     refine (FRS.ifT (show c₁.nreg 81011 < c₁.nreg 81064 by rw [j11, r64, h1]; omega) ?_).mono (K := 15819) (by omega) (fun _ h => h)
     have ok : okB E.W c₁.nmem [.addN 81064 81000 81012, .loadN 81064 81064] c₁.nreg := by
-      simp only [okB, okI, regI]
+      simp only [okB, okI]
       exact ⟨⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), by rw [j0, j12]; omega⟩,
         Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), trivial⟩
     refine FRS.seq (K₂ := 8) (FRS.block hB _ hI₁ ok) (fun c₂ hI₂ _ h₂ => ?_) |>.mono
@@ -212,8 +212,8 @@ theorem fHv_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FI
         have w12 : c'.nreg 81012 = 1 := by rw [hc' _ (by norm_num), l12]
         have wa : c'.nreg a = c.nreg a := by rw [hc' _ ha64, ha']
         rw [e'']
-        unfold iIdx; rw [if_neg hb1]
-        simp [regB, regI, upd, ha62, Ne.symm ha62, w20, w12, wa] <;> omega
+        unfold iIdx; rw [ite_eq_right hb1]
+        simp [regB, regI, upd, ha62, w20, w12, wa]
       refine ⟨by rw [v62]; exact iIdx_lt he, ?_, fun q h1 h2 h3 h4 => ?_⟩
       · rw [v62, hM, pos_vtx0, interior_wa (P := E.P) hbit he]
       · rw [e'', show regB c'.nmem [.subN 81062 81020 81012, .subN 81062 81062 a] c'.nreg q =
@@ -232,8 +232,8 @@ theorem fHv_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FI
       have e'' : ∀ q, c''.nreg q = regB c₂.nmem [.copyN 81062 a] c₂.nreg q := fun q => by
         rw [h'']
       have v62 : c''.nreg 81062 = iIdx bit E.P.n (c.nreg a) := by
-        rw [e'']; simp only [regB, regI, upd, if_true]; rw [ha']
-        unfold iIdx; rw [if_pos hb1]
+        rw [e'']; simp only [regB, regI, upd, ite_true]; rw [ha']
+        unfold iIdx; rw [ite_eq_left hb1]
       refine ⟨by rw [v62]; exact iIdx_lt he, ?_, fun q h1 h2 h3 h4 => ?_⟩
       · rw [v62, hM, pos_vtx0, interior_wa (P := E.P) hbit he]
       · rw [e'', show regB c₂.nmem [.copyN 81062 a] c₂.nreg q = c₂.nreg q by

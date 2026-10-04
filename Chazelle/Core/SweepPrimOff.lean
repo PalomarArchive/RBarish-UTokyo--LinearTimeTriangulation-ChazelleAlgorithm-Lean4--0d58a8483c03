@@ -75,20 +75,20 @@ theorem param_lt_iff_same_edge (M : Model) (Q : Polygon) {x y : WPos} (he : x.ed
     unfold dirCode
     constructor
     · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
-      · exact Or.inl ⟨by rw [if_pos h1], h2⟩
-      · exact Or.inr ⟨by rw [if_neg (not_lt.2 h1.le), if_pos h1], h2⟩
+      · exact Or.inl ⟨by rw [ite_eq_left h1], h2⟩
+      · exact Or.inr ⟨by rw [ite_eq_right (not_lt.2 h1.le), ite_eq_left h1], h2⟩
     · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
       · left
         refine ⟨?_, h2⟩
         by_contra hc
-        rw [if_neg hc] at h1
-        split_ifs at h1 <;> omega
+        rw [ite_eq_right hc] at h1
+        split_ifs at h1; omega
       · right
-        have hn : ¬ (M.wa x.edge).2 < (M.wb x.edge).2 := fun h => by rw [if_pos h] at h1; omega
-        rw [if_neg hn] at h1
+        have hn : ¬ (M.wa x.edge).2 < (M.wb x.edge).2 := fun h => by rw [ite_eq_left h] at h1; omega
+        rw [ite_eq_right hn] at h1
         refine ⟨?_, h2⟩
         by_contra hc
-        rw [if_neg hc] at h1
+        rw [ite_eq_right hc] at h1
         omega
 
 
@@ -119,10 +119,10 @@ theorem yLoadX_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
       (by simp [he, hE.r81]) (by omega) (dst := 50130) (by norm_num)
     refine ⟨c₂, _, .ifLtN_true (by rw [hh, hE.r32]; exact hc) (e₁.seq e₂), by omega, hE₂,
       fun r hr => ?_, fun r h1 h2 h3 => ?_, sp, isp, lsp, ?_⟩
-    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega) | simp [Btv, Btvi, Bhost])]
-      simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by omega)]
-    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega) | simp [Btv, Btvi, Bhost])]
-      simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by omega)]
+    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega))]
+      simp only; rw [upd_other _ _ _ (by omega)]
+    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega))]
+      simp only; rw [upd_other _ _ _ (by omega)]
     · rw [vsp, h00, show e - 6 + 6 = e by omega]; rfl
   · refine spec_ifLtN_false (by rw [hh, hE.r32]; exact hc) ?_
     exec_block
@@ -163,10 +163,10 @@ theorem yLoadY_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
       (by simp [he, hE.r81]) (by omega) (dst := 50136) (by norm_num)
     refine ⟨c₂, _, .ifLtN_true (by rw [hh, hE.r32]; exact hc) (e₁.seq e₂), by omega, hE₂,
       fun r hr => ?_, fun r h1 h2 h3 => ?_, sp, isp, lsp, ?_⟩
-    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega) | simp [Btv, Btvi, Bhost])]
-      simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by omega)]
-    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega) | simp [Btv, Btvi, Bhost])]
-      simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by omega)]
+    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega))]
+      simp only; rw [upd_other _ _ _ (by omega)]
+    · rw [f₂.1 r (by first | (simp [Btv, Btvi, Bhost]; omega))]
+      simp only; rw [upd_other _ _ _ (by omega)]
     · rw [vsp, h00, show e - 6 + 6 = e by omega]; rfl
   · refine spec_ifLtN_false (by rw [hh, hE.r32]; exact hc) ?_
     exec_block
@@ -379,7 +379,7 @@ theorem offCmp_meets : Meets offCmp primBands (PrimPre OffIn) (PrimPost OffOut)
   rw [← hM] at d₅
   have g5 : ∀ r, 50200 ≤ r → r < 50210 → c₅.nreg r = c₀.nreg r := fun r h1 h2 => by
     rw [f₅.1 r (by simp only [Bdir, Bool.or_eq_false_iff, decide_eq_false_iff_not]; omega), hc₄]
-    simp only [Config.nreg_mk]
+    simp only
     rw [upd_other _ _ _ (by omega), g3 r h1 h2]
   have hdl := dirCode_le_two M px
   by_cases hd0 : c₅.nreg 10502 < c₅.nreg 50032

@@ -286,7 +286,7 @@ theorem genuine_of_attach_box (hP : J.P.Simple) (hv : ¬ VNotTop J)
       rw [← hT, rayPt_back]
       have hT' : T ≠ 0 := hT0.ne'
       have e : rayPt a σ (T - s) = lerp a (rayPt a σ T) ((T - s) / T) := by
-        apply point_ext <;> simp [rayPt, lerp] <;> field_simp
+        apply point_ext <;> simp [rayPt, lerp]; field_simp
       rw [e]
       exact Geometry.lerp_mem_segment _ _ (by apply div_nonneg <;> linarith)
         (by rw [div_le_one hT0]; linarith)

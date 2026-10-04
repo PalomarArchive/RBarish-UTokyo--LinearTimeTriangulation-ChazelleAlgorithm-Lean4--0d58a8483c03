@@ -65,7 +65,7 @@ theorem regB_cps (m : ℕ → ℕ) : ∀ (l : List (ℕ × ℕ)) (f : ℕ → �
 theorem okB_cps (W : ℕ) (m : ℕ → ℕ) : ∀ (l : List (ℕ × ℕ)) (f : ℕ → ℕ),
     (∀ p ∈ l, IScr p.1) → okB W m (cps l) f
   | [], _, _ => trivial
-  | (d, s) :: l, f, h => ⟨h (d, s) List.mem_cons_self,
+  | (d, s) :: l, _f, h => ⟨h (d, s) List.mem_cons_self,
       okB_cps W m l _ fun p hp => h p (List.mem_cons_of_mem _ hp)⟩
 
 /-- A register of an oracle band is scratch. -/
@@ -402,8 +402,8 @@ theorem callAbsCmp_irs {a b o : ℕ} (hI : IInv W c₀ c) (hG : GoodEnv P) (hW :
           hb _ (by norm_num) (by norm_num), hb _ (by norm_num) (by norm_num),
           hb _ (by norm_num) (by norm_num), hb _ (by norm_num) le_rfl⟩)
     (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]; omega)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]; omega)
+    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq]; omega)
+    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq]; omega)
     (fun c₁ hm hA e1 e2 => by
       simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at e1
       obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8⟩ := e1

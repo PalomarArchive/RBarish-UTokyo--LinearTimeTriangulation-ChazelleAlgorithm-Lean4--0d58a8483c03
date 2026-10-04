@@ -8,8 +8,9 @@ public import Chazelle.Refinement.DownFinalInst
 # The merge-level refinement theorem
 
 **`chazelleProgram_refines`**: for every simple polygon `P`, the run of the submitted program
-`chazelleProgram` is, at the granularity of merges, a run of the abstract model `Alg` of
-Chazelle's algorithm on `Qof P` (`docs/hardening/refinement-design.md`):
+`chazelleProgram` is, at the granularity of merges, a run of the abstract model `Alg` on `Qof P`
+(`docs/hardening/refinement-design.md`).  `Alg` is written from the paper with the departures of
+the implementation built in (design §7); the theorem has no cost content:
 
 * the run of the template `chazelleStmtH` (the program with a marker at every call site of the
   merge procedure `chzMerge`; `chazelleStmtH_fill : chazelleStmtH.fill chzMerge = chazelleStmt`)

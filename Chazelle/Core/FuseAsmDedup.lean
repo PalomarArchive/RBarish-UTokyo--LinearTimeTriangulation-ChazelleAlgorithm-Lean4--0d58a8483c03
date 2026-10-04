@@ -82,8 +82,7 @@ theorem dd_nodup {r : α → α → Prop} (hanti : ∀ x y, r x y → r y x → 
     intro a b hab hb hk heq
     have hb0 : b ≠ 0 := by omega
     unfold keep at hk
-    simp only [hb0, false_or, decide_eq_true_eq, Bool.decide_or, Bool.or_eq_true,
-      decide_eq_true_eq] at hk
+    simp only [hb0, false_or, decide_eq_true_eq, decide_eq_true_eq] at hk
     apply hk
     -- `l[a] = l[b]` and `a ≤ b - 1 < b`: sorted, so `l[b - 1] = l[b]`
     have ga : l.getD a d = l[a] := by
@@ -146,17 +145,16 @@ theorem ixLoop_exec {P : Polygon} {W K S : ℕ} {c₀ : Config} (h05 : c₀.nreg
         c'.output = c.output) := by
       unfold ixBody
       exec_block
-      all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+      all_goals try (simp (disch := omega) only [Machine.upd_same,
         Machine.upd_other, hA, hi, h05', ALLOC]; omega)
       refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, ?_, rfl, rfl, rfl⟩
-      · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hi,
+      · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hi,
           h05', ALLOC]
-      · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hA,
+      · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA,
           h05', ALLOC]; ring
       · have a2' : r ≠ 9999 := a2
-        simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
-      · simp (disch := omega) only [Config.nmem_mk, Config.nreg_mk, Machine.upd_same,
-          Machine.upd_other, hA, hi, ALLOC]
+        simp (disch := omega) only [Machine.upd_other]
+      · simp (disch := omega) only [hA, hi, ALLOC]
     obtain ⟨q0, qA, qr, qm, qrr, qrm, qo⟩ := q
     have hI' : IXI W K S c₀ c' := by
       refine ⟨e.wb_right, by omega, by rw [qA, q0], fun r a1 a2 => by rw [qr r a1 a2,

@@ -131,8 +131,11 @@ variable (hQ : Q.Simple) (T : Trans.Top Q C) (hD : Trans.DistinctH Q) {li : Bool
   (hli : li = true ↔ Mountain.LeftInside Q)
 include hQ T hD hli
 
+omit hQ T hD hli in
 /-- Distinct interior walk vertices have distinct heights. -/
-theorem iw_snd_ne {j k : ℕ} (hj : j < Q.n) (hk : k < Q.n) (hjk : j ≠ k) :
+theorem iw_snd_ne (_hQ : Q.Simple) (_T : Trans.Top Q C) (hD : Trans.DistinctH Q)
+    (hli : li = true ↔ Mountain.LeftInside Q) {j k : ℕ} (hj : j < Q.n) (hk : k < Q.n)
+    (hjk : j ≠ k) :
     ((interiorWalk Q).vtx j).2 ≠ ((interiorWalk Q).vtx k).2 := by
   rw [iw_vtx_idx hli hj, iw_vtx_idx hli hk]
   refine hD _ _ (idxI_lt hj) (idxI_lt hk) ?_
@@ -276,8 +279,8 @@ theorem inner_of_interior {c : Set Point} (hc : c ∈ (chainModel C).Adm) {p : �
           iw_vtx_idx hli (by omega), iw_vtx_idx hli (by omega)]
         unfold idxI
         by_cases h : li = true
-        · left; rw [if_pos h, if_pos h]
-        · right; rw [if_neg h, if_neg h, show Q.n - 1 - C.m = 0 by omega,
+        · left; rw [ite_eq_left h, ite_eq_left h]
+        · right; rw [ite_eq_right h, ite_eq_right h, show Q.n - 1 - C.m = 0 by omega,
             show Q.n - 1 - 0 = C.m by omega]
       rw [← hjs]
       rcases hlast with h | h

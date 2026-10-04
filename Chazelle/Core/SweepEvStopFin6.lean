@@ -55,7 +55,7 @@ theorem slfLdL_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk3 : f K3 = 3) :
         simp only [dstI] <;> intro he <;> subst he <;> simp_all)
 
 theorem slfLdL_ok {W : ℕ} (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk3 : f K3 = 3) (hb : f (sw 4) + 3 ≤ W)
-    (hp : 0 < f oPar)
+    (_hp : 0 < f oPar)
     (hb2 : m (f (sw 4) + 3) + 5 * (f oPar - 1) + 4 ≤ W) (hW : 2 ≤ W) :
     okB W m slfLdL f := by
   have e1 : f 240611 = 1 := hk1
@@ -133,7 +133,7 @@ theorem strLabSpec_of (h : StrLabTask) : ∃ sl κ, StrLabSpec sl κ := h
 theorem slfFr_block {R : ℕ → Prop} (l : List Instr) (c : Config) (hR : ∀ i ∈ l, R (dstI i))
     (hA : ∀ i ∈ l, dstI i ≠ ALLOC) :
     SlfFr R c { c with nreg := regB c.nmem l c.nreg } :=
-  ⟨fun r _ hr _ => regB_other _ _ _ (fun i hi h => hr (h ▸ hR i hi)),
+  ⟨fun _r _ hr _ => regB_other _ _ _ (fun i hi h => hr (h ▸ hR i hi)),
     (regB_other _ _ _ hA).ge, fun _ _ => rfl⟩
 
 /-- A stop attachment usable as the stretch attachment. -/

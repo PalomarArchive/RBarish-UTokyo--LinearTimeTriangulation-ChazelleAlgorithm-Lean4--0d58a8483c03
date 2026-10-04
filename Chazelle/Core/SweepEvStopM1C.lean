@@ -67,11 +67,11 @@ theorem m1c_wall (hP : J.P.Simple) (hN : IsNF (chainModel J.right) (Qof P) N) {k
     rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hb with rfl | rfl
     · have e1 : endPos N k (1 - 0) = (N.chord k).rpos := by unfold endPos; simp
       rw [e1, hr, dirOf_zero]
-      simp only [Visibility.hseg, rayPt, mem_setOf_eq]
+      simp only [Visibility.hseg, rayPt, mem_ofPred_eq]
       refine ⟨trivial, by linarith, by linarith⟩
     · have e1 : endPos N k (1 - 1) = (N.chord k).lpos := by unfold endPos; simp
       rw [e1, hl, dirOf_one]
-      simp only [Visibility.hseg, rayPt, mem_setOf_eq]
+      simp only [Visibility.hseg, rayPt, mem_ofPred_eq]
       refine ⟨trivial, by linarith, by linarith⟩
   have hsl₂ := SweepStop.sideLeft_of_attach hA (SweepStop.dirOf_cases' b) (ε := b' - a') (by linarith) hin
   rw [hpt, hz] at hsl₂

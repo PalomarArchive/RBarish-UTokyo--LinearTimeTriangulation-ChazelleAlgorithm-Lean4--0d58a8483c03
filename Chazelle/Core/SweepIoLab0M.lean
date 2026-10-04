@@ -102,7 +102,7 @@ theorem gap_reg {C : Chain} (hP : C.P.Simple) {Q : Polygon} {N : NF}
         · have hk0 : (0 : ℝ) < p := by exact_mod_cast hp1
           show sideInArc (M.key Q (N.arc (sj N j)).s) (M.key Q (N.arc (sj N j)).e) (p : ℝ)
           rw [ha, hb]
-          unfold sideInArc; rw [if_neg (lt_irrefl _)]; exact Or.inl hk0
+          unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; exact Or.inl hk0
       · exact hin
     set U₀ := regOf M Q N (N.arc (sj N j)).reg with hU₀
     have hU₀m : U₀ ∈ M.regions F := hRC.1 _ hr0
@@ -149,7 +149,7 @@ theorem gap_pos (J : Merge.Junction) {S₂ : Set (Set Point)} {V : Set Point}
   have key : rL1 J = 2 * J.right.m - tpos J.right 0 ∧ rδ J = 7 := by
     unfold rδ at hδ
     unfold rL1 rδ
-    split_ifs at hδ ⊢ with h1 h2 <;> first | omega | exact ⟨rfl, rfl⟩
+    split_ifs at hδ ⊢ with h1 h2 <;> first | omega
   obtain ⟨k1, k2⟩ := key
   have e1 : (6 + tpos J.right 0 + rL1 J) % (chainModel J.right).W.n = 2 * J.right.m + 6 := by
     rw [hn, k1, Nat.mod_eq_of_lt (by omega)]; omega

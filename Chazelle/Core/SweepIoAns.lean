@@ -126,7 +126,7 @@ theorem not_sideLeft_horizontal {W : Polygon} {p : ℕ} {t : ℝ} (ht0 : 0 < t) 
     ¬ sideLeft W p t (rayPt (sidePt W p t) σ 1) := by
   intro hs
   unfold sideLeft sideLeftOf at hs
-  have hprev : sidePrev W p t = W.vtx p := by unfold sidePrev; rw [if_neg ht0.ne']
+  have hprev : sidePrev W p t = W.vtx p := by unfold sidePrev; rw [ite_eq_right ht0.ne']
   rw [hprev] at hs
   set a := W.vtx p with ha
   set b := sideNext W p with hb
@@ -171,10 +171,10 @@ theorem param_of_arrival (Q : Polygon) {p : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 
     rw [ht]
     unfold Model.param
     simp only
-    rw [if_pos hh]
+    rw [ite_eq_left hh]
   · unfold Model.param
     simp only
-    rw [if_neg hh, hy]
+    rw [ite_eq_right hh, hy]
     have : (M.wb p).2 - (M.wa p).2 ≠ 0 := sub_ne_zero.2 (Ne.symm hh)
     have e : (sidePt M.W p t).2 = (M.wa p).2 + t * ((M.wb p).2 - (M.wa p).2) := rfl
     rw [e]

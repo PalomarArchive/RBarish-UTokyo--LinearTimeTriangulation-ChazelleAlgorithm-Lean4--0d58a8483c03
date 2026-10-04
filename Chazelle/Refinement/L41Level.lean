@@ -33,7 +33,7 @@ theorem levelS_hook_fill (sM : Stmt) : (levelS hook).fill sM = levelS sM := by
 theorem take_last_eq {α : Type*} (l : List α) (d : α) (h : 0 < l.length) :
     l.take (l.length - 1) ++ [l.getD (l.length - 1) d] = l := by
   conv_rhs => rw [← List.take_length (l := l)]
-  rw [show l.length = l.length - 1 + 1 by omega, List.take_succ,
+  rw [show l.length = l.length - 1 + 1 by omega, List.take_add_one,
     List.getElem?_eq_getElem (by omega), List.getD_eq_getElem _ _ (by omega)]
   simp
 
@@ -223,39 +223,39 @@ theorem level_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 �
         rw [show j - 1 = 2 * np by omega]; exact h2
       · rw [hlp] at hq
         rcases Nat.lt_or_ge q np with hq1 | hq1
-        · simp only [show q ≠ np by omega, if_false]; have := (hee q hq1).2.1; omega
-        · simp only [show q = np by omega, if_true]; omega
+        · simp only [show q ≠ np by omega, ite_false]; have := (hee q hq1).2.1; omega
+        · simp only [show q = np by omega, ite_true]; omega
       · rw [hlp] at hq
         rcases Nat.lt_or_ge q np with hq1 | hq1
-        · simp only [show q ≠ np by omega, show q - 1 ≠ np by omega, if_false]
+        · simp only [show q ≠ np by omega, show q - 1 ≠ np by omega, ite_false]
           have := (hee q hq1).2.1
           rw [mem4 _ (by omega)]; exact (hee q hq1).2.2.1 h1
         · have hq2 : q = np := by omega
-          simp only [hq2, if_true, show np - 1 ≠ np by omega, if_false]
+          simp only [hq2, ite_true, show np - 1 ≠ np by omega, ite_false]
           rw [w2, hprev (by omega)]
       · rw [hlp] at hq
         rcases Nat.lt_or_ge q np with hq1 | hq1
-        · simp only [show q ≠ np by omega, if_false]
+        · simp only [show q ≠ np by omega, ite_false]
           have ha := (hee q hq1).2.1
           obtain ⟨N0, hN0⟩ := hNm q hq1
           rw [mem4 _ (by omega), nd_pairUp_merge ns t q (by omega), ndA_append_lt (by omega)]
           exact NodeD.agree hN0 (hDm q hq1) mem4
         · have hq2 : q = np := by omega
-          simp only [hq2, if_true]
+          simp only [hq2, ite_true]
           have hx : ndA (outs ++ [ndA nodes (j - 1)]) np = ndA nodes (j - 1) := by
             rw [← hlo]; exact ndA_append_len
           rw [hcarry]
           simpa only [hx] using hDlast
       · rw [hlp] at hq
         rcases Nat.lt_or_ge q np with hq1 | hq1
-        · simp only [show q ≠ np by omega, if_false]
+        · simp only [show q ≠ np by omega, ite_false]
           have ha := (hee q hq1).2.1
           obtain ⟨N0, hN0⟩ := hNm q hq1
           refine ⟨N0, ?_⟩
           rw [mem4 _ (by omega)]
           exact (hN0.transport mem4).mono (by omega)
         · have hq2 : q = np := by omega
-          simp only [hq2, if_true]
+          simp only [hq2, ite_true]
           obtain ⟨-, -, -, -, -, -, N0, hN0, -⟩ := n1
           refine ⟨N0, ?_⟩
           rw [w1, hptr, cm _ (by omega), m2]

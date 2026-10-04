@@ -41,18 +41,18 @@ noncomputable def rotN (t : ℕ) : ℕ :=
 
 variable {M G K s}
 
-theorem fpN_spec (h : SortedDarts M G K s) {t : ℕ} (ht : t < M) :
+theorem fpN_spec (_h : SortedDarts M G K s) {t : ℕ} (ht : t < M) :
     fpN M G s (G (s t)) < M ∧ G (s (fpN M G s (G (s t)))) = G (s t) ∧
       ∀ t', t' < M → G (s t') = G (s t) → fpN M G s (G (s t)) ≤ t' := by
   classical
   have hex : ∃ t', t' < M ∧ G (s t') = G (s t) := ⟨t, ht, rfl⟩
   unfold fpN
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   obtain ⟨a, b⟩ := Nat.find_spec hex
   exact ⟨a, b, fun t' ht' e => Nat.find_min' hex ⟨ht', e⟩⟩
 
 /-- Positions are ordered like the pairs. -/
-theorem pos_lt_of (h : SortedDarts M G K s) {t t' : ℕ} (ht : t < M) (ht' : t' < M)
+theorem pos_lt_of (h : SortedDarts M G K s) {t t' : ℕ} (ht : t < M) (_ht' : t' < M)
     (hp : PLt (G (s t), K (s t)) (G (s t'), K (s t'))) : t < t' := by
   by_contra hc
   rcases eq_or_lt_of_le (not_lt.1 hc) with e | e

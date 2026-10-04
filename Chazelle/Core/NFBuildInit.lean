@@ -82,7 +82,7 @@ theorem recsAt_of {m : ℕ → ℕ} {T : ℕ} {L : List (ℕ × ℕ × ℕ)}
   have r : ∀ k, k < 4 → (4 * c + k) % 4 = k ∧ (4 * c + k) / 4 = c := fun k hk => ⟨by omega, by omega⟩
   refine ⟨?_, ?_, ?_, ?_⟩
   · have := w 0 (by norm_num); rw [Nat.add_zero] at this
-    rw [this, recWord, if_pos (by omega), (r 0 (by norm_num)).2]
+    rw [this, recWord, ite_eq_left (by omega), (r 0 (by norm_num)).2]
   · rw [w 1 (by norm_num), recWord, (r 1 (by norm_num)).1, (r 1 (by norm_num)).2]; simp
   · rw [w 2 (by norm_num), recWord, (r 2 (by norm_num)).1, (r 2 (by norm_num)).2]; simp
   · rw [w 3 (by norm_num), recWord, (r 3 (by norm_num)).1, (r 3 (by norm_num)).2]; simp
@@ -122,10 +122,10 @@ theorem recStep_mem {m₀ m : ℕ → ℕ} {L : List (ℕ × ℕ × ℕ)} {T S�
     · exact Or.inr (Or.inr (Or.inl ⟨a - (T + 8 * i), by omega, by omega⟩))
     · omega
   rcases hr with h | h | ⟨k, hk, rfl⟩ | h | h | h | h | h
-  · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
-  · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
+  · repeat' (first | rw [if_pos (by omega)] | rw [ite_eq_right (by omega)])
+  · repeat' (first | rw [ite_eq_left (by omega)] | rw [ite_eq_right (by omega)])
   · interval_cases k <;>
-    · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
+    · repeat' (first | rw [ite_eq_left (by omega)] | rw [ite_eq_right (by omega)])
       first
         | (rw [show T + 8 * i + 0 - T = 8 * i + 0 by omega, recWord_eq L i 0 (by norm_num)]; rfl)
         | (rw [show T + 8 * i + 1 - T = 8 * i + 1 by omega, recWord_eq L i 1 (by norm_num)]; rfl)
@@ -135,13 +135,13 @@ theorem recStep_mem {m₀ m : ℕ → ℕ} {L : List (ℕ × ℕ × ℕ)} {T S�
         | (rw [show T + 8 * i + 5 - T = 8 * i + 5 by omega, recWord_eq L i 5 (by norm_num)]; rfl)
         | (rw [show T + 8 * i + 6 - T = 8 * i + 6 by omega, recWord_eq L i 6 (by norm_num)]; rfl)
         | (rw [show T + 8 * i + 7 - T = 8 * i + 7 by omega, recWord_eq L i 7 (by norm_num)]; rfl)
-  · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
-  · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
-  · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
+  · repeat' (first | rw [if_pos (by omega)] | rw [ite_eq_right (by omega)])
+  · repeat' (first | rw [ite_eq_left (by omega)] | rw [ite_eq_right (by omega)])
+  · repeat' (first | rw [ite_eq_left (by omega)] | rw [ite_eq_right (by omega)])
     omega
-  · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
+  · repeat' (first | rw [ite_eq_left (by omega)] | rw [ite_eq_right (by omega)])
     omega
-  · repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)])
+  · repeat' (first | rw [if_pos (by omega)] | rw [ite_eq_right (by omega)])
 
 /-- The invariant of the record loop. -/
 structure RecInv (m₀ : ℕ → ℕ) (L : List (ℕ × ℕ × ℕ)) (B T S₀ : ℕ) (c₀ d : Config) : Prop where
@@ -182,11 +182,11 @@ theorem recLoop_exec {m₀ : ℕ → ℕ} {L : List (ℕ × ℕ × ℕ)} {B T S�
       have hx : L.getD i (0, 0, 0) ∈ L := BuildOrder.getD_mem htest
       have hh := hhW _ hx
       have m21 : d.nmem (B + 3 * i) = (L.getD i (0, 0, 0)).1 := by
-        rw [hId.mem, recMem, if_neg (by omega), if_neg (by omega), l1]
+        rw [hId.mem, recMem, ite_eq_right (by omega), ite_eq_right (by omega), l1]
       have m22 : d.nmem (B + 3 * i + 1) = (L.getD i (0, 0, 0)).2.1 := by
-        rw [hId.mem, recMem, if_neg (by omega), if_neg (by omega), l2]
+        rw [hId.mem, recMem, ite_eq_right (by omega), ite_eq_right (by omega), l2]
       have m23 : d.nmem (B + 3 * i + 2) = (L.getD i (0, 0, 0)).2.2 := by
-        rw [hId.mem, recMem, if_neg (by omega), if_neg (by omega), l3]
+        rw [hId.mem, recMem, ite_eq_right (by omega), ite_eq_right (by omega), l3]
       unfold recBody
       exec_block
       all_goals first
@@ -208,7 +208,7 @@ theorem recLoop_exec {m₀ : ℕ → ℕ} {L : List (ℕ × ℕ × ℕ)} {B T S�
       · simp (disch := omega) only [upd_other]; exact fr r hr
       · rw [hi, o]
         refine recStep_mem hm htest ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hS a <;>
-          simp only [ha21, ha22, ha23, ha24, o, z, m21, m22, m23, hS] <;> omega
+          simp only [ha21, ha22, ha23, ha24, z, m21, m22, m23, hS]
       · rw [hi, o]; omega
       · rw [hi, o]; omega)
     ⟨hw, hI⟩

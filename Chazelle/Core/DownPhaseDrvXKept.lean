@@ -181,7 +181,7 @@ theorem tZ_iff {h : ℕ} (hh : h < (Qof P).n) {A B : ℝ} (hAB : A < B) {p : ℕ
       have hxy : x.2 = ((Qof P).vtx h).2 := hxc.1
       unfold det at hx
       rw [hxy, hflat, ← hheight] at hx
-      simp only [sub_self, mul_zero, zero_mul] at hx
+      simp only [sub_self, mul_zero] at hx
       exact lt_irrefl _ hx
     · -- up the slit: above the top vertex
       subst hp'
@@ -331,9 +331,9 @@ theorem sig_ends : (sig li xK i0 0 = g ∧ sig li xK i0 C.m = (g + 1) % xK) ∨
   have e2 : (i0 + 0) % xK = (g + 1) % xK := by rw [add_zero, hgi]
   unfold sig rho
   cases li
-  · left; simp only [Bool.false_eq_true, if_false]
+  · left; simp only [Bool.false_eq_true, ite_false]
     rw [Nat.sub_zero, e1, hm, show xK - 1 - (xK - 1) = 0 by omega, e2]; exact ⟨rfl, rfl⟩
-  · right; simp only [if_true]
+  · right; simp only [ite_true]
     rw [e2, hm, e1]; exact ⟨rfl, rfl⟩
 
 /-- **Not both ends of a kept chord are at the chain ends.** -/

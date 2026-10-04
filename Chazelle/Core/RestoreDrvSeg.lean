@@ -33,12 +33,11 @@ theorem head_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {
   unfold headS
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h12, h21, h22, ALLOC]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩ <;>
-    (try simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-      Machine.upd_other, h12, h21, h22, ALLOC]) <;>
-    (try (congr 1))
+    (try simp (disch := omega) only [Machine.upd_same,
+      Machine.upd_other, h12, h21, h22, ALLOC])
 
 theorem mid_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) :
     ∃ c' k, Exec P W midS c c' k ∧ k = 3 ∧ c'.nreg 80018 = c.nreg 80013 ∧
@@ -49,7 +48,7 @@ theorem mid_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) :
   exec_block
   · omega
   · refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-      simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, ALLOC]
+      simp (disch := omega) only [Machine.upd_same, Machine.upd_other, ALLOC]
 
 theorem preReg_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     (h : c.nreg 80016 + c.nreg 80021 ≤ W) :
@@ -60,9 +59,9 @@ theorem preReg_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   unfold preRegS
   exec_block
   · omega
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]; exact h
+  · simp (disch := omega) only [Machine.upd_other]; exact h
   · refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-      simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+      simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 theorem bargs_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) :
     ∃ c' k, Exec P W (block [.copyN 40000 80000, .copyN 40001 80017, .copyN 40002 80018]) c c' k ∧
@@ -72,7 +71,7 @@ theorem bargs_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
       c'.rreg = c.rreg ∧ c'.nmem = c.nmem ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   exec_block
   refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 theorem copy1_exec' {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (a b : ℕ) :
     ∃ c' k, Exec P W (block [.copyN a b]) c c' k ∧ k = 1 ∧ c'.nreg a = c.nreg b ∧
@@ -89,7 +88,7 @@ theorem incr_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   exec_block
   · exact h
   · refine ⟨rfl, ?_, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-      simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+      simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 set_option maxHeartbeats 2000000 in
 theorem init_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
@@ -103,10 +102,10 @@ theorem init_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   unfold initS
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 end
 

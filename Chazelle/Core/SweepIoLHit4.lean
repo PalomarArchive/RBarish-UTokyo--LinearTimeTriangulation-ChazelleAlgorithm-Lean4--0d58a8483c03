@@ -33,18 +33,18 @@ theorem robust_addr3 {E : ℕ} {m : ℕ → ℕ} {b a o t v : ℕ}
     by_contra hge
     have := h (Function.update (Function.update m b (b + 1)) (b + 1 + m (m a + o) + t) (v + 1))
       (fun x hx => by rw [Function.update_of_ne (by omega), Function.update_of_ne (by omega)])
-    simp (disch := omega) only [Function.update_apply, if_pos, if_neg, if_true, ite_true] at this
+    simp (disch := omega) only [Function.update_apply, ite_eq_right, ite_true] at this
     omega
   refine ⟨hb, ?_⟩
   by_contra hge
   have := h (Function.update m (m b + m (m a + o) + t) (v + 1)) (fun x hx => by
     rw [Function.update_of_ne (by omega)])
-  simp (disch := omega) only [Function.update_apply, if_pos, if_neg, if_true, ite_true] at this
+  simp (disch := omega) only [Function.update_apply, ite_eq_right, ite_true] at this
   omega
 
 theorem take_succ_getD {l : List ℕ} {t : ℕ} (h : t < l.length) :
     l.take (t + 1) = l.take t ++ [l.getD t 0] := by
-  rw [List.take_succ, List.getElem?_eq_getElem h, List.getD_eq_getElem _ _ h]
+  rw [List.take_add_one, List.getElem?_eq_getElem h, List.getD_eq_getElem _ _ h]
   rfl
 
 /-! ## Register sets and frames -/
@@ -146,7 +146,7 @@ theorem AccStep.init {C : Chain} {N : NF} {Mod : ℕ → Chain} {R₀ : ℝ} {x 
     {L : Set ℝ} {c : Config}
     (h : AccOK P accA Mod R₀ ((chainModel C).pos (Qof P) x) (dirOf d) L c) :
     AccStep P C N Mod R₀ x d [] L c :=
-  ⟨L, h, le_rfl, fun τ hτ => Or.inl hτ, fun _ k hk => absurd hk List.not_mem_nil⟩
+  ⟨L, h, le_rfl, fun _τ hτ => Or.inl hτ, fun _ _k hk => absurd hk List.not_mem_nil⟩
 
 theorem AccStep.trans {C : Chain} {N : NF} {Mod : ℕ → Chain} {R₀ : ℝ} {x : WPos} {d : ℕ}
     {ks₁ ks₂ : List ℕ} {L L' : Set ℝ} {c : Config} (h₁ : L ⊆ L')
@@ -210,9 +210,9 @@ theorem scanTest_irs {C : Chain} {N : NF} {Mod : ℕ → Chain} {R₀ : ℝ} {x 
       · exact ⟨h1, h2⟩
       · exact absurd hd h
   have hfarR : c.nreg lD ≠ 1 → Sweep.farPos (N.chord k) (c.nreg lD) = ⟨c.nreg sLp, c.nreg sH1⟩ := by
-    intro hd; unfold Sweep.farPos CRec.lpos; rw [if_neg hd, hlp, hh1]
+    intro hd; unfold Sweep.farPos CRec.lpos; rw [ite_eq_right hd, hlp, hh1]
   have hfarL : c.nreg lD = 1 → Sweep.farPos (N.chord k) (c.nreg lD) = ⟨c.nreg sRp, c.nreg sH1⟩ := by
-    intro hd; unfold Sweep.farPos CRec.rpos; rw [if_pos hd, hrp, hh1]
+    intro hd; unfold Sweep.farPos CRec.rpos; rw [ite_eq_left hd, hrp, hh1]
   have r1 : c.nreg ALLOC + (10 + offerFK) ≤ W := by unfold scanTestK at hroom; omega
   have conv : ∀ c', ((∃ L', AccOK P accA Mod R₀ ((chainModel C).pos (Qof P) ⟨c.nreg lE, c.nreg lH⟩)
         (dirOf (c.nreg lD)) L' c' ∧ L ⊆ L' ∧
@@ -374,7 +374,7 @@ theorem scanHeadL_val (m f : ℕ → ℕ) {rr : ℕ} (hrr : ¬ SSet rr) (hk2 : f
   have n1 : rr ≠ 241130 := by omega
   have n2 : rr ≠ 241131 := by omega
   simp only [scanHeadL, regB, regI, upd, sX, sY, sR5, sNc, sCl, sT, K2, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e2, e3, n1, n2]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e2, e3, n1]
   exact ⟨congrArg m (by ring), congrArg m (by ring), trivial⟩
 
 theorem scanHeadL_ok (m f : ℕ → ℕ) {rr : ℕ} (hrr : ¬ SSet rr) (hk2 : f K2 = 2)
@@ -388,7 +388,7 @@ theorem scanHeadL_ok (m f : ℕ → ℕ) {rr : ℕ} (hrr : ¬ SSet rr) (hk2 : f 
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [scanHeadL, okB, okI, regI, upd, sX, sY, sR5, sNc, sCl, sT, K2, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e2, e3, n1, n2]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e2, e3, n1]
   refine ⟨⟨s 1130 (by norm_num) (by norm_num), by omega⟩, ⟨s 1130 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 1130 (by norm_num) (by norm_num), by omega⟩, ⟨s 1130 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 1131 (by norm_num) (by norm_num), by omega⟩, s 1132 (by norm_num) (by norm_num),
@@ -584,7 +584,7 @@ theorem scanInitL_val (m f : ℕ → ℕ) (hk2 : f K2 = 2) (hk3 : f K3 = 3) (hk5
   have e3 : f 240616 = 3 := hk3
   have e5 : f 240614 = 5 := hk5
   simp only [scanInitL, regB, regI, upd, sX, sR5, sL7, sC3, lNF, K2, K3, K5, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e2, e3, e5]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e2, e3, e5]
   exact ⟨trivial, trivial, trivial⟩
 
 theorem scanInitL_ok (m f : ℕ → ℕ) (hk2 : f K2 = 2) (hk3 : f K3 = 3) (hk5 : f K5 = 5)
@@ -596,7 +596,7 @@ theorem scanInitL_ok (m f : ℕ → ℕ) (hk2 : f K2 = 2) (hk3 : f K3 = 3) (hk5 
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [scanInitL, okB, okI, regI, upd, sX, sR5, sL7, sC3, lNF, K2, K3, K5, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e2, e3, e5]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e2, e3, e5]
   exact ⟨⟨s 1130 (by norm_num) (by norm_num), by omega⟩, s 1142 (by norm_num) (by norm_num),
     ⟨s 1130 (by norm_num) (by norm_num), by omega⟩, s 1143 (by norm_num) (by norm_num),
     ⟨s 1130 (by norm_num) (by norm_num), by omega⟩, s 1144 (by norm_num) (by norm_num), trivial⟩

@@ -71,7 +71,7 @@ theorem preB_exec {c : Config} (hw : WordsBounded W c) {ptr A : ℕ}
   · config_simp; simp only [h65, h24]
   · config_simp; simp only [hA]
   · config_simp; simp only [hA, h81]
-  · simp only [Config.nreg_mk]
+  · simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 8000000 in
@@ -87,11 +87,10 @@ theorem setupB_exec {c : Config} (hw : WordsBounded W c) :
   unfold setupB
   simp only [rd_merge, Nat.reduceAdd]
   exec_block
-  all_goals try (config_simp; omega)
   refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp, by config_simp,
     by config_simp, by config_simp, by config_simp, by config_simp, by config_simp,
     fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 8000000 in
@@ -120,13 +119,13 @@ theorem postB_exec {c : Config} (hw : WordsBounded W c) {E TD f prev ptr i j : �
   · config_simp; simp only [hA, h37, h24, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [hA, h8, h24, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [hA, h63, h24, Machine.upd_apply]; split_ifs <;> omega
-  · config_simp; simp only [hA, h24, Machine.upd_apply]; split_ifs <;> first | omega | rfl
+  · config_simp; simp only [hA, h24, Machine.upd_apply]; split_ifs <;> first | omega
   · config_simp; simp only [hA, h83]
   · config_simp; simp only [hA]
   · config_simp; simp only [h65, h84]
   · config_simp; simp only [h62, h80]
   · config_simp; simp only [h64, h24]
-  · simp only [Config.nreg_mk]
+  · simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 end proofs

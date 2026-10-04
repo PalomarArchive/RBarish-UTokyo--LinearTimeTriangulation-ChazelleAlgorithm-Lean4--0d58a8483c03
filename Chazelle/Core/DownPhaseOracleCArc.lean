@@ -79,8 +79,8 @@ include h in
 theorem sub_keyCeil : keyCeil ee ((interiorModel Q).param Q ⟨(u + ee) % Q.n, eh⟩) = L := by
   unfold keyCeil
   rcases h.hee with ⟨h0, h1⟩ | ⟨h0, h1, h2⟩
-  · rw [if_pos (by rw [h0]; rfl)]; exact h1
-  · rw [if_neg h2.ne']; exact h1
+  · rw [ite_eq_left (by rw [h0]; rfl)]; exact h1
+  · rw [ite_eq_right h2.ne']; exact h1
 
 include h in
 /-- **The chain arc of a subarc, no split.** -/
@@ -175,9 +175,9 @@ theorem chainArcs_two (hs : L < tau Q u L h.h1 h.h2) {γ : ℕ} (hγ : L ≤ γ)
         h.hs.1 h.hs.2.1 le_rfl zero_lt_one
         (by have : (1 : ℝ) ≤ L₁ := by exact_mod_cast (show 1 ≤ L₁ by omega)
             linarith [h.hs.2.1])
-        (Or.inr ⟨by unfold keyCeil; rw [if_pos rfl]; omega, by rw [hn]; omega⟩)
+        (Or.inr ⟨by unfold keyCeil; rw [ite_eq_left rfl]; omega, by rw [hn]; omega⟩)
       rw [hn, Nat.mod_eq_of_lt (show 6 + τ + L₁ < 2 * L + 7 by omega)] at hw
-      have hk0 : keyCeil L₁ (0 : ℝ) = L₁ := by unfold keyCeil; rw [if_pos rfl]
+      have hk0 : keyCeil L₁ (0 : ℝ) = L₁ := by unfold keyCeil; rw [ite_eq_left rfl]
       rw [key_eq, key_eq, hps, param_zero, add_zero,
         show ((2 * L + 6 : ℕ) : ℝ) = ((6 + τ + L₁ : ℕ) : ℝ) + 0 by
           rw [add_zero]; congr 1; omega]

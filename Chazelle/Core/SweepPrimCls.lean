@@ -39,7 +39,7 @@ theorem classify_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} {boxK vtxK 
     (hinp : ∀ r, 50200 ≤ r → r < 50210 → c.nreg r = c₀.nreg r)
     (hen : c₀.nreg 50201 < (chainModel C).W.n)
     (hp0 : 0 ≤ (chainModel C).param (Qof P) ⟨c₀.nreg 50201, c₀.nreg 50202⟩)
-    (hp1 : (chainModel C).param (Qof P) ⟨c₀.nreg 50201, c₀.nreg 50202⟩ < 1)
+    (_hp1 : (chainModel C).param (Qof P) ⟨c₀.nreg 50201, c₀.nreg 50202⟩ < 1)
     (hhn : c₀.nreg 50202 ≤ P.n)
     (hy : |((chainModel C).pos (Qof P) ⟨c₀.nreg 50201, c₀.nreg 50202⟩).2| < C.radius)
     (hbox : ∀ c₂ : Config, CEnv P W H C c₂ →
@@ -80,7 +80,7 @@ theorem classify_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} {boxK vtxK 
   have g₂ : ∀ r, 50200 ≤ r → r < 50210 → c₂.nreg r = c₀.nreg r := fun r h1 h2 => by
     rw [f₂.1 r (by simp only [Bdir, Bool.or_eq_false_iff, decide_eq_false_iff_not]; omega),
       hc₁]
-    simp only [Config.nreg_mk]
+    simp only
     rw [upd_other _ _ _ (by omega), hinp r h1 h2]
   have q01 := g₂ 50201 (by norm_num) (by norm_num)
   have q02 := g₂ 50202 (by norm_num) (by norm_num)
@@ -117,7 +117,7 @@ theorem classify_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} {boxK vtxK 
   have hE₃ : CEnv P W H C c₃ := hE₂.frame (exec_frameB e₃ (B := fun r => r == 50120)
     (by decide)) e₃.wb_right (by decide)
   obtain ⟨c₄, k₄, e₄, hk₄, f₄, hE₄, sa, ia, la, va, -⟩ := tvLoad_exec c₃ hE₃ (i := e - 6)
-    (by rw [hc₃]; simp only [Config.nreg_mk, upd_same]; rw [q01, hE₂.r81]) (by omega)
+    (by rw [hc₃]; simp only [upd_same]; rw [q01, hE₂.r81]) (by omega)
     (dst := 50133) (by norm_num)
   have w₄ := e₄.wb_right
   obtain ⟨c₅, k₅, e₅, hk₅, q⟩ : ∃ c₅ k₅, Exec P W (block [.constN 50160 0,
@@ -128,7 +128,7 @@ theorem classify_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} {boxK vtxK 
     · refine ⟨rfl, by config_simp, ?_, fun r h1 h2 => by simp [h1, h2]⟩
       config_simp
       rw [f₄.1 50202 (by decide), f₄.1 50032 (by decide), hc₃]
-      simp only [Config.nreg_mk]
+      simp only
       rw [upd_other _ _ _ (by decide), upd_other _ _ _ (by decide), q02, hE₂.r32]
   obtain ⟨q60, q61, r₅⟩ := q
   have w₅ := e₅.wb_right
@@ -158,7 +158,7 @@ theorem classify_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} {boxK vtxK 
       f₆.1 r (hB _ (fun j h1 h2 => by interval_cases j <;> decide) (by decide)),
       r₅ r (by omega) (by omega), f₄.1 r (hB _ (fun j h1 h2 => by interval_cases j <;> decide)
         (by decide)), hc₃]
-    simp only [Config.nreg_mk]
+    simp only
     rw [upd_other _ _ _ (by omega)]
   have g₇' : ∀ r, 50200 ≤ r → r < 50210 → c₇.nreg r = c₀.nreg r := fun r h1 h2 => by
     rw [g₇ r (Or.inl ⟨h1, h2⟩), g₂ r h1 h2]

@@ -40,7 +40,7 @@ theorem cyc_cases {a b x : ℝ} (hab : a ≠ b) :
   right; right
   unfold sideInArc
   rcases lt_or_gt_of_ne hab with h | h
-  · rw [if_pos h, if_neg (not_lt.2 h.le)]
+  · rw [ite_eq_left h, ite_eq_right (not_lt.2 h.le)]
     by_cases h1 : a < x ∧ x < b
     · exact Or.inl h1
     · right
@@ -49,7 +49,7 @@ theorem cyc_cases {a b x : ℝ} (hab : a ≠ b) :
       · left
         have : ¬ x < b := fun h3 => h1 ⟨h2, h3⟩
         exact lt_of_le_of_ne (not_lt.1 this) (Ne.symm hxb)
-  · rw [if_neg (not_lt.2 h.le), if_pos h]
+  · rw [ite_eq_right (not_lt.2 h.le), ite_eq_left h]
     by_cases h1 : b < x ∧ x < a
     · exact Or.inr h1
     · left

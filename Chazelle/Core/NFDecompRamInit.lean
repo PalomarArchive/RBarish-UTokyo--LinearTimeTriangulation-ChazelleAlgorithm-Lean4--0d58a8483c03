@@ -195,7 +195,7 @@ theorem initS_exec {A R K CB RB LB : ℕ} {c : Config} (hw : WordsBounded W c)
   refine spec_seq (spec_instr (Exec.constN hw 60020 0 (Nat.zero_le _)) fun hw1 => ?_)
   have hf1 : DFr (A + 12) (A + 12 + 19 * R) c
       { c with nreg := upd c.nreg 60020 0 } :=
-    DFr.nreg _ fun r hr _ => by unfold Prot at hr; config_simp; rw [Machine.upd_other _ _ _ (by omega)]
+    DFr.nreg _ fun r hr _ => by unfold Prot at hr; rw [Machine.upd_other _ _ _ (by omega)]
   obtain ⟨c2, k2, e2, hk2, hw2, hf2, hv2⟩ := initLoop_exec (P := P) hw1 (hR.frame hf1)
     (by config_simp) hroom
   have hR2 := (hR.frame hf1).frame hf2

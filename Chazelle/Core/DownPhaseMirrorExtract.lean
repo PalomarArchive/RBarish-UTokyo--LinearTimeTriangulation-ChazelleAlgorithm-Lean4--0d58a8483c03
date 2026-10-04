@@ -66,7 +66,7 @@ variable {Q : Polygon} {S : Set (Set Point)} {R : Set Point}
 theorem extractOK_host (X : Extract.Ctx Q S R) {g : ℕ} (hg : g < nk (interiorModel Q) S R)
     (hgc : ChordGap (interiorModel Q) S R g) :
     ExtractOK Q S R (hostChain Q S R g X.three) where
-  loc := fun hF₁ c hc => Extract.kept_local X hg hgc hF₁ hc
+  loc := fun hF₁ _c hc => Extract.kept_local X hg hgc hF₁ hc
   region := fun hV hVR => Extract.exists_chain_region X hV hVR
   weight := fun {_} hF₁ hfin {_} hU {_} hVR hVU => Extract.weight_kept X hg hgc hF₁ hfin hU hVR hVU
   deg := fun {_} hF₁ hfin {_ _} hVR hVU => Extract.deg_kept X hg hgc hF₁ hfin hVR hVU
@@ -79,7 +79,7 @@ theorem kept_mir (R : Set Point) (F : Set (Set Point)) :
   ext c
   rw [mem_mirF]
   unfold Extract.kept
-  simp only [mem_setOf_eq, mem_mirF]
+  simp only [mem_ofPred_eq, mem_mirF]
   have e : mir '' (c ∩ mir '' R) = mir '' c ∩ R := by
     rw [image_inter mir_injective, image_mir_image_mir]
   constructor

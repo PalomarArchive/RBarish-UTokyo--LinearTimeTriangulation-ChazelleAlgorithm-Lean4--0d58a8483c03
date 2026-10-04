@@ -79,10 +79,9 @@ theorem bruteCall_exec {sB : Stmt} {κB : ℕ}
       c1.nreg 180002 = γ ∧ (∀ r, r ≠ 180000 → r ≠ 180001 → r ≠ 180002 → c1.nreg r = c.nreg r) ∧
       c1.nmem = c.nmem ∧ c1.rreg = c.rreg ∧ c1.rmem = c.rmem ∧ c1.output = c.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp; exact h16, by config_simp; exact h17,
       by config_simp; exact h11, fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hA1 : c1.nreg ALLOC = c.nreg ALLOC := fr1 _ (by rw [hAl]; decide) (by rw [hAl]; decide)
     (by rw [hAl]; decide)
@@ -101,9 +100,8 @@ theorem bruteCall_exec {sB : Stmt} {κB : ℕ}
       c3.nreg 170031 = c2.nreg 180003 ∧ (∀ r, r ≠ 170031 → c3.nreg r = c2.nreg r) ∧
       c3.nmem = c2.nmem ∧ c3.rreg = c2.rreg ∧ c3.rmem = c2.rmem ∧ c3.output = c2.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hA3 : c3.nreg ALLOC = c2.nreg ALLOC := fr3 _ (by rw [hAl]; decide)
   have hbb : ∀ r, bandOf r ∉ bruteBands → r < 180000 ∨ 190000 ≤ r := by

@@ -154,15 +154,15 @@ theorem ctx (X : XHyp P li L E reg r C NR) : ∃ i0 g, XCtx P li L E reg r C NR 
     intro k hk
     unfold hpt rho
     by_cases hl : li = true
-    · rw [if_pos hl] at hpts ⊢; rw [hpts]
-    · rw [if_neg hl] at hpts ⊢
+    · rw [ite_eq_left hl] at hpts ⊢; rw [hpts]
+    · rw [ite_eq_right hl] at hpts ⊢
       rw [hpts, List.getD_eq_getElem _ _ (by rw [List.length_reverse, ← hWP, hlen]; exact hk),
         List.getElem_reverse, List.getD_eq_getElem _ _ (by rw [hlen]; omega)]
       simp only [← hWP, hlen]
   have hHlen : ((regHost li Q.n N r).pts Q.n).length = K := by
     by_cases hl : li = true
-    · rw [if_pos hl] at hpts; rw [hpts, ← hWP, hlen]
-    · rw [if_neg hl] at hpts; rw [hpts, List.length_reverse, ← hWP, hlen]
+    · rw [ite_eq_left hl] at hpts; rw [hpts, ← hWP, hlen]
+    · rw [ite_eq_right hl] at hpts; rw [hpts, List.length_reverse, ← hWP, hlen]
   have hn : C.P.n = K := by
     rw [X.hCP]; show (((regHost li Q.n N r).pts Q.n).map (SymPt.eval Q)).length = K
     rw [List.length_map, hHlen]
@@ -189,7 +189,7 @@ theorem ctx (X : XHyp P li L E reg r C NR) : ∃ i0 g, XCtx P li L E reg r C NR 
       intro k hk
       rw [hn] at hk
       rw [hvtx k hk, Existence.vtx_rotate _ _ (by rw [hostPoly_n]; exact hk), hostPoly_n]
-      unfold rho; rw [if_pos hl]
+      unfold rho; rw [ite_eq_left hl]
     refine ⟨i0, g, ⟨X, hgK, hgc, hgi, hn, hrepH, hvtx, ?_, ?_, ?_⟩⟩
     · rw [hpoly]; exact polyFacts_rotate hQ hFam hne hR i0
     · exact extractOK_rot Xc hgK hgc hgi hpoly X.hCs X.hCm

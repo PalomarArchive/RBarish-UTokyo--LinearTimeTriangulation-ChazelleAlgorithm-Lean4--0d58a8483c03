@@ -101,7 +101,7 @@ theorem dOf_shift {n g s p : ℕ} (hg : g < n) (hp : p < n) (hs : s ≤ dOf n g 
 vertex left towards a side chain `C'` is covered by two pieces (equal, unless only the box of
 `C'` lies inside the stretch), each starting at a copy of the shared vertex or of the top of
 `C'`. -/
-theorem side_two_pieces (hP : J.P.Simple) {C' : Chain} (hC'P : C'.P = J.P)
+theorem side_two_pieces (_hP : J.P.Simple) {C' : Chain} (hC'P : C'.P = J.P)
     {J₀ J₀' ℓ : ℕ} (hT : ∀ e, e ≤ ℓ → tourV J.whole J₀ e = tourV C' J₀' e)
     (hv0 : tourV J.whole J₀ 0 = sharedV J) (hℓ' : ℓ ≤ 2 * C'.m) (hℓ : ℓ < 2 * J.whole.m)
     (hbox : 2 * J.whole.m - tpos J.whole J₀ < ℓ →
@@ -140,14 +140,14 @@ theorem side_two_pieces (hP : J.P.Simple) {C' : Chain} (hC'P : C'.P = J.P)
     have hpc := pieceAt_of_agree J hC'P hg hg' (by rw [hn]; omega) (by rw [hn']; omega) hA
     refine ⟨g, g', ℓ + 7, g, g', ℓ + 7, hpc, hpc, Or.inl hstart, Or.inl hstart,
       fun p _ hin => Or.inl ?_⟩
-    rw [if_pos hsl] at hin; exact hin
+    rw [ite_eq_left hsl] at hin; exact hin
   push Not at hsl
   by_cases hsl' : ℓ ≤ s'
   · -- case N
     have hA := agree_N hT hsl hsl'
     have hpc := pieceAt_of_agree J hC'P hg hg' (by rw [hn]; omega) (by rw [hn']; omega) hA
     refine ⟨g, g', ℓ, g, g', ℓ, hpc, hpc, Or.inl hstart, Or.inl hstart, fun p _ hin => Or.inl ?_⟩
-    rw [if_neg (not_lt.2 hsl)] at hin; exact hin
+    rw [ite_eq_right (not_lt.2 hsl)] at hin; exact hin
   -- case G
   push Not at hsl'
   have hA1 := agree_G1 hT hsl hsl'
@@ -162,7 +162,7 @@ theorem side_two_pieces (hP : J.P.Simple) {C' : Chain} (hC'P : C'.P = J.P)
     rw [add_zero] at this
     exact this
   refine ⟨g, g', s', _, _, ℓ - s', hpc1, hpc2, Or.inl hstart, Or.inr hpt, fun p hp hin => ?_⟩
-  rw [if_neg (not_lt.2 hsl)] at hin
+  rw [ite_eq_right (not_lt.2 hsl)] at hin
   by_cases hD : dOf W.n g p < s'
   · exact Or.inl hD
   · push Not at hD

@@ -82,7 +82,7 @@ variable {P : Polygon} {W : ℕ}
 
 set_option maxHeartbeats 8000000 in
 /-- The setup block. -/
-theorem dSetup_exec (c : Config) (hw : WordsBounded W c) {D B K SE A₀ : ℕ}
+theorem dSetup_exec (c : Config) (hw : WordsBounded W c) {D B K A₀ : ℕ}
     (h0 : c.nreg 200000 = D) (h1 : c.nreg 200001 = B) (h2 : c.nreg 200002 = K)
     (hA : c.nreg 9999 = A₀) (hDW : D + 1 ≤ W) (hAW : A₀ + 7 * K + 2 ≤ W) (hnW : P.n ≤ W) :
     ∃ c' k, Exec P W dSetup c c' k ∧ k = 22 ∧
@@ -98,12 +98,12 @@ theorem dSetup_exec (c : Config) (hw : WordsBounded W c) {D B K SE A₀ : ℕ}
   unfold dSetup
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
-    Machine.upd_other, h0, h1, h2, hA, ALLOC]; omega)
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
+    Machine.upd_other, h0, h1, h2, hA]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     fun r hr hra => ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-    Machine.upd_other, h0, h1, h2, hA, ALLOC]
+  all_goals simp (disch := omega) only [Machine.upd_same,
+    Machine.upd_other, h0, h1, h2, hA]
   all_goals omega
 
 /-- The normalised bit. -/
@@ -139,7 +139,7 @@ theorem dMid_exec (c : Config) (hw : WordsBounded W c) :
   exec_block
   all_goals try omega
   refine ⟨rfl, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+  all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 end exec
 

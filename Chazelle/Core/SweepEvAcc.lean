@@ -116,7 +116,7 @@ theorem farChk_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK₀ : Consts c�
       ⟨by unfold cFr sw; norm_num, by unfold cFr sw; norm_num⟩ hr₁' hr₂ hroom2)) (by norm_num) ?_
     rintro c' ⟨hb, k₃, ha₃, hm₃⟩
     have h1 : c.nreg oD = 1 := by omega
-    refine ⟨hb.congr (by rw [if_pos h1]), fr3 c' k₃ ha₃ hm₃⟩
+    refine ⟨hb.congr (by rw [ite_eq_left h1]), fr3 c' k₃ ha₃ hm₃⟩
   · rw [k02, eD] at hd
     have h0 : c.nreg oD ≠ 1 := by omega
     refine IRS.mono (K := 269 + 2) (IRS.ifF (by rw [k02, eD]; exact hd) (callAbsCmp_irs (a := cAF)
@@ -124,7 +124,7 @@ theorem farChk_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK₀ : Consts c�
         by unfold cAW sw; norm_num, by unfold cAW sw; norm_num⟩
       ⟨by unfold cFr sw; norm_num, by unfold cFr sw; norm_num⟩ hr₂ hr₁' hroom2)) (by norm_num) ?_
     rintro c' ⟨hb, k₃, ha₃, hm₃⟩
-    refine ⟨hb.congr (by rw [if_neg h0]), fr3 c' k₃ ha₃ hm₃⟩
+    refine ⟨hb.congr (by rw [ite_eq_right h0]), fr3 c' k₃ ha₃ hm₃⟩
 
 /-! ## The walk edge -/
 
@@ -149,20 +149,20 @@ theorem mapE_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hM₀ : MapK J c₀)
   refine (irs_of_out hI₁ ex₂ hk₂ o₂ (by simp [hsM])).mono le_rfl ?_
   rintro c' rfl
   obtain ⟨or₂, -, om₂, -, -⟩ := o₂
-  simp only [Config.nreg_mk, regB, regI, upd_same] at v₂
+  simp only [regB, regI, upd_same] at v₂
   have hnw : upd c.nreg cME (c.nreg cGL + c.nreg cPs) cNW = (chainModel J.whole).W.n := by
     rw [upd_other _ _ _ (by unfold cNW cME sw; omega), hM.nw]
   rw [hnw, hM.gl] at v₂
   refine ⟨?_, fun r hr => ?_, om₂⟩
   · rw [v₂]
     by_cases h : (gW J + Lst J) % (chainModel J.whole).W.n + c.nreg cPs < (chainModel J.whole).W.n
-    · rw [if_pos h, Nat.mod_eq_of_lt h]
-    · rw [if_neg h]
+    · rw [ite_eq_left h, Nat.mod_eq_of_lt h]
+    · rw [ite_eq_right h]
       generalize hX : (gW J + Lst J) % (chainModel J.whole).W.n + c.nreg cPs = X at h ⊢
       have hX2 : X < 2 * (chainModel J.whole).W.n := by omega
       rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
   · rw [or₂ r (by simp [hr])]
-    simp only [Config.nreg_mk, regB, regI]
+    simp only [regB, regI]
     exact upd_other _ _ _ hr
 
 /-! ## The table write -/
@@ -190,8 +190,7 @@ theorem tabAddrL_val (m f : ℕ → ℕ) :
     simp only [tabAddrL, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       simp only [dstI] <;> exact fun h => hq h.symm)⟩
-  simp only [tabAddrL, regB, regI, upd_same, upd_other _ _ _ hK, upd_other _ _ _ hS,
-    upd_other _ _ _ hB]
+  simp only [tabAddrL, regB, regI, upd_same, upd_other _ _ _ hK, upd_other _ _ _ hS]
   ring
 
 set_option maxHeartbeats 4000000 in
@@ -212,8 +211,7 @@ theorem tabW_irs (hI : IInv W c₀ c) (hK₀ : Consts c₀) (hT : c₀.nreg ALLO
   have hB' : cTB ≠ cTA := by unfold cTB cTA sw; omega
   set A := c.nreg cTB + 3 * (2 * c.nreg oK + c.nreg oS) with hA
   have hok : okB W c.nmem tabAddrL c.nreg := by
-    simp only [tabAddrL, okB, okI, regI, upd_same, upd_other _ _ _ hK', upd_other _ _ _ hS',
-      upd_other _ _ _ hB']
+    simp only [tabAddrL, okB, okI, regI, upd_same, upd_other _ _ _ hK', upd_other _ _ _ hS']
     refine ⟨hsA, ⟨hsA, by omega⟩, ⟨hsA, by omega⟩, ⟨hsA, by omega⟩, ⟨hsA, by omega⟩, ⟨hsA, by omega⟩,
       ⟨hsA, by omega⟩, ⟨hsA, by omega⟩, ⟨hsA, by omega⟩, ⟨hsA, by omega⟩, trivial⟩
   obtain ⟨va, vo⟩ := tabAddrL_val c.nmem c.nreg

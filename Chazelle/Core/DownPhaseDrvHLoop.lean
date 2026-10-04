@@ -175,7 +175,7 @@ theorem finS_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n T K : ℕ}
       exec_block
       · omega
       refine ⟨by omega, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp <;>
-        simp only [h40, h11, h32, hK.one, hK.three, Bool.false_eq_true, ↓reduceIte]
+        simp only [h40, h11, hK.one, hK.three, Bool.false_eq_true, ↓reduceIte]
   exact ⟨d', k, ex, hk, v10, vm, v80, v82, v81, v83, v84, exec_frameM ex (by decide)⟩
 
 /-- **The padding loop** runs exactly `3 (r215082 - r9999) + 2` steps. -/

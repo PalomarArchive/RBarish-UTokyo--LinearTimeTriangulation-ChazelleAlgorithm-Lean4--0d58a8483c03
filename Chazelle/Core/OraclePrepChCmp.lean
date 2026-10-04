@@ -57,14 +57,14 @@ noncomputable def chLeB (K a b : ℕ) : Bool :=
 theorem chLeB_total (K a b : ℕ) : (chLeB P C V m K a b || chLeB P C V m K b a) = true := by
   unfold chLeB
   have := chLe_total P C V m a b
-  split_ifs <;> simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.true_or, Bool.or_true,
-    Bool.false_or, Bool.or_false] <;> first | omega | tauto
+  split_ifs <;> simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.or_true,
+    Bool.or_false] <;> first | omega
 
 theorem chLeB_trans (K a b d : ℕ) (h1 : chLeB P C V m K a b = true)
     (h2 : chLeB P C V m K b d = true) : chLeB P C V m K a d = true := by
   unfold chLeB at *
-  split_ifs at h1 h2 ⊢ <;> simp only [decide_eq_true_eq, Bool.false_eq_true] at h1 h2 ⊢ <;>
-    first | omega | exact chLe_trans P C V m h1 h2 | trivial
+  split_ifs at h1 h2 ⊢ <;> simp only [decide_eq_true_eq] at h1 h2 ⊢ <;>
+    first | omega | exact chLe_trans P C V m h1 h2
 
 end Order
 
@@ -130,7 +130,7 @@ theorem chRecA_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, a, b⟩
   unfold chRecA
   exec_block
-  · config_simp; rw [hx]; omega
+  · rw [hx]; omega
   · config_simp; rw [hx]; omega
   · config_simp; rw [hx]; omega
   · config_simp; rw [hx, h0]; omega
@@ -153,7 +153,7 @@ theorem chRecB_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, a, b⟩
   unfold chRecB
   exec_block
-  · config_simp; rw [hx]; omega
+  · rw [hx]; omega
   · config_simp; rw [hx]; omega
   · config_simp; rw [hx]; omega
   · config_simp; rw [hx, h0]; omega
@@ -172,7 +172,7 @@ theorem chWA_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, v⟩
   unfold chWA
   exec_block
-  · config_simp; rw [ht, h1]; exact hb
+  · rw [ht, h1]; exact hb
   · exact ⟨rfl, by config_simp; rw [ht, h1]⟩
 
 /-- The walk edge of the left end of the record at `116013`. -/
@@ -188,7 +188,7 @@ theorem chWB_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, v⟩
   unfold chWB
   exec_block
-  · config_simp; rw [ht, h1]; exact hb
+  · rw [ht, h1]; exact hb
   · exact ⟨rfl, by config_simp; rw [ht, h1]⟩
 
 /-- The class and the symbolic point of the left end of `a`, saved in `116016 … 116019`. -/
@@ -514,9 +514,9 @@ theorem chCmp_ok {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 ≤
   set b := c.nreg 30001 with hb
   unfold chCmp chLeB
   by_cases hA : a < K
-  · rw [if_pos hA]
+  · rw [ite_eq_left hA]
     by_cases hB : b < K
-    · rw [if_pos hB]
+    · rw [ite_eq_left hB]
       obtain ⟨c', k, ex, hk, v1, v0⟩ := chBoth_exec hG hW hv hq hrec hAW hh htv hn hw
         ⟨j0, j1, j2, j3⟩ hA hB
       refine ⟨c', _, .ifLtN_true (by rw [j1]; exact hA) (.ifLtN_true (by rw [j1]; exact hB) ex),
@@ -524,15 +524,15 @@ theorem chCmp_ok {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 ≤
       by_cases hc : ChLe P C V m₀ a b
       · rw [v1 hc]; simp [hc]
       · rw [v0 hc]; simp [hc]
-    · rw [if_neg hB]
+    · rw [ite_eq_right hB]
       exact ⟨_, _, .ifLtN_true (by rw [j1]; exact hA) (.ifLtN_false (by rw [j1]; exact hB)
         (Exec.constN hw 30002 1 hW1)), by omega, by config_simp; simp⟩
-  · rw [if_neg hA]
+  · rw [ite_eq_right hA]
     by_cases hB : b < K
-    · rw [if_pos hB]
+    · rw [ite_eq_left hB]
       exact ⟨_, _, .ifLtN_false (by rw [j1]; exact hA) (.ifLtN_true (by rw [j1]; exact hB)
         (Exec.constN hw 30002 0 (Nat.zero_le _))), by omega, by config_simp; simp⟩
-    · rw [if_neg hB]
+    · rw [ite_eq_right hB]
       by_cases hba : b < a
       · exact ⟨_, _, .ifLtN_false (by rw [j1]; exact hA) (.ifLtN_false (by rw [j1]; exact hB)
           (.ifLtN_true hba (Exec.constN hw 30002 0 (Nat.zero_le _)))), by omega,

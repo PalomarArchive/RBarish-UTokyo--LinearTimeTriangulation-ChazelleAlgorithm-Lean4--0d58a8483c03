@@ -77,7 +77,7 @@ theorem splC_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     all_goals try (config_simp; (try simp only [h29, h27, h04, show c.nreg 9999 = A₃ from rfl]); omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩ <;>
       (try simp only [show ALLOC = 9999 from rfl]) <;> config_simp <;>
-      (try simp only [h29, h27, h04, show c.nreg 9999 = A₃ from rfl]) <;> omega
+      (try simp only [h29, h27, h04, show c.nreg 9999 = A₃ from rfl])
   have g₁ : ∀ r, Bs56 r = false → c₁.nreg r = c.nreg r := (exec_frameM e₁ (by decide : wrM Bs56 spl5 = true)).1
   -- copy `E`
   obtain ⟨c₂, k₂, e₂, hk₂, w₂, hs₂, hm₂, f₂⟩ := cpS_exec (P := P) e₁.wb_right v61 v62 v63
@@ -94,7 +94,7 @@ theorem splC_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     unfold spl6
     exec_block
     all_goals try (config_simp; (try simp only [a28, a48, a30, a27]); omega)
-    refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> config_simp <;> (try simp only [a28, a48, a30, a27]) <;> omega
+    refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> config_simp <;> (try simp only [a28, a48, a30, a27])
   have g₃ : ∀ r, Bs6 r = false → c₃.nreg r = c₂.nreg r :=
     (exec_frameM e₃ (by decide : wrM Bs6 spl6 = true)).1
   -- copy the new codes

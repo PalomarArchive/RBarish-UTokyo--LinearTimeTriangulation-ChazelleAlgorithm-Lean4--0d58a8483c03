@@ -158,16 +158,16 @@ theorem cellB_exec {c : Config} (hw : WordsBounded W c) {A d f o x i s pg q t : 
   · config_simp; simp only [h35, h26]
   · config_simp; simp only [h36, h21]
   · config_simp; simp only [hA, h20, h30, h31, h32, h18, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h20, h30, h31, h32, h18, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h20, h30, h31, h32, h18, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h20, h30, h31, h32, h18, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h20, h30, h31, h32, h18, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
-  · simp only [Config.nreg_mk]
+    split_ifs <;> first | omega
+  · simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 end proofs

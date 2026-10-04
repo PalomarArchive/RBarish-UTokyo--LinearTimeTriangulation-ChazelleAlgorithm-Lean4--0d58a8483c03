@@ -86,10 +86,10 @@ theorem chord_free (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z)
           exact hnot ⟨h.lt t htK, Or.inl (by omega)⟩
         · rw [hh, hhz]
       have hf : FoundC V m t := by
-        refine ⟨by rw [if_pos hσ]; exact htK, ?_⟩
-        unfold jCOf; rw [if_pos hσ]; exact hHt
+        refine ⟨by rw [ite_eq_left hσ]; exact htK, ?_⟩
+        unfold jCOf; rw [ite_eq_left hσ]; exact hHt
       have hnear := h2 hf
-      unfold nearC jCOf at hnear; rw [if_pos hσ, if_pos hσ] at hnear
+      unfold nearC jCOf at hnear; rw [ite_eq_left hσ, ite_eq_left hσ] at hnear
       obtain ⟨-, -, -, -, ELt, -⟩ := h.facts (h.lt t htK)
       have hx := chLe_xv ELt.good (by rw [hhz]; exact EL.good) hle (by rw [hHt, hhz])
       rw [hHt, hhz] at hx
@@ -116,10 +116,10 @@ theorem chord_free (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z)
         · rcases hpt.2 with h' | ⟨h', -⟩ <;> omega
         · rw [← hh, hhz]
       have hf : FoundC V m t := by
-        refine ⟨by rw [if_neg hσ]; omega, ?_⟩
-        unfold jCOf; rw [if_neg hσ]; exact hHt
+        refine ⟨by rw [ite_eq_right hσ]; omega, ?_⟩
+        unfold jCOf; rw [ite_eq_right hσ]; exact hHt
       have hnear := h2 hf
-      unfold nearC jCOf at hnear; rw [if_neg hσ, if_neg hσ] at hnear
+      unfold nearC jCOf at hnear; rw [ite_eq_right hσ, ite_eq_right hσ] at hnear
       obtain ⟨-, -, hCt, -, ELt, ERt⟩ := h.facts (h.lt (t - 1) (by omega))
       rw [hHt] at ELt ERt hCt
       have hx := chLe_xv (by rw [hhz]; exact EL.good) (by rw [hHt]; exact ELt.good) hle (by rw [hHt, hhz])
@@ -210,7 +210,7 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
   by_cases hA : FoundC V m t ∧ (bD = none ∨ CBof P C V bD (nearC V m t))
   · -- the near end of the chord next to the origin
     have hsel : selOf C V bD (FoundC V m t) (nearC V m t) (CBof P C V bD (nearC V m t)) =
-        chordSel C V (nearC V m t) := by unfold selOf; rw [if_pos hA]
+        chordSel C V (nearC V m t) := by unfold selOf; rw [ite_eq_left hA]
     obtain ⟨hK, hH⟩ := hA.1
     have hj : jCOf V t < V.K := by
       unfold jCOf; split_ifs at hK ⊢ with hσ <;> omega
@@ -221,18 +221,18 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
     have hEN : EndFacts P C V (nearC V m t) V.hz ∧ xpClass (nearC V m t) = 1 := by
       unfold nearC
       by_cases hσ : V.σb = 1
-      · rw [if_pos hσ] at hnd' ⊢
+      · rw [ite_eq_left hσ] at hnd' ⊢
         refine ⟨EL, ?_⟩
-        unfold nearC at hnd'; rw [if_pos hσ, not_not] at hnd'
+        unfold nearC at hnd'; rw [ite_eq_left hσ, not_not] at hnd'
         rcases hnd' with h2 | ⟨h1, -⟩
         · exfalso
           have := xv_c2 (P := P) (C := C) (V := V) (h := V.hz) h2
           have := xv_le P C V ER.good
           linarith [hC.lt]
         · exact h1
-      · rw [if_neg hσ] at hnd' ⊢
+      · rw [ite_eq_right hσ] at hnd' ⊢
         refine ⟨ER, ?_⟩
-        unfold nearC at hnd'; rw [if_neg hσ, not_not] at hnd'
+        unfold nearC at hnd'; rw [ite_eq_right hσ, not_not] at hnd'
         rcases hnd' with h0 | ⟨h1, -⟩
         · exfalso
           have := xv_c0 (P := P) (C := C) (V := V) (h := V.hz) h0
@@ -250,10 +250,10 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
     · intro hnp
       rw [hX]; simp only
       by_cases hσ : V.σb = 1
-      · rw [if_pos hσ, not_not] at hnd'
+      · rw [ite_eq_left hσ, not_not] at hnd'
         rw [sgnOf_one hσ, one_mul]
         linarith [(endGtZ_iff hσ hs.zo hnp EN.good).1 hnd']
-      · rw [if_neg hσ, not_not] at hnd'
+      · rw [ite_eq_right hσ, not_not] at hnd'
         rw [sgnOf_ne hσ]
         linarith [(endLtZ_iff hσ hs.zo hnp EN.good).1 hnd']
     · intro cD hcD
@@ -269,10 +269,10 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
       have hcb := hcb'
       rw [hX]; simp only
       by_cases hσ : V.σb = 1
-      · rw [if_pos hσ] at hcb
+      · rw [ite_eq_left hσ] at hcb
         rw [sgnOf_one hσ, one_mul, one_mul]
         exact ((endLtD_iff EN.good hxD).1 hcb).le
-      · rw [if_neg hσ] at hcb
+      · rw [ite_eq_right hσ] at hcb
         rw [sgnOf_ne hσ]
         linarith [(endGtD_iff EN.good hxD).1 hcb]
     · intro _; rw [hX]
@@ -281,7 +281,7 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
     obtain ⟨cD, rfl⟩ := hB
     have hsel : selOf C V (some cD) (FoundC V m t) (nearC V m t)
         (CBof P C V (some cD) (nearC V m t)) = (0, cD) := by
-      unfold selOf; rw [if_neg hA]
+      unfold selOf; rw [ite_eq_right hA]
     obtain ⟨hsp, hpos, hmem, hxD⟩ := hDf cD rfl
     refine ⟨((xe (Qof P) (eIdx P.n V.s cD) V.hz, ((Qof P).vtx V.hz).2) : Point),
       ⟨?_, rfl, Or.inl ⟨cD, (by rw [← hv.m]; exact hbD cD rfl), hmem⟩, hxD.le, ?_, ?_, ?_⟩⟩
@@ -291,10 +291,10 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
       have hx := abs_lt.1 hxD
       unfold ζOf
       by_cases hσ : V.σb = 1
-      · rw [if_pos hσ]; rw [sgnOf_one hσ, one_mul] at hpos ⊢
+      · rw [ite_eq_left hσ]; rw [sgnOf_one hσ, one_mul] at hpos ⊢
         have := max_lt (show z.1 < _ by linarith) hx.1
         linarith
-      · rw [if_neg hσ]; rw [sgnOf_ne hσ] at hpos ⊢
+      · rw [ite_eq_right hσ]; rw [sgnOf_ne hσ] at hpos ⊢
         have := lt_min (show _ < z.1 by linarith) hx.2
         linarith
     · intro cD' hcD'; cases hcD'; exact le_rfl
@@ -312,10 +312,10 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
       have hcb := hcb'
       unfold nearC at hcb ⊢
       by_cases hσ : V.σb = 1
-      · rw [if_pos hσ] at hcb ⊢; rw [if_pos hσ] at hcb
+      · rw [ite_eq_left hσ] at hcb ⊢; rw [ite_eq_left hσ] at hcb
         rw [sgnOf_one hσ, one_mul, one_mul]
         exact not_lt.1 (fun hh => hcb ((endLtD_iff EL.good hxD).2 hh))
-      · rw [if_neg hσ] at hcb ⊢; rw [if_neg hσ] at hcb
+      · rw [ite_eq_right hσ] at hcb ⊢; rw [ite_eq_right hσ] at hcb
         rw [sgnOf_ne hσ]
         have := not_lt.1 (fun hh => hcb ((endGtD_iff ER.good hxD).2 hh))
         linarith
@@ -329,7 +329,7 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
     have hnf : ¬ FoundC V m t := fun hf => hA ⟨hf, Or.inl rfl⟩
     have hsel : selOf C V none (FoundC V m t) (nearC V m t) (CBof P C V none (nearC V m t)) =
         (1, if V.σb = 1 then 3 else 1) := by
-      unfold selOf; rw [if_neg hA]; rfl
+      unfold selOf; rw [ite_eq_right hA]; rfl
     have hw : (if V.σb = 1 then 3 else 1) = 1 ∨ (if V.σb = 1 then 3 else 1) = 3 := by
       split_ifs <;> simp
     refine ⟨((if (if V.σb = 1 then 3 else 1) = 3 then C.radius else -C.radius),
@@ -341,10 +341,10 @@ theorem sel_facts (h : ChordRecOK P C V m N) {z : Point} (hs : SemOK P C V z) (h
     · intro hnp
       unfold ζOf
       by_cases hσ : V.σb = 1
-      · simp only [if_pos hσ, if_true]; rw [sgnOf_one hσ, one_mul]
+      · simp only [ite_eq_left hσ, ite_true]; rw [sgnOf_one hσ, one_mul]
         have := max_lt (hnp.1 hσ) (show -C.radius < C.radius by linarith)
         linarith
-      · simp only [if_neg hσ, show ¬ (1 : ℕ) = 3 by omega, if_false]; rw [sgnOf_ne hσ]
+      · simp only [ite_eq_right hσ, show ¬ (1 : ℕ) = 3 by omega, ite_false]; rw [sgnOf_ne hσ]
         have := lt_min (hnp.2 hσ) (show -C.radius < C.radius by linarith)
         linarith
 

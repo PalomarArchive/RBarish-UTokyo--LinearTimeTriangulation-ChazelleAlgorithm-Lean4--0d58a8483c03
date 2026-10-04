@@ -56,7 +56,7 @@ theorem rowS_log {c : Config} (hw : WordsBounded W c) {hp g x cnt R' : ℕ}
     refine ⟨rfl, ‹_›, by config_simp; exact h08, by config_simp; simp only [hA, h08]; omega,
       by config_simp; exact h18, by config_simp; exact hA, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
     unfold RowRG at hr
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨rfl, -⟩ := e1.det e1'
   have g1 : ∀ r, ¬ RowRG r → c1.nreg r = c.nreg r := fr1

@@ -253,8 +253,8 @@ theorem tryS_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} {rest : Stmt} {
 
 /-- The candidate computation. -/
 theorem candS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {r m S j : ℕ}
-    (hr : r ≠ 50121) (h221 : c.nreg 50221 = S) (h223 : c.nreg 50223 = 2 * m - S)
-    (hrj : c.nreg r = j) (hS : S ≤ 2 * m) (hj : j ≤ 2 * m) (hmW : 2 * m ≤ W) :
+    (_hr : r ≠ 50121) (h221 : c.nreg 50221 = S) (h223 : c.nreg 50223 = 2 * m - S)
+    (hrj : c.nreg r = j) (hS : S ≤ 2 * m) (_hj : j ≤ 2 * m) (hmW : 2 * m ≤ W) :
     ∃ c' k, Exec P W (candS r) c c' k ∧ k ≤ 3 ∧ c'.nreg 50121 = candIdx m S j ∧
       ∀ r', r' ≠ 50121 → c'.nreg r' = c.nreg r' := by
   unfold candS candIdx
@@ -324,7 +324,7 @@ theorem vtxArr_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
   -- registers kept by the sector procedure
   have kS : ∀ {ca cb : Config}, FrameB Bsec ca cb → ∀ r, 50200 ≤ r → r < 50230 → r ≠ 50210 →
       r ≠ 50211 → r ≠ 50212 → cb.nreg r = ca.nreg r := fun hf r h1 h2 h3 h4 h5 => hf.1 r (by
-        interval_cases r <;> first | decide | omega)
+        interval_cases r <;> first | decide)
   have hn7 : (chainModel C).W.n = 2 * C.m + 7 := C.sideWalk_n _
   obtain ⟨c', k', ex', hk', res⟩ := tryS_exec (K := 17000) (e := e) (hc := hc) (ρ := ρ)
       (i := candIdx C.m S k) (rest := .seq
@@ -474,8 +474,6 @@ theorem foundTop_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W 
   exec_block
   all_goals try omega
   all_goals try (config_simp; rw [h53]; omega)
-  all_goals try (config_simp; rw [h53, h81]; omega)
-  all_goals try (refine ⟨rfl, ?_⟩; config_simp; rw [h53, h81, h02]; omega)
 
 /-- **Inside an edge of the box block.** -/
 theorem boxArr_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
@@ -537,8 +535,8 @@ theorem boxArr_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
 /-- The generic candidate computation `50121 := candIdx` with registers `rs` (`S`) and `rd`
 (`2m - S`). -/
 theorem candGen_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {r rs rd m S j : ℕ}
-    (hr : r ≠ 50121) (hs : c.nreg rs = S) (hd : c.nreg rd = 2 * m - S) (hrj : c.nreg r = j)
-    (hS : S ≤ 2 * m) (hj : j ≤ 2 * m) (hmW : 2 * m ≤ W) :
+    (_hr : r ≠ 50121) (hs : c.nreg rs = S) (hd : c.nreg rd = 2 * m - S) (hrj : c.nreg r = j)
+    (hS : S ≤ 2 * m) (_hj : j ≤ 2 * m) (hmW : 2 * m ≤ W) :
     ∃ c' k, Exec P W (.ifLtN r rs (.instr (.addN 50121 r rd)) (.instr (.subN 50121 r rs))) c c' k ∧
       k ≤ 3 ∧ c'.nreg 50121 = candIdx m S j ∧ ∀ r', r' ≠ 50121 → c'.nreg r' = c.nreg r' := by
   unfold candIdx
@@ -571,7 +569,6 @@ theorem foundT_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   exec_block
   all_goals try omega
   all_goals try (config_simp; rw [h121, h81]; omega)
-  all_goals try (refine ⟨rfl, ?_⟩; config_simp; rw [h121, h81, h02]; omega)
 
 /-- The block `foundIn`. -/
 theorem foundIn_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) :
@@ -611,13 +608,13 @@ theorem intArr_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
       with hc₂
     have hE₂ : CEnv P W H C c₂ := hE₁.step e₂ (by decide)
     have q120 : c₂.nreg 50120 = e - 6 := by
-      rw [hc₂]; simp only [Config.nreg_mk, upd_same]; rw [r₁ _ (by decide), h01, hE₁.r81]
+      rw [hc₂]; simp only [upd_same]; rw [r₁ _ (by decide), h01, hE₁.r81]
     obtain ⟨c₃, k₃, e₃, hk₃, f₃, -, k58, k59, k89, k77⟩ := tvIdx_exec c₂ hE₂ (i := e - 6) q120
       (by omega)
     have hE₃ : CEnv P W H C c₃ := hE₂.frame f₃ e₃.wb_right (by decide)
     have w₃ := e₃.wb_right
     have s₃ : c₃.nreg 50202 = hc := by
-      rw [f₃.1 _ (by decide), hc₂]; simp only [Config.nreg_mk]
+      rw [f₃.1 _ (by decide), hc₂]; simp only
       rw [upd_other _ _ _ (by decide), r₁ _ (by decide), h02]
     have i₃ : c₃.nreg 50120 = e - 6 := by rw [f₃.1 _ (by decide), q120]
     by_cases hlt : c₃.nreg 50120 < c₃.nreg 50058
@@ -711,7 +708,7 @@ theorem arrivalPos_meets : Meets arrivalPos primBands (PrimPre ArrIn) (PrimPost 
   have g₂ : ∀ r, 50200 ≤ r → r < 50210 → c₂.nreg r = c₀.nreg r := fun r h1 h2 => by
     rw [f₂.1 r (by simp only [Bdir, Bool.or_eq_false_iff, decide_eq_false_iff_not]; omega),
       hc₁]
-    simp only [Config.nreg_mk]
+    simp only
     rw [upd_other _ _ _ (by omega), hinp r h1 h2]
   have q01 := g₂ 50201 (by norm_num) (by norm_num)
   have q02 := g₂ 50202 (by norm_num) (by norm_num)
@@ -726,7 +723,7 @@ theorem arrivalPos_meets : Meets arrivalPos primBands (PrimPre ArrIn) (PrimPost 
   have t1 : ¬ c₂.nreg 50201 < c₂.nreg 50081 := by rw [q01, hE₂.r81]; exact hsm
   by_cases hh0 : hc < 1
   · obtain ⟨c', k, ex, hk, b⟩ := vtxArr_exec (hc := hc) c₂ hE₂ hP q01 q03 (by omega) (by omega) hWn
-      ((param_eq_zero_iff _ _ _).2 (Or.inl (by simp [hx]; omega)))
+      ((param_eq_zero_iff _ _ _).2 (Or.inl (by simp; omega)))
     exact ⟨c', _, .seq e₁ (.seq e₂ (.ifLtN_false t1 (.ifLtN_true
       (by rw [q02, hE₂.r32]; exact hh0) ex))), by omega, b⟩
   have t2 : ¬ c₂.nreg 50202 < c₂.nreg 50032 := by rw [q02, hE₂.r32]; exact hh0
@@ -748,7 +745,7 @@ theorem arrivalPos_meets : Meets arrivalPos primBands (PrimPre ArrIn) (PrimPost 
   have hE₃ : CEnv P W H C c₃ := hE₂.frame (exec_frameB e₃ (B := fun r => r == 50120)
     (by decide)) e₃.wb_right (by decide)
   obtain ⟨c₄, k₄, e₄, hk₄, f₄, hE₄, sa, ia, la, va, -⟩ := tvLoad_exec c₃ hE₃ (i := e - 6)
-    (by rw [hc₃]; simp only [Config.nreg_mk, upd_same]; rw [q01, hE₂.r81]) (by omega)
+    (by rw [hc₃]; simp only [upd_same]; rw [q01, hE₂.r81]) (by omega)
     (dst := 50133) (by norm_num)
   have w₄ := e₄.wb_right
   obtain ⟨c₅, k₅, e₅, hk₅, q⟩ : ∃ c₅ k₅, Exec P W (block [.constN 50160 0,
@@ -759,7 +756,7 @@ theorem arrivalPos_meets : Meets arrivalPos primBands (PrimPre ArrIn) (PrimPost 
     · refine ⟨rfl, by config_simp, ?_, fun r h1 h2 => by simp [h1, h2]⟩
       config_simp
       rw [f₄.1 50202 (by decide), f₄.1 50032 (by decide), hc₃]
-      simp only [Config.nreg_mk]
+      simp only
       rw [upd_other _ _ _ (by decide), upd_other _ _ _ (by decide), q02, hE₂.r32]
   obtain ⟨q60, q61, r₅⟩ := q
   have w₅ := e₅.wb_right
@@ -786,7 +783,7 @@ theorem arrivalPos_meets : Meets arrivalPos primBands (PrimPre ArrIn) (PrimPost 
     rw [f₇.1 r (by rcases hr with rfl | rfl | rfl | rfl <;> decide),
       f₆.1 r (by rcases hr with rfl | rfl | rfl | rfl <;> decide),
       r₅ r (by omega) (by omega), f₄.1 r (by rcases hr with rfl | rfl | rfl | rfl <;> decide), hc₃]
-    simp only [Config.nreg_mk]
+    simp only
     rw [upd_other _ _ _ (by omega)]
   have b70 : BitIs c₇ 50170 ((SymPt.eval (Qof P) sa).2 < ((SymPt.vtx (hc - 1)).eval (Qof P)).2) :=
     BitIs.keep ⟨b₆, t₆⟩ f₇ (by decide)

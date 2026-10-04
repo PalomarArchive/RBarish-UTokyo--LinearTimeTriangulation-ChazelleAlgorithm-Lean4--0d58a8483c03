@@ -51,7 +51,7 @@ theorem sepMem_apply (m0 : ℕ → ℕ) (bTMP bPOS bDF μ lo j x : ℕ) :
       then μ else m0 x := by
   classical
   induction j with
-  | zero => simp only [sepMem]; rw [if_neg]; rintro ⟨i, h1, h2, -⟩; omega
+  | zero => simp only [sepMem]; rw [ite_eq_right]; rintro ⟨i, h1, h2, -⟩; omega
   | succ j ih =>
     have hstep : (∃ i, lo ≤ i ∧ i < lo + (j + 1) ∧ m0 (bDF + m0 (bTMP + i)) = 1 ∧
         x = bPOS + m0 (bTMP + i)) ↔ (∃ i, lo ≤ i ∧ i < lo + j ∧ m0 (bDF + m0 (bTMP + i)) = 1 ∧
@@ -67,22 +67,22 @@ theorem sepMem_apply (m0 : ℕ → ℕ) (bTMP bPOS bDF μ lo j x : ℕ) :
         · exact ⟨lo + j, by omega, by omega, c, d⟩
     simp only [sepMem]
     by_cases h1 : m0 (bDF + m0 (bTMP + (lo + j))) = 1
-    · rw [if_pos h1, Machine.upd_apply]
+    · rw [ite_eq_left h1, Machine.upd_apply]
       by_cases hx : x = bPOS + m0 (bTMP + (lo + j))
-      · rw [if_pos hx, if_pos (hstep.mpr (Or.inr ⟨h1, hx⟩))]
-      · rw [if_neg hx, ih]
+      · rw [ite_eq_left hx, ite_eq_left (hstep.mpr (Or.inr ⟨h1, hx⟩))]
+      · rw [ite_eq_right hx, ih]
         by_cases hex : ∃ i, lo ≤ i ∧ i < lo + j ∧ m0 (bDF + m0 (bTMP + i)) = 1 ∧
             x = bPOS + m0 (bTMP + i)
-        · rw [if_pos hex, if_pos (hstep.mpr (Or.inl hex))]
-        · rw [if_neg hex, if_neg (fun h => by
+        · rw [ite_eq_left hex, ite_eq_left (hstep.mpr (Or.inl hex))]
+        · rw [ite_eq_right hex, ite_eq_right (fun h => by
             rcases hstep.mp h with h | h
             · exact hex h
             · exact hx h.2)]
-    · rw [if_neg h1, ih]
+    · rw [ite_eq_right h1, ih]
       by_cases hex : ∃ i, lo ≤ i ∧ i < lo + j ∧ m0 (bDF + m0 (bTMP + i)) = 1 ∧
           x = bPOS + m0 (bTMP + i)
-      · rw [if_pos hex, if_pos (hstep.mpr (Or.inl hex))]
-      · rw [if_neg hex, if_neg (fun h => by
+      · rw [ite_eq_left hex, ite_eq_left (hstep.mpr (Or.inl hex))]
+      · rw [ite_eq_right hex, ite_eq_right (fun h => by
           rcases hstep.mp h with h | h
           · exact hex h
           · exact h1 h.1)]
@@ -125,7 +125,7 @@ theorem sepStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
       -- reads: `TMP` and `DF` are not written
       have hread : ∀ x, ¬ (bPOS ≤ x ∧ x < bPOS + μ) → c2.nmem x = m0 x := by
         intro x hx
-        rw [hm2, sepMem_apply, if_neg]
+        rw [hm2, sepMem_apply, ite_eq_right]
         rintro ⟨i', a, b, -, rfl⟩
         have := hit i' a (by omega)
         omega
@@ -141,7 +141,7 @@ theorem sepStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
         all_goals first | omega | (config_simp; simp only [rT, rD, hi2, mT]; omega) | skip
         refine ⟨rfl, ‹_›, by config_simp; simp only [rT, hi2, mT], by
           config_simp; simp only [rT, rD, hi2, mT, mD], fun x h1 h2 h3 => ?_, rfl, rfl, rfl, rfl⟩
-        simp only [Machine.upd_apply]; split_ifs <;> first | omega | rfl
+        simp only [Machine.upd_apply]; split_ifs <;> first | omega
       have r3 : ∀ x, x ≠ 130677 → x ≠ 130678 → x ≠ 130679 → c3.nreg x = c2.nreg x := h3r
       have h3i : c3.nreg 130676 = i := (r3 _ (by omega) (by omega) (by omega)).trans hi2
       have h31 : c3.nreg 130001 = 1 := (r3 _ (by omega) (by omega) (by omega)).trans r1
@@ -153,13 +153,13 @@ theorem sepStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
         intro h
         rw [show i + 1 - lo = i - lo + 1 by omega]
         simp only [sepMem, show lo + (i - lo) = i by omega]
-        rw [if_pos h]
+        rw [ite_eq_left h]
       have hnext0 : m0 (bDF + v) ≠ 1 → sepMem m0 bTMP bPOS bDF μ lo (i + 1 - lo) =
           sepMem m0 bTMP bPOS bDF μ lo (i - lo) := by
         intro h
         rw [show i + 1 - lo = i - lo + 1 by omega]
         simp only [sepMem, show lo + (i - lo) = i by omega]
-        rw [if_neg h]
+        rw [ite_eq_right h]
       obtain ⟨c4, k4, e4, hk4, hw4, h4m, h4r, hrr4, hrm4, ho4⟩ : ∃ c4 k4, Exec P W
           (.ifLtN 130679 130001 .skip (.ifLtN 130001 130679 .skip
             (block [.addN 130677 130652 130678, .storeN 130677 130675]))) c3 c4 k4 ∧ k4 ≤ 6 ∧
@@ -186,7 +186,7 @@ theorem sepStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
               · rw [h3P, h3v]; omega
               · refine ⟨rfl, ‹_›, by config_simp; rw [h3P, h3v, h3μ], fun x hx => ?_, rfl, rfl,
                   rfl⟩
-                simp only [Machine.upd_apply, hx, if_false]
+                simp only [Machine.upd_apply, hx, ite_false]
             refine ⟨c5, _, .ifLtN_false h1 (.ifLtN_false h2 e5), by omega, hw5, ?_, h5r, hrr5,
               hrm5, ho5⟩
             rw [h5m, hnext1 hf1, hm3, hm2]
@@ -196,16 +196,16 @@ theorem sepStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
       refine ⟨_, k3 + (k4 + 1), .seq e3 (.seq e4 e6), by omega, e6.wb_right, by simp [h4i, h41],
         ?_, h4m, fun x hx => ?_, hrr4.trans (hrr3.trans hrr2), hrm4.trans (hrm3.trans hrm2),
         ho4.trans (ho3.trans ho2), by omega⟩
-      · simp only [Machine.upd_apply]; rw [if_neg (by omega), h4r _ (by omega),
+      · simp only [Machine.upd_apply]; rw [ite_eq_right (by omega), h4r _ (by omega),
           r3 _ (by omega) (by omega) (by omega)]; exact hn2
       · simp only [Machine.upd_apply]
         unfold SepRG at hx
-        rw [if_neg (by omega), h4r _ (by omega), r3 _ (by omega) (by omega) (by omega)]
+        rw [ite_eq_right (by omega), h4r _ (by omega), r3 _ (by omega) (by omega) (by omega)]
         exact hr2 x (by unfold SepRG; omega))
     (j₀ := lo) ⟨e0.wb_right, by simp [hlo], by
-      simp only [Machine.upd_apply]; rw [if_neg (by omega)]; exact hhi,
+      simp only [Machine.upd_apply]; rw [ite_eq_right (by omega)]; exact hhi,
       by simp [m0, sepMem], fun r hr => by
-        simp only [Machine.upd_apply]; rw [if_neg (by unfold SepRG at hr; omega)],
+        simp only [Machine.upd_apply]; rw [ite_eq_right (by unfold SepRG at hr; omega)],
       rfl, rfl, rfl, le_rfl⟩ hlh
   exact ⟨c', 1 + k, .seq e0 e, by omega, hw', hm', hr', hrr', hrm', ho'⟩
 
@@ -239,7 +239,7 @@ theorem pushOne_exec {c : Config} (hw : WordsBounded W c) (t : ℕ) (ht : t < 3)
       c1.rreg = c.rreg ∧ c1.rmem = c.rmem ∧ c1.output = c.output := by
     have e0 := Exec.subN (P := P) hw 130702 (130671 + t) (130670 + t)
     refine ⟨_, e0, e0.wb_right, fun r hr => ?_, by simp [ha, hb], rfl, rfl, rfl, rfl⟩
-    simp only [Machine.upd_apply, hr, if_false]
+    simp only [Machine.upd_apply, hr, ite_false]
   by_cases hbig : c1.nreg 130674 < c1.nreg 130702
   · rw [r1 _ (by omega), hs, h1d] at hbig
     obtain ⟨c2, k2, e2, hk2, hw2, h2m, h2t, h2r, hrr2, hrm2, ho2⟩ : ∃ c2 k2, Exec P W
@@ -264,14 +264,14 @@ theorem pushOne_exec {c : Config} (hw : WordsBounded W c) (t : ℕ) (ht : t < 3)
           Machine.upd_other _ _ _ (show 130671 + t ≠ 130703 by omega)]
         simp only [q1, q2, q3, q4, q5, hm1]
       · config_simp; simp only [q2, q3]
-      · simp only [Machine.upd_apply, h1, h3, if_false]; exact r1 r h2
+      · simp only [Machine.upd_apply, h1, h3, ite_false]; exact r1 r h2
     refine ⟨c2, 1 + (k2 + 1), .seq e0 (.ifLtN_true (by rw [r1 _ (by omega), hs, h1d]; exact hbig)
-      e2), by omega, hw2, by rw [if_pos hbig]; exact h2m, by rw [if_pos hbig]; exact h2t, h2r,
+      e2), by omega, hw2, by rw [ite_eq_left hbig]; exact h2m, by rw [ite_eq_left hbig]; exact h2t, h2r,
       by rw [hrr2, hrr1], by rw [hrm2, hrm1], by rw [ho2, ho1]⟩
   · rw [r1 _ (by omega), hs, h1d] at hbig
     refine ⟨c1, 1 + (0 + 2), .seq e0 (.ifLtN_false (by rw [r1 _ (by omega), hs, h1d]; exact hbig)
-      (.skip hw1)), by omega, hw1, by rw [if_neg hbig, hm1],
-      by rw [if_neg hbig, r1 _ (by omega), htp], fun r _ h2 _ => r1 r h2, hrr1, hrm1, ho1⟩
+      (.skip hw1)), by omega, hw1, by rw [ite_eq_right hbig, hm1],
+      by rw [ite_eq_right hbig, r1 _ (by omega), htp], fun r _ h2 _ => r1 r h2, hrr1, hrm1, ho1⟩
 
 end push
 

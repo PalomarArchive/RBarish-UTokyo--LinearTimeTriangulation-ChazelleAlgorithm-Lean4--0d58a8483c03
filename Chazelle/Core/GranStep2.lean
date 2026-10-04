@@ -72,9 +72,11 @@ section Removal
 variable (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E)
 include hE h hc
 
-theorem rm_L (μ : ℕ) : (st.remove c μ).L E = st.L E \ {c} := by
+omit hE h hc in
+theorem rm_L (_hE : E.Good) (_h : Inv E st) (hc : c ∈ st.L E)
+    (μ : ℕ) : (st.remove c μ).L E = st.L E \ {c} := by
   ext i
-  simp only [St.L, St.remove, mem_diff, mem_ofPred_eq, mem_singleton_iff]
+  simp only [St.L, St.remove, mem_sdiff, mem_ofPred_eq, mem_singleton_iff]
   by_cases hic : i = c
   · subst hic; simp
   · rw [Function.update_of_ne hic]; tauto
@@ -84,12 +86,16 @@ theorem rm_F (μ : ℕ) : (st.remove c μ).F E = st.F E \ {cs E.M E.Q E.N c} := 
   rw [rm_L hE h hc]
   exact fam_diff hE hc
 
+omit hE h hc in
 /-- The exit lists of the two classes of `c`. -/
-theorem exl_X : ∀ i, i ∈ st.exl (st.s0 c) ↔ i ∈ st.L E ∧
+theorem exl_X (_hE : E.Good) (h : Inv E st)
+    (hc : c ∈ st.L E) : ∀ i, i ∈ st.exl (st.s0 c) ↔ i ∈ st.L E ∧
     TouchesIn E.M.D (cs E.M E.Q E.N i) (st.cl E (st.s0 c)) :=
   (h.cls _ ⟨c, hc, Or.inl rfl⟩).2.2.2.1
 
-theorem exl_Y : ∀ i, i ∈ st.exl (st.s1 c) ↔ i ∈ st.L E ∧
+omit hE h hc in
+theorem exl_Y (_hE : E.Good) (h : Inv E st)
+    (hc : c ∈ st.L E) : ∀ i, i ∈ st.exl (st.s1 c) ↔ i ∈ st.L E ∧
     TouchesIn E.M.D (cs E.M E.Q E.N i) (st.cl E (st.s1 c)) :=
   (h.cls _ ⟨c, hc, Or.inr rfl⟩).2.2.2.1
 
@@ -136,7 +142,10 @@ variable (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E) {P : Set Poi
     (st.cl E (st.s0 c)) (st.cl E (st.s1 c)))
 include hE h hc hs
 
-theorem hsys_F : ChordSystem E.M.D (st.F E) :=
+omit hE h hc hs in
+theorem hsys_F (hE : E.Good) (_h : Inv E st) (_hc : c ∈ st.L E)
+    (_hs : Merge.IsSplit E.M.D (st.F E \ {cs E.M E.Q E.N c})
+    (cs E.M E.Q E.N c) P (st.cl E (st.s0 c)) (st.cl E (st.s1 c))) : ChordSystem E.M.D (st.F E) :=
   hE.hM.sys _ (St.F_adm (st := st) hE) (St.F_finite (st := st) hE)
 
 theorem rm_cl_in {x : ℕ} (hx : x < E.R)
@@ -150,7 +159,10 @@ theorem rm_cl_in {x : ℕ} (hx : x < E.R)
   · exact hs.sub₁
   · exact hs.sub₂
 
-theorem cl_out {x : ℕ} (hx : x < E.R) (h1 : st.cl E x ≠ st.cl E (st.s0 c))
+omit hE h hc hs in
+theorem cl_out (hE : E.Good) (_h : Inv E st) (hc : c ∈ st.L E)
+    (hs : Merge.IsSplit E.M.D (st.F E \ {cs E.M E.Q E.N c}) (cs E.M E.Q E.N c) P (st.cl E (st.s0 c))
+    (st.cl E (st.s1 c))) {x : ℕ} (hx : x < E.R) (h1 : st.cl E x ≠ st.cl E (st.s0 c))
     (h2 : st.cl E x ≠ st.cl E (st.s1 c)) :
     st.cl E x ∈ E.M.regions (st.F E \ {cs E.M E.Q E.N c}) ∧ st.cl E x ≠ P := by
   rcases split_cases (St.cs_mem_F hc) hs (St.cl_spec (st := st) hE hx).1 with e | e | e
@@ -222,7 +234,10 @@ theorem newEx_nodup : (st.newEx c).Nodup := by
   rw [List.mem_filter, exl_Y hE h hc] at hb
   exact not_both hE h hc hs ha.1.1 (by simpa using ha.2) ha.1.2 hb.1.2
 
-theorem newEx_length :
+omit hE h hc hs in
+theorem newEx_length (hE : E.Good) (h : Inv E st) (hc : c ∈ st.L E)
+    (_hs : Merge.IsSplit E.M.D (st.F E \ {cs E.M E.Q E.N c})
+    (cs E.M E.Q E.N c) P (st.cl E (st.s0 c)) (st.cl E (st.s1 c))) :
     (st.newEx c).length + 2 = st.deg (st.s0 c) + st.deg (st.s1 c) := by
   obtain ⟨-, -, -, htouch⟩ := h.sides c hc
   obtain ⟨hX, hY⟩ := h.cl_mem hE hc
@@ -244,7 +259,7 @@ theorem deg_P :
   rw [← fam_diff hE hc]
   refine (deg_list hE (fun i hi => hi.1.1) (newEx_nodup hE h hc hs) fun i => ?_).symm
   rw [mem_newEx hE h hc hs]
-  simp only [mem_diff, mem_singleton_iff]
+  simp only [mem_sdiff, mem_singleton_iff]
   tauto
 
 theorem other_ne {Z : Set Point} (hZ : Z ∈ E.M.regions (st.F E \ {cs E.M E.Q E.N c}))

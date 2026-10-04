@@ -37,7 +37,7 @@ open Sweep WalkEmbed
 
 /-- **The far end of a chord.**  If a point `z` off the domain lies on the chord seen from `o` in
 direction `d`, and `z ≠ o`, then `z` is the first hit from `o`, at a positive parameter. -/
-theorem origin_ray (C : Chain) {o z : Point} {d : ℝ} (hd : d = 1 ∨ d = -1)
+theorem origin_ray (C : Chain) {o z : Point} {d : ℝ} (_hd : d = 1 ∨ d = -1)
     (hz : z ∈ Merge.shoot C o d) (hzd : z ∉ C.dom) (hne : z ≠ o) :
     0 < C.hitParam o d ∧ z = rayPt o d (C.hitParam o d) := by
   set h := C.hitParam o d with hh
@@ -163,18 +163,18 @@ theorem right_not_dom (J : Merge.Junction) {a : Point} (ha : a ∈ J.right.set) 
 
 /-- **The origins of the stop records are off both domains.** -/
 theorem stopOrig_not_dom (J : Merge.Junction) {Q : Polygon} {N : NF}
-    (hN : IsNF (chainModel J.right) Q N) {kind k b : ℕ} (hkind : kind ≤ 2)
+    (hN : IsNF (chainModel J.right) Q N) {kind k b : ℕ} (_hkind : kind ≤ 2)
     (hk : kind = 1 → k < N.nChords) :
     stopOrig J Q N kind k b ∉ J.right.dom ∧ stopOrig J Q N kind k b ∉ J.whole.dom := by
   unfold stopOrig
   by_cases h0 : kind = 0
-  · rw [if_pos h0]; exact right_not_dom J J.shared_mem_right
-  · rw [if_neg h0]
+  · rw [ite_eq_left h0]; exact right_not_dom J J.shared_mem_right
+  · rw [ite_eq_right h0]
     by_cases h1 : kind = 1
-    · rw [if_pos h1]
+    · rw [ite_eq_left h1]
       have := hk h1
       exact endOrigin_not_dom J hN (by split_ifs <;> omega)
-    · rw [if_neg h1]; exact right_not_dom J J.right.top_mem_set
+    · rw [ite_eq_right h1]; exact right_not_dom J J.right.top_mem_set
 
 /-- The chord of a stop record is the chord seen from its origin. -/
 theorem stopSet_eq (J : Merge.Junction) (Q : Polygon) (N : NF) (kind k b : ℕ) :
@@ -185,7 +185,7 @@ theorem stopSet_eq (J : Merge.Junction) (Q : Polygon) (N : NF) (kind k b : ℕ) 
 /-! ## Offsets and keys -/
 
 /-- **Offsets are injective** on the keys of a cycle. -/
-theorem off_inj {n g x y : ℝ} (hg0 : 0 ≤ g) (hgn : g < n) (hx0 : 0 ≤ x) (hxn : x < n)
+theorem off_inj {n g x y : ℝ} (_hg0 : 0 ≤ g) (_hgn : g < n) (hx0 : 0 ≤ x) (hxn : x < n)
     (hy0 : 0 ≤ y) (hyn : y < n) (h : off n g x = off n g y) : x = y := by
   unfold off at h
   split_ifs at h <;> linarith

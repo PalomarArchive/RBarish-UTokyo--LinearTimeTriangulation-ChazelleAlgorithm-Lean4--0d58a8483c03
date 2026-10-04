@@ -194,12 +194,12 @@ theorem stopLab_irs (hI : IInv W c₀ c) (hK₀ : Consts c₀) (hN : c.nreg kqN 
       fun h => absurd h1 h⟩
     rw [b3, lb1, a1, a4]
     unfold stopLabs
-    rw [if_pos h1]
+    rw [ite_eq_left h1]
   · rw [a2] at h1
     refine ⟨fr1, a4, by omega, ?_, fun h => absurd h h1, fun _ => eA1⟩
     rw [lb1]
     unfold stopLabs
-    rw [if_neg h1, kqAddLs_nil]
+    rw [ite_eq_right h1, kqAddLs_nil]
 
 end
 

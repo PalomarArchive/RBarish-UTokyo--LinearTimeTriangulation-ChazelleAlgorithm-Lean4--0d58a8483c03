@@ -62,15 +62,15 @@ theorem edge_corr (hP : J.P.Simple) {d : ℕ} {t : ℝ} (hv : MValid J d t) (htp
   · have hlOff : lOff J = Lst J := by rw [lOff_of_vnt J hVNT, Lst_rlen]
     have hlen : Lst J + llen J = (chainModel J.whole).W.n := by
       rw [Lst_rlen]; exact rlen_add_llen J hVNT
-    have hb : b₁ J = 6 + tpos J.left J.m₁ := by unfold b₁; rw [if_neg (by omega)]
+    have hb : b₁ J = 6 + tpos J.left J.m₁ := by unfold b₁; rw [ite_eq_right (by omega)]
     have hE₁ : E₁ J = llen J + lδ J := by unfold E₁; omega
     have hL := lL1_add_lL2 J
     rw [hE₁] at hdE
     rw [hb] at viaGen ⊢
     by_cases hdl : d < lL1 J
-    · have hψ : ψ J d = d := by unfold ψ; rw [if_neg (by omega)]
+    · have hψ : ψ J d = d := by unfold ψ; rw [ite_eq_right (by omega)]
       refine viaGen d (by omega) ?_ (by rw [hψ, hlOff])
-      unfold dq; rw [if_pos hdl]
+      unfold dq; rw [ite_eq_left hdl]
     · by_cases hδ : lδ J = 0
       · have := lL2_of_lδ hδ; omega
       · have hδ' : 0 < lδ J := by omega
@@ -80,14 +80,14 @@ theorem edge_corr (hP : J.P.Simple) {d : ℕ} {t : ℝ} (hv : MValid J d t) (htp
         have hd2 : lL1 J + 7 ≤ d := by
           by_contra h; exact hgap ⟨by omega, by omega, by omega⟩
         have hψ : ψ J d = d - 7 := by
-          unfold ψ; rw [if_pos ⟨hδ', by omega⟩, if_neg (by omega), h7]
+          unfold ψ; rw [ite_eq_left ⟨hδ', by omega⟩, ite_eq_right (by omega), h7]
         refine viaGen (d - 7) (by omega) ?_ (by rw [hψ, hlOff])
-        unfold dq; rw [if_neg (by omega), h7, show d - 7 + 7 = d by omega]
+        unfold dq; rw [ite_eq_right (by omega), h7, show d - 7 + 7 = d by omega]
   · obtain ⟨hτ0, hδ0, hl1, hl2, hll⟩ := nvt_left J hP hVNT
-    have hψ : ψ J d = d := by unfold ψ; rw [if_neg (by omega)]
+    have hψ : ψ J d = d := by unfold ψ; rw [ite_eq_right (by omega)]
     by_cases hbox : Lst J < lOff J
     · obtain ⟨-, hlo, hτs, hLst⟩ := caseB_facts J hbox
-      have hb : b₁ J = 2 * J.left.m + 6 := by unfold b₁; rw [if_pos hbox]
+      have hb : b₁ J = 2 * J.left.m + 6 := by unfold b₁; rw [ite_eq_left hbox]
       have hE₁ : E₁ J = 2 * J.m₁ + 7 := by unfold E₁; rw [hn, hδ0]; omega
       rw [hE₁] at hdE
       rw [hb] at viaGen ⊢
@@ -95,17 +95,17 @@ theorem edge_corr (hP : J.P.Simple) {d : ℕ} {t : ℝ} (hv : MValid J d t) (htp
       · have := viaBox d hVNT hd7 (by rw [hb]) (by rw [hψ]; unfold gW; omega)
         rwa [hb] at this
       · refine viaGen (d - 7) (by omega) ?_ (by rw [hψ]; omega)
-        unfold dq; rw [if_pos (by omega), hτ0, hn₁]
+        unfold dq; rw [ite_eq_left (by omega), hτ0, hn₁]
         rw [show 2 * J.left.m + 6 + d = (6 + 0 + (d - 7)) + (2 * J.left.m + 7) by omega,
           Nat.add_mod_right]
     · obtain ⟨hτs, hlo, hLst⟩ := caseC_facts J hVNT hbox
-      have hb : b₁ J = 6 + tpos J.left J.m₁ := by unfold b₁; rw [if_neg hbox]
+      have hb : b₁ J = 6 + tpos J.left J.m₁ := by unfold b₁; rw [ite_eq_right hbox]
       have hE₁ : E₁ J = 2 * J.m₁ + 7 := by unfold E₁; rw [hn, hδ0]; omega
       rw [hE₁] at hdE
       rw [hb, hτ0] at viaGen ⊢
       by_cases hd2 : d < 2 * J.m₁
       · refine viaGen d (by omega) ?_ (by rw [hψ, hlo])
-        unfold dq; rw [if_pos (by omega)]
+        unfold dq; rw [ite_eq_left (by omega)]
       · have := viaBox (d - 2 * J.m₁) hVNT (by omega) (by
           rw [hb, hτ0]
           congr 1

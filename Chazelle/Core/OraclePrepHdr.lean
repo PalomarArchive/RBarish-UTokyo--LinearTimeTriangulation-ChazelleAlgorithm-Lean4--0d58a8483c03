@@ -97,7 +97,7 @@ theorem hdrS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {
     · config_simp; rw [hAl]; omega
     · refine ⟨rfl, by config_simp; exact hAl, by config_simp; rw [hAl], by config_simp; exact hAl,
         fun r a b d e => ?_, rfl, rfl, rfl, rfl⟩
-      config_simp; simp only [upd_apply]; rw [if_neg b, if_neg e, if_neg d, if_neg a]
+      config_simp; simp only [upd_apply]; rw [ite_eq_right b, ite_eq_right e, ite_eq_right d, ite_eq_right a]
   obtain ⟨c₂, k₂, e₂, hk₂, v5, R₂, mm, mo, rr₂, rm₂, o₂⟩ := stores_exec (P := P) hdrRegs
     e₁.wb_right a5 (by rw [R₁ _ (by decide) (by decide) (by decide) (by decide), h1])
     (by decide) (by simp [hdrRegs]; omega)
@@ -138,7 +138,7 @@ theorem payS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {
     (n := E - A₀) (κ := 0) I
     (fun i d h => ⟨h.1, h.2.1, h.2.2.1⟩)
     (fun i d v h hw' => ⟨hw', by simp [upd, h.2.1], by simp [upd, h.2.2.1],
-      fun r hr => by simp only [Config.nreg_mk]; rw [upd_other _ _ _ hr]; exact h.2.2.2.1 r hr,
+      fun r hr => by simp only; rw [upd_other _ _ _ hr]; exact h.2.2.2.1 r hr,
       h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩)
     (fun i d _ h hri => ⟨d, 0, .skip h.1, le_rfl, hri, h⟩)
     e₁.wb_right (by rw [← v8]; exact e₁.wb_right.1 _)

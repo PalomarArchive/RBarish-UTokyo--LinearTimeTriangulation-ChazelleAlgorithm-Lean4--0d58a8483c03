@@ -55,11 +55,11 @@ theorem mod_tourA {k : ℕ} (hk : k < 2 * C.m) : (C.sideS β + tourA C β k) % (
 
 theorem sideIdx_tourA {k : ℕ} (hk : k < C.m) : C.sideIdx β (tourA C β k) = k := by
   rw [Chain.sideIdx_eq, mod_tourA (by omega)]
-  unfold sideE; rw [if_pos hk.le]
+  unfold sideE; rw [ite_eq_left hk.le]
 
 theorem sideIdx_tourA_succ {k : ℕ} (hk : k < C.m) : C.sideIdx β (tourA C β k + 1) = k + 1 := by
   rw [C.sideIdx_succ, mod_tourA (by omega)]
-  unfold sideE; rw [if_pos (by omega)]
+  unfold sideE; rw [ite_eq_left (by omega)]
 
 theorem vtx_tourA {k : ℕ} (hk : k < C.m) :
     (C.sideWalk β).vtx (tourA C β k + 6) = C.vertex k := by

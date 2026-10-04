@@ -79,10 +79,10 @@ theorem l0Body_exec {c : Config} (hw : WordsBounded W c) {i p q Al : ℕ}
   · config_simp; simp only [hA, h87]
   · config_simp; simp only [h71, h72, h24, h81, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [h71, h72, h24, h81, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
-  · config_simp; simp only [h72, h24, Machine.upd_apply]; split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
+  · config_simp; simp only [h72, h24, Machine.upd_apply]; split_ifs <;> first | omega
   · unfold L0RG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 8000000 in
@@ -110,7 +110,7 @@ theorem l0S_exec {c : Config} (hw : WordsBounded W c) {R0 j : ℕ}
     refine ⟨rfl, ‹_›, by config_simp, by config_simp; rw [← hAl, hA], by config_simp; exact h15,
       fun r hr => ?_, rfl, rfl, rfl, rfl⟩
     unfold L0RG at hr
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have r1 : ∀ r, ¬ L0RG r → c1.nreg r = c.nreg r := fr1
   let I : ℕ → Config → Prop := fun i c' => WordsBounded W c' ∧ c'.nreg 160070 = i ∧

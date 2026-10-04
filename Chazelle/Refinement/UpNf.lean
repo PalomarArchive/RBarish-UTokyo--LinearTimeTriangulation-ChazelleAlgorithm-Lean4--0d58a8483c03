@@ -77,11 +77,10 @@ theorem l41Call_log {O : OracleIface} {Step : Polygon → Alg.MergeEv → Prop} 
       (∀ r, r ≠ 160000 → r ≠ 160001 → r ≠ 160002 → r ≠ 160003 → c1.nreg r = c.nreg r) ∧
       c1.nmem = c.nmem ∧ c1.rreg = c.rreg ∧ c1.rmem = c.rmem ∧ c1.output = c.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp; exact h05, by config_simp; exact h16,
       by config_simp; exact h17, by config_simp; exact h07, fun r a1 a2 a3 a4 => ?_, rfl, rfl,
       rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨rfl, -⟩ := e1.det e1'
   have hA1 : c1.nreg ALLOC = c.nreg ALLOC := fr1 _ (by rw [hAl]; decide) (by rw [hAl]; decide)
@@ -105,9 +104,8 @@ theorem l41Call_log {O : OracleIface} {Step : Polygon → Alg.MergeEv → Prop} 
       c3.nreg 170031 = c2.nreg 160004 ∧ (∀ r, r ≠ 170031 → c3.nreg r = c2.nreg r) ∧
       c3.nmem = c2.nmem ∧ c3.rreg = c2.rreg ∧ c3.rmem = c2.rmem ∧ c3.output = c2.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨rfl, -⟩ := e3.det e3'
   have r1 : rd c1 bL41 1 = s := i1
@@ -167,7 +165,7 @@ theorem nfU_log {O : OracleIface} {Step : Polygon → Alg.MergeEv → Prop}
     rw [hu.r07, hu.r37] at ht
     obtain ⟨-, rfl⟩ := ExecH.closedExec (noHook_upBruteCall hsB) e1
     refine ⟨[], _, ?_, List.Forall₂.nil, hD0⟩
-    unfold ChainStep; rw [if_pos (by omega)]; exact ⟨rfl, hcan⟩
+    unfold ChainStep; rw [ite_eq_left (by omega)]; exact ⟨rfl, hcan⟩
   · rw [hu.r07, hu.r37] at ht
     rcases e1.ifLtNInv with ⟨ht2, k2, L2, e2, -, rfl⟩ | ⟨ht2, k2, L2, e2, -, rfl⟩
     · -- Lemma 4.1
@@ -177,20 +175,20 @@ theorem nfU_log {O : OracleIface} {Step : Polygon → Alg.MergeEv → Prop}
         holds_of_upTab hn (robust_of hT le_rfl fun m' h' => h'.1)
       have hb : nfB κB κL κG g = κL * (lemma41Nat g + 1) + 8 +
           (κG 4 * (FB g * (Nat.clog 2 (FB g) + 1) + 1) + 37) := by
-        unfold nfB; rw [if_neg (by omega)]
+        unfold nfB; rw [ite_eq_right (by omega)]
       obtain ⟨evs, S, hrun, hlog, hD⟩ :=
         l41Call_log hLlog hG hWh hw hu.r05 h16 h17 hu.r07 (by rw [hA]; exact hX)
           (by omega) (by omega) (by unfold gradeStart at hfit ⊢; omega) ht2 hl2
           (by rw [hA]; omega) hTD e2
       refine ⟨evs, S, ?_, by simpa [Function.comp_def] using hlog, hD⟩
-      unfold ChainStep; rw [if_neg (by omega), if_pos (by rw [hQn]; exact ht2), hQn]
+      unfold ChainStep; rw [ite_eq_right (by omega), ite_eq_left (by rw [hQn]; exact ht2), hQn]
       exact hrun
     · -- coarsening the child
       rw [hu.r19, h17] at ht2
       obtain ⟨-, rfl⟩ := ExecH.closedExec (noHook_granU hsG) e2
       have hb : nfB κB κL κG g = κL * (lemma41Nat g + 1) + 8 +
           (κG 4 * (FB g * (Nat.clog 2 (FB g) + 1) + 1) + 37) := by
-        unfold nfB; rw [if_neg (by omega)]
+        unfold nfB; rw [ite_eq_right (by omega)]
       rw [hb] at hW
       have hTh := hT.holds
       obtain ⟨hTab, hmh, hR⟩ := hTh
@@ -242,7 +240,7 @@ theorem nfU_log {O : OracleIface} {Step : Polygon → Alg.MergeEv → Prop}
         all_goals try (config_simp; (try simp only [h14, h35, h20]); omega)
         refine ⟨rfl, ‹_›, by config_simp; simp only [h14, h35, h20],
           by config_simp; simp only [h14, h35, h20], fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-        simp only [Config.nreg_mk]
+        simp only
         repeat (rw [Machine.upd_other _ _ _ (by omega)])
       obtain ⟨rfl, -⟩ := e3.det e1'
       have g1 : ∀ r, r ≠ 170034 → r ≠ 170031 → c1.nreg r = c.nreg r := fr1
@@ -261,7 +259,7 @@ theorem nfU_log {O : OracleIface} {Step : Polygon → Alg.MergeEv → Prop}
           (by rw [hm1]; omega) e4
       refine ⟨[], _, ?_, List.Forall₂.nil, hD0⟩
       unfold ChainStep
-      rw [if_neg (by omega), if_neg (by rw [hQn]; exact ht2)]
+      rw [ite_eq_right (by omega), ite_eq_right (by rw [hQn]; exact ht2)]
       refine ⟨rfl, ?_, hcan⟩
       have e0 : N0.F (chainModel C0) (Qof P) = N'.F (chainModel C0) (Qof P) :=
         hN0.holds.F_eq hN' _ _

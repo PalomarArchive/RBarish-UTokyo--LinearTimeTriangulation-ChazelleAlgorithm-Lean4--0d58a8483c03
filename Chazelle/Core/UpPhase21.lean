@@ -65,7 +65,7 @@ theorem initA_exec {c : Config} (hw : WordsBounded W c) {S p : ℕ}
     by config_simp, by config_simp; simp only [h00, hS1], by config_simp; simp only [h00, hS1],
     by config_simp, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
   unfold bandOf bUp at hr
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in
@@ -86,7 +86,7 @@ theorem initH_exec {c : Config} (hw : WordsBounded W c) {A : ℕ} (hA : c.nreg A
     all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp, fun r a1 a2 a3 => ?_, rfl,
       rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hA1 : c1.nreg ALLOC = A := by
     rw [fr1 _ (by rw [hAl]; omega) (by rw [hAl]; omega) (by rw [hAl]; omega)]; exact hA
@@ -97,9 +97,8 @@ theorem initH_exec {c : Config} (hw : WordsBounded W c) {A : ℕ} (hA : c.nreg A
       c3.nreg 170004 = c2.nreg 160027 ∧ (∀ r, r ≠ 170004 → c3.nreg r = c2.nreg r) ∧
       c3.nmem = c2.nmem ∧ c3.rreg = c2.rreg ∧ c3.rmem = c2.rmem ∧ c3.output = c2.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   refine ⟨c3, k1 + (k2 + k3), .seq e1 (.seq e2 e3), by omega, hw3,
     by rw [fr3 _ (by rw [hAl]; omega)]; exact A2, by rw [j04, j27], by rw [hm3]; exact hH,
@@ -136,7 +135,7 @@ theorem initR_exec {c : Config} (hw : WordsBounded W c) {H S D n1 : ℕ}
   all_goals try (config_simp <;> (try simp only [hA, h00, h03, h28, h20, h21, h22, h25, h29,
     Machine.upd_apply]) <;> (try split_ifs) <;> first | omega | rfl)
   unfold InitRRG at h1
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 end proofs

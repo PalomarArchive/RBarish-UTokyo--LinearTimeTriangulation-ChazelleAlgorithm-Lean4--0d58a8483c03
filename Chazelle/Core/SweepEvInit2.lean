@@ -164,7 +164,7 @@ theorem mdCpW_step {P : Polygon} {W : ℕ} {c c₁ : Config} {A S j k : ℕ}
   have e₁ := Exec.addN (P := P) hw iA (sw 20) k (by rw [n20, nk]; omega)
   have e₂ := Exec.loadN (P := P) e₁.wb_right iV iA
   have e₃ := Exec.addN (P := P) e₂.wb_right iA CD₁ k (by
-    simp only [Config.nreg_mk]
+    simp only
     rw [upd_other _ _ _ (by swoInit2), upd_other _ _ _ (by swoInit2),
       upd_other _ _ _ hk4, upd_other _ _ _ hk3, h2, nk]; omega)
   have e₄ := Exec.storeN (P := P) e₃.wb_right iA iV
@@ -182,11 +182,11 @@ theorem mdCpW_step {P : Polygon} {W : ℕ} {c c₁ : Config} {A S j k : ℕ}
         (upd (upd c₁.nreg iA (c₁.nreg (sw 20) + c₁.nreg k)) iV v) k) iV = v := by
     intro v
     rw [upd_other _ _ _ (by swoInit2), upd_same]
-  simp only [Config.nreg_mk, Config.nmem_mk, Config.rreg_mk, Config.rmem_mk, Config.output_mk]
+  simp only
   rw [vA, vV, upd_same, n20, nk]
   have hsrc : c₁.nmem (S + j) = c.nmem (S + j) := h5 _ (by omega)
   refine ⟨?_, ?_, ?_, fun i hi => ?_, fun a ha => ?_, fun r r1 r2 r3 r4 => ?_, h7, h8, h9⟩ <;>
-    simp only [Config.nreg_mk, Config.nmem_mk]
+    simp only
   · rw [upd_other _ _ _ (by swoInit2), upd_other _ _ _ (by swoInit2),
       upd_other _ _ _ (by swoInit2), h1]
   · rw [upd_other _ _ _ (by swoInit2), upd_other _ _ _ (by swoInit2),
@@ -251,10 +251,10 @@ theorem md1S_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) (
   have e₉ := Exec.addN (P := P) e₈.wb_right ALLOC ALLOC K6 (by rw [gA, g6']; omega)
   refine ⟨_, _, .seq eH (.seq e₄ (.seq e₅ (.seq e₆ (.seq e₇ (.seq e₈ e₉))))), by omega, ?_, ?_, ?_,
     g3, g4, g5, fun r h0 h1 h2 h3 h4 => ?_, g7, g8, g9⟩
-  · simp only [Config.nreg_mk, upd_same]; rw [gA, g6']
-  · simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by swoInit2), g1]
-  · simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by swoInit2), g2]
-  · simp only [Config.nreg_mk]; rw [upd_other _ _ _ h0, g6 r h1 h2 h3 h4]
+  · simp only [upd_same]; rw [gA, g6']
+  · simp only; rw [upd_other _ _ _ (by swoInit2), g1]
+  · simp only; rw [upd_other _ _ _ (by swoInit2), g2]
+  · simp only; rw [upd_other _ _ _ h0, g6 r h1 h2 h3 h4]
 
 end
 

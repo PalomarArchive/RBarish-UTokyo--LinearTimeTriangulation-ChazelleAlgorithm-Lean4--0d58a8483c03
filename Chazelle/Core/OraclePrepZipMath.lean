@@ -41,11 +41,11 @@ theorem normP_some {a b : ℕ} {c : ℕ × ℕ} (h : normP a b = some c) :
   · right; exact ⟨min_eq_right hab, max_eq_left hab⟩
 
 theorem normP_of_lt {a b : ℕ} (h : a + 2 ≤ b) : normP a b = some (a, b) := by
-  unfold normP; rw [min_eq_left (by omega), max_eq_right (by omega), if_pos h]
+  unfold normP; rw [min_eq_left (by omega), max_eq_right (by omega), ite_eq_left h]
 
 theorem normP_none_of_le_one {A a b : ℕ} (hA : A ≤ 1) (ha : a < max A 1) (hb : b < max A 1) :
     normP a b = none := by
-  unfold normP; rw [if_neg]; omega
+  unfold normP; rw [ite_eq_right]; omega
 
 open Classical in
 /-- The arc containing the keys just before `y`. -/
@@ -68,16 +68,16 @@ noncomputable def inArcIdx (y : ℝ) : ℕ := if h : InArc C Q N y then h.choose
 
 theorem befArc_spec {y : ℝ} (h : ∃ q, q < N.arcs.length ∧ Before C Q N q y) :
     befArc C Q N y < N.arcs.length ∧ Before C Q N (befArc C Q N y) y := by
-  unfold befArc; rw [dif_pos h]; exact h.choose_spec
+  unfold befArc; rw [dite_eq_left h]; exact h.choose_spec
 
 theorem aftArc_spec {y : ℝ} (h : ∃ q, q < N.arcs.length ∧ After C Q N q y) :
     aftArc C Q N y < N.arcs.length ∧ After C Q N (aftArc C Q N y) y := by
-  unfold aftArc; rw [dif_pos h]; exact h.choose_spec
+  unfold aftArc; rw [dite_eq_left h]; exact h.choose_spec
 
 theorem inArcIdx_spec {y : ℝ} (h : InArc C Q N y) :
     inArcIdx C Q N y < N.arcs.length ∧
       sideInArc (sk (chainModel C) Q N (inArcIdx C Q N y)) (ek (chainModel C) Q N (inArcIdx C Q N y)) y := by
-  unfold inArcIdx; rw [dif_pos h]; exact h.choose_spec
+  unfold inArcIdx; rw [dite_eq_left h]; exact h.choose_spec
 
 theorem befArc_lt (y : ℝ) : befArc C Q N y < max N.arcs.length 1 := by
   unfold befArc; split_ifs with h
@@ -189,11 +189,11 @@ theorem zipRaw_sound (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple) {c : ℕ �
         (inArcIdx_lt C Q N (2 * C.m + 6))
       have n5 := normP_none_of_le_one hA (inArcIdx_lt C Q N 6) (inArcIdx_lt C Q N (2 * C.m + 6))
       rcases ho with rfl | rfl | rfl | rfl | rfl
-      · unfold sp1 at ho'; split_ifs at ho' <;> simp_all
-      · unfold sp2 at ho'; split_ifs at ho' <;> simp_all
-      · unfold sp3 at ho'; split_ifs at ho' <;> simp_all
-      · unfold sp4 at ho'; split_ifs at ho' <;> simp_all
-      · unfold sp5 at ho'; split_ifs at ho' <;> simp_all
+      · unfold sp1 at ho'; split_ifs at ho'; simp_all
+      · unfold sp2 at ho'; split_ifs at ho'; simp_all
+      · unfold sp3 at ho'; split_ifs at ho'; simp_all
+      · unfold sp4 at ho'; split_ifs at ho'; simp_all
+      · unfold sp5 at ho'; split_ifs at ho'; simp_all
   unfold zipRaw zipSp zipSpO at hc
   simp only [List.mem_append, OracleR.mem_emitted, List.mem_filterMap, List.mem_cons,
     List.mem_nil_iff, or_false, id] at hc
@@ -290,18 +290,18 @@ theorem zipRaw_complete (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple) {p q : 
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl
     · exact absurd rfl hxy
     · exact mem_zipSp (o := sp3 C Q N) (by simp [zipSpO]) (by
-        unfold sp3; rw [if_pos ⟨hr0 hxy rfl, ix, iy⟩, ex, ey, hn])
+        unfold sp3; rw [ite_eq_left ⟨hr0 hxy rfl, ix, iy⟩, ex, ey, hn])
     · exact mem_zipSp (o := sp5 C Q N) (by simp [zipSpO]) (by
-        unfold sp5; rw [if_pos ⟨ix, iy⟩, ex, ey, hn])
+        unfold sp5; rw [ite_eq_left ⟨ix, iy⟩, ex, ey, hn])
     · exact mem_zipSp (o := sp3 C Q N) (by simp [zipSpO]) (by
-        unfold sp3; rw [if_pos ⟨hr0 (Ne.symm hxy) rfl, iy, ix⟩, ex, ey, hn'])
+        unfold sp3; rw [ite_eq_left ⟨hr0 (Ne.symm hxy) rfl, iy, ix⟩, ex, ey, hn'])
     · exact absurd rfl hxy
     · exact mem_zipSp (o := sp4 C Q N) (by simp [zipSpO]) (by
-        unfold sp4; rw [if_pos ⟨ix, iy⟩, ex, ey, hn])
+        unfold sp4; rw [ite_eq_left ⟨ix, iy⟩, ex, ey, hn])
     · exact mem_zipSp (o := sp5 C Q N) (by simp [zipSpO]) (by
-        unfold sp5; rw [if_pos ⟨iy, ix⟩, ex, ey, hn'])
+        unfold sp5; rw [ite_eq_left ⟨iy, ix⟩, ex, ey, hn'])
     · exact mem_zipSp (o := sp4 C Q N) (by simp [zipSpO]) (by
-        unfold sp4; rw [if_pos ⟨iy, ix⟩, ex, ey, hn'])
+        unfold sp4; rw [ite_eq_left ⟨iy, ix⟩, ex, ey, hn'])
     · exact absurd rfl hxy
   · left; left
     refine ⟨p, hp, ?_⟩
@@ -309,14 +309,14 @@ theorem zipRaw_complete (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple) {p q : 
       ⟨q, hq, hB⟩
     obtain ⟨hb, hB'⟩ := befArc_spec C Q N hex
     unfold zipSk
-    rw [if_pos ⟨hI, hex⟩, before_unique hN hP hne hb hq hB' hB, hn]
+    rw [ite_eq_left ⟨hI, hex⟩, before_unique hN hP hne hb hq hB' hB, hn]
   · left; right
     refine ⟨q, hq, ?_⟩
     have hex : ∃ p', p' < N.arcs.length ∧ After C Q N p' (mk C (ek (chainModel C) Q N q)) :=
       ⟨p, hp, hA⟩
     obtain ⟨ha, hA'⟩ := aftArc_spec C Q N hex
     unfold zipEk
-    rw [if_pos ⟨hI, hex⟩, after_unique hN hP hne ha hp hA' hA, hn]
+    rw [ite_eq_left ⟨hI, hex⟩, after_unique hN hP hne ha hp hA' hA, hn]
   · right
     have e1 : ∃ p', p' < N.arcs.length ∧ After C Q N p' 6 := ⟨p, hp, hA⟩
     have e2 : ∃ q', q' < N.arcs.length ∧ Before C Q N q' (κT C) := ⟨q, hq, hB⟩
@@ -327,7 +327,7 @@ theorem zipRaw_complete (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple) {p q : 
     obtain ⟨ha, hA'⟩ := aftArc_spec C Q N e1
     obtain ⟨hb, hB'⟩ := befArc_spec C Q N e2
     exact mem_zipSp (o := sp1 C Q N) (by simp [zipSpO]) (by
-      unfold sp1; rw [if_pos ⟨hr, e1, e2⟩, after_unique hN hP hne ha hp hA' hA,
+      unfold sp1; rw [ite_eq_left ⟨hr, e1, e2⟩, after_unique hN hP hne ha hp hA' hA,
         before_unique hN hP hne hb hq hB' hB, hn])
   · right
     have e1 : ∃ p', p' < N.arcs.length ∧ After C Q N p' (κT C) := ⟨p, hp, hA⟩
@@ -335,7 +335,7 @@ theorem zipRaw_complete (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple) {p q : 
     obtain ⟨ha, hA'⟩ := aftArc_spec C Q N e1
     obtain ⟨hb, hB'⟩ := befArc_spec C Q N e2
     exact mem_zipSp (o := sp2 C Q N) (by simp [zipSpO]) (by
-      unfold sp2; rw [if_pos ⟨e1, e2⟩, after_unique hN hP hne ha hp hA' hA,
+      unfold sp2; rw [ite_eq_left ⟨e1, e2⟩, after_unique hN hP hne ha hp hA' hA,
         before_unique hN hP hne hb hq hB' hB, hn])
 
 theorem zipRaw_length_le : (zipRaw C Q N).length ≤ 2 * N.arcs.length + 5 := by

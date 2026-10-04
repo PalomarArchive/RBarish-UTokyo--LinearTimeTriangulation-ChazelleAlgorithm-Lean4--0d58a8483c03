@@ -161,7 +161,7 @@ theorem ancLoop_exec {c : Config} (hw : WordsBounded W c)
           config_simp; rw [hrow2, hC2.rμ, hrowj]; omega, by
           config_simp; rw [hC2.rPOW, hj2, hC2.one, show j' + 1 - 1 = j' by omega]; exact hpow,
           fun r h1 h2 h3 => ?_, rfl, rfl, rfl, rfl⟩
-        simp only [Machine.upd_apply, h1, h2, h3, if_false]
+        simp only [Machine.upd_apply, h1, h2, h3, ite_false]
       have h3w : c3.nreg 130616 = w := h3r _ (by omega) (by omega) (by omega)
       have h3d : c3.nreg 130613 = df := h3r _ (by omega) (by omega) (by omega)
       have hframe3 : ∀ r, ¬ AncRG r → c3.nreg r = c.nreg r := fun r hr =>
@@ -191,7 +191,7 @@ theorem ancLoop_exec {c : Config} (hw : WordsBounded W c)
           · rw [h3row, h3w]; have := hM.wUPT; omega
           · refine ⟨rfl, ‹_›, by config_simp; rw [h3row, h3w, hm3, htab], by
               config_simp; rw [h3d, h3p], fun r h1 h2 h3 => ?_, rfl, rfl, rfl, rfl⟩
-            simp only [Machine.upd_apply, h1, h2, h3, if_false]
+            simp only [Machine.upd_apply, h1, h2, h3, ite_false]
         rw [h3d, h3p] at hlt
         refine ⟨c4, k3 + (k4 + 2), .seq e3 (.ifLtN_false (by rw [h3d, h3p]; exact hlt) e4),
           ⟨hw4, hm4.trans (hm3.trans hm2), fun r hr => ?_, hrr4.trans (hrr3.trans hrr2),
@@ -253,7 +253,7 @@ theorem markLoop_exec {c : Config} (hw : WordsBounded W c)
         intro b n hb y hy
         rw [hm2]
         unfold markMem
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro ⟨x, hx, -, -, i', -, rfl⟩
         have := iterate_lt_of hM.up_lt i' hw0
         omega
@@ -269,7 +269,7 @@ theorem markLoop_exec {c : Config} (hw : WordsBounded W c)
         · rw [hC2.rPOS, hw2']; have := hM.wPOS; omega
         · refine ⟨rfl, ‹_›, by config_simp; rw [hC2.rPOS, hw2', hpos], fun r hr => ?_, rfl, rfl,
             rfl, rfl⟩
-          simp only [Machine.upd_apply, hr, if_false]
+          simp only [Machine.upd_apply, hr, ite_false]
       have hC3 := hC2.of_frame (fun r hr => h3r r (by unfold MarkRG at hr; omega))
       have h3w : c3.nreg 130616 = w := (h3r _ (by omega)).trans hw2'
       have h3c : c3.nreg 130617 = cnt - i := (h3r _ (by omega)).trans hc2
@@ -284,7 +284,7 @@ theorem markLoop_exec {c : Config} (hw : WordsBounded W c)
         by_cases h1 : c3.nreg 130618 < c3.nreg 130300
         · refine ⟨c3, 0 + 1, .ifLtN_true h1 (.skip hw3), by omega, hw3, fun _ _ => rfl, rfl, rfl,
             rfl, ?_⟩
-          rw [if_neg]; rw [h3p, hC3.rlo] at h1; omega
+          rw [ite_eq_right]; rw [h3p, hC3.rlo] at h1; omega
         · by_cases h2 : c3.nreg 130618 < c3.nreg 130301
           · obtain ⟨c5, k5, e5, hk5, hw5, h5r, hrr5, hrm5, ho5, hm5⟩ : ∃ c5 k5, Exec P W
                 (block [.addN 130619 130607 130616, .storeN 130619 130001]) c3 c5 k5 ∧ k5 = 2 ∧
@@ -294,15 +294,15 @@ theorem markLoop_exec {c : Config} (hw : WordsBounded W c)
               exec_block
               · rw [hC3.rDF, h3w]; have := hM.wDF; omega
               · refine ⟨rfl, ‹_›, fun r hr => ?_, rfl, rfl, rfl, ?_⟩
-                · simp only [Machine.upd_apply, hr, if_false]
+                · simp only [Machine.upd_apply, hr, ite_false]
                 · config_simp; rw [hC3.rDF, h3w, hC3.one]
             refine ⟨c5, k5 + 1 + 2, .ifLtN_false h1 (.ifLtN_true h2 e5), by omega, hw5, h5r,
               hrr5, hrm5, ho5, ?_⟩
-            rw [if_pos]; · exact hm5
+            rw [ite_eq_left]; · exact hm5
             rw [h3p, hC3.rlo] at h1; rw [h3p, hC3.rhi] at h2; omega
           · refine ⟨c3, 0 + 2 + 2, .ifLtN_false h1 (.ifLtN_false h2 (.skip hw3)), by omega, hw3,
               fun _ _ => rfl, rfl, rfl, rfl, ?_⟩
-            rw [if_neg]; rw [h3p, hC3.rhi] at h2; omega
+            rw [ite_eq_right]; rw [h3p, hC3.rhi] at h2; omega
       have h4w : c4.nreg 130616 = w := (h4r _ (by omega)).trans h3w
       have h4c : c4.nreg 130617 = cnt - i := (h4r _ (by omega)).trans h3c
       have hC4 := hC3.of_frame (fun r hr => h4r r (by unfold MarkRG at hr; omega))
@@ -321,7 +321,7 @@ theorem markLoop_exec {c : Config} (hw : WordsBounded W c)
         · rw [hC4.rPV, h4w]; have := hM.wPV; omega
         · refine ⟨rfl, ‹_›, by config_simp; rw [hC4.rPV, h4w, hpv4], by
             config_simp; rw [h4c, hC4.one], fun r h1 h2 h3 => ?_, rfl, rfl, rfl, rfl⟩
-          simp only [Machine.upd_apply, h1, h2, h3, if_false]
+          simp only [Machine.upd_apply, h1, h2, h3, ite_false]
       refine ⟨c5, k3 + (k4 + k5), .seq e3 (.seq e4 e5), ⟨hw5, i + 1, by omega, by rw [h5c]; omega,
         by rw [h5w, Function.iterate_succ_apply'], by
           rw [Function.iterate_succ_apply']; exact hM.up_lt _ hwlt, ?_, fun r hr => ?_,
@@ -331,27 +331,27 @@ theorem markLoop_exec {c : Config} (hw : WordsBounded W c)
         funext a
         unfold markMem
         by_cases hseg : lo ≤ inseg ∧ inseg < hi
-        · rw [if_pos hseg, Machine.upd_apply]
+        · rw [ite_eq_left hseg, Machine.upd_apply]
           by_cases ha : a = bDF + w
-          · rw [if_pos ha, if_pos ⟨w, ha, hseg.1, hseg.2, i, by omega, rfl⟩]
-          · rw [if_neg ha]
+          · rw [ite_eq_left ha, ite_eq_left ⟨w, ha, hseg.1, hseg.2, i, by omega, rfl⟩]
+          · rw [ite_eq_right ha]
             by_cases hex : ∃ x, a = bDF + x ∧ lo ≤ c.nmem (bPOS + x) ∧ c.nmem (bPOS + x) < hi ∧
                 ∃ i', i' < i ∧ x = up^[i'] w0
-            · rw [if_pos hex, if_pos (by
+            · rw [ite_eq_left hex, ite_eq_left (by
                 obtain ⟨x, h1, h2, h3, i', h4, h5⟩ := hex
                 exact ⟨x, h1, h2, h3, i', by omega, h5⟩)]
-            · rw [if_neg hex, if_neg]
+            · rw [ite_eq_right hex, ite_eq_right]
               rintro ⟨x, h1, h2, h3, i', h4, h5⟩
               rcases Nat.lt_succ_iff_lt_or_eq.mp h4 with h4 | rfl
               · exact hex ⟨x, h1, h2, h3, i', h4, h5⟩
               · exact ha (by rw [h1, h5])
-        · rw [if_neg hseg]
+        · rw [ite_eq_right hseg]
           by_cases hex : ∃ x, a = bDF + x ∧ lo ≤ c.nmem (bPOS + x) ∧ c.nmem (bPOS + x) < hi ∧
               ∃ i', i' < i ∧ x = up^[i'] w0
-          · rw [if_pos hex, if_pos (by
+          · rw [ite_eq_left hex, ite_eq_left (by
               obtain ⟨x, h1, h2, h3, i', h4, h5⟩ := hex
               exact ⟨x, h1, h2, h3, i', by omega, h5⟩)]
-          · rw [if_neg hex, if_neg]
+          · rw [ite_eq_right hex, ite_eq_right]
             rintro ⟨x, h1, h2, h3, i', h4, h5⟩
             rcases Nat.lt_succ_iff_lt_or_eq.mp h4 with h4 | rfl
             · exact hex ⟨x, h1, h2, h3, i', h4, h5⟩
@@ -362,7 +362,7 @@ theorem markLoop_exec {c : Config} (hw : WordsBounded W c)
         exact hr2 r hr
       · rw [h5c, hc2]; subst hk3 hk5; omega)
     ⟨hw, 0, Nat.zero_le _, by rw [hcnt]; rfl, hwr, hw0, by
-      funext a; unfold markMem; rw [if_neg]; rintro ⟨x, -, -, -, i', hi', -⟩; omega,
+      funext a; unfold markMem; rw [ite_eq_right]; rintro ⟨x, -, -, -, i', hi', -⟩; omega,
       fun _ _ => rfl, rfl, rfl, rfl⟩
   have hC' := hC.of_frame hr'
   rw [hC'.zero, hcnt'] at htest
@@ -422,7 +422,7 @@ theorem markStmt_exec {c : Config} (hw : WordsBounded W c)
     refine ⟨c2, k1 + (k2 + (0 + 1)), .seq e1 (.seq e2 (.ifLtN_true hbot (.skip hw2))),
       by omega, hw2, ?_, hframe2, hrr2.trans hrr1, hrm2.trans hrm1, ho2.trans ho1⟩
     rw [h2t, hC2.rbot] at hbot
-    rw [if_neg (by omega), hm2, hm1]
+    rw [ite_eq_right (by omega), hm2, hm1]
   · have htb : lbot ≤ t := by rw [h2t, hC2.rbot] at hbot; omega
     have hm21 : c2.nmem = c.nmem := hm2.trans hm1
     obtain ⟨c3, k3, e3, hk3, hw3, h3d, h3w, h3j, h3row, h3t, h3r, hrr3, hrm3, ho3, hm3⟩ :
@@ -467,7 +467,7 @@ theorem markStmt_exec {c : Config} (hw : WordsBounded W c)
       fun r hr => ?_, ?_, ?_, ?_⟩
     · have : t + 1 - lbot ≤ ltop + 1 - lbot := by simp only [t]; omega
       subst hk1 hk3 hk5; omega
-    · rw [if_pos htb, hm6, hm5, hm4, hm3, hm21]
+    · rw [ite_eq_left htb, hm6, hm5, hm4, hm3, hm21]
     · rw [h6r r hr, h5r r hr, h4r r (hA4 r hr), h3r r hr]; exact hframe2 r hr
     · rw [hrr6, hrr5, hrr4, hrr3, hrr2, hrr1]
     · rw [hrm6, hrm5, hrm4, hrm3, hrm2, hrm1]

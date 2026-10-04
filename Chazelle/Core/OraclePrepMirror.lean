@@ -33,7 +33,7 @@ theorem mod_lt_two {x M : ℕ} (hx : x < 2 * M) :
   · refine Or.inr ⟨h, ?_⟩
     rw [Nat.mod_eq_sub_mod h, Nat.mod_eq_of_lt (by omega)]
 
-theorem mod_le_two {x M : ℕ} (hM : 0 < M) (hx : x ≤ 2 * M) :
+theorem mod_le_two {x M : ℕ} (_hM : 0 < M) (hx : x ≤ 2 * M) :
     (x < M ∧ x % M = x) ∨ (M ≤ x ∧ x < 2 * M ∧ x % M = x - M) ∨ (x = 2 * M ∧ x % M = 0) := by
   rcases Nat.lt_or_ge x (2 * M) with h | h
   · rcases mod_lt_two h with h' | h'
@@ -128,7 +128,7 @@ theorem param_of_ne (hD : DistinctHeights C.P) {w : ℕ} (h6 : 6 ≤ w) (h7 : w 
         (((chainModel C).W.vtx ((w + 1) % (chainModel C).W.n)).2 - ((chainModel C).W.vtx w).2) := by
   unfold Model.param Model.wa Model.wb
   simp only
-  rw [if_neg (walk_nonhoriz C hD h6 h7)]
+  rw [ite_eq_right (walk_nonhoriz C hD h6 h7)]
 
 /-- **The parameter is zero iff the normalised code is.** -/
 theorem param_eq_zero_iff (hD : DistinctHeights C.P) {w hc : ℕ} (h6 : 6 ≤ w)
@@ -140,9 +140,9 @@ theorem param_eq_zero_iff (hD : DistinctHeights C.P) {w hc : ℕ} (h6 : 6 ≤ w)
   · have hiff : ((if h + 1 = 0 ∨ h + 1 = vaIdx C w + 1 then 0 else h + 1) = 0) ↔
         h = vaIdx C w := by
       by_cases e : h = vaIdx C w
-      · rw [if_pos (Or.inr (by rw [e]))]; simp [e]
+      · rw [ite_eq_left (Or.inr (by rw [e]))]; simp [e]
       · have : ¬(h + 1 = 0 ∨ h + 1 = vaIdx C w + 1) := by omega
-        rw [if_neg this]; simp [e]
+        rw [ite_eq_right this]; simp [e]
     rw [hiff, param_of_ne C hD h6 h7, walk_vtx C h6 h7]
     have hne := walk_nonhoriz C hD h6 h7
     rw [walk_vtx C h6 h7] at hne
@@ -192,9 +192,9 @@ theorem key_eq_iff (hD : DistinctHeights C.P) {w hc w2 hc2 : ℕ} (h6 : 6 ≤ w)
       have n2 : nz C w2 hc2 ≠ 0 := fun e => h0' ((param_eq_zero_iff C hD h6 h7 hh2).2 e)
       rw [nz_of_ne C n1, nz_of_ne C n2]
       have hc0 : hc ≠ 0 := fun e => by
-        apply n1; unfold nz; rw [if_pos (Or.inl e)]
+        apply n1; unfold nz; rw [ite_eq_left (Or.inl e)]
       have hc20 : hc2 ≠ 0 := fun e => by
-        apply n2; unfold nz; rw [if_pos (Or.inl e)]
+        apply n2; unfold nz; rw [ite_eq_left (Or.inl e)]
       obtain ⟨h1, rfl⟩ : ∃ h1, hc = h1 + 1 := ⟨hc - 1, by omega⟩
       obtain ⟨h2, rfl⟩ : ∃ h2, hc2 = h2 + 1 := ⟨hc2 - 1, by omega⟩
       rw [param_of_ne C hD h6 h7, param_of_ne C hD h6 h7] at ht
@@ -315,12 +315,12 @@ theorem mir_key (hD : DistinctHeights C.P) {w hc : ℕ} (h6 : 6 ≤ w) (h7 : w <
     unfold mk mirW0
     by_cases hw : w ≤ 6 + rT C
     · have hw' : (w : ℝ) ≤ κT C := by rw [← hT]; exact_mod_cast (show w ≤ rT C + 6 by omega)
-      rw [if_pos hw, if_pos hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
+      rw [ite_eq_left hw, ite_eq_left hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
     · have hw' : ¬ (w : ℝ) ≤ κT C := by
         rw [← hT]; push Not; exact_mod_cast (show rT C + 6 < w by omega)
-      rw [if_neg hw, if_neg hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
+      rw [ite_eq_right hw, ite_eq_right hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
   · -- an inner position
-    have hc0 : hc ≠ 0 := fun e => h0 (by unfold nz; rw [if_pos (Or.inl e)])
+    have hc0 : hc ≠ 0 := fun e => h0 (by unfold nz; rw [ite_eq_left (Or.inl e)])
     obtain ⟨h, rfl⟩ : ∃ h, hc = h + 1 := ⟨hc - 1, by omega⟩
     have hm1 : 6 ≤ mirW1 C w ∧ mirW1 C w < 2 * C.m + 6 := by unfold mirW1; split_ifs <;> omega
     obtain ⟨r1, r2⟩ := rev_idx C h6 h7
@@ -349,12 +349,12 @@ theorem mir_key (hD : DistinctHeights C.P) {w hc : ℕ} (h6 : 6 ≤ w) (h7 : w <
         rw [← hT]
         have : (w : ℝ) + 1 ≤ rT C + 6 := by exact_mod_cast (show w + 1 ≤ rT C + 6 by omega)
         linarith [hp.2]
-      rw [if_pos hw, if_pos hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
+      rw [ite_eq_left hw, ite_eq_left hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
     · have hw' : ¬ (w : ℝ) + t ≤ κT C := by
         rw [← hT]; push Not
         have : (rT C : ℝ) + 6 ≤ w := by exact_mod_cast (show rT C + 6 ≤ w by omega)
         linarith
-      rw [if_neg hw, if_neg hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
+      rw [ite_eq_right hw, ite_eq_right hw', Nat.cast_sub (by omega)]; push_cast; rw [← hT]; ring
 
 /-- The normalised code of the mirror is its height code. -/
 theorem nz_mir (hD : DistinctHeights C.P) {w hc : ℕ} (h6 : 6 ≤ w) (h7 : w < 2 * C.m + 6)
@@ -363,7 +363,7 @@ theorem nz_mir (hD : DistinctHeights C.P) {w hc : ℕ} (h6 : 6 ≤ w) (h7 : w < 
     nz C (mirPos C w hc).edge (mirPos C w hc).hgt = (mirPos C w hc).hgt := by
   obtain ⟨-, -, -, ph, e6, e7, hpos⟩ := mir_key C hD h6 h7 hh hp
   by_cases h0 : nz C w hc = 0
-  · have : (mirPos C w hc).hgt = 0 := by unfold mirPos; rw [if_pos h0]
+  · have : (mirPos C w hc).hgt = 0 := by unfold mirPos; rw [ite_eq_left h0]
     rw [this]; unfold nz; simp
   · have hp0 := hpos h0
     have hne : nz C (mirPos C w hc).edge (mirPos C w hc).hgt ≠ 0 := fun e =>
@@ -388,7 +388,7 @@ theorem inI_iff (hD : DistinctHeights C.P) {w hc : ℕ} (hw : w < 2 * C.m + 7) (
   by_cases hin : 6 ≤ w ∧ w < 2 * C.m + 6
   · by_cases h0 : nz C w hc = 0
     · have ht : t = 0 := (param_eq_zero_iff C hD hin.1 hin.2.le hh).2 h0
-      rw [if_pos h0, ht, add_zero]
+      rw [ite_eq_left h0, ht, add_zero]
       constructor
       · rintro (⟨a, b⟩ | ⟨a, b⟩)
         · left; constructor <;> [exact_mod_cast a; (have : (w : ℝ) < rT C + 6 := b; exact_mod_cast (show w < rT C + 6 by exact_mod_cast this) |>.trans_le (by omega))]
@@ -404,7 +404,7 @@ theorem inI_iff (hD : DistinctHeights C.P) {w hc : ℕ} (hw : w < 2 * C.m + 7) (
           exact_mod_cast (show rT C + 6 < w by omega)
     · have ht0 : t ≠ 0 := fun e => h0 ((param_eq_zero_iff C hD hin.1 hin.2.le hh).1 e)
       have htp : 0 < t := lt_of_le_of_ne hp.1 (Ne.symm ht0)
-      rw [if_neg h0]
+      rw [ite_eq_right h0]
       simp only [hin, and_self, iff_true]
       have h6 : (6 : ℝ) ≤ w := by exact_mod_cast hin.1
       have h7 : (w : ℝ) + 1 ≤ 2 * C.m + 6 := by exact_mod_cast (show w + 1 ≤ 2 * C.m + 6 by omega)

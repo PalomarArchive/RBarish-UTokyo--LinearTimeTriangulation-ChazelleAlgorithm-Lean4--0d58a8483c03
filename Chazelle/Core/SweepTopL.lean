@@ -141,7 +141,7 @@ attachments off the stretch, and let `G` be on the same side `ρ` of both.  Then
 label. -/
 theorem tie_unlabelledL (hP : J.P.Simple) (hT1 : TopStrict J.left) {Q : Polygon}
     {S₁ : Set (Set Point)} (hS₁ : (chainModel J.left).ChordFamily Q S₁)
-    (hF : (chainModel J.whole).ChordFamily Q (F₁plus J S₁)) {e e' : Set Point}
+    (_hF : (chainModel J.whole).ChordFamily Q (F₁plus J S₁)) {e e' : Set Point}
     (he : e ∈ F₁plus J S₁) (he' : e' ∈ F₁plus J S₁) (hne : e' ≠ e) {d : ℕ}
     (hd0 : d ≠ 0) (hd : d < lL1 J + lL2 J)
     (heA : SideAttach (chainModel J.whole).W e

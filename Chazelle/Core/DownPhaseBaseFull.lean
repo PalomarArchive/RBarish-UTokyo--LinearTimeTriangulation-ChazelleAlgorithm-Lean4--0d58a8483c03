@@ -67,13 +67,13 @@ theorem walk_vtx (hli : li = true ↔ Mountain.LeftInside Q) {p : ℕ} (hp : p <
     (interiorWalk Q).vtx p = Q.vtx (wStart li Q.n p) := by
   unfold interiorWalk wStart
   by_cases h : Mountain.LeftInside Q
-  · rw [if_pos h, hli.2 h]
+  · rw [ite_eq_left h, hli.2 h]
     rfl
   · have : li = false := by
       cases hb : li
       · rfl
       · exact absurd (hli.1 hb) h
-    rw [if_neg h, this]
+    rw [ite_eq_right h, this]
     exact rev_vtx Q hp
 
 theorem mod_lt' {p n : ℕ} (hp : p < n) : (p + 1) % n < n := Nat.mod_lt _ (by omega)
@@ -102,10 +102,14 @@ theorem wStart_ne_wEnd {n p : ℕ} (hn : 2 ≤ n) (hp : p < n) : wStart li n p �
 variable (hQ : Q.Simple) (hDH : DistinctHeights Q) (hli : li = true ↔ Mountain.LeftInside Q)
 include hQ hDH hli
 
-theorem wa_eq {p : ℕ} (hp : p < Q.n) : (interiorModel Q).wa p = Q.vtx (wStart li Q.n p) :=
+omit hQ hDH hli in
+theorem wa_eq (_hQ : Q.Simple) (_hDH : DistinctHeights Q) (hli : li = true ↔ Mountain.LeftInside Q)
+    {p : ℕ} (hp : p < Q.n) : (interiorModel Q).wa p = Q.vtx (wStart li Q.n p) :=
   walk_vtx hli hp
 
-theorem wb_eq {p : ℕ} (hp : p < Q.n) : (interiorModel Q).wb p = Q.vtx (wEnd li Q.n p) :=
+omit hQ hDH hli in
+theorem wb_eq (_hQ : Q.Simple) (_hDH : DistinctHeights Q) (hli : li = true ↔ Mountain.LeftInside Q)
+    {p : ℕ} (hp : p < Q.n) : (interiorModel Q).wb p = Q.vtx (wEnd li Q.n p) :=
   walk_vtx_succ hli hp
 
 theorem wa_wb_snd_ne {p : ℕ} (hp : p < Q.n) :
@@ -118,7 +122,7 @@ theorem param_eq {p h : ℕ} (hp : p < Q.n) :
       ((Q.vtx h).2 - ((interiorModel Q).wa p).2) /
         (((interiorModel Q).wb p).2 - ((interiorModel Q).wa p).2) := by
   simp only [Model.param]
-  rw [if_neg (wa_wb_snd_ne hQ hDH hli hp)]
+  rw [ite_eq_right (wa_wb_snd_ne hQ hDH hli hp)]
 
 /-- The point of a position lies at the height of its vertex. -/
 theorem pos_snd {p h : ℕ} (hp : p < Q.n) :

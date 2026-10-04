@@ -101,7 +101,7 @@ theorem gwStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} (c : Co
   unfold gwStmt
   refine spec_seq ?_
   exec_block
-  · config_simp; rw [hEg]; dm_simp; omega
+  · rw [hEg]; dm_simp; omega
   · config_simp; rw [hEg]; dm_simp; omega
   · config_simp; rw [hPz]; dm_simp; omega
   · config_simp; rw [hEg, hPz, rb, rx]; omega
@@ -112,7 +112,7 @@ theorem gwStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} (c : Co
   · refine spec_ifLtN_true (by config_simp; exact hab)
       (spec_instr (Exec.subN ‹_› _ _ _) fun _ => ⟨by omega, ?_⟩)
     config_simp
-    rw [if_neg (by omega), if_pos hab, hEg, hPz, rb, rx, ra]
+    rw [ite_eq_right (by omega), ite_eq_left hab, hEg, hPz, rb, rx, ra]
   · refine spec_ifLtN_false (by config_simp; exact hab) ?_
     by_cases hba : b < a
     · refine spec_ifLtN_true (by config_simp; exact hba) ?_
@@ -131,18 +131,18 @@ theorem gwStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} (c : Co
           (by config_simp; rw [hsz, hEg, ra])
         refine ⟨c', _, .seq (Exec.ifLtN_true (by config_simp; rw [hEg, hPz, rb, rx, ra]; exact hm)
           e1) e2, by omega, ?_⟩
-        rw [hr, if_neg (by omega), if_neg hab]
+        rw [hr, ite_eq_right (by omega), ite_eq_right hab]
       · have e1 := Exec.copyN (P := P) hw₁ 90099 90094
         obtain ⟨c', k₂, e2, hk₂, hr⟩ := hmin _ e1.wb_right
           (by config_simp; rw [hEg, ra, min_eq_right (by omega)])
           (by config_simp; rw [hsz, hEg, ra])
         refine ⟨c', _, .seq (Exec.ifLtN_false (by config_simp; rw [hEg, hPz, rb, rx, ra]; exact hm)
           e1) e2, by omega, ?_⟩
-        rw [hr, if_neg (by omega), if_neg hab]
+        rw [hr, ite_eq_right (by omega), ite_eq_right hab]
     · refine spec_ifLtN_false (by config_simp; exact hba)
         (spec_instr (Exec.copyN ‹_› _ _) fun _ => ⟨by omega, ?_⟩)
       config_simp
-      rw [if_pos (by omega), hsz]
+      rw [ite_eq_left (by omega), hsz]
 
 /-! ## The death test -/
 
@@ -159,17 +159,17 @@ theorem wr_ddStmt : wr (Bin 90089 90090) ddStmt = true := by decide
 /-- One test of `ddStmt`. -/
 theorem ddOne_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W)
     {rj rn rb : ℕ} {b : Bool} (h19 : c.nreg 90019 = 1) (hb : c.nreg rb = bit b)
-    (hv : c.nreg 90089 ≤ 1) :
+    (_hv : c.nreg 90089 ≤ 1) :
     ∃ c' k, Exec P W (.ifLtN rj rn .skip (.ifLtN rn rj .skip
         (.ifLtN rb 90019 .skip (.instr (.constN 90089 1))))) c c' k ∧ k ≤ 7 ∧
       c'.nreg 90089 = (if c.nreg rj = c.nreg rn ∧ b = true then 1 else c.nreg 90089) ∧
       ∀ r, r ≠ 90089 → c'.nreg r = c.nreg r := by
   by_cases h1 : c.nreg rj < c.nreg rn
-  · exact ⟨c, _, .ifLtN_true h1 (.skip hw), by omega, by rw [if_neg (by omega)],
+  · exact ⟨c, _, .ifLtN_true h1 (.skip hw), by omega, by rw [ite_eq_right (by omega)],
       fun _ _ => rfl⟩
   by_cases h2 : c.nreg rn < c.nreg rj
   · exact ⟨c, _, .ifLtN_false h1 (.ifLtN_true h2 (.skip hw)), by omega,
-      by rw [if_neg (by omega)], fun _ _ => rfl⟩
+      by rw [ite_eq_right (by omega)], fun _ _ => rfl⟩
   cases b with
   | false =>
     exact ⟨c, _, .ifLtN_false h1 (.ifLtN_false h2 (.ifLtN_true (by rw [hb, h19]; decide)
@@ -177,7 +177,7 @@ theorem ddOne_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
   | true =>
     refine ⟨_, _, .ifLtN_false h1 (.ifLtN_false h2 (.ifLtN_false (by rw [hb, h19]; decide)
       (Exec.constN hw 90089 1 hW))), by omega, ?_, fun r hr => by simp [upd, hr]⟩
-    rw [if_pos ⟨by omega, rfl⟩]; simp
+    rw [ite_eq_left ⟨by omega, rfl⟩]; simp
 
 /-- **The death test.** -/
 theorem ddStmt_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W)
@@ -201,9 +201,8 @@ theorem ddStmt_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     (by rw [f₁ _ (by decide)]; simp [c₀, upd, h73]) (by rw [h₁]; split_ifs <;> simp [c₀, upd])
   refine ⟨c₂, _, .seq e0 (.seq e₁ e₂), by omega, ?_⟩
   rw [h₂, h₁, f₁ _ (by decide), f₁ _ (by decide)]
-  simp only [c₀, upd, if_neg (show (90088 : ℕ) ≠ 90089 by decide),
-    if_neg (show (90068 : ℕ) ≠ 90089 by decide), if_neg (show (90069 : ℕ) ≠ 90089 by decide),
-    if_pos (rfl : (90089 : ℕ) = 90089)]
+  simp only [c₀, upd, ite_eq_right (show (90088 : ℕ) ≠ 90089 by decide),
+    ite_eq_right (show (90068 : ℕ) ≠ 90089 by decide), ite_eq_right (show (90069 : ℕ) ≠ 90089 by decide)]
   unfold bit
   cases b1 <;> cases b2 <;> by_cases x1 : c.nreg 90088 = c.nreg 90068 <;>
     by_cases x2 : c.nreg 90088 = c.nreg 90069 <;> simp [x1, x2]
@@ -218,8 +217,8 @@ theorem bit_lt_one {b : Bool} : bit b < 1 ↔ b = false := by cases b <;> simp [
 /-- The skip-or-load step of `jwStmt`. -/
 theorem skipLoad_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {rb rp : ℕ}
     {b : Bool} (h19 : c.nreg 90019 = 1) (h89 : c.nreg 90089 = bit b)
-    (hW : b = true → c.nreg rb + c.nreg rp ≤ W) (h80 : rb ≠ 90080) (h19' : rb ≠ 90019)
-    (hp80 : rp ≠ 90080) (hp89 : rp ≠ 90089) :
+    (hW : b = true → c.nreg rb + c.nreg rp ≤ W) (_h80 : rb ≠ 90080) (_h19' : rb ≠ 90019)
+    (_hp80 : rp ≠ 90080) (_hp89 : rp ≠ 90089) :
     ∃ c' k, Exec P W (.ifLtN 90089 90019 .skip (block [.addN 90080 rb rp, .loadN rp 90080]))
       c c' k ∧ k ≤ 4 ∧
       c'.nreg rp = (if b then c.nmem (c.nreg rb + c.nreg rp) else c.nreg rp) ∧
@@ -233,7 +232,7 @@ theorem skipLoad_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W 
     exec_block
     · exact hW rfl
     · refine ⟨by omega, ?_, fun r h1 h2 => ?_, rfl⟩
-      · simp [upd, hp80, h80]
+      · simp [upd]
       · simp [upd, h1, h2]
 
 /-- `r85 := jw` for the position `r86` with death bit `r87`. -/
@@ -272,9 +271,9 @@ theorem jwStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} (c : Co
   swap
   · refine spec_ifLtN_true (by rw [h87, hC.one]; simp [bit, h1])
       (spec_instr (Exec.constN hw _ _ (by omega)) fun _ => ⟨by omega, ?_⟩)
-    config_simp; rw [if_neg h1]
+    config_simp; rw [ite_eq_right h1]
   refine spec_ifLtN_false (by rw [h87, hC.one]; simp [bit, h1]) ?_
-  rw [if_pos h1]
+  rw [ite_eq_left h1]
   obtain ⟨hpA, hpL, hsA, hsL⟩ := hring k hk hkL
   -- the predecessor
   obtain ⟨c₁, k₁, e₁, hk₁, q⟩ : ∃ c₁ k₁, Exec P W (block [.addN 90080 90040 90086,
@@ -282,7 +281,7 @@ theorem jwStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} (c : Co
       (c₁.nreg 90081 = st.prv k ∧ c₁.nreg 90088 = st.prv k ∧
         (∀ r, r ≠ 90080 → r ≠ 90081 → r ≠ 90088 → c₁.nreg r = c.nreg r) ∧ c₁.nmem = c.nmem) := by
     exec_block
-    · config_simp; rw [hC.bPrv, h86]; dm_simp; omega
+    · rw [hC.bPrv, h86]; dm_simp; omega
     · have e : c.nmem (d.b0 + d.oPrv + k) = st.prv k := henc.prv k hk
       refine ⟨rfl, ?_, ?_, fun r h1 h2 h3 => by simp [upd, h1, h2, h3], rfl⟩ <;>
         (config_simp; rw [hC.bPrv, h86, e])
@@ -325,7 +324,7 @@ theorem jwStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} (c : Co
         (∀ r, r ≠ 90080 → r ≠ 90082 → r ≠ 90088 → c₄.nreg r = c₃.nreg r) ∧
         c₄.nmem = c₃.nmem) := by
     exec_block
-    · config_simp; rw [c3r _ (by decide) (by decide) (by decide) (by decide),
+    · rw [c3r _ (by decide) (by decide) (by decide) (by decide),
         c3r _ (by decide) (by decide) (by decide) (by decide), hC.bNxt, h86]; dm_simp; omega
     · have e : c.nmem (d.b0 + d.oNxt + k) = st.nxt k := henc.nxt k hk
       refine ⟨rfl, ?_, ?_, fun r h1 h2 h3 => by simp [upd, h1, h2, h3], rfl⟩ <;>

@@ -298,7 +298,7 @@ theorem leafKey_exec {P : Polygon} {W : ℕ} {R : ℕ} (hR : RegsOK R) (c : Conf
 
 
 /-- **Accepting the candidate.** -/
-theorem leafAcc_exec {P : Polygon} {W : ℕ} {R : ℕ} (hR : RegsOK R) (c : Config)
+theorem leafAcc_exec {P : Polygon} {W : ℕ} {R : ℕ} (_hR : RegsOK R) (c : Config)
     (hw : WordsBounded W c) (hW : 1 ≤ W) :
     ∃ c' k, Exec P W (leafAcc R) c c' k ∧ k = 7 ∧ c'.nreg (R + 20) = 1 ∧
       c'.nreg (R + 21) = c.nreg (R + 244) ∧ c'.nreg (R + 22) = c.nreg (R + 245) ∧
@@ -311,7 +311,7 @@ theorem leafAcc_exec {P : Polygon} {W : ℕ} {R : ℕ} (hR : RegsOK R) (c : Conf
   obtain ⟨c₂, e₂, v₂, f₂⟩ := copies_run (P := P) (accList R) c₁ e₁.wb_right (by
     simp only [accList, List.mem_cons, List.not_mem_nil, or_false]
     rintro p (rfl | rfl | rfl | rfl | rfl | rfl) q (rfl | rfl | rfl | rfl | rfl | rfl) <;>
-      simp <;> omega)
+      simp)
     (by simp [accList])
   simp only [accList, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
     forall_eq] at v₂
@@ -424,7 +424,7 @@ theorem leafCmp_exec {P : Polygon} {W : ℕ} {R : ℕ} (hR : RegsOK R) (c : Conf
       ⟨by rw [hc₃]; simp only [upd_same]; exact bit₂.1,
         by rw [hc₃]; simp only [upd_same]; exact bit₂.2⟩
     refine b3.of_eq ?_
-    · simp only [Config.nreg_mk, upd, show R + 246 ≠ R + 247 by omega, ↓reduceIte]
+    · simp only [upd, show R + 246 ≠ R + 247 by omega, ↓reduceIte]
       rw [F₅.1 _ (bprim_R' hR (by omega) (by omega)),
         f₄.1 _ (by simp only [decide_eq_false_iff_not]; omega)]
   · exact ⟨by simp only [upd_same]; exact bit₅.1, by simp only [upd_same]; exact bit₅.2⟩

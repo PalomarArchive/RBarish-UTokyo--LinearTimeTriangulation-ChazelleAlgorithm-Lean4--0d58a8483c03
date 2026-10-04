@@ -26,7 +26,7 @@ theorem piece_edges {s m n : ℕ} (hs : s < n) (hm : 0 < m) (hmn : m < n) {p : �
   by_cases hw : s + m < n
   · rw [Nat.mod_eq_of_lt hw]
     have h1 : (s : ℝ) < ((s + m : ℕ) : ℝ) := by exact_mod_cast (by omega : s < s + m)
-    rw [if_pos h1]
+    rw [ite_eq_left h1]
     constructor
     · rintro ⟨a, b⟩
       have a' : p < s + m := by exact_mod_cast a
@@ -41,7 +41,7 @@ theorem piece_edges {s m n : ℕ} (hs : s < n) (hm : 0 < m) (hmn : m < n) {p : �
     have h1 : ¬ (s : ℝ) < ((s + m - n : ℕ) : ℝ) := by
       have : ¬ s < s + m - n := by omega
       exact_mod_cast this
-    rw [if_neg h1]
+    rw [ite_eq_right h1]
     constructor
     · rintro (a | b)
       · have a' : p < s + m - n := by exact_mod_cast a
@@ -68,7 +68,7 @@ theorem counted_of_wt {M : Model} {s m : ℕ} (hs : s < M.W.n) (hm : 0 < m) (hmn
     sideInArc (s : ℝ) (((s + m) % n : ℕ) : ℝ) (p + t)} with hT
   have hSe : S = (fun d => (s + d) % n) '' Set.Iio m := by
     ext p
-    simp only [hS, Set.mem_setOf_eq, Set.mem_image, Set.mem_Iio]
+    simp only [hS, Set.mem_ofPred_eq, Set.mem_image, Set.mem_Iio]
     constructor
     · rintro ⟨hp, h⟩
       obtain ⟨d, hd, e⟩ := (piece_edges hs hm hmn hp).1 h

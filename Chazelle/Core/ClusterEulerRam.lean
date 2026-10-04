@@ -145,7 +145,7 @@ theorem fun_upd (m : ℕ → ℕ) (b x v : ℕ) :
   rw [Machine.upd_apply]
   by_cases h : g = x
   · subst h; simp
-  · rw [if_neg (by omega), Function.update_of_ne h]
+  · rw [ite_eq_right (by omega), Function.update_of_ne h]
 
 /-- The view of an array after a store outside of it. -/
 theorem fun_upd_out (m : ℕ → ℕ) (b n a v : ℕ) (h : a < b ∨ b + n ≤ a) {g : ℕ} (hg : g < n) :
@@ -188,8 +188,7 @@ theorem sizeBody_exec (hL : L.Good c0.nmem W) (hR0 : L.Regs c0) (hR : (L.tree c0
   refine ⟨rfl, ‹_›, ?_, by config_simp; rw [hi, hRc.one]; omega, ?_⟩
   · refine PFr.nreg_nmem hf (fun r hr => ?_) ?_
     · simp only [Machine.upd_apply]; unfold ERG at hr; split_ifs <;> omega
-    · config_simp
-      simp only [hRc.rQ, hRc.rPar, hRc.rVert, hRc.rSz, hi, hRc.one, Nat.add_sub_cancel, r1, r2, r3]
+    · simp only [hRc.rQ, hRc.rPar, hRc.rVert, hRc.rSz, hi, hRc.one, Nat.add_sub_cancel, r1, r2, r3]
       unfold ELay.WR; omega
   · config_simp
     simp only [hRc.rQ, hRc.rPar, hRc.rVert, hRc.rSz, hi, hRc.one, Nat.add_sub_cancel, r1, r2, r3]
@@ -274,22 +273,22 @@ theorem preBody_exec (hL : L.Good c0.nmem W) (hR0 : L.Regs c0) (hR : (L.tree c0.
   unfold preBody
   exec_block
   all_goals try (config_simp; simp only [hRc.rQ, hRc.rPar, hRc.rVert, hRc.rSz, hRc.rPre,
-    hRc.rSlot, hi, hRc.one, r1, r2, r3, r4, r5, r5']; omega)
+    hRc.rSlot, hi, hRc.one, r1, r2, r3, r4, r5']; omega)
   refine ⟨rfl, ‹_›, ?_, by config_simp; rw [hi, hRc.one], ?_, ?_⟩
   · refine PFr.of_eq hf (fun r hr => ?_) (fun a ha => ?_)
     · simp only [Machine.upd_apply]; unfold ERG at hr; split_ifs <;> omega
     · simp only [hRc.rQ, hRc.rPar, hRc.rVert, hRc.rSz, hRc.rPre, hRc.rSlot, hi, hRc.one, r1, r2,
-        r3, r4, r5, r5', Machine.upd_apply]
+        r3, r4, r5', Machine.upd_apply]
       unfold ELay.WR at ha
       split_ifs <;> omega
   · intro g hg
     config_simp
     simp only [hRc.rQ, hRc.rPar, hRc.rVert, hRc.rSz, hRc.rPre, hRc.rSlot, hi, hRc.one, r1, r2,
-      r3, r4, r5, r5', Machine.upd_apply]
+      r3, r4, r5', Machine.upd_apply]
     split_ifs <;> first | omega | exact hsz g hg
   · config_simp
     simp only [hRc.rQ, hRc.rPar, hRc.rVert, hRc.rSz, hRc.rPre, hRc.rSlot, hi, hRc.one, r1, r2,
-      r3, r4, r5, r5']
+      r3, r4, r5']
     have hv1 : ∀ X Y Z, view (upd (upd (upd c.nmem (L.bPre + R.q i) X) (L.bSlot + R.par (R.q i)) Y)
         (L.bSlot + R.q i) Z) L.bPre L.n = Function.update (view c.nmem L.bPre L.n) (R.q i) X := by
       intro X Y Z
@@ -326,7 +325,7 @@ theorem preInit_exec (hL : L.Good c0.nmem W) (hR0 : L.Regs c0) (hR : (L.tree c0.
   refine ⟨rfl, ‹_›, ?_, by config_simp, ?_, ?_⟩
   · refine PFr.of_eq hf (fun r hr => ?_) (fun a ha => ?_)
     · simp only [Machine.upd_apply]; unfold ERG at hr; split_ifs <;> omega
-    · simp only [hRc.rQ, hRc.rPre, hRc.rSlot, r1, Machine.upd_apply, Machine.upd_same]
+    · simp only [hRc.rQ, hRc.rPre, hRc.rSlot, r1, Machine.upd_apply]
       unfold ELay.WR at ha
       split_ifs <;> omega
   · intro g hg

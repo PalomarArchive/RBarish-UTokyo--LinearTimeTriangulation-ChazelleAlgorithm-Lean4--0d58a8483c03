@@ -105,7 +105,7 @@ theorem plChBody_exec (d : Config) (hw : WordsBounded W d) {C L s a k ptr : ℕ}
     exec_block
     all_goals try (config_simp; (try simp only [a12, a13, a14, a16, a04, a18, a20, v15]); omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp <;>
-      (try simp only [a12, a13, a14, a16, a04, a18, a20, v15]) <;> (try omega)
+      (try simp only [a12, a13, a14, a16, a04, a18, a20, v15])
   refine ⟨d₂, j₁ + j₂, .seq e₁ e₂, by omega, b12, b13, b14, b16, b04, by rw [bm, m₁], ?_⟩
   exact exec_frameM (.seq e₁ e₂) wrM_plChBody
 

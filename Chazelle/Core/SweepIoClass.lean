@@ -36,7 +36,7 @@ theorem vtx_pos_iff (C : Chain) (hP : C.P.Simple) {k : ℕ} (hk : k ≤ C.m) {p 
     unfold Chain.sideTour; rw [hidx]
 
 /-- A residue of a number below `3 n`. -/
-theorem mod_three {a n : ℕ} (hn : 0 < n) (ha : a < 3 * n) :
+theorem mod_three {a n : ℕ} (_hn : 0 < n) (ha : a < 3 * n) :
     a % n = if a < n then a else if a < 2 * n then a - n else a - 2 * n := by
   split_ifs with h1 h2
   · exact Nat.mod_eq_of_lt h1
@@ -70,10 +70,10 @@ theorem topIdx_iff (C : Chain) {i : ℕ} (hi : i ≤ 2 * C.m) :
   rw [Chain.sideIdx_eq]
   unfold midT sideE Chain.sideS
   cases hβ : C.sideBeta
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [mod_three h2m (show 2 * C.m - C.topIdx + i < 3 * (2 * C.m) by omega)]
     split_ifs <;> omega
-  · simp only [if_true]
+  · simp only [ite_true]
     rw [mod_three h2m (show C.topIdx + i < 3 * (2 * C.m) by omega)]
     split_ifs <;> omega
 

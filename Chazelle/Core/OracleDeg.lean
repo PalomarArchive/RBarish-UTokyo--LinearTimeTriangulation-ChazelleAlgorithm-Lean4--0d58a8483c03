@@ -35,8 +35,8 @@ theorem not_mem_set_of_chord {y a b x : ℝ} (h : Chazelle.Chain.IsHChordIn C.do
     (hax : a < x) (hxb : x < b) : ((x, y) : Point) ∉ C.set := fun hm =>
   (h.open_mem x hax hxb).2 (Or.inl hm)
 
-theorem sgnOf_one {b : ℕ} (h : b = 1) : sgnOf b = 1 := by unfold sgnOf; rw [if_pos h]
-theorem sgnOf_ne {b : ℕ} (h : b ≠ 1) : sgnOf b = -1 := by unfold sgnOf; rw [if_neg h]
+theorem sgnOf_one {b : ℕ} (h : b = 1) : sgnOf b = 1 := by unfold sgnOf; rw [ite_eq_left h]
+theorem sgnOf_ne {b : ℕ} (h : b ≠ 1) : sgnOf b = -1 := by unfold sgnOf; rw [ite_eq_right h]
 
 theorem rayPt_right (z : Point) (t : ℝ) : rayPt z 1 t = ((z.1 + t, z.2) : Point) := by
   simp only [rayPt]; ext <;> simp
@@ -57,12 +57,12 @@ theorem deg_answer {m : ℕ → ℕ} {N : NF} (h : ChordRecOK P C V m N) {z : Po
   by_cases hσ : V.σb = 1
   · -- rightwards: the chord `CH[t]`
     have hσ1 := sgnOf_one hσ
-    rw [if_pos hσ] at hK
-    have hj : jCOf V t = t := by unfold jCOf; rw [if_pos hσ]
+    rw [ite_eq_left hσ] at hK
+    have hj : jCOf V t = t := by unfold jCOf; rw [ite_eq_left hσ]
     unfold DegC nearC at hdeg
     unfold farC at h1 h0
-    rw [hj, if_pos hσ] at hdeg h1 h0
-    rw [if_pos hσ] at hdeg
+    rw [hj, ite_eq_left hσ] at hdeg h1 h0
+    rw [ite_eq_left hσ] at hdeg
     rw [hj] at hH
     set i := chAt m V t
     have hi := h.lt t hK
@@ -90,7 +90,7 @@ theorem deg_answer {m : ℕ → ℕ} {N : NF} (h : ChordRecOK P C V m N) {z : Po
     have hnp : NotPast C V z := ⟨fun _ => by push Not at hp; exact hp, fun h' => absurd hσ h'⟩
     have hb := (endGtZ_iff hσ hs.zo hnp ER.good).1 hgt
     have ha := not_lt.1 (fun h' => hdeg ((endGtZ_iff hσ hs.zo hnp EL.good).2 h'))
-    unfold ζOf at hb ha; rw [if_pos hσ] at hb ha
+    unfold ζOf at hb ha; rw [ite_eq_left hσ] at hb ha
     set a := xv P C V (chL m V i) V.hz
     set b := xv P C V (chR m V i) V.hz
     have hza := le_max_left z.1 (-C.radius)
@@ -131,12 +131,12 @@ theorem deg_answer {m : ℕ → ℕ} {N : NF} (h : ChordRecOK P C V m N) {z : Po
         exact not_mem_set_of_abs (by rw [abs_of_pos (by linarith)]; linarith)
   · -- leftwards: the chord `CH[t - 1]`
     have hσ1 := sgnOf_ne hσ
-    rw [if_neg hσ] at hK
-    have hj : jCOf V t = t - 1 := by unfold jCOf; rw [if_neg hσ]
+    rw [ite_eq_right hσ] at hK
+    have hj : jCOf V t = t - 1 := by unfold jCOf; rw [ite_eq_right hσ]
     unfold DegC nearC at hdeg
     unfold farC at h1 h0
-    rw [hj, if_neg hσ] at hdeg h1 h0
-    rw [if_neg hσ] at hdeg
+    rw [hj, ite_eq_right hσ] at hdeg h1 h0
+    rw [ite_eq_right hσ] at hdeg
     rw [hj] at hH
     set i := chAt m V (t - 1)
     have hi := h.lt (t - 1) (by omega)
@@ -164,7 +164,7 @@ theorem deg_answer {m : ℕ → ℕ} {N : NF} (h : ChordRecOK P C V m N) {z : Po
     have hnp : NotPast C V z := ⟨fun h' => absurd h' hσ, fun _ => by push Not at hp; exact hp⟩
     have ha := (endLtZ_iff hσ hs.zo hnp EL.good).1 hlt'
     have hb := not_lt.1 (fun h' => hdeg ((endLtZ_iff hσ hs.zo hnp ER.good).2 h'))
-    unfold ζOf at hb ha; rw [if_neg hσ] at hb ha
+    unfold ζOf at hb ha; rw [ite_eq_right hσ] at hb ha
     set a := xv P C V (chL m V i) V.hz
     set b := xv P C V (chR m V i) V.hz
     have hza := min_le_left z.1 C.radius

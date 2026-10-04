@@ -70,11 +70,10 @@ theorem endPart_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c
     rcases hS with rfl | rfl <;> rcases hGr with rfl | rfl <;>
     · exec_block
       all_goals try omega
-      all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
-        Machine.upd_other, hHd, hA']; omega)
+      all_goals try (simp (disch := omega) only [Machine.upd_same,
+        Machine.upd_other, hHd]; omega)
       refine ⟨rfl, ?_⟩
-      simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Config.rreg_mk,
-        Config.rmem_mk, Config.output_mk, Machine.upd_same, Machine.upd_other, hHd, hA', ALLOC]
+      simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hHd, hA', ALLOC]
       and_intros
       all_goals first | trivial | exact hKc | exact hCB |
         (intro r h1 h2 h3 h4; simp (disch := omega) only [Machine.upd_other])
@@ -102,9 +101,9 @@ theorem endPart_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c
       c₃.nmem = c₂.nmem ∧ c₃.rreg = c₂.rreg ∧ c₃.rmem = c₂.rmem ∧ c₃.output = c₂.output := by
     unfold sqMid
     exec_block
-    all_goals try (simp only [Config.nreg_mk, r00]; omega)
+    all_goals try (simp only [r00]; omega)
     refine ⟨rfl, ?_, fun r h => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
       r00]
     ring
   have ex : Exec P W (endPart S G) c c₃ (k₁ + (k₂ + k₃)) := .seq e₁ (.seq e₂ e₃)

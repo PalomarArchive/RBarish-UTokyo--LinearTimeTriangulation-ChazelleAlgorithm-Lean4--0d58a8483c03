@@ -74,7 +74,7 @@ theorem cover_weight_asc {lam b : ℕ} (f : ℕ → ℕ) (hl : 1 ≤ lam) (x : �
       · have hr : b - (x + 2 ^ g) < 2 ^ g := by rw [pow_succ] at hA; omega
         have := cover_weight_desc (lam := lam) (b := b) f g (x + 2 ^ g) (by omega) hd' hr
         omega
-      · push_neg at hA
+      · push Not at hA
         by_cases hB : g + 1 ≤ lam - 1
         · have hnd : ¬ 2 ^ (g + 1) ∣ x := fun hc => not_gradeOK_succ (lam := lam) (b := b)
             (x := x) hB ⟨hc, hA⟩

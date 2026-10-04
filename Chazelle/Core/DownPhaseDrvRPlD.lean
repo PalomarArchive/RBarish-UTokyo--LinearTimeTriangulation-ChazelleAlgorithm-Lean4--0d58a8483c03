@@ -89,7 +89,7 @@ theorem plS_exec {C : ℕ} (hC : 1 ≤ C) (hn3 : 3 ≤ P.n) (c : Config) (hw : W
     all_goals try (config_simp; (try simp only [h00, hl, h02, hT9]); omega)
     refine ⟨rfl, ‹_›, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩ <;>
       (try simp only [show ALLOC = 9999 from rfl]) <;> config_simp <;>
-      (try simp only [h00, hl, h02, hT9]) <;> (try omega)
+      (try simp only [h00, hl, h02, hT9])
   have fr₁ : FrameM Bpl c c₁ := exec_frameM e₁ (by decide)
   have h0 : hostLeaves P.n C 0 (H.take 0) = [] := by simp [hostLeaves]
   have h0p : (Host.pts P.n (H.take 0)).length = 0 := by simp [Host.pts]
@@ -180,16 +180,16 @@ theorem plS_exec {C : ℕ} (hC : 1 ≤ C) (hn3 : 3 ≤ P.n) (c : Config) (hw : W
   refine ⟨_, k₁ + (k₂ + 1), ex, ?_, e₃.wb_right, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [I₁.r05, I₁.r04, h0] at hk₂
     omega
-  · simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ (by decide)]; exact I₂.r03
-  · simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ (by decide)]; exact r04₂
+  · simp only; rw [Machine.upd_other _ _ _ (by decide)]; exact I₂.r03
+  · simp only; rw [Machine.upd_other _ _ _ (by decide)]; exact r04₂
   · show upd c₂.nreg 9999 (c₂.nreg 219016) 9999 = T + 3 * K
     rw [Machine.upd_same, r16₂]
   · exact tab₂
   · exact I₂.low
   · exact I₂.kc.keep fun r hr => by
-      simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ (by omega)]
+      simp only; rw [Machine.upd_other _ _ _ (by omega)]
   · intro r hr
-    simp only [Config.nreg_mk]
+    simp only
     rw [Machine.upd_other _ _ _ (by
       intro h; subst h; simp [Bpl] at hr)]
     exact I₂.fr.1 r hr

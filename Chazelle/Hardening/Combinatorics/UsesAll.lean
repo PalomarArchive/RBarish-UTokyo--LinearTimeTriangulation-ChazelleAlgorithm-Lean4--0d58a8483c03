@@ -67,7 +67,7 @@ theorem Combinatorics.ptTriangulates_of_triangulates {P : Polygon} {T : List Pol
     · exact ⟨_, h3, rfl⟩
   · rw [← hcover]
     ext p
-    simp only [Set.mem_setOf_eq, List.mem_map]
+    simp only [Set.mem_ofPred_eq, List.mem_map]
     constructor
     · rintro ⟨_, ⟨t, ht, rfl⟩, hp⟩; exact ⟨t, ht, hp⟩
     · rintro ⟨t, ht, hp⟩; exact ⟨_, ⟨t, ht, rfl⟩, hp⟩

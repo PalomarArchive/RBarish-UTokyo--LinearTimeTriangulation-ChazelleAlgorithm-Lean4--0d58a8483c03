@@ -101,10 +101,10 @@ theorem search_irs {ls : Stmt} {κL : ℕ} (hls : LSBody ls κL)
   set c₁ : Config := { c with nreg := regB c.nmem lsIn c.nreg } with hc₁
   have v1 : c₁.nreg S0C.lsxE = c.nreg zP := by
     simp only [hc₁, lsIn, regB, regI, upd, S0C.lsxE, S0C.lsxH, zP, zPh, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   have v2 : c₁.nreg S0C.lsxH = c.nreg zPh := by
     simp only [hc₁, lsIn, regB, regI, upd, S0C.lsxE, S0C.lsxH, zP, zPh, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   have vo : ∀ q, q ≠ S0C.lsxE → q ≠ S0C.lsxH → c₁.nreg q = c.nreg q := fun q h1 h2 =>
     regB_other _ _ _ (fun i hi => by
       simp only [lsIn, List.mem_cons, List.not_mem_nil, or_false] at hi

@@ -62,11 +62,11 @@ theorem Input.arcW_eq (h : Input M (Qof P) L E) {m : ℕ} (hm : m < E.length)
   refine BuildRam.arcWtNat_eq_wtF (hc _ he) hpz hpz1 ?_
   change _ ↔ M.key (Qof P) _ < M.key (Qof P) _
   by_cases hw : m + 1 < E.length
-  · rw [if_pos hw, Nat.mod_eq_of_lt hw]
+  · rw [ite_eq_left hw, Nat.mod_eq_of_lt hw]
     have := (h.gap_iff hm).1 hgap
     simp only [show m + 1 ≠ E.length by omega, false_or] at this
     exact ⟨fun _ => this, fun _ => rfl⟩
-  · rw [if_neg hw, show (m + 1) % E.length = 0 by
+  · rw [ite_eq_right hw, show (m + 1) % E.length = 0 by
       rw [show m + 1 = E.length by omega, Nat.mod_self]]
     refine ⟨fun h' => absurd h' (by norm_num), fun h' => ?_⟩
     exact absurd (h.key_first_le hm) (not_le.2 h')

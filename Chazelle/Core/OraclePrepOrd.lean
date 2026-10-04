@@ -54,16 +54,16 @@ theorem flBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
       c₁.nreg 60107 = c.nmem (FL + v) ∧ (∀ r, r ≠ 60107 → c₁.nreg r = c.nreg r) ∧
       c₁.nmem = c.nmem := by
     exec_block
-    · config_simp; rw [hFL, hv]; exact hW
+    · rw [hFL, hv]; exact hW
     · refine ⟨rfl, by config_simp; rw [hFL, hv], fun r hr => ?_, rfl⟩
-      config_simp; simp only [upd_apply, if_neg hr]
+      config_simp; simp only [upd_apply, ite_eq_right hr]
   have hW1 : 1 ≤ W := by have := hw.1 120011; rw [h1] at this; exact this
   have w₁ := e₁.wb_right
   have g1 : c₁.nreg 120011 = 1 := by rw [R₁ _ (by decide), h1]
   have gv : c₁.nreg 60103 = v := by rw [R₁ _ (by decide), hv]
   unfold flφ
   by_cases hf : c.nmem (FL + v) = 1
-  · simp only [hf, if_true, reduceCtorEq, false_imp_iff, Option.some.injEq, true_and]
+  · simp only [hf, ite_true, reduceCtorEq, false_imp_iff, Option.some.injEq, true_and]
     obtain ⟨c₂, k₂, e₂, hk₂, a, b⟩ : ∃ c₂ k₂, Exec P W (block [.constN 60104 1, .copyN 60105 60103])
         c₁ c₂ k₂ ∧ k₂ = 2 ∧ c₂.nreg 60104 = 1 ∧ c₂.nreg 60105 = v := by
       exec_block
@@ -72,7 +72,7 @@ theorem flBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     refine ⟨c₂, _, .seq e₁ (.ifLtN_false (by rw [v7, g1, hf]; omega)
       (.ifLtN_false (by rw [v7, g1, hf]; omega) e₂)), by omega, fun x hx => ?_⟩
     subst hx; exact ⟨a, b, b⟩
-  · simp only [hf, if_false, forall_const, reduceCtorEq, false_imp_iff, implies_true, and_true]
+  · simp only [hf, ite_false, forall_const, reduceCtorEq, false_imp_iff, and_true]
     rcases Nat.lt_or_gt_of_ne hf with h | h
     · have e₂ := Exec.constN (P := P) w₁ 60104 0 (Nat.zero_le _)
       exact ⟨_, _, .seq e₁ (.ifLtN_true (by rw [v7, g1]; exact h) e₂), by omega,
@@ -110,7 +110,7 @@ theorem dlS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {�
     · refine ⟨rfl, by config_simp; exact hAl, by config_simp; rw [hAl, hμ],
         by config_simp; rw [hAl, hμ]; ring, by config_simp, fun r a b d e => ?_, rfl, rfl, rfl, rfl⟩
       config_simp; simp only [upd_apply]
-      rw [if_neg e, if_neg d, if_neg b, if_neg a]
+      rw [ite_eq_right e, ite_eq_right d, ite_eq_right b, ite_eq_right a]
   let J : Config → Prop := fun d => d.nreg 130004 = FL ∧ d.nreg 120011 = 1 ∧
     ∀ a, a < A₀ → d.nmem a = c.nmem a
   obtain ⟨c', k, ex, hk, r', rr', cnt, pairs, mem, rm, o, -⟩ := emitS_exec (P := P) (W := W)
@@ -156,7 +156,7 @@ theorem dl_facts (m : ℕ → ℕ) (FL μ : ℕ) :
   · obtain ⟨j, hj, e⟩ := mem_emitted.1 (getD_mem hi)
     obtain ⟨rfl', h'⟩ := hφ j _ e
     rw [rfl']; exact ⟨hj, h'⟩
-  · have : (v, v) ∈ L := mem_emitted.2 ⟨v, hv, by unfold flφ; rw [if_pos hf]⟩
+  · have : (v, v) ∈ L := mem_emitted.2 ⟨v, hv, by unfold flφ; rw [ite_eq_left hf]⟩
     obtain ⟨i, hi, e⟩ := List.getElem_of_mem this
     exact ⟨i, hi, by rw [NFLoc.getD_of_lt _ hi, e]⟩
   · have hnd : L.Nodup := emitted_nodup (fun i x h => by rw [(hφ i x h).1]) μ
@@ -171,7 +171,7 @@ theorem dl_facts (m : ℕ → ℕ) (FL μ : ℕ) :
           obtain ⟨rfl', h'⟩ := hφ j _ e
           exact ⟨j, ⟨hj, h'⟩, rfl'.symm⟩
         · rintro ⟨j, ⟨hj, h'⟩, rfl⟩
-          exact mem_emitted.2 ⟨j, hj, by unfold flφ; rw [if_pos h']⟩]
+          exact mem_emitted.2 ⟨j, hj, by unfold flφ; rw [ite_eq_left h']⟩]
     exact Finset.card_image_of_injective _ (fun a b h => (Prod.mk.inj h).1)
 
 /-! ## The order by label and the ranks -/
@@ -241,7 +241,7 @@ theorem rkBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     exact ⟨c', k, ex, hk, exec_frameB ex hwr, a, b⟩
   unfold rkBody
   exec_block
-  · config_simp; rw [h7, hi]; exact hb1
+  · rw [h7, hi]; exact hb1
   · config_simp; rw [h7, hi, h10]; exact hb2
   · exact ⟨by omega, by config_simp; rw [h7, hi, h10], by config_simp; exact hi⟩
 

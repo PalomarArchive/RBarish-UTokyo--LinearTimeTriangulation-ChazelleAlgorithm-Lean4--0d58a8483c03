@@ -124,10 +124,10 @@ theorem slQS_irs (hI : IInv W c₀ c) {src dst : ℕ}
   refine IRS.ite (fun h => ?_) (fun h => ?_)
   · refine (copy1_irs hI hdr).mono le_rfl ?_
     rintro c' ⟨a1, a2, a3⟩
-    exact ⟨by rw [a1]; unfold dq; rw [if_pos h], a2, a3⟩
+    exact ⟨by rw [a1]; unfold dq; rw [ite_eq_left h], a2, a3⟩
   · refine (slfAdd_irs hI hdr hv).mono (by norm_num) ?_
     rintro c' ⟨a1, a2, a3⟩
-    exact ⟨by rw [a1]; unfold dq; rw [if_neg h], a2, a3⟩
+    exact ⟨by rw [a1]; unfold dq; rw [ite_eq_right h], a2, a3⟩
 
 theorem slModS_irs (hI : IInv W c₀ c) {r : ℕ} (hdr : 240700 ≤ r ∧ r < 250000)
     (hs : c.nreg r < 2 * c.nreg (sw 34)) :
@@ -140,7 +140,7 @@ theorem slModS_irs (hI : IInv W c₀ c) {r : ℕ} (hdr : 240700 ≤ r ∧ r < 25
   · refine (slfSub_irs hI hdr).mono (by norm_num) ?_
     rintro c' ⟨a1, a2, a3⟩
     refine ⟨?_, a2, a3⟩
-    rw [a1, ← strMod_eq hs, if_neg h]
+    rw [a1, ← strMod_eq hs, ite_eq_right h]
 
 /-- Register disequalities of the counterpart arithmetic. -/
 local macro "rne" : tactic => `(tactic| (simp only [slfSE, slfSH, slD', slQ', slA, slD1, slQ1,
@@ -176,11 +176,11 @@ theorem slAr_irs (hI : IInv W c₀ c) {n g g' n₂ : ℕ} (hE : c.nreg slfSE < n
       refine (slfSub_irs hI₁ (by rne)).mono le_rfl ?_
       rintro c' ⟨b1, b2, b3⟩
       refine ⟨?_, fun q hq => by rw [b2 q hq, a2 q hq], by rw [b3, a3]⟩
-      rw [b1, a1, a2 _ (by rne), hn, hg, hd, ← strD_eq hgn hE, if_pos (by rw [← hg]; exact h)]
+      rw [b1, a1, a2 _ (by rne), hn, hg, hd, ← strD_eq hgn hE, ite_eq_left (by rw [← hg]; exact h)]
     · refine (slfSub_irs hI (by rne)).mono (by norm_num) ?_
       rintro c' ⟨b1, b2, b3⟩
       refine ⟨?_, b2, b3⟩
-      rw [b1, hg, hd, ← strD_eq hgn hE, if_neg (by rw [← hg]; exact h)]
+      rw [b1, hg, hd, ← strD_eq hgn hE, ite_eq_right (by rw [← hg]; exact h)]
   refine IRS.seq (K₁ := 4) (K₂ := 22) s1 ?_
   rintro c₁ hI₁ - - ⟨v1, k1, m1⟩
   have e1 : ∀ q, ¬ SlArW q → c₁.nreg q = c.nreg q := fun q hq => k1 q (by rne)
@@ -264,7 +264,7 @@ theorem slAr_irs (hI : IInv W c₀ c) {n g g' n₂ : ℕ} (hE : c.nreg slfSE < n
     refine (copy1_irs (r := fqH) (a := slfSH) hI₁₂ (by rne)).mono le_rfl ?_
     rintro c' ⟨z1, z2, z3⟩
     refine ⟨by rw [z2 _ (by rne), w2 _ (by rne), c11E], by rw [z2 _ (by rne), w2 _ (by rne), v11],
-      by rw [z2 _ (by rne), w1, c11A, if_neg hH], by rw [z1, w2 _ (by rne), c11H, if_neg hH],
+      by rw [z2 _ (by rne), w1, c11A, ite_eq_right hH], by rw [z1, w2 _ (by rne), c11H, ite_eq_right hH],
       fun q hq => by rw [z2 q (by rne), w2 q (by rne), e11 q hq], by rw [z3, w3, m11, m10, m9, m8,
         m7, m6, m5, m4, m3, m2, m1]⟩
   · have hH : c.nreg slfSH = 0 := by rw [c11K0, c11H] at h; omega
@@ -273,7 +273,7 @@ theorem slAr_irs (hI : IInv W c₀ c) {n g g' n₂ : ℕ} (hE : c.nreg slfSE < n
     refine (set1_irs (r := fqH) (v := 0) hI₁₂ (by rne) (Nat.zero_le _)).mono (by norm_num) ?_
     rintro c' ⟨z1, z2, z3⟩
     refine ⟨by rw [z2 _ (by rne), w2 _ (by rne), c11E], by rw [z2 _ (by rne), w2 _ (by rne), v11],
-      by rw [z2 _ (by rne), w1, c11B, if_pos hH], by rw [z1, if_pos hH],
+      by rw [z2 _ (by rne), w1, c11B, ite_eq_left hH], by rw [z1, ite_eq_left hH],
       fun q hq => by rw [z2 q (by rne), w2 q (by rne), e11 q hq], by rw [z3, w3, m11, m10, m9, m8,
         m7, m6, m5, m4, m3, m2, m1]⟩
 

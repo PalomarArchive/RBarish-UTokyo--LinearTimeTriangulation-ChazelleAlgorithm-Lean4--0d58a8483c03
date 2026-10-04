@@ -148,12 +148,12 @@ theorem qLoadC_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     by_cases hb : β = 1
     · obtain ⟨c₁, e₁, v₁, r₁⟩ := copy_exec (P := P) hw 120021 120017
       exact ⟨c₁, _, ifEq_eq_exec (by rw [hβ, h11, hb]) e₁, by omega,
-        by rw [v₁, ht, if_pos hb], r₁⟩
+        by rw [v₁, ht, ite_eq_left hb], r₁⟩
     · obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (S := .instr (.copyN 120021 120017))
         (show c.nreg 120018 ≠ c.nreg 120011 by rw [hβ, h11]; exact hb)
         (Exec.subN (P := P) hw 120021 120019 120017)
       refine ⟨_, _, e', by omega, ?_, fun r hr => ?_⟩
-      · config_simp; rw [h19, ht, if_neg hb]
+      · config_simp; rw [h19, ht, ite_eq_right hb]
       · config_simp; rw [Machine.upd_other _ _ _ hr]
   have w₁ := e₁.wb_right
   -- 2. the top vertex
@@ -205,11 +205,11 @@ theorem qLoadC_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     by_cases hd : c.nreg 120004 = 1
     · obtain ⟨cA, eA, vA, rA⟩ := const_exec (P := P) w₄ 120024 1 hW
       exact ⟨cA, _, ifEq_eq_exec (by rw [g1, g4, hd]) eA, by omega,
-        by rw [vA]; unfold σbOf; rw [if_pos hd], rA⟩
+        by rw [vA]; unfold σbOf; rw [ite_eq_left hd], rA⟩
     · obtain ⟨cB, eB, vB, rB⟩ := const_exec (P := P) w₄ 120024 0 (by omega)
       obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (S := .instr (.constN 120024 1))
         (show c₄.nreg 120004 ≠ c₄.nreg 120011 by rw [g1, g4]; exact hd) eB
-      exact ⟨cB, k', e', by omega, by rw [vB]; unfold σbOf; rw [if_neg hd], rB⟩
+      exact ⟨cB, k', e', by omega, by rw [vB]; unfold σbOf; rw [ite_eq_right hd], rB⟩
   have w₅ := e₅.wb_right
   -- 5. the origin
   obtain ⟨c₆, k₆, e₆, hk₆, v₆⟩ : ∃ c₆ k₆, Exec P W
@@ -218,7 +218,7 @@ theorem qLoadC_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
         c₆.nreg 120027 = c₅.nreg 120003 ∧ ∀ r, r < 120025 ∨ 120027 < r → c₆.nreg r = c₅.nreg r) := by
     exec_block
     exact ⟨rfl, by config_simp, by config_simp, by config_simp, fun r hr => by
-      config_simp <;> upd_solve⟩
+      config_simp; upd_solve⟩
   obtain ⟨v25, v26, v27, r₆⟩ := v₆
   have ex : Exec P W qLoadC c c₆ _ := .seq e₁ (.seq e₂ (.seq e₃ (.seq e₄ (.seq e₅ e₆))))
   have G : ∀ r, 120001 ≤ r → r ≤ 120004 → c₅.nreg r = c.nreg r := fun r a b => by
@@ -321,8 +321,8 @@ theorem QAt.qvok {P : Polygon} {m : ℕ → ℕ} {O E : ℕ} {V : QV} {H : Host}
     rw [hA.sS, ← hA.dβ, ← hA.dt, hd3, ← hA.dm, hd2]
     unfold Chain.sideS
     by_cases hb : C.sideBeta = true
-    · rw [if_pos (hd4.2 hb), if_pos hb]
-    · rw [if_neg (fun h => hb (hd4.1 h)), if_neg hb]
+    · rw [ite_eq_left (hd4.2 hb), ite_eq_left hb]
+    · rw [ite_eq_right (fun h => hb (hd4.1 h)), ite_eq_right hb]
   · show qhzOf o < P.n
     rcases o with (i | ⟨e, h⟩) | h
     · exact hol

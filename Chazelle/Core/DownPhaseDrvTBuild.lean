@@ -67,7 +67,7 @@ theorem buildT_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     · omega
     · omega
     refine ⟨rfl, by config_simp, by config_simp, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
   obtain ⟨m₀, rr₀, rm₀, o₀⟩ := m₀
   have w₀ := x₀.wb_right
   have hc0A : c₀.nreg ALLOC = A₀ := g₀ 9999 (by norm_num) (by norm_num)

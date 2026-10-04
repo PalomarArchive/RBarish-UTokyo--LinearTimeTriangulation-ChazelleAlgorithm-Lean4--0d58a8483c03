@@ -86,13 +86,13 @@ theorem tstR_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) {op : ℕ} (hop : op ≤
         c₁.nreg 10008 = c.nreg (z + 2) ∧ c₁.nreg 10009 = op ∧
         (∀ r, (r < 10000 ∨ 10010 ≤ r) → c₁.nreg r = c.nreg r) ∧
         c₁.rreg = c.rreg ∧ c₁.nmem = c.nmem ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output := by
-      simp only [ldP, List.cons_append, List.nil_append, List.singleton_append]
+      simp only [ldP, List.cons_append, List.nil_append]
       exec_block
       · exact hop'
       · refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl⟩ <;>
           (try intro r hr) <;> config_simp <;>
           (try simp only [Machine.upd_apply]) <;> (try split_ifs) <;> (try omega) <;>
-          (repeat (first | rw [if_neg (by omega)] | rw [if_pos (by omega)])) <;> rfl
+          (repeat rw [ite_eq_right (by omega)])
     refine ⟨c₁, k₁, e₁, hk₁, symPtIn_copy i₁ r0 r1 r2, symPtIn_copy i₂ r3 r4 r5,
       symPtIn_copy i₃ r6 r7 r8, r9, ⟨fun r hr => ?_, fun r _ => by rw [fr.2.1], fr.2.2.1,
       fr.2.2.2.1, fr.2.2.2.2⟩⟩

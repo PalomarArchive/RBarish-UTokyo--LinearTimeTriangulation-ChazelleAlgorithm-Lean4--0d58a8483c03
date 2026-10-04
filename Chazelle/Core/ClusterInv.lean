@@ -44,7 +44,7 @@ theorem invStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
   set c1 := { c with nreg := upd c.nreg 130803 0 }
   have hf1 : PFr InvRG (fun a => bO ≤ a ∧ a < bO + n) c c1 :=
     PFr.nreg (PFr.refl c) (fun r hr => by
-      simp only [c1, Machine.upd_apply]; unfold InvRG at hr; split_ifs <;> omega)
+      simp only [Machine.upd_apply]; unfold InvRG at hr; split_ifs <;> omega)
   obtain ⟨c', k, e, hk, hw', hi', hn', hf', hI'⟩ := forN (P := P) (W := W) (ri := 130803)
     (rn := 130802) (body := invBody)
     (fun j c' => WordsBounded W c' ∧ c'.nreg 130803 = j ∧ c'.nreg 130802 = n ∧
@@ -65,8 +65,7 @@ theorem invStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
         fun i hi => ?_⟩
       · refine PFr.of_eq hf2 (fun r hr => ?_) (fun a ha => ?_)
         · simp only [Machine.upd_apply]; unfold InvRG at hr; split_ifs <;> omega
-        · config_simp
-          simp only [rI, rO, hi2, mI]
+        · simp only [rI, rO, hi2, mI]
           rw [Machine.upd_other _ _ _ (by omega)]
       · config_simp
         simp only [rI, rO, hi2, mI, Machine.upd_apply]
@@ -105,8 +104,8 @@ theorem up_congr {R R' : BTree} (hq0 : R'.q 0 = R.q 0)
   unfold up root
   rw [hq0]
   by_cases h : g = R.q 0
-  · rw [if_pos h, if_pos h]
-  · rw [if_neg h, if_neg h, hp g hg h]
+  · rw [ite_eq_left h, ite_eq_left h]
+  · rw [ite_eq_right h, ite_eq_right h, hp g hg h]
 
 end BTree
 

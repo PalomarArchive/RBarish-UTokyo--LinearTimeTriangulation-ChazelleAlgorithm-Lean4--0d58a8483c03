@@ -83,16 +83,16 @@ theorem copyBack_exec {d : Config} (hw : WordsBounded W d) {X src len : ℕ}
         by omega⟩
       rw [hm', Machine.upd_apply]
       by_cases ha : a = X + i
-      · rw [if_pos ha, hm (src + i), if_neg (by omega), if_pos (by omega),
+      · rw [ite_eq_left ha, hm (src + i), ite_eq_right (by omega), ite_eq_left (by omega),
           show a - X = i by omega]
-      · rw [if_neg ha, hm a]; split_ifs <;> first | rfl | omega)
-    (j := 0) ⟨hw, h56, h54, h55, h05, h34, FrameM.refl _ _, fun a => by rw [if_neg (by omega)]⟩
+      · rw [ite_eq_right ha, hm a]; split_ifs <;> first | rfl | omega)
+    (j := 0) ⟨hw, h56, h54, h55, h05, h34, FrameM.refl _ _, fun a => by rw [ite_eq_right (by omega)]⟩
     (Nat.zero_le _)
   refine ⟨d', k, ex, by omega, w', ?_, fun a ha => ?_, hf'⟩
   · unfold seg; apply List.map_congr_left; intro i hi
     rw [List.mem_range] at hi
-    rw [hm', if_pos (by omega), show X + i - X = i by omega]
-  · rw [hm', if_neg (by omega)]
+    rw [hm', ite_eq_left (by omega), show X + i - X = i by omega]
+  · rw [hm', ite_eq_right (by omega)]
 
 set_option maxHeartbeats 2000000 in
 /-- **Sorting a segment of event codes in place.** -/
@@ -183,7 +183,7 @@ theorem sortBack_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     refine hsort.imp_of_mem fun {a b} ha hb hab => ?_
     have ha' := hcodes a (hperm.mem_iff.1 ha)
     have hb' := hcodes b (hperm.mem_iff.1 hb)
-    unfold evLeB at hab; rw [if_pos ha', if_pos hb'] at hab
+    unfold evLeB at hab; rw [ite_eq_left ha', ite_eq_left hb'] at hab
     simpa using hab
   · rw [hm₄ a hX', show c₃.nmem = c₂.nmem from rfl, F₂.2.2.1 a (by rw [hA₁]; exact ha), m₁]
   · rw [g₄ _ (by decide), g₃ _ (by decide)]; omega

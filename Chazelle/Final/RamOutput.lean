@@ -235,7 +235,7 @@ theorem clearBody_inv {MB NN : ℕ} {c₀ : Config} (h240 : c₀.nreg 240 = NN)
     split_ifs with h
     · rfl
     · exact hz v (by omega)
-  · config_simp; simp only [Machine.upd_apply, h1, h2, if_false]; exact hfn r h1 h2
+  · config_simp; simp only [Machine.upd_apply, h1, h2, ite_false]; exact hfn r h1 h2
   · config_simp
     rw [e241, Machine.upd_other _ _ _ (by omega)]
     exact hnm t ht'
@@ -263,8 +263,8 @@ theorem getD_cyc_inj {d : List ℕ} (hd : d.Nodup) {i s s' : ℕ} (hs : s < d.le
 
 /-- One step of the walk around a cycle preserves `RingInv`. -/
 theorem ringBody_inv {MB NN NB : ℕ} {S : LState} {d : List ℕ} {i : ℕ} {c₀ : Config}
-    (hcyc : IsCyc S d) (hnd : d.Nodup) (hi : i < d.length) (hdlt : ∀ y ∈ d, y < NN)
-    (hlen : d.length ≤ NN) (hd0 : ∀ y ∈ d, c₀.nmem (MB + y) = 0) (hnxt : ∀ y < NN, c₀.nmem (NB + y) = S.nxt y)
+    (hcyc : IsCyc S d) (_hnd : d.Nodup) (_hi : i < d.length) (hdlt : ∀ y ∈ d, y < NN)
+    (hlen : d.length ≤ NN) (_hd0 : ∀ y ∈ d, c₀.nmem (MB + y) = 0) (hnxt : ∀ y < NN, c₀.nmem (NB + y) = S.nxt y)
     (hNB : NB + NN ≤ MB) (hW : MB + NN ≤ W)
     (h241 : c₀.nreg 241 = MB) (h244 : c₀.nreg 244 = 1) (h249 : c₀.nreg 249 = NB)
     (c : Config) (hI : RingInv W MB NN d i c₀ c) (ht : c.nreg 245 < c.nreg 244) :
@@ -287,7 +287,7 @@ theorem ringBody_inv {MB NN NB : ℕ} {S : LState} {d : List ℕ} {i : ℕ} {c�
     by_contra hge
     have hm : m = d.length := by omega
     have : c.nmem (MB + x) = 1 := by
-      rw [hmark x hxN, if_pos ⟨0, by omega, by rw [hx, hm, Nat.add_zero, Nat.add_mod_right]⟩]
+      rw [hmark x hxN, ite_eq_left ⟨0, by omega, by rw [hx, hm, Nat.add_zero, Nat.add_mod_right]⟩]
     rw [e244, h245, h246, this] at ht
     omega
   have hnx : c.nmem (NB + x) = S.nxt x := by rw [hnm _ (by omega)]; exact hnxt x hxN
@@ -312,17 +312,17 @@ theorem ringBody_inv {MB NN NB : ℕ} {S : LState} {d : List ℕ} {i : ℕ} {c�
   · config_simp
     rw [e241, h246, e244]
     by_cases hyx : y = x
-    · rw [hyx, Machine.upd_same, if_pos ⟨m, by omega, hx⟩]
+    · rw [hyx, Machine.upd_same, ite_eq_left ⟨m, by omega, hx⟩]
     · rw [Machine.upd_other _ _ _ (by omega), hmark y hy]
       by_cases hex : ∃ s < m, y = d.getD ((i + s) % d.length) 0
       · obtain ⟨s, hs, hys⟩ := hex
-        rw [if_pos ⟨s, hs, hys⟩, if_pos ⟨s, by omega, hys⟩]
-      · rw [if_neg hex, if_neg]
+        rw [ite_eq_left ⟨s, hs, hys⟩, ite_eq_left ⟨s, by omega, hys⟩]
+      · rw [ite_eq_right hex, ite_eq_right]
         rintro ⟨s, hs, hys⟩
         by_cases hsm : s = m
         · subst hsm; exact hyx hys
         · exact hex ⟨s, by omega, hys⟩
-  · config_simp; simp only [Machine.upd_apply, h1, h2, h3, h4, if_false]
+  · config_simp; simp only [Machine.upd_apply, h1, h2, h3, h4, ite_false]
     exact hfn r h1 h2 h3 h4
   · config_simp
     rw [e241, h246, Machine.upd_other _ _ _ (by have := hdlt x hxd; omega)]
@@ -364,8 +364,8 @@ set_option maxHeartbeats 1000000 in
 theorem pieceOut_exec {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB NB VB WB : ℕ}
     (hX : OutCtx P Q W S cs NN MB NB VB WB) {d : List ℕ} (hd : d ∈ cs) {i : ℕ}
     (hi : i < d.length) (c : Config) (hc : WordsBounded W c) (hB : Bands c.nmem S NN NB VB)
-    (h240 : c.nreg 240 = NN) (h241 : c.nreg 241 = MB) (h242 : c.nreg 242 = d.getD i 0)
-    (h243 : c.nreg 243 = 0) (h244 : c.nreg 244 = 1) (h249 : c.nreg 249 = NB)
+    (_h240 : c.nreg 240 = NN) (h241 : c.nreg 241 = MB) (h242 : c.nreg 242 = d.getD i 0)
+    (_h243 : c.nreg 243 = 0) (h244 : c.nreg 244 = 1) (h249 : c.nreg 249 = NB)
     (h250 : c.nreg 250 = VB) (h251 : c.nreg 251 = WB) (hd0 : ∀ y ∈ d, c.nmem (MB + y) = 0) :
     ∃ c' k, Exec P W pieceOut c c' k ∧ k ≤ 121 * d.length + 44 ∧
       (∀ y < NN, c'.nmem (MB + y) = if y ∈ d then 1 else c.nmem (MB + y)) ∧
@@ -410,14 +410,14 @@ theorem pieceOut_exec {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB N
     · rw [hc₁]; config_simp
       rw [h241, h242, h244]
       by_cases hyz : y = z
-      · rw [hyz, Machine.upd_same, if_pos ⟨0, by omega, by rw [Nat.add_zero, Nat.mod_eq_of_lt hi]⟩]
-      · rw [Machine.upd_other _ _ _ (by omega), if_neg]
+      · rw [hyz, Machine.upd_same, ite_eq_left ⟨0, by omega, by rw [Nat.add_zero, Nat.mod_eq_of_lt hi]⟩]
+      · rw [Machine.upd_other _ _ _ (by omega), ite_eq_right]
         rintro ⟨s, hs, hys⟩
         have : s = 0 := by omega
         subst this
         rw [Nat.add_zero, Nat.mod_eq_of_lt hi] at hys
         exact hyz hys
-    · rw [hc₁]; config_simp; simp only [Machine.upd_apply, h1, h2, h3, h4, if_false]
+    · rw [hc₁]; config_simp; simp only [Machine.upd_apply, h1, h2, h3, h4, ite_false]
     · rw [hc₁]
     · rw [hc₁]; config_simp; rw [h241, h242, Machine.upd_other _ _ _ (by omega)]
     · rw [hc₁]
@@ -437,7 +437,7 @@ theorem pieceOut_exec {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB N
     set x := d.getD ((i + c₂.nreg 247) % d.length) 0 with hx
     have hxd : x ∈ d := getD_mem_of_lt (Nat.mod_lt _ hl)
     have hmx : c₂.nmem (MB + x) = 0 := by
-      rw [hmark x (hdlt x hxd), if_neg, hd0 x hxd]
+      rw [hmark x (hdlt x hxd), ite_eq_right, hd0 x hxd]
       rintro ⟨s, hs, hxs⟩
       have := getD_cyc_inj hnd hlt (by omega) hxs
       omega
@@ -447,8 +447,8 @@ theorem pieceOut_exec {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB N
     intro y hy
     rw [hmark y hy, hmeq]
     by_cases h : y ∈ d
-    · rw [if_pos ((exists_pos_iff hi y).2 h), if_pos h]
-    · rw [if_neg (fun h' => h ((exists_pos_iff hi y).1 h')), if_neg h]
+    · rw [ite_eq_left ((exists_pos_iff hi y).2 h), ite_eq_left h]
+    · rw [ite_eq_right (fun h' => h ((exists_pos_iff hi y).1 h')), ite_eq_right h]
   have e242 : c₂.nreg 242 = z := by
     rw [hfn₂ 242 (by decide) (by decide) (by decide) (by decide), h242]
   refine spec_seq ?_
@@ -504,7 +504,7 @@ theorem pieceOut_exec {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB N
   · rw [hout₄, hc₃]; config_simp; rw [hout₂]
   · rw [hfn₄ r (by omega), hc₃]; config_simp
     simp only [Machine.upd_apply, show r ≠ 80 by omega, show r ≠ 81 by omega,
-      show r ≠ 82 by omega, show r ≠ 83 by omega, show r ≠ 84 by omega, if_false]
+      show r ≠ 82 by omega, show r ≠ 83 by omega, show r ≠ 84 by omega, ite_false]
     rw [hfn₂ r (by omega) (by omega) (by omega) (by omega)]
   · rw [hnm₄ _ (by rw [e84, hll]; omega), hmem₃, hnm₂ t ht1]
 
@@ -550,16 +550,16 @@ theorem outBody_inv {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB NB 
   refine spec_name fun c₁ hc₁ => ?_
   have hw₁ : WordsBounded W c₁ := by rw [hc₁]; assumption
   have r1 : ∀ r, r ≠ 245 → r ≠ 248 → c₁.nreg r = c.nreg r := by
-    intro r a b; rw [hc₁]; config_simp; simp only [Machine.upd_apply, a, b, if_false]
+    intro r a b; rw [hc₁]; config_simp; simp only [Machine.upd_apply, a, b, ite_false]
   have e245 : c₁.nreg 245 = c.nmem (MB + z) := by rw [hc₁]; config_simp; rw [h241]
   have hmem₁ : c₁.nmem = c.nmem := by rw [hc₁]
   by_cases hmz : ∃ d ∈ done, z ∈ d
   · -- already marked: skip
-    have hm1 : c.nmem (MB + z) = 1 := by rw [hmark z ht, if_pos hmz]
+    have hm1 : c.nmem (MB + z) = 1 := by rw [hmark z ht, ite_eq_left hmz]
     have e244 := r1 244 (by decide) (by decide)
     refine spec_seq (spec_ifLtN_false (by rw [e245, hm1]; omega) (spec_skip hw₁ ?_))
     exec_block
-    · config_simp; rw [r1 242 (by decide) (by decide), r1 244 (by decide) (by decide), h244]; omega
+    · rw [r1 242 (by decide) (by decide), r1 244 (by decide) (by decide), h244]; omega
     refine ⟨⟨‹_›, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, done, hdn, hdcs, fun d hd => ?_,
       fun y hy => ?_, acc, hF, hT, ?_⟩, ?_⟩
     all_goals first
@@ -589,13 +589,13 @@ theorem outBody_inv {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB NB 
       rw [r1 242 (by decide) (by decide), r1 244 (by decide) (by decide), h244, hmem₁]
       omega
   · -- a new cycle
-    have hm0 : c.nmem (MB + z) = 0 := by rw [hmark z ht, if_neg hmz]
+    have hm0 : c.nmem (MB + z) = 0 := by rw [hmark z ht, ite_eq_right hmz]
     obtain ⟨d, hd, hzd⟩ := hR.exists_cyc (y := z) (by omega)
     have hdnd : d ∉ done := fun h => hmz ⟨d, h, hzd⟩
     obtain ⟨i, hi, hdi⟩ := exists_getD_of_mem hzd
     have hd0 : ∀ y ∈ d, c.nmem (MB + y) = 0 := by
       intro y hy
-      rw [hmark y (hcnt ▸ hR.lt_cnt hd hy), if_neg]
+      rw [hmark y (hcnt ▸ hR.lt_cnt hd hy), ite_eq_right]
       rintro ⟨d', hd', hyd'⟩
       by_cases hdd : d = d'
       · subst hdd; exact hdnd hd'
@@ -616,7 +616,7 @@ theorem outBody_inv {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB NB 
     have R2 : ∀ r, (r < 60 ∨ (94 < r ∧ r < 245) ∨ 248 < r) → c₂.nreg r = c.nreg r := by
       intro r hr; rw [hfn₂ r hr, r1 r (by omega) (by omega)]
     exec_block
-    · config_simp; rw [R2 242 (by omega), R2 244 (by omega), h244]; omega
+    · rw [R2 242 (by omega), R2 244 (by omega), h244]; omega
     have hlenN : d.length ≤ NN := by
       have := (List.subperm_of_subset (hR.nodup_cyc hd)
         (fun y hy => List.mem_range.2 (hcnt ▸ hR.lt_cnt hd hy))).length_le
@@ -624,8 +624,8 @@ theorem outBody_inv {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB NB 
     have hcntm := countP_mark (NN := NN) (f := fun y => c.nmem (MB + y))
       (g := fun y => c₂.nmem (MB + y)) (c := d) (hR.nodup_cyc hd)
       (fun y hy => hcnt ▸ hR.lt_cnt hd hy) hd0
-      (fun y hy => by rw [hmark₂ y (hcnt ▸ hR.lt_cnt hd hy), if_pos hy])
-      (fun y hy hyd => by rw [hmark₂ y hy, if_neg hyd, hmem₁])
+      (fun y hy => by rw [hmark₂ y (hcnt ▸ hR.lt_cnt hd hy), ite_eq_left hy])
+      (fun y hy hyd => by rw [hmark₂ y hy, ite_eq_right hyd, hmem₁])
     refine ⟨⟨‹_›, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, done ++ [d], ?_, ?_, fun d' hd' => ?_,
       fun y hy => ?_, acc ++ [((walk S (d.getD i 0) d.length).map S.vtx, T)], ?_, ?_, ?_⟩, ?_⟩
     · config_simp; rw [R2 242 (by omega), R2 244 (by omega), h244]; omega
@@ -665,8 +665,8 @@ theorem outBody_inv {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB NB 
     · config_simp
       rw [hmark₂ y hy, hmem₁, hmark y hy]
       by_cases hyd : y ∈ d
-      · rw [if_pos hyd, if_pos ⟨d, List.mem_append_right _ (List.mem_singleton_self _), hyd⟩]
-      · rw [if_neg hyd]
+      · rw [ite_eq_left hyd, ite_eq_left ⟨d, List.mem_append_right _ (List.mem_singleton_self _), hyd⟩]
+      · rw [ite_eq_right hyd]
         congr 1
         apply propext
         constructor
@@ -724,7 +724,7 @@ theorem outStmt_exec {Q : Polygon} {S : LState} {cs : List (List ℕ)} {NN MB NB
   refine spec_name fun c₁ hc₁ => ?_
   have hw₁ : WordsBounded W c₁ := by rw [hc₁]; assumption
   have r1 : ∀ r, r ≠ 242 → r ≠ 243 → r ≠ 244 → c₁.nreg r = c.nreg r := by
-    intro r a b d; rw [hc₁]; config_simp; simp only [Machine.upd_apply, a, b, d, if_false]
+    intro r a b d; rw [hc₁]; config_simp; simp only [Machine.upd_apply, a, b, d, ite_false]
   have c243 : c₁.nreg 243 = 0 := by rw [hc₁]; config_simp
   have c244 : c₁.nreg 244 = 1 := by rw [hc₁]; config_simp
   have hCI : ClearInv W MB NN c₁ c₁ := ⟨hw₁, by rw [hc₁]; config_simp; omega,

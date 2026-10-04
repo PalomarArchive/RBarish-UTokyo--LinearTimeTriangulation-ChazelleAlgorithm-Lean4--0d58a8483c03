@@ -27,7 +27,7 @@ set_option maxRecDepth 20000 in
 theorem face_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
     {Ok : Polygon → Model → Prop} {P : Polygon} {W : ℕ} {c₀ c : Config} {J : Merge.Junction}
     {N₁ N₂ : NF} (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c₀ c)
-    (hfe : c.nreg fE < (chainModel J.right).W.n) (hfa : c.nreg fA ≤ 1)
+    (hfe : c.nreg fE < (chainModel J.right).W.n) (_hfa : c.nreg fA ≤ 1)
     (hroom : c.nreg ALLOC + 30000 * (c₀.nreg TLR + 1) ≤ W) :
     IRS P W c₀ face c (30000 * (c₀.nreg TLR + 1)) (FaceOut P J N₂ c) := by
   have hP₂ : J.right.P.Simple := E.hP
@@ -134,11 +134,11 @@ theorem face_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
     · exact (arc_regOf hNF hj).1
     · exact (arc_regOf hNF hjN).1
     · exact (arc_regOf hNF hj).1
-  · rw [v4R, if_pos (by omega)]
+  · rw [v4R, ite_eq_left (by omega)]
     split_ifs with h
     · exact face_before_eq hP₂ hNF hfe hj (hS.1 h)
     · exact face_before_ne hP₂ hNF hfe hj hl1 hl2 (fun h' => h (hS.2 h'))
-  · rw [v4R, if_neg (by omega)]
+  · rw [v4R, ite_eq_right (by omega)]
     split_ifs with h
     · exact face_after_eq hP₂ hNF hfe hj (hE.1 h)
     · exact face_after_ne hP₂ hNF hfe hj hl1 hl2 (fun h' => h (hE.2 h'))
@@ -198,7 +198,7 @@ theorem modR_irs {P : Polygon} {W : ℕ} {c₀ c : Config} {dst a b : ℕ} (hI :
   · refine (IRS.instr1 (i := .subN dst a b) hI hd).mono le_rfl ?_
     rintro c' rfl
     refine ⟨?_, fun q hq => by simp [regI, upd_other _ _ _ hq], rfl⟩
-    simp only [regI, Config.nreg_mk, upd_same]
+    simp only [regI, upd_same]
     rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
 
 /-! ## A faced region at a computed vertex -/
@@ -266,7 +266,7 @@ theorem fpos_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
   refine ⟨r4, hb4, ha4, fun r hr hfp hra => ?_, by omega, fun a ha => ?_⟩
   · rw [k4 r hr (fun h => hfp (Or.inl h)) hra]
     rw [hc₃]
-    simp only [regI, Config.nreg_mk]
+    simp only [regI]
     rw [upd_other _ _ _ (fun h => hfp (Or.inr (Or.inr (Or.inr h)))),
       f2 r (fun h => hfp (Or.inr (Or.inr (Or.inl h))))]
     exact hl r (fun h => hfp (Or.inr (Or.inl h)))

@@ -108,17 +108,17 @@ theorem regMem_W (m₀ : ℕ → ℕ) (CA R : ℕ) (fA fC fW : ℕ → ℕ) {r v
 theorem regMem_rdA (m₀ : ℕ → ℕ) (CA R : ℕ) (fA fC fW : ℕ → ℕ) {r : ℕ} (hr : r < R) :
     regMem m₀ CA R fA fC fW (CA + r) = fA r := by
   unfold regMem
-  split_ifs <;> first | (congr 1; omega) | omega
+  split_ifs <;> first | (congr 1; omega)
 
 theorem regMem_rdC (m₀ : ℕ → ℕ) (CA R : ℕ) (fA fC fW : ℕ → ℕ) {r : ℕ} (hr : r < R) :
     regMem m₀ CA R fA fC fW (CA + R + r) = fC r := by
   unfold regMem
-  split_ifs <;> first | (congr 1; omega) | omega
+  split_ifs <;> first | (congr 1; omega)
 
 theorem regMem_rdW (m₀ : ℕ → ℕ) (CA R : ℕ) (fA fC fW : ℕ → ℕ) {r : ℕ} (hr : r < R) :
     regMem m₀ CA R fA fC fW (CA + 2 * R + r) = fW r := by
   unfold regMem
-  split_ifs <;> first | (congr 1; omega) | omega
+  split_ifs <;> first | (congr 1; omega)
 
 theorem regMem_out (m₀ : ℕ → ℕ) (CA R : ℕ) (fA fC fW : ℕ → ℕ) {a : ℕ}
     (ha : a < CA ∨ CA + 3 * R ≤ a) : regMem m₀ CA R fA fC fW a = m₀ a := by
@@ -241,7 +241,7 @@ theorem zeroLoop_exec (d : Config) (hw : WordsBounded W d) {m₀ : ℕ → ℕ} 
           regMem_W _ _ _ _ _ _ (by omega), zU_succ, zU_succ, zU_succ]
       · rw [hi', hie]; omega)
     ⟨hw, 0, hi, Nat.zero_le _, FrameM.refl _ _, by
-      rw [hm]; congr 1 <;> funext r <;> simp [zU]⟩
+      rw [hm]; congr 1⟩
   have hiR' : i = R := by
     rw [hi', hf.1 _ (by decide), hR] at htest; omega
   subst hiR'
@@ -256,15 +256,15 @@ theorem cntF_update (key : ℕ → ℕ) (j : ℕ) :
     Function.update (cntF key j) (key j) (cntF key j (key j) + 1) = cntF key (j + 1) := by
   funext r
   by_cases h : r = key j
-  · subst h; rw [Function.update_self, cntF_succ, if_pos rfl]
-  · rw [Function.update_of_ne h, cntF_succ, if_neg (Ne.symm h), Nat.add_zero]
+  · subst h; rw [Function.update_self, cntF_succ, ite_eq_left rfl]
+  · rw [Function.update_of_ne h, cntF_succ, ite_eq_right (Ne.symm h), Nat.add_zero]
 
 theorem wmaxF_update (key w : ℕ → ℕ) (j : ℕ) (hlt : wmaxF key w j (key j) < w j) :
     Function.update (wmaxF key w j) (key j) (w j) = wmaxF key w (j + 1) := by
   funext r
   by_cases h : r = key j
-  · subst h; rw [Function.update_self, wmaxF_succ, if_pos rfl]; omega
-  · rw [Function.update_of_ne h, wmaxF_succ, if_neg (Ne.symm h)]
+  · subst h; rw [Function.update_self, wmaxF_succ, ite_eq_left rfl]; omega
+  · rw [Function.update_of_ne h, wmaxF_succ, ite_eq_right (Ne.symm h)]
 
 theorem wmaxF_same (key w : ℕ → ℕ) (j : ℕ) (hge : ¬ wmaxF key w j (key j) < w j) :
     wmaxF key w j = wmaxF key w (j + 1) := by
@@ -382,19 +382,19 @@ theorem cnt2_update_eq (u v : ℕ → ℕ) (i : ℕ) (h : u i = v i) :
     Function.update (cnt2F u v i) (u i) (cnt2F u v i (u i) + 1) = cnt2F u v (i + 1) := by
   funext r
   by_cases hr : r = u i
-  · subst hr; rw [Function.update_self, cnt2F_succ, if_pos (Or.inl rfl)]
-  · rw [Function.update_of_ne hr, cnt2F_succ, if_neg (by rw [← h]; omega), Nat.add_zero]
+  · subst hr; rw [Function.update_self, cnt2F_succ, ite_eq_left (Or.inl rfl)]
+  · rw [Function.update_of_ne hr, cnt2F_succ, ite_eq_right (by rw [← h]; omega), Nat.add_zero]
 
-theorem cnt2_update_ne (u v : ℕ → ℕ) (i : ℕ) (h : u i ≠ v i) :
+theorem cnt2_update_ne (u v : ℕ → ℕ) (i : ℕ) (_h : u i ≠ v i) :
     Function.update (Function.update (cnt2F u v i) (u i) (cnt2F u v i (u i) + 1)) (v i)
       (cnt2F u v i (v i) + 1) = cnt2F u v (i + 1) := by
   funext r
   by_cases hr : r = v i
-  · subst hr; rw [Function.update_self, cnt2F_succ, if_pos (Or.inr rfl)]
+  · subst hr; rw [Function.update_self, cnt2F_succ, ite_eq_left (Or.inr rfl)]
   · rw [Function.update_of_ne hr]
     by_cases hr' : r = u i
-    · subst hr'; rw [Function.update_self, cnt2F_succ, if_pos (Or.inl rfl)]
-    · rw [Function.update_of_ne hr', cnt2F_succ, if_neg (by omega), Nat.add_zero]
+    · subst hr'; rw [Function.update_self, cnt2F_succ, ite_eq_left (Or.inl rfl)]
+    · rw [Function.update_of_ne hr', cnt2F_succ, ite_eq_right (by omega), Nat.add_zero]
 
 section exec
 
@@ -408,7 +408,7 @@ theorem incV_exec (e : Config) (hw : WordsBounded W e) {CA R v : ℕ} (hCA : e.n
       (∀ r, (r < 43207 ∨ 43208 < r) → e'.nreg r = e.nreg r) := by
   unfold incV
   exec_block
-  · config_simp; rw [hCA, hR]; omega
+  · rw [hCA, hR]; omega
   · config_simp; rw [hCA, hR, hv]; omega
   · config_simp; rw [hCA, hR, hv, h1]; omega
   · refine ⟨rfl, ?_, fun r hr => ?_⟩ <;> config_simp

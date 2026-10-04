@@ -38,7 +38,6 @@ theorem side_const {L d b v w : ℝ} (hd : d = 0 ∨ L ≤ d) (hb : b = 0 ∨ L 
     | (right; linarith)
     | (exact ⟨by linarith, by linarith⟩)
     | (exfalso; rcases h' with h' | h' <;> linarith)
-    | (exfalso; linarith [h'.1, h'.2])
 
 theorem out_of {L y : ℝ} (hy : 0 ≤ y) (h : ¬ (0 < y ∧ y < L)) : y = 0 ∨ L ≤ y := by
   rcases hy.lt_or_eq with hy | hy

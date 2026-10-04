@@ -235,11 +235,11 @@ theorem no_cut_core (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (L : LoopInv P
     unfold endOrigin endDir
     rcases ha with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · refine ⟨2 * i, by omega, ⟨0, by omega, by omega⟩, ?_, ?_⟩
-      · rw [if_pos (by omega), show 2 * i / 2 = i by omega, ← hci]
-      · rw [if_pos (by omega)]
+      · rw [ite_eq_left (by omega), show 2 * i / 2 = i by omega, ← hci]
+      · rw [ite_eq_left (by omega)]
     · refine ⟨2 * i + 1, by omega, ⟨1, le_rfl, rfl⟩, ?_, ?_⟩
-      · rw [if_neg (by omega), show (2 * i + 1) / 2 = i by omega, ← hci]
-      · rw [if_neg (by omega)]
+      · rw [ite_eq_right (by omega), show (2 * i + 1) / 2 = i by omega, ← hci]
+      · rw [ite_eq_right (by omega)]
   -- the registers through the window, the reset and the batch
   obtain ⟨rs₁, -, -, hgk, -, -, -, -, -, hcov, -, hregW⟩ := hW
   obtain ⟨hregB, -, A, hBA⟩ := hB

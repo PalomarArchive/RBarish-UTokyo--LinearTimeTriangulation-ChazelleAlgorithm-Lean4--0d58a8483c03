@@ -103,19 +103,24 @@ def parent (g : F) : F := if g = C.r0 then C.r0 else M.face (C.fpar g)
 /-- `IsDesc h g`: `g` lies on the path from `h` to the root. -/
 def IsDesc (h g : F) : Prop := ∃ n : ℕ, C.parent^[n] h = g
 
+omit [Fintype F] in
 theorem parent_of_ne {g : F} (hg : g ≠ C.r0) : C.parent g = M.face (C.fpar g) := by
   simp [parent, hg]
 
+omit [Fintype F] in
 theorem lev_parent {g : F} (hg : g ≠ C.r0) : C.flev (C.parent g) + 1 = C.flev g := by
   rw [C.parent_of_ne hg]; exact C.lev g hg
 
+omit [Fintype F] in
 theorem eq_root_of_lev_zero {g : F} (h : C.flev g = 0) : g = C.r0 := by
   by_contra hg
   have := C.lev g hg
   omega
 
+omit [Fintype F] in
 theorem isDesc_refl (g : F) : C.IsDesc g g := ⟨0, rfl⟩
 
+omit [Fintype F] in
 /-- Every face descends from the root. -/
 theorem isDesc_root (g : F) : C.IsDesc g C.r0 := by
   refine ⟨C.flev g, ?_⟩
@@ -126,6 +131,7 @@ theorem isDesc_root (g : F) : C.IsDesc g C.r0 := by
     rw [Function.iterate_succ_apply]
     exact ih (C.parent g) (by have := C.lev_parent hg; omega)
 
+omit [Fintype F] in
 /-- Descendance steps up through the parent. -/
 theorem isDesc_parent_iff {h g : F} (hh : h ≠ g) : C.IsDesc h g ↔ C.IsDesc (C.parent h) g := by
   constructor
@@ -136,6 +142,7 @@ theorem isDesc_parent_iff {h g : F} (hh : h ≠ g) : C.IsDesc h g ↔ C.IsDesc (
   · rintro ⟨n, hn⟩
     exact ⟨n + 1, by rw [Function.iterate_succ_apply]; exact hn⟩
 
+omit [Fintype F] in
 /-- The level of a descendant is at least the level of its ancestor. -/
 theorem IsDesc.lev_le {h g : F} (hd : C.IsDesc h g) : C.flev g ≤ C.flev h := by
   obtain ⟨n, rfl⟩ := hd
@@ -148,6 +155,7 @@ theorem IsDesc.lev_le {h g : F} (hd : C.IsDesc h g) : C.flev g ≤ C.flev h := b
     · simp [parent, hh]
     · have := C.lev_parent hh; omega
 
+omit [Fintype F] in
 /-- A face is not a descendant of its own child. -/
 theorem not_isDesc_parent {g : F} (hg : g ≠ C.r0) : ¬ C.IsDesc (C.parent g) g := by
   intro h
@@ -237,7 +245,7 @@ theorem cross_fpar (hM : M.Planar) {g : F} (hg : g ≠ C.r0) (h : F) :
       · -- crossing up to the parent
         have hx'g : x' ≠ g := fun h => hne2 (by rw [h])
         show C.IsDesc _ g
-        simp only [Set.mem_setOf_eq] at hx
+        simp only [Set.mem_ofPred_eq] at hx
         rw [C.head x' hx'0, C.isDesc_parent_iff hx'g, C.parent_of_ne hx'0] at hx
         rw [M.opp_opp]
         exact hx
@@ -246,12 +254,12 @@ theorem cross_fpar (hM : M.Planar) {g : F} (hg : g ≠ C.r0) (h : F) :
       obtain ⟨x', hx'0, rfl | rfl⟩ := (C.mem_coDarts_iff hM).mp he1
       · have hx'g : x' ≠ g := fun h => hne1 (by rw [h])
         show C.IsDesc _ g
-        simp only [Set.mem_setOf_eq] at hy
+        simp only [Set.mem_ofPred_eq] at hy
         rw [C.head x' hx'0, C.isDesc_parent_iff hx'g, C.parent_of_ne hx'0] at hy
         exact hy
       · have hx'g : x' ≠ g := fun h => hne2 (by rw [h])
         show C.IsDesc _ g
-        simp only [Set.mem_setOf_eq] at hy
+        simp only [Set.mem_ofPred_eq] at hy
         rw [M.opp_opp] at hy
         rw [C.head x' hx'0, C.isDesc_parent_iff hx'g, C.parent_of_ne hx'0]
         exact hy

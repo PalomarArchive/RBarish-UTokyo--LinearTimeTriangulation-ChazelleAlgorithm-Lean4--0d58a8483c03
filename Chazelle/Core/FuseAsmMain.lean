@@ -34,7 +34,7 @@ theorem ddSet_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
   unfold ddSet
   exec_block
   refine ⟨rfl, ?_, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+  all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 64000000 in
@@ -272,7 +272,7 @@ theorem fuseRun_exec {sw sB : Stmt} {κs F : ℕ → ℕ} {κB : ℕ} {X : MemCt
     omega
   · rw [← hset]
     ext x
-    simp only [NF.F, Set.mem_setOf_eq]
+    simp only [NF.F, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨r, hr, rfl⟩
       exact ⟨(r.h, r.lp, r.rp), by rw [← hNmap]; exact List.mem_map_of_mem hr, rfl⟩

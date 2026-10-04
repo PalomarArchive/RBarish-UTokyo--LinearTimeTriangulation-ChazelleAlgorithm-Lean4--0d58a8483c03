@@ -103,7 +103,7 @@ theorem query_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set P
   have hray := ray_subset_region J.whole hFs hGd hσ hT hdom hini
   have hnσ : -σ = 1 ∨ -σ = -1 := by rcases hσ with rfl | rfl <;> norm_num
   have hback : ∀ s, rayPt w (-σ) s = rayPt z σ (T - s) := by
-    intro s; apply point_ext <;> simp [rayPt, hwdef] <;> ring
+    intro s; apply point_ext <;> simp [rayPt, hwdef]; ring
   have hwy : w.2 = z.2 := by simp [hwdef, rayPt]
   have hbackG : ∀ s, 0 < s → s < T → rayPt w (-σ) s ∈ G := fun s h0 h1 => by
     rw [hback]; exact hray _ (by linarith) (by linarith)
@@ -154,7 +154,7 @@ theorem query_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set P
   have hopen : ∀ s ∈ Ioo (0 : ℝ) 1, lerp w (rayPt w (-σ) (T / 2)) s ∈ J.left.dom := by
     intro s hs
     have e : lerp w (rayPt w (-σ) (T / 2)) s = rayPt w (-σ) (s * (T / 2)) := by
-      apply point_ext <;> simp [lerp, rayPt] <;> ring
+      apply point_ext <;> simp [lerp, rayPt]; ring
     rw [e]
     exact hbackD _ (by nlinarith [hs.1]) (by nlinarith [hs.2])
   have hP₂ : J.left.P.Simple := hP
@@ -184,7 +184,7 @@ theorem query_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set P
     intro h0
     refine ⟨fun hd0 => hwv ?_, fun hdL => hwt ?_⟩
     · rw [← hpt₂', h0, Chazelle.Chain.sidePt_zero, ← hpos₂, hd0,
-        show dq (lL1 J) (lδ J) 0 = 0 by unfold dq; split_ifs <;> omega, add_zero,
+        show dq (lL1 J) (lδ J) 0 = 0 by unfold dq; split_ifs; omega, add_zero,
         Nat.mod_eq_of_lt hg']
       exact left_vtx0 J
     · have hδ : 0 < lδ J := by
@@ -313,7 +313,7 @@ theorem query_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set P
     have := hCorr.sidePrev_eq hd (t := 0) hsecd
     rw [hpos₂] at this
     unfold sidePrev at this
-    rw [if_pos rfl, if_pos rfl] at this
+    rw [ite_eq_left rfl, ite_eq_left rfl] at this
     exact this
   obtain ⟨hWnc, hWc⟩ := approach_vertex hM hFs' hFf hG hPn hP1 hnσ hsecW happW
   obtain ⟨hVnc, hVc⟩ := approach_vertex hM₂ hS₁' hS₁f hV hp₂ (by omega) hnσ hsec₂ happV'

@@ -177,7 +177,7 @@ theorem nfU_exec {sB sL sG : Stmt} {κB κL : ℕ} {κG : ℕ → ℕ}
   let C0 := gChain P g i hn hi
   rcases Nat.lt_or_ge g 7 with hg7 | hg7
   · -- brute force
-    have hb : nfB κB κL κG g = κB * (2 ^ g + 1) ^ 3 + 5 := by unfold nfB; rw [if_pos hg7]
+    have hb : nfB κB κL κG g = κB * (2 ^ g + 1) ^ 3 + 5 := by unfold nfB; rw [ite_eq_left hg7]
     rw [hb] at hW ⊢
     have hpow : κB * (gradeLen P.n g i + 1) ^ 3 ≤ κB * (2 ^ g + 1) ^ 3 :=
       Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) 3)
@@ -197,7 +197,7 @@ theorem nfU_exec {sB sL sG : Stmt} {κB κL : ℕ} {κG : ℕ → ℕ}
     subst this; exact ⟨N, hNW, hc⟩
   · have hb : nfB κB κL κG g = κL * (lemma41Nat g + 1) + 8 +
         (κG 4 * (FB g * (Nat.clog 2 (FB g) + 1) + 1) + 37) := by
-      unfold nfB; rw [if_neg (by omega)]
+      unfold nfB; rw [ite_eq_right (by omega)]
     rw [hb] at hW ⊢
     have hTh := hT.holds
     obtain ⟨hTab, hmh, hR⟩ := hTh

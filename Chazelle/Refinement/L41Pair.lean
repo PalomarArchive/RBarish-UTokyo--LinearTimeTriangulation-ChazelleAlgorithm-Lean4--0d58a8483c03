@@ -224,7 +224,7 @@ theorem pairS_log (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 �
       c4_84 hE3 hptr hi hj
   obtain ⟨rfl, -⟩ := e5.det e5'
   refine ⟨ev, ?_, hStep c3 c4 _ ev hpre e4 hobs, ⟨d1P, hxs.symm, hxm.symm, hym.symm, rfl, rfl, rfl, rfl, rfl⟩, ?_⟩
-  · simp only [List.map_nil, List.nil_append, List.map_cons, List.map_map]
+  · simp only [List.map_nil, List.nil_append, List.map_map]
     exact List.Forall₂.cons hobs List.Forall₂.nil
   · rw [q63, w1]
     have hNc5 : NFAt c'.nmem (c4.nreg 100008) N :=

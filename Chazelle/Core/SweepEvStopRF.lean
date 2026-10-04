@@ -320,15 +320,15 @@ theorem orgTask_of' (h2 : M2Task) (h1 : M1Task) (hF : FinTask) : OrgTask := by
         refine (hM.transport (fun r hr => ?_) fr1.2.2 fr1.2.1).transport (fun r hr => ?_)
           fr2.2.2 fr2.2.1
         · rcases hr with rfl | rfl | rfl | rfl | rfl <;>
-            exact e1 _ (by simp only [gMD2, gCD2, TBR, TLR, sw] <;> omega)
-              (by simp only [gMD2, gCD2, TBR, TLR, sw] <;> omega)
-              (by simp only [LdW, LdW₀, oNB, oPE, oPH, oAd, tX, tR, gMD2, gCD2, TBR, TLR, sw] <;> omega)
-              (by simp only [ALLOC, gMD2, gCD2, TBR, TLR, sw] <;> omega)
+            exact e1 _ (by simp only [gMD2, gCD2, TBR, TLR, sw]; omega)
+              (by simp only [gMD2, gCD2, TBR, TLR, sw]; omega)
+              (by simp only [LdW, LdW₀, oNB, oPE, oPH, oAd, tX, tR, gMD2, gCD2, TBR, TLR, sw]; omega)
+              (by simp only [ALLOC, gMD2, gCD2, TBR, TLR, sw]; omega)
         · rcases hr with rfl | rfl | rfl | rfl | rfl <;>
-            exact e2 _ (by simp only [gMD2, gCD2, TBR, TLR, sw] <;> omega)
-              (by simp only [gMD2, gCD2, TBR, TLR, sw] <;> omega)
-              (by simp only [StAW, CvSet, oXE, cX, cT, cDd, oF0, gMD2, gCD2, TBR, TLR, sw] <;> omega)
-              (by simp only [ALLOC, gMD2, gCD2, TBR, TLR, sw] <;> omega)
+            exact e2 _ (by simp only [gMD2, gCD2, TBR, TLR, sw]; omega)
+              (by simp only [gMD2, gCD2, TBR, TLR, sw]; omega)
+              (by simp only [StAW, CvSet, oXE, cX, cT, cDd, oF0, gMD2, gCD2, TBR, TLR, sw]; omega)
+              (by simp only [ALLOC, gMD2, gCD2, TBR, TLR, sw]; omega)
       have hD₂ : OrgD P J N₂ (c₂.nreg oKd) (c₂.nreg oKk) (c₂.nreg oB) := by
         rw [c2Kd, c2Kk, c2B]; exact hDo
       have hpos₂ : OrgPos P J N₂ (c₂.nreg oKd) (c₂.nreg oKk) (c₂.nreg oB) (c₂.nreg oPE)

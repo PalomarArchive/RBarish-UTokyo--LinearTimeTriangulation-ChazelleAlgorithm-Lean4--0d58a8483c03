@@ -22,6 +22,7 @@ open Chazelle.Separator Chazelle.Separator.CombMap Equiv
 
 variable {μ N : ℕ} {F : Type} [Fintype F] [DecidableEq F] {M : CombMap (Fin μ) F (Fin N)}
 
+omit [Fintype F] [DecidableEq F] in
 /-- **The star arrays encode the dual of the star map.** -/
 theorem star_dual_enc {opp fp fpi : ℕ → ℕ} (hopp : ∀ d : Fin N, opp d = M.opp d)
     (hfp : ∀ d : Fin N, fp d = M.fperm d) (hfpi : ∀ d : Fin N, fpi d = (M.fperm⁻¹ d : Fin N))
@@ -65,6 +66,7 @@ theorem star_dual_enc {opp fp fpi : ℕ → ℕ} (hopp : ∀ d : Fin N, opp d = 
 
 variable {T : SpanTree M} {a : F → Fin N} {ha : ∀ g, M.face (a g) = g}
 
+omit [Fintype F] [DecidableEq F] in
 theorem starTree_isTreeDart_inl (d : Fin N) :
     (starTree T a ha).IsTreeDart (.inl d) ↔ T.IsTreeDart d := by
   constructor
@@ -82,6 +84,7 @@ theorem starTree_isTreeDart_inl (d : Fin N) :
     · left; rfl
     · right; rfl
 
+omit [Fintype F] [DecidableEq F] in
 theorem starTree_isTreeDart_inl_inr (d : Fin N) :
     (starTree T a ha).IsTreeDart (.inr (.inl d)) ↔ d = a (M.face d) := by
   constructor
@@ -100,6 +103,7 @@ theorem starTree_isTreeDart_inl_inr (d : Fin N) :
     show Sum.inr (Sum.inl d) = Sum.inr (Sum.inl (a (M.face d)))
     rw [← h]
 
+omit [Fintype F] [DecidableEq F] in
 theorem starTree_isTreeDart_inr_inr (d : Fin N) :
     (starTree T a ha).IsTreeDart (.inr (.inr d)) ↔ d = a (M.face d) := by
   constructor
@@ -118,11 +122,12 @@ theorem starTree_isTreeDart_inr_inr (d : Fin N) :
     show Sum.inr (Sum.inr d) = starOpp M (Sum.inr (Sum.inl (a (M.face d))))
     rw [← h]; rfl
 
+omit [Fintype F] [DecidableEq F] in
 /-- **The attachment from a representative array.** -/
 theorem att_fun {att : ℕ → ℕ} (hlt : ∀ d : Fin N, att d < N)
     (hface : ∀ d : Fin N, ∀ h : att d < N, M.face ⟨att d, h⟩ = M.face d)
     (hconst : ∀ d e : Fin N, M.face d = M.face e → att d = att e) :
-    ∃ (a : F → Fin N) (ha : ∀ g, M.face (a g) = g), ∀ d : Fin N, (a (M.face d) : ℕ) = att d := by
+    ∃ (a : F → Fin N) (_ha : ∀ g, M.face (a g) = g), ∀ d : Fin N, (a (M.face d) : ℕ) = att d := by
   classical
   let rep : F → Fin N := fun g => Classical.choose (M.face_surj g)
   have hrep : ∀ g, M.face (rep g) = g := fun g => Classical.choose_spec (M.face_surj g)

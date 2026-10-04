@@ -88,7 +88,7 @@ chords, sorted by offset, without duplicates) and the word facts of `Out`; the a
 stop chords has at most two attachments); both arrays are fresh
 (between the allocators of `c` and `c'`); the memory below the allocator of `c` and the registers
 outside `S2R` (and the oracle bands, the allocator) are unchanged. -/
-def StopOut (P : Polygon) (J : Merge.Junction) (N₁ N₂ : NF) (c c' : Config) : Prop :=
+def StopOut (P : Polygon) (J : Merge.Junction) (_N₁ N₂ : NF) (c c' : Config) : Prop :=
   ∃ (rs : List (ℕ × ℕ × ℕ × ℕ × ℕ)) (ax : List (ℕ × ℕ × ℕ × ℕ × ℕ)),
     rs.length = c'.nreg sC ∧ ax.length = rs.length ∧
     StopRecsAt c'.nmem (c'.nreg sB) rs ∧ AuxRecsAt c'.nmem (c'.nreg aB) ax ∧

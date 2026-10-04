@@ -194,7 +194,7 @@ theorem posMir_posMir {n c p' : ℕ} (hc : c < n) (hp : p' < n) {t' : ℝ} (ht1 
     posMir n c (posMir n c p' t').1 (posMir n c p' t').2 = (p', t') := by
   unfold posMir
   by_cases ht : t' = 0
-  · simp only [ht, ↓reduceIte, if_true]
+  · simp only [ht, ↓reduceIte]
     rw [idx_invol hc hp]
   · have h1 : (1 : ℝ) - t' ≠ 0 := by intro h; apply ht; linarith
     simp only [ht, ↓reduceIte, h1]
@@ -206,7 +206,7 @@ theorem posMir_key {n c p' : ℕ} (hc : c < n) (hp : p' < n) {t' : ℝ} (ht0 : 0
     ((posMir n c p' t').1 : ℝ) + (posMir n c p' t').2 = rk n c (p' + t') := by
   unfold posMir
   by_cases ht : t' = 0
-  · simp only [ht, ↓reduceIte, if_true, add_zero]
+  · simp only [ht, ↓reduceIte, add_zero]
     exact (rk_nat hc hp).symm
   · simp only [ht, ↓reduceIte]
     exact (rk_edge hc hp (lt_of_le_of_ne ht0 (Ne.symm ht)) ht1).symm
@@ -229,7 +229,7 @@ theorem sidePt_mir {p' : ℕ} (hp : p' < W.n) (t' : ℝ) :
     sidePt W' p' t' = mir (sidePt W (posMir W.n c p' t').1 (posMir W.n c p' t').2) := by
   unfold posMir
   by_cases ht : t' = 0
-  · simp only [ht, ↓reduceIte, if_true]
+  · simp only [ht, ↓reduceIte]
     rw [Chazelle.Chain.sidePt_zero, Chazelle.Chain.sidePt_zero, h.vtx p' hp]
   · simp only [ht, ↓reduceIte]
     unfold sidePt
@@ -244,7 +244,7 @@ theorem sideLeft_mir {p' : ℕ} (hp : p' < W.n) {t' : ℝ} (ht1 : t' < 1) (x : P
   rw [h.sidePt_mir hp]
   unfold posMir sidePrev sideNext
   by_cases ht : t' = 0
-  · simp only [ht, ↓reduceIte, if_true]
+  · simp only [ht, ↓reduceIte]
     rw [h.n_eq, h.vtx _ (Nat.mod_lt _ h.n_pos), h.vtx _ (Nat.mod_lt _ h.n_pos),
       idx_prev h.n_pos hp, idx_prev2 h.n_pos hp]
     exact sideLeftOf_mir _ _ _ _

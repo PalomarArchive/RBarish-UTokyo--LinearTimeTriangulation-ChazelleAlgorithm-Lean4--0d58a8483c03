@@ -75,7 +75,7 @@ theorem stbPre_val (m f : ℕ → ℕ) :
   refine regB_other _ _ _ (fun i hi => ?_)
   simp only [stbPre, List.mem_cons, List.not_mem_nil, or_false] at hi
   unfold StbPreW at hq
-  simp only [stbSv, sO, qD, accA, sw] at hq
+  simp only [qD, accA, sw] at hq
   rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp only [dstI, stbSv, sO, qD, accA, sw] <;> omega
 

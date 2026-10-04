@@ -65,7 +65,7 @@ def scanned (C : Chain) (nW se t : ℕ) : Set Point := {x | ∃ k, k < t ∧ x �
 theorem scanned_succ (C : Chain) (nW se t : ℕ) :
     scanned C nW se (t + 1) = scanned C nW se t ∪ wseg C (scanW nW se t) := by
   ext x
-  simp only [scanned, Set.mem_setOf_eq, Set.mem_union]
+  simp only [scanned, Set.mem_ofPred_eq, Set.mem_union]
   constructor
   · rintro ⟨k, hk, hx⟩
     rcases Nat.lt_succ_iff_lt_or_eq.1 hk with h | rfl
@@ -90,7 +90,7 @@ structure AInv (P : Polygon) (W : ℕ) (C : Chain) (V : QV) (z : Point) (c₀ : 
 
 theorem arcBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 ≤ W) {C : Chain}
     {V : QV} {z : Point} (hs : SemOK P C V z) {c₀ : Config} {S : Set Point} {se len : ℕ}
-    (hse : se < 2 * V.m + 7) {c : Config} (h : AInv P W C V z c₀ S se len c)
+    (_hse : se < 2 * V.m + 7) {c : Config} (h : AInv P W C V z c₀ S se len c)
     (ht : c.nreg 120085 < c.nreg 120088) :
     ∃ c' k, Exec P W arcBody c c' k ∧ AInv P W C V z c₀ S se len c' ∧ k ≤ 1130 ∧
       len + 1 - c'.nreg 120085 < len + 1 - c.nreg 120085 := by
@@ -115,12 +115,12 @@ theorem arcBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
     have hb2 : scanW (2 * V.m + 7) se t + 1 ≤ W := by
       have := h.wb.1 120020; rw [h.q.nW] at this; omega
     exec_block
-    · config_simp; rw [x85, hq₁.one]; exact hb1
+    · rw [x85, hq₁.one]; exact hb1
     · config_simp; rw [x70, hq₁.one]; exact hb2
     · refine ⟨rfl, ?_, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [x85, hq₁.one]
       · config_simp; rw [x70, hq₁.one]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨v85, v70, r₂, m₂, rr₂, rm₂, o₂⟩ := v₂
   have hq₂ : QConst P V c₂ := hq₁.congr fun r h1 h2 => r₂ r (by omega) (by omega)
   -- wrap around
@@ -143,7 +143,7 @@ theorem arcBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
         rfl, rfl⟩
       · config_simp
         rw [hsucc, show scanW (2 * V.m + 7) se t + 1 = 2 * V.m + 7 by omega, Nat.mod_self]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   have R₂₃ : ∀ r, r ≠ 120085 → r ≠ 120070 → c₃.nreg r = c₁.nreg r := fun r h1 h2 =>
     (r₃ r h2).trans (r₂ r h1 h2)
   have fb₂₃ : FrameB BA c₁ c₃ := by
@@ -202,7 +202,7 @@ theorem arcScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32
         c₁.output = c.output) := by
     unfold arcHead
     exec_block
-    · config_simp; omega
+    · omega
     · config_simp; omega
     · config_simp; omega
     · config_simp; rw [hq.AB]; omega
@@ -217,7 +217,7 @@ theorem arcScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32
         rw [← hee]; congr 1; ring
       · config_simp; rw [hq.POS]; exact hp
       · config_simp; rw [hq.POS, hq.one, hp]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x81, x82, x83, x87, r₁, m₁, rr₁, rm₁, o₁⟩ := v₁
   have hq₁ : QConst P V c₁ := hq.congr fun r h1 h2 => r₁ r (by omega) (by omega) (by omega)
     (by omega) (by omega)
@@ -231,16 +231,16 @@ theorem arcScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32
     · refine ⟨_, _, .ifLtN_true (by rw [x87, hq₁.A]; exact hlt) (Exec.subN w₁ _ _ _), by omega,
         ?_, fun r hr => ?_⟩
       · config_simp; rw [x82, x81, hL0, ite_eq_left hlt]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
     · obtain ⟨c₂, k₂, e₂, hk₂, v₂⟩ : ∃ c₂ k₂, Exec P W
           (block [.addN 120084 120082 120020, .subN 120084 120084 120081]) c₁ c₂ k₂ ∧ k₂ = 2 ∧
           (c₂.nreg 120084 = ee + (2 * V.m + 7) - se ∧
             ∀ r, r ≠ 120084 → c₂.nreg r = c₁.nreg r) := by
         exec_block
-        · config_simp; rw [x82, hq₁.nW]; have := hq.m; omega
+        · rw [x82, hq₁.nW]; have := hq.m; omega
         · refine ⟨rfl, ?_, fun r hr => ?_⟩
           · config_simp; rw [x82, hq₁.nW, x81]
-          · config_simp <;> upd_solve
+          · config_simp; upd_solve
       exact ⟨c₂, _, .ifLtN_false (by rw [x87, hq₁.A]; exact hlt) e₂, by omega,
         by rw [v₂.1, hL0, ite_eq_right hlt], v₂.2⟩
   have w₂ := e₂.wb_right
@@ -252,12 +252,12 @@ theorem arcScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32
       c₂ c₃ k₃ ∧ k₃ = 3 ∧ (c₃.nreg 120084 = L0 + 2 ∧ c₃.nreg 120070 = se + (2 * V.m + 7) - 1 ∧
         ∀ r, r ≠ 120084 → r ≠ 120070 → c₃.nreg r = c₂.nreg r) := by
     exec_block
-    · config_simp; rw [v₂, hq₂.two]; have := hq.m; omega
+    · rw [v₂, hq₂.two]; have := hq.m; omega
     · config_simp; rw [r₂ _ (by decide), x81, hq₂.nW]; have := hq.m; omega
     · refine ⟨rfl, ?_, ?_, fun r h1 h2 => ?_⟩
       · config_simp; rw [v₂, hq₂.two]
       · config_simp; rw [r₂ _ (by decide), x81, hq₂.nW, hq₂.one]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨v84, v70, r₃⟩ := v₃
   have hq₃ : QConst P V c₃ := hq₂.congr fun r h1 h2 => r₃ r (by omega) (by omega)
   obtain ⟨c₄, k₄, e₄, hk₄, v₄, r₄, -⟩ := modSub_exec (P := P) (r := 120070) (nr := 120020)
@@ -275,7 +275,7 @@ theorem arcScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32
     · config_simp; rw [r₄ _ (by decide), v84, hq₄.one]; have := hq.m; omega
     · refine ⟨rfl, by config_simp, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [r₄ _ (by decide), v84, hq₄.one]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨v85, v88, r₅, m₅, rr₅, rm₅, o₅⟩ := v₅
   have hlen : lenOf V.A (2 * V.m + 7) se ee p = L0 + 2 := rfl
   -- frames of the preparation

@@ -77,11 +77,11 @@ theorem fSetup_exec (c : Config) (hw : WordsBounded W c) {A Bn K₀ CB b : ℕ}
   unfold fSetup
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA, hBn, hK, hCB, hb]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r a1 a2 => ?_, fun a => ?_, rfl,
     rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA, hBn, hK, hCB, hb]
   all_goals try omega
   all_goals (try simp only [Machine.upd_apply])
@@ -116,7 +116,7 @@ theorem chordListAt_memT {m₀ m : ℕ → ℕ} {li : Bool} {n c₀ : ℕ} {L₀
   intro j hj
   have hq : ∀ q, q < 3 → m (B' + 3 * j + q) = tw (transL li n c₀ L₀) (3 * j + q) := by
     intro q hq
-    rw [hm]; unfold memT; rw [hlen, if_pos (by omega), show B' + 3 * j + q - B' = 3 * j + q by
+    rw [hm]; unfold memT; rw [hlen, ite_eq_left (by omega), show B' + 3 * j + q - B' = 3 * j + q by
       omega]
   refine ⟨?_, ?_, ?_⟩
   · have := hq 0 (by norm_num); rw [Nat.add_zero, Nat.add_zero] at this; rw [this]
@@ -154,7 +154,7 @@ theorem filtS_exec (c : Config) (hw : WordsBounded W c) {N : NF} {li : Bool} {n 
     rr₁, rm₁, o₁⟩ := fSetup_exec (P := P) c hw (A := A) (Bn := Bn) (K₀ := K₀)
       (CB := c.nmem (Bn + 3)) (b := if li then 1 else 0) rfl rfl hBnA hNA.1 rfl h01 (by omega)
   have hlow₁ : ∀ a, a < A → c₁.nmem a = c.nmem a := fun a ha => by
-    rw [mm₁, if_neg (by omega), if_neg (by omega)]
+    rw [mm₁, ite_eq_right (by omega), ite_eq_right (by omega)]
   have hR := recsT_of_nfAt hN hlow₁
   have hI₁ : FInv c₁.nmem li n c₀ (triplesOf N) (c.nmem (Bn + 3)) (A + 6) c₁ c₁ :=
     { i_le := by rw [v30]; omega
@@ -194,10 +194,10 @@ theorem filtS_exec (c : Config) (hw : WordsBounded W c) {N : NF} {li : Bool} {n 
   · show c₂.nreg 9999 = _; rw [g₂ _ (by norm_num), v99]
   · refine chordListAt_memT (m₀ := c₁.nmem) (fun a => ?_)
     rw [hI₂.mem a, h30, hlen₀]
-  · rw [hI₂.mem, h30]; unfold memT; rw [if_neg (by omega), mm₁, if_neg (by omega), if_pos rfl]
-  · rw [hI₂.mem, h30]; unfold memT; rw [if_neg (by omega), mm₁, if_pos rfl]
+  · rw [hI₂.mem, h30]; unfold memT; rw [ite_eq_right (by omega), mm₁, ite_eq_right (by omega), ite_eq_left rfl]
+  · rw [hI₂.mem, h30]; unfold memT; rw [ite_eq_right (by omega), mm₁, ite_eq_left rfl]
   · intro a ha
-    rw [hI₂.mem, h30]; unfold memT; rw [if_neg (by omega), hlow₁ a ha]
+    rw [hI₂.mem, h30]; unfold memT; rw [ite_eq_right (by omega), hlow₁ a ha]
   · intro r hr hra
     rw [g₂ r (by omega), g₁ r hr hra]
 

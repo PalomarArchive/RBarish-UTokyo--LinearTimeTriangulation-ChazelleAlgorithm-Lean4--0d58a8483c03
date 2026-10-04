@@ -40,7 +40,7 @@ def tlist (m : ℕ → ℕ) (T K : ℕ) : List (ℕ × ℕ × ℕ) := (List.rang
 
 theorem tle_of_le3 {m : ℕ → ℕ} {T K a b : ℕ} (ha : a < K) (hb : b < K)
     (h : le3 m T K a b = true) : tle (trip m T a) (trip m T b) := by
-  unfold le3 at h; simp only [ha, hb, if_true, decide_eq_true_eq] at h; exact h
+  unfold le3 at h; simp only [ha, hb, ite_true, decide_eq_true_eq] at h; exact h
 
 /-- The scanned list of a sorted permutation of the indices: same elements, no repetition. -/
 theorem dd_spec {m : ℕ → ℕ} {T K : ℕ} {L' : List ℕ} (hp : L'.Perm (List.range K))
@@ -105,11 +105,10 @@ theorem ddRun_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
     exec_block
     all_goals try omega
     refine ⟨rfl, ?_⟩
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Config.rreg_mk, Config.rmem_mk,
-      Config.output_mk, Machine.upd_same, Machine.upd_other, h40, h41, hA', ALLOC]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other, h40, h41, hA', ALLOC]
     and_intros
     all_goals first | trivial | rfl |
-      (intro r hr ha; simp (disch := omega) only [Machine.upd_other, show r ≠ 9999 from ha])
+      (intro r hr ha; simp (disch := omega) only [Machine.upd_other])
   obtain ⟨q05, q08, q16, q17, q01, q30, q00, q02, qA, qr, qm, qrr, qrm, qo⟩ := q
   -- the indices
   have I0 : IXI W K A₀ c₁ c₁ := ⟨e₁.wb_right, by omega, by rw [qA, q00]; rfl, fun _ _ _ => rfl,
@@ -131,8 +130,7 @@ theorem ddRun_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
     unfold ddMid
     exec_block
     refine ⟨rfl, ?_⟩
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Config.rreg_mk, Config.rmem_mk,
-      Config.output_mk, Machine.upd_same, Machine.upd_other, r02, r41]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other, r02, r41]
     and_intros
     all_goals first | trivial | rfl | (intro r h1 h2; simp (disch := omega) only [Machine.upd_other])
   obtain ⟨s03, s04, sr₃, sm₃, srr₃, srm₃, so₃⟩ := q3
@@ -166,8 +164,7 @@ theorem ddRun_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
     exec_block
     all_goals try omega
     refine ⟨rfl, ?_⟩
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Config.rreg_mk, Config.rmem_mk,
-      Config.output_mk, Machine.upd_same, Machine.upd_other, hLB', hB', j16, j17, ALLOC]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hLB', hB', j16, j17, ALLOC]
     and_intros
     all_goals first | trivial | rfl | (intro r h1; simp (disch := omega) only [Machine.upd_other])
   obtain ⟨t42, t20, t21, t19, t05, t08, t30, t16, tr₅, tm₅, trr₅, trm₅, to₅⟩ := q5
@@ -212,7 +209,7 @@ theorem ddRun_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
     have ht : ∀ y, y < K → trip c₃.nmem T y = trip c.nmem T y := fun y hy => by
       unfold trip; rw [hm _ (by omega), hm _ (by omega), hm _ (by omega)]
     unfold le3 at h ⊢
-    simp only [haK, hbK, if_true] at h ⊢
+    simp only [haK, hbK, ite_true] at h ⊢
     rw [← ht a haK, ← ht b hbK]; exact h
   obtain ⟨hmemD, hnodD, hlenD⟩ := dd_spec (m := c.nmem) (T := T) hperm hsorted'
   rw [← hDdd] at hmemD hnodD hlenD

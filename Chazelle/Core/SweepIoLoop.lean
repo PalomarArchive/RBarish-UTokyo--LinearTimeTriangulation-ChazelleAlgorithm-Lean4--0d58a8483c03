@@ -86,7 +86,6 @@ theorem allocB_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC + 
       c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
     exec_block
     all_goals try (config_simp; omega)
-    all_goals try omega
     refine ⟨rfl, ?_, ?_, fun r h1 h2 h3 h4 => ?_, rfl, rfl, rfl, rfl⟩
     · config_simp; rw [k4]
     · config_simp; rw [k1]
@@ -177,7 +176,7 @@ theorem loopSpec_of {Aux : Polygon → Merge.Junction → NF → Config → Prop
   -- 1. the allocation
   let Ia : Config → Prop := fun c => c.nreg pJ ≤ n ∧ c.nreg ALLOC = c₀.nreg ALLOC + 4 * c.nreg pJ
   have hA1e : c₁.nreg ALLOC = c₀.nreg ALLOC := by
-    rw [hc₁]; simp only [Programs.Config.nreg_mk, regB, regI]
+    rw [hc₁]; simp only [regB, regI]
     exact upd_other _ _ _ (by unfold ALLOC pJ sw; omega)
   refine IRS.seq (K₁ := 6 * n + 2) (K₂ := 3 + (∑ j ∈ Finset.range n, (f j + 5) + 2))
     ((IRS.whileP (a := pJ) (b := sw 9) (body := allocB) Ia (fun c => 6 * (n - c.nreg pJ))
@@ -207,7 +206,7 @@ theorem loopSpec_of {Aux : Polygon → Merge.Junction → NF → Config → Prop
   have v3 : c₃.nreg pJ = 0 ∧ c₃.nreg pA = c₀.nreg (sw 8) ∧ c₃.nreg pR = c₀.nreg (sw 11) ∧
       c₃.nreg ALLOC = c₂.nreg ALLOC ∧ c₃.nmem = c₂.nmem := by
     rw [hc₃]
-    simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk, regB, regI, upd, pJ, pA, pR, sw,
+    simp only [regB, regI, upd, pJ, pA, pR, sw,
       ALLOC]
     refine ⟨by simp, by simp; exact hI₂.hin (sw 8) (by unfold IFix sw; omega),
       by simp; exact hI₂.hin (sw 11) (by unfold IFix sw; omega), by simp, trivial⟩

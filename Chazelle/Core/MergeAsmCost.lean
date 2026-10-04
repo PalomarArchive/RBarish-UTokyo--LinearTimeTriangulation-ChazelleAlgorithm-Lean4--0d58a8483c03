@@ -40,10 +40,10 @@ theorem fuse_le {κ S β m F₀ F G H : ℕ} (hS : S ≤ β * (m + 1)) (hF : F�
   set L := Nat.clog 2 (m + 1)
   have hY1 : F ≤ F * G * (H + L + 1) := by
     calc F = F * 1 * 1 := by ring
-      _ ≤ F * G * (H + L + 1) := by gcongr <;> omega
+      _ ≤ F * G * (H + L + 1) := by gcongr; omega
   have hY2 : L + 1 ≤ F * G * (H + L + 1) := by
     calc L + 1 = 1 * 1 * (L + 1) := by ring
-      _ ≤ F * G * (H + L + 1) := by gcongr <;> omega
+      _ ≤ F * G * (H + L + 1) := by gcongr; omega
   have hY3 : 1 ≤ F * G * (H + L + 1) := by omega
   set Y := F * G * (H + L + 1)
   have : F₀ + Nat.clog 2 S + 1 ≤ (β + 2) * Y := by nlinarith
@@ -78,7 +78,7 @@ theorem gran_le {κ K c S β m F G H : ℕ} (hS : S ≤ β * (m + 1)) (hK : K �
     exact (clog_mono this).trans (clog_mul_le' _ _)
   have hY : L + 1 ≤ F * G * (H + L + 1) := by
     calc L + 1 = 1 * 1 * (L + 1) := by ring
-      _ ≤ F * G * (H + L + 1) := by gcongr <;> omega
+      _ ≤ F * G * (H + L + 1) := by gcongr; omega
   set Y := F * G * (H + L + 1)
   have e1 : K * (Nat.clog 2 K + 1) ≤ 8 * c * S * ((8 * c * β + 1) * (L + 1)) := by
     calc K * (Nat.clog 2 K + 1) ≤ 8 * c * S * (8 * c * β + L + 1) := by gcongr

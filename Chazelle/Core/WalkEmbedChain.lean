@@ -325,7 +325,7 @@ theorem tourV_left_zero : tourV J.left J.m₁ 0 = J.shared := by
   unfold tourV
   simp only [Merge.Junction.left_m, add_zero]
   rw [Nat.mod_eq_of_lt (by have := J.one_le_m₁; omega)]
-  unfold sideE; rw [if_pos le_rfl]; rfl
+  unfold sideE; rw [ite_eq_left le_rfl]; rfl
 
 /-- The shared vertex ends the left tour. -/
 theorem tourV_left_end : tourV J.left J.m₁ (2 * J.m₁) = J.shared := by

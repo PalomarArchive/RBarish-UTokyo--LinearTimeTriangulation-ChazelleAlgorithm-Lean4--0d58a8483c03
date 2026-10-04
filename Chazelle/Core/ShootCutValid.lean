@@ -130,10 +130,10 @@ theorem kind1_facts {O : OracleIface} {P : Polygon} {C : Chain} {m m' : ℕ → 
     rcases hdir with hd1 | hd0
     · left
       intro d hd
-      rw [Nat.mod_eq_of_lt (by omega), hV d hd, if_pos hd1, tourV_up Cα hd]
+      rw [Nat.mod_eq_of_lt (by omega), hV d hd, ite_eq_left hd1, tourV_up Cα hd]
     · right
       intro d hd
-      rw [Nat.mod_eq_of_lt (by omega), hV d hd, if_neg (by omega), tourV_down Cα hd]
+      rw [Nat.mod_eq_of_lt (by omega), hV d hd, ite_eq_right (by omega), tourV_down Cα hd]
 
 end ShootCut
 

@@ -37,7 +37,7 @@ def shots (Z : Set (Point × ℝ)) : Set (Set Point) :=
 
 theorem shots_union (Z Z' : Set (Point × ℝ)) : shots J (Z ∪ Z') = shots J Z ∪ shots J Z' := by
   ext d
-  simp only [shots, Set.mem_union, Set.mem_setOf_eq]
+  simp only [shots, Set.mem_union, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨x, hx | hx, h⟩
     · exact Or.inl ⟨x, hx, h⟩
@@ -74,7 +74,7 @@ theorem shots_vtxQ (k : ℕ) :
     shots J (vtxQ J k) = {d | ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ J.whole.DirFree k σ ∧
       d = J.whole.chordSet k σ} := by
   ext d
-  simp only [shots, vtxQ, Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_setOf_eq]
+  simp only [shots, vtxQ, Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨x, hx, hf, rfl⟩
     rcases hx with rfl | rfl
@@ -91,7 +91,7 @@ theorem top_eq_shots : topChords J = shots J (topQ J) := by
   rw [topQ, shots_union, shots_vtxQ, shots_vtxQ]
   ext d
   simp only [topChords, topIdxs, Finset.mem_insert, Finset.mem_singleton, Set.mem_union,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   constructor
   · rintro ⟨k, hk | hk, h⟩ <;> subst hk
     · exact Or.inl h
@@ -102,7 +102,7 @@ theorem top_eq_shots : topChords J = shots J (topQ J) := by
 
 theorem cap_eq_shots : capChords J = shots J (capQ J) := by
   ext d
-  simp only [capChords, shots, capQ, Set.mem_setOf_eq]
+  simp only [capChords, shots, capQ, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨he, hf, rfl⟩; exact ⟨_, ⟨he, rfl⟩, hf, rfl⟩
   · rintro ⟨x, ⟨he, rfl⟩, hf, rfl⟩; exact ⟨he, hf, rfl⟩
@@ -111,7 +111,7 @@ theorem fusion_eq_shots (S₁ S₂ : Set (Set Point)) :
     J.fusion S₁ S₂ = shots J (endQ (S₁ ∪ S₂)) ∪ shots J (vtxQ J J.m₁) := by
   rw [← shared_eq_shots, endQ, shots_union]
   ext d
-  simp only [Merge.Junction.fusion, shots, Set.mem_union, Set.mem_setOf_eq]
+  simp only [Merge.Junction.fusion, shots, Set.mem_union, Set.mem_ofPred_eq]
   constructor
   · rintro ((⟨c, hc, hf, rfl⟩ | ⟨c, hc, hf, rfl⟩) | h)
     · exact Or.inl (Or.inl ⟨_, ⟨c, hc, rfl⟩, hf, rfl⟩)
@@ -146,7 +146,7 @@ theorem collect_eq (Q : Polygon) (i : ℕ) (L : List (ℕ × ℕ × ℕ)) (R : L
     (hs : ∀ j, j < L.length → SeesInWhole J Q i (L.getD j (0, 0, 0)) (R.getD j (0, 0, 0, 0))) :
     {d | ∃ t ∈ collect R, d = (recOf t).toSet (chainModel J.whole) Q} = shots J (geoQ J Q i L) := by
   ext d
-  simp only [collect, shots, geoQ, List.mem_map, List.mem_filter, beq_iff_eq, Set.mem_setOf_eq]
+  simp only [collect, shots, geoQ, List.mem_map, List.mem_filter, beq_iff_eq, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ⟨r, ⟨hr, h1⟩, rfl⟩, rfl⟩
     obtain ⟨j, hj, rfl⟩ := List.getElem_of_mem hr

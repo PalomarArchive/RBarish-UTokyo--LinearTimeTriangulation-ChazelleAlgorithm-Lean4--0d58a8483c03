@@ -134,7 +134,7 @@ set_option maxHeartbeats 8000000 in
 /-- **The cover loop.** -/
 theorem coverS_exec {c : Config} (hw : WordsBounded W c) {lam b D PW T hp R0 a : ℕ}
     (hR : CovRegs c lam b D PW T hp) (hT : CovTab c.nmem lam b D PW T R0 W)
-    (hl : 1 ≤ lam) (h10 : c.nreg 160010 = a) (hab : a ≤ b) (hb : b - a ≤ 2 ^ lam)
+    (hl : 1 ≤ lam) (h10 : c.nreg 160010 = a) (_hab : a ≤ b) (hb : b - a ≤ 2 ^ lam)
     (h14 : c.nreg 160014 = 0) (h15 : c.nreg 160015 = R0) :
     ∃ c' k, Exec P W coverS c c' k ∧ k ≤ (20 * lam + 80) * (2 * lam) + 2 ∧
       WordsBounded W c' ∧ c'.nreg 160014 = (cover lam b a).length ∧

@@ -73,7 +73,7 @@ theorem kS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {μ
     · omega
     · refine ⟨rfl, by config_simp, by config_simp, by config_simp, fun r hr => ?_⟩
       unfold BK3 at hr; simp only [decide_eq_false_iff_not] at hr
-      config_simp; simp only [upd_apply]; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      config_simp; simp only [upd_apply]; rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   let I : Config → Prop := fun d => WordsBounded W d ∧ d.nreg 60034 = μ ∧ d.nreg 120011 = 1 ∧
     ∃ j, 1 ≤ j ∧ d.nreg 60090 = j ∧ d.nreg 60091 = j ^ 2 ∧ d.nreg 60092 = j ^ 3 ∧
       (j = 1 ∨ (j - 1) ^ 3 < μ)

@@ -118,7 +118,7 @@ theorem cmpI_exec (c : Config) (hw : WordsBounded W c) (hG : GoodEnv P) (hW : P.
       (c'.nreg 170141 = 1 ↔ t₂ < t₁) ∧ FrameB (SweepPrim.Bkb 170141) c c' := by
   unfold cmpI
   by_cases h1 : c.nreg 170008 < c.nreg 170011
-  · have hd : dirOf (c.nreg 170008) = -1 := by unfold dirOf; rw [if_neg (by omega)]
+  · have hd : dirOf (c.nreg 170008) = -1 := by unfold dirOf; rw [ite_eq_right (by omega)]
     obtain ⟨c', k, e, hk, F, b1, b2⟩ := kbit_exec (P := P) hG hW c hw (a := 170071) (b := 170130)
       (d := 170071) (op := 0) (dst := 170141) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) hlb hln hlb hsb hsn hsb
@@ -126,14 +126,14 @@ theorem cmpI_exec (c : Config) (hw : WordsBounded W c) (hG : GoodEnv P) (hW : P.
     rw [b2, SignTest, heb, hen, hd]; simp only [Visibility.rayPt_fst]
     constructor <;> intro h <;> linarith
   · by_cases h2 : c.nreg 170011 < c.nreg 170008
-    · have hd : dirOf (c.nreg 170008) = -1 := by unfold dirOf; rw [if_neg (by omega)]
+    · have hd : dirOf (c.nreg 170008) = -1 := by unfold dirOf; rw [ite_eq_right (by omega)]
       obtain ⟨c', k, e, hk, F, b1, b2⟩ := kbit_exec (P := P) hG hW c hw (a := 170071) (b := 170130)
         (d := 170071) (op := 0) (dst := 170141) (by norm_num) (by norm_num) (by norm_num)
         (by norm_num) (by norm_num) hlb hln hlb hsb hsn hsb
       refine ⟨c', _, .ifLtN_false h1 (.ifLtN_true h2 e), by omega, b1, ?_, F⟩
       rw [b2, SignTest, heb, hen, hd]; simp only [Visibility.rayPt_fst]
       constructor <;> intro h <;> linarith
-    · have hd : dirOf (c.nreg 170008) = 1 := by unfold dirOf; rw [if_pos (by omega)]
+    · have hd : dirOf (c.nreg 170008) = 1 := by unfold dirOf; rw [ite_eq_left (by omega)]
       obtain ⟨c', k, e, hk, F, b1, b2⟩ := kbit_exec (P := P) hG hW c hw (a := 170130) (b := 170071)
         (d := 170130) (op := 0) (dst := 170141) (by norm_num) (by norm_num) (by norm_num)
         (by norm_num) (by norm_num) hln hlb hln hsn hsb hsn

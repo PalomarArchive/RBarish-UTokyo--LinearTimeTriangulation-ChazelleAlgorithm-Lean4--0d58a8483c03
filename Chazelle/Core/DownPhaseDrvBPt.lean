@@ -420,7 +420,7 @@ theorem vtxS_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) (c : Config) (hw : Words
         have a2 : c₃.nreg 212045 ≠ 1 := fun h' => absurd (hx2.1 h') (by rw [heq]; exact lt_irrefl _)
         omega
     refine ⟨c₄, _, ex, by omega, fr, by rw [v43]; omega, fun h1 => ?_, ?_⟩
-    · rw [v70]; simp only [qvx]; rw [if_pos (hq.1 h1)]
+    · rw [v70]; simp only [qvx]; rw [ite_eq_left (hq.1 h1)]
     · rw [hq]; simp only [qvx]; split_ifs with hx <;> simp [hx]
 
 
@@ -480,7 +480,7 @@ set_option maxHeartbeats 8000000 in
 and the record `recAt (k, d)` is appended. -/
 theorem dirS_on {E : BEnv} (hE : BGood E) {r PA : ℕ} (hr : r < E.K + 1) (c : Config)
     {T : List (ℕ × (ℕ × ℕ × ℕ))} (hS : PtSt E r PA c T) {k d b i : ℕ}
-    (hb : c.nreg b ≤ 1) (hd : d ≤ 1)
+    (_hb : c.nreg b ≤ 1) (hd : d ≤ 1)
     (hi : c.nreg 212070 = i)
     (hem : c.nreg b = 1 → (k, d) ∈ emIdx E.Q (E.pts r))
     (hqi : c.nreg b = 1 → qvx E.Q ((E.pts r).getD k (.vtx 0)) = some i)
@@ -569,10 +569,10 @@ theorem dirS_exec {E : BEnv} (hE : BGood E) {r PA : ℕ} (hr : r < E.K + 1) (c :
       FrameM Bdir c c' ∧ (∀ a, (a < E.B₂ ∨ E.B₂ + 10 * E.P.n ≤ a) → c'.nmem a = c.nmem a) := by
   have R := hS.regs
   by_cases h1 : c.nreg b = 1
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     exact dirS_on hE hr c hS hb hd hi hem hqi hT h1
   · have h0 : c.nreg b = 0 := by omega
-    rw [if_neg h1, List.append_nil]
+    rw [ite_eq_right h1, List.append_nil]
     have ex : Exec E.P E.W (dirS d b) c c 2 :=
       .ifLtN_false (by rw [R.c1, h0]; omega) (.skip hS.wb)
     refine ⟨c, 2, ex, by unfold dirK; omega, hS, FrameM.refl _ _, fun _ _ => rfl⟩
@@ -625,10 +625,10 @@ theorem ptS_exec {E : BEnv} (hE : BGood E) {r PA : ℕ} (hr : r < E.K + 1) (c : 
     unfold ptRecs
     rw [emAt_eq]
     by_cases g0 : b0 <;> by_cases g1 : b1
-    · rw [if_pos (h0.1 g0), if_pos (h1.1 g1), if_pos g0, if_pos g1]; rfl
-    · rw [if_pos (h0.1 g0), if_neg (h1.not.1 g1), if_pos g0, if_neg g1]; rfl
-    · rw [if_neg (h0.not.1 g0), if_pos (h1.1 g1), if_neg g0, if_pos g1]; rfl
-    · rw [if_neg (h0.not.1 g0), if_neg (h1.not.1 g1), if_neg g0, if_neg g1]; rfl
+    · rw [ite_eq_left (h0.1 g0), ite_eq_left (h1.1 g1), ite_eq_left g0, ite_eq_left g1]; rfl
+    · rw [ite_eq_left (h0.1 g0), ite_eq_right (h1.not.1 g1), ite_eq_left g0, ite_eq_right g1]; rfl
+    · rw [ite_eq_right (h0.not.1 g0), ite_eq_left (h1.1 g1), ite_eq_right g0, ite_eq_left g1]; rfl
+    · rw [ite_eq_right (h0.not.1 g0), ite_eq_right (h1.not.1 g1), ite_eq_right g0, ite_eq_right g1]; rfl
   have hw₁ : WordsBounded E.W c₁ := e₁.wb_right
   have hw₂ : WordsBounded E.W c₂ := e₂.wb_right
   have FM₁ : FrameM Bpt c c₁ := (FrameB.toM f₁).mono fun q hq => bpt_of_range (by
@@ -687,7 +687,7 @@ theorem ptS_exec {E : BEnv} (hE : BGood E) {r PA : ℕ} (hr : r < E.K + 1) (c : 
     -- direction `+1`
     obtain ⟨c₄, k₄, e₄, hk₄, S₄, F₄, M₄⟩ := dirS_exec hE hr c₃ S₃ (k := k) (d := 0) (b := 212084)
       (i := i) b84 (by norm_num) i₃ (fun h => mem_emIdx.2 ⟨hkn, by norm_num, hCt, e0.2 h⟩)
-      (fun _ => hqv) (fun h => by rw [if_pos h] at hL; omega)
+      (fun _ => hqv) (fun h => by rw [ite_eq_left h] at hL; omega)
     have b85' : c₄.nreg 212085 = c₃.nreg 212085 := F₄.1 _ (by decide)
     have i₄ : c₄.nreg 212070 = i := by rw [F₄.1 _ (by decide), i₃]
     -- direction `-1`
@@ -698,8 +698,8 @@ theorem ptS_exec {E : BEnv} (hE : BGood E) {r PA : ℕ} (hr : r < E.K + 1) (c : 
         rw [b85'] at h
         rw [List.length_append]
         by_cases hA : c₃.nreg 212084 = 1
-        · simp only [hA, h, if_true] at hL ⊢; simp; omega
-        · simp only [hA, h, if_true, if_false] at hL ⊢; simp; omega)
+        · simp only [hA, h, ite_true] at hL ⊢; simp; omega
+        · simp only [hA, h, ite_true, ite_false] at hL ⊢; simp; omega)
     -- the counter
     have k₅' : c₅.nreg 212017 = k := by rw [F₅.1 _ (by decide), F₄.1 _ (by decide), k₃']
     have c0₅ : c₅.nreg 212000 = 1 := S₅.regs.c0

@@ -421,7 +421,7 @@ theorem bfs_rooted {st : BS} (hI : BInv R K up dn lst st.tl [] st) :
     intro r hr
     have hex : ∃ q, q < st.tl ∧ st.ord q = r := hcov r hr
     unfold bpos
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact Nat.find_spec hex
   have hpos_ord : ∀ q, q < R → bpos st (st.ord q) = q := by
     intro q hq
@@ -479,7 +479,7 @@ theorem bfs_rooted {st : BS} (hI : BInv R K up dn lst st.tl [] st) :
           Finset.card_range, Finset.card_range]
         · omega
         · intro a ha b hb e
-          simp only [Finset.coe_erase, Finset.coe_range, Set.mem_diff, Set.mem_Iio,
+          simp only [Finset.coe_erase, Finset.coe_range, Set.mem_sdiff, Set.mem_Iio,
             Set.mem_singleton_iff] at ha hb
           exact hinj a b ha.1 hb.1 ha.2 hb.2 e
     intro i hi

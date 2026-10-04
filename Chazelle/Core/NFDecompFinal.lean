@@ -164,7 +164,7 @@ theorem chOf_pch' {s : ℕ} (hs : s < R) (h0 : s ≠ 0) : chOf (pch s) = s := by
   exact h.pch_inj h1 hs h2 h0 h3
 
 /-- A tree edge other than the parent chord of `c`. -/
-theorem adjAv_of_child {k y s : ℕ} (hk : k < K) (hs : s < R) (hs0 : s ≠ 0) (hy : prg s = y)
+theorem adjAv_of_child {k y s : ℕ} (_hk : k < K) (hs : s < R) (hs0 : s ≠ 0) (hy : prg s = y)
     (hne : s ≠ chOf k) : AdjAv K up dn k y s := by
   refine ⟨pch s, h.pch_lt s hs hs0, fun e => hne ?_, ?_⟩
   · rw [← e]; exact (chOf_pch' h hch hs hs0).symm
@@ -365,7 +365,7 @@ theorem chain_mem {r : ℕ} (hr : r < R) (i : ℕ) :
     have a : (2 * r + 1) % 2 = 1 := by omega
     have b : (2 * r + 1) / 2 = r := by omega
     refine ⟨valid_of_range hK hRR h hch hisdn hI hna (Or.inr ⟨a, by rw [b]; exact hr⟩), ?_⟩
-    simp only [Function.iterate_zero, id, compOf, ite_eq_right (show (2 * r + 1) % 2 ≠ 0 by omega), b,
+    simp only [compOf, ite_eq_right (show (2 * r + 1) % 2 ≠ 0 by omega), b,
       Finset.mem_singleton]
   | succ i ih =>
     rw [Function.iterate_succ_apply', parentCode_eq hK hRR h hch hisdn hI hna ih.1]

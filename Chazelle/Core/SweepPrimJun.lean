@@ -70,7 +70,6 @@ theorem readS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
     exec_block
     all_goals try omega
     all_goals try (config_simp; rw [hX]; omega)
-    all_goals try (config_simp; rw [hX, hm]; omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩
     · config_simp; rw [hX]; exact hm
     · config_simp; rw [hX]; exact hT
@@ -150,7 +149,6 @@ theorem selR_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   · refine spec_ifLtN_true ha ?_
     exec_block
     all_goals try omega
-    all_goals try (config_simp; rw [h7]; omega)
     refine ⟨by omega, ?_, ?_, ?_, fun r h1 h2 h3 => by simp [h1, h2, h3]⟩ <;> config_simp <;>
       simp [ha, h7]
   · refine spec_ifLtN_false ha ?_
@@ -187,7 +185,6 @@ theorem selL_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   · refine spec_ifLtN_true ha ?_
     exec_block
     all_goals try omega
-    all_goals try (config_simp; rw [h7]; omega)
     refine ⟨by omega, ?_, ?_, ?_, fun r h1 h2 h3 => by simp [h1, h2, h3]⟩ <;> config_simp <;>
       simp [ha, h7]
   · refine spec_ifLtN_false ha ?_

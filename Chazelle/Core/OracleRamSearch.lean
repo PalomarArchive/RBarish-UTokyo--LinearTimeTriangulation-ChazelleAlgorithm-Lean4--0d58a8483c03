@@ -61,11 +61,11 @@ theorem tsearch_exec {P : Polygon} {W : ℕ} {cmp : Stmt} {Bc : Finset ℕ} {J :
     · omega
     · refine ⟨rfl, by config_simp, ?_, by config_simp, by config_simp, ?_, fun r h1 h2 h3 h4 h5 => ?_,
         rfl, rfl, rfl, rfl⟩
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
-          first | omega | exact hrT)
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
-          first | omega | exact hrL)
-      · config_simp <;> upd_solve
+      · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
+          first | omega)
+      · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
+          first | omega)
+      · config_simp; upd_solve
   obtain ⟨o₁, t₁, s₁, z₁, i₁, r₁, m₁, rr₁, rm₁, out₁⟩ := q
   have sl₁ : SLL T c c₁ := ⟨fun r hb _ => by
       have := bandOf_loc hb
@@ -203,7 +203,7 @@ theorem chordPr_ok {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 �
       · config_simp; rw [v₁, m₁, hm _ (by omega)]; rfl
       · config_simp; rw [v₁, one₁, m₁, hm _ (by omega)]; rfl
       · config_simp; rw [v₁, one₁, m₁, hm _ (by omega)]; rfl
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x131, x132, x133, r₂, m₂⟩ := v₂
   have hq₂ : QConst P V c₂ := hq.congr fun r h1 h2 => by rw [r₂ r (by omega), r₁ r (by omega)]
   have ex₀ : Exec P W (.seq (t5 120130 50100 120043) (block [.loadN 120131 120130,
@@ -237,7 +237,7 @@ theorem chordPr_ok {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 �
           c₃.nreg 120121 = V.hz ∧ ∀ r, r ≠ 120120 → r ≠ 120121 → c₃.nreg r = c₂.nreg r) := by
       exec_block
       exact ⟨rfl, by config_simp; exact x132, by config_simp; exact hq₂.hz,
-        fun r h1 h2 => by config_simp <;> upd_solve⟩
+        fun r h1 h2 => by config_simp; upd_solve⟩
     obtain ⟨x120, x121, r₃⟩ := v₃
     have hq₃ : QConst P V c₃ := hq₂.congr fun r h1 h2 => r₃ r (by omega) (by omega)
     obtain ⟨c₄, k₄, e₄, hk₄, f₄, b₄, g₄⟩ := ltZS_exec (P := P) hG (by omega) hv htv c₃ e₃.wb_right hq₃
@@ -258,7 +258,7 @@ theorem chordPr_ok {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 �
           c₃.nreg 120121 = V.hz ∧ ∀ r, r ≠ 120120 → r ≠ 120121 → c₃.nreg r = c₂.nreg r) := by
       exec_block
       exact ⟨rfl, by config_simp; exact x133, by config_simp; exact hq₂.hz,
-        fun r h1 h2 => by config_simp <;> upd_solve⟩
+        fun r h1 h2 => by config_simp; upd_solve⟩
     obtain ⟨x120, x121, r₃⟩ := v₃
     have hq₃ : QConst P V c₃ := hq₂.congr fun r h1 h2 => r₃ r (by omega) (by omega)
     obtain ⟨c₄, k₄, e₄, hk₄, f₄, b₄, g₄⟩ := gtZS_exec (P := P) hG (by omega) hv htv c₃ e₃.wb_right hq₃

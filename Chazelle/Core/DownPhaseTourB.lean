@@ -40,7 +40,7 @@ theorem sideIdx_tourB {k : ℕ} (hk : k < C.m) : C.sideIdx β (tourB C β k) = k
 theorem sideIdx_tourB_succ {k : ℕ} (hk : k < C.m) : C.sideIdx β (tourB C β k + 1) = k := by
   unfold tourB
   rw [C.sideIdx_succ, TourA.mod_tourA (by omega)]
-  unfold sideE; rw [if_neg (by omega)]; omega
+  unfold sideE; rw [ite_eq_right (by omega)]; omega
 
 theorem vtx_tourB {k : ℕ} (hk : k < C.m) :
     (C.sideWalk β).vtx (tourB C β k + 6) = C.vertex (k + 1) := by

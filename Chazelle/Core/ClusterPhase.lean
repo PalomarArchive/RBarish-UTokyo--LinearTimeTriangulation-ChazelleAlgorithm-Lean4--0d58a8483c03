@@ -115,7 +115,7 @@ theorem fillStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001
           · rfl
           · exact hm2 i (by omega))
     (j₀ := 0) ⟨e0.wb_right, by simp [c1], by simp [c1], PFr.nreg (PFr.refl c) (fun r hr => by
-      simp only [c1, Machine.upd_apply]; unfold FillScr at hr; split_ifs <;> omega),
+      simp only [Machine.upd_apply]; unfold FillScr at hr; split_ifs <;> omega),
       fun i hi => by omega⟩ (Nat.zero_le _)
   exact ⟨c', 1 + k, .seq e0 e, by omega, hI.2.2.2.1, hI.2.2.2.2⟩
 

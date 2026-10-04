@@ -83,7 +83,7 @@ theorem image_connectedComponentIn_mir (A : Set Point) (x : Point) :
     rw [mem_image_mir, mir_mir]; exact hx
 
 theorem mir_lerp (a b : Point) (t : ℝ) : mir (lerp a b t) = lerp (mir a) (mir b) t := by
-  unfold mir; simp only [lerp]; ext <;> simp <;> ring
+  unfold mir; simp only [lerp]; ext <;> simp; ring
 
 theorem mir_offset (u v : Point) (t δ : ℝ) :
     mir (offset u v t δ) = offset (mir u) (mir v) t (-δ) := by
@@ -144,7 +144,7 @@ theorem mir_commonEndpoints (i j : ℕ) :
     P.mir.commonEndpoints i j = mir '' P.commonEndpoints i j := by
   ext x
   rw [mem_image_mir]
-  simp only [Polygon.commonEndpoints, mem_setOf_eq, mir_n, mir_vtx, ← mir_eq_iff]
+  simp only [Polygon.commonEndpoints, mem_ofPred_eq, mir_n, mir_vtx, ← mir_eq_iff]
 
 /-- **The mirror image of a simple polygon is simple.** -/
 theorem mir_simple (hP : P.Simple) : P.mir.Simple := by
@@ -183,7 +183,7 @@ theorem mir_filled : P.mir.filled = mir '' P.filled := by
   rw [mem_image_mir]
   show x ∈ P.mir.boundary ∪ {p | IsBoundedSet (connectedComponentIn P.mir.boundaryᶜ p)} ↔
     mir x ∈ P.boundary ∪ {p | IsBoundedSet (connectedComponentIn P.boundaryᶜ p)}
-  rw [mem_union, mem_union, mem_setOf_eq, mem_setOf_eq, key, mir_boundary, mem_image_mir]
+  rw [mem_union, mem_union, mem_ofPred_eq, mem_ofPred_eq, key, mir_boundary, mem_image_mir]
 
 /-- **The orientation flips.** -/
 theorem leftInside_mir (hP : P.Simple) : Mountain.LeftInside P.mir ↔ ¬ Mountain.LeftInside P := by
@@ -197,9 +197,9 @@ theorem leftInside_mir (hP : P.Simple) : Mountain.LeftInside P.mir ↔ ¬ Mounta
     rw [mir_filled, mem_image_mir, mir_n, mir_vtx, mir_vtx, ← neg_neg δ, ← mir_offset, mir_mir,
       neg_neg]
   have ho1 : Mountain.LeftInside P → Mountain.orient P = 1 := fun hL => by
-    unfold Mountain.orient; rw [if_pos hL]
+    unfold Mountain.orient; rw [ite_eq_left hL]
   have ho2 : ¬ Mountain.LeftInside P → Mountain.orient P = -1 := fun hL => by
-    unfold Mountain.orient; rw [if_neg hL]
+    unfold Mountain.orient; rw [ite_eq_right hL]
   unfold Mountain.LeftInside
   simp only [e]
   constructor

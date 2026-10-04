@@ -267,7 +267,7 @@ theorem passBody_step {M : Model} {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
       d₆.nreg 43100 = m + 1 ∧ d₆.nreg 43103 = SE + (m + 1) ∧
       (∀ r, r ≠ 43100 → r ≠ 43103 → d₆.nreg r = d₅.nreg r) ∧ d₆.nmem = d₅.nmem := by
     exec_block
-    · config_simp; rw [a100, a011]; omega
+    · rw [a100, a011]; omega
     · config_simp; rw [a103, a011]; omega
     · refine ⟨rfl, ?_, ?_, fun r r1 r2 => ?_, rfl⟩ <;> config_simp
       · rw [a100, a011]
@@ -298,7 +298,7 @@ theorem passBody_step {M : Model} {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
           arcW M (Qof P) (arcRec M (Qof P) L E ((gapsB M (Qof P) L E (m + 1)).getD j 0))) := by
     by_cases hg : gapP M (Qof P) L E m = true
     · obtain ⟨p1, pz, pz1, pziff, p2⟩ := hgap (hgP.1 hg)
-      rw [hsucc, if_pos hg]
+      rw [hsucc, ite_eq_left hg]
       have hlen : (gapsB M (Qof P) L E m ++ [m]).length = A + 1 := by simp [hAdef]
       rw [mm₆, p2, hlen]
       refine ⟨by rw [g₆ _ (by norm_num) (by norm_num), p1], fun a ha => ?_, fun a h1 h2 => ?_,
@@ -332,7 +332,7 @@ theorem passBody_step {M : Model} {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
     · have hng : ¬ (m + 1 = E.length ∨ M.key (Qof P) (wposOf L (E.getD m 0)) <
           M.key (Qof P) (wposOf L (E.getD ((m + 1) % E.length) 0))) := fun h => hg (hgP.2 h)
       obtain ⟨p1, p2⟩ := hnogap hng
-      rw [hsucc, if_neg hg, List.append_nil]
+      rw [hsucc, ite_eq_right hg, List.append_nil]
       rw [mm₆, p2]
       refine ⟨by rw [g₆ _ (by norm_num) (by norm_num), p1], fun a _ => by rw [mm₄],
         fun a _ _ => by rw [mm₄], fun j hj => ?_⟩

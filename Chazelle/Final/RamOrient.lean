@@ -86,11 +86,11 @@ theorem orMinBody_inv {c₀ c : Config} (hI : OrInv P W c₀ c) (ht : c.nreg 232
     refine ylexTest_exec c₁ (fun h => ?_) (fun h => ?_)
     · rw [ex, ey] at h
       refine ⟨_, 1, Exec.copyN hw₁ 231 232, le_rfl, ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-      · config_simp; rw [if_pos h, e1]
+      · config_simp; rw [ite_eq_left h, e1]
       · config_simp; rw [Machine.upd_other _ _ _ hr, e1]
     · rw [ex, ey] at h
       refine ⟨c₁, 0, Exec.skip hw₁, by omega, ?_, fun r _ => by rw [e1], rfl, rfl, rfl, rfl⟩
-      rw [if_neg h, e1]
+      rw [ite_eq_right h, e1]
   refine spec_seq (spec_use hupd ?_)
   rintro c₂ k₂ hk₂ hw₂ ⟨h231, hfn₂, hfr₂, hnm₂, hrm₂, hout₂⟩
   have e232 : c₂.nreg 232 = c.nreg 232 := hfn₂ 232 (by decide)
@@ -301,7 +301,7 @@ theorem orientStmt_exec {Q : Polygon} (hPQ : ShearRel P Q) (hQ : Q.Simple) (c : 
   · refine spec_ifLtR_true (by rw [e243, e240, hdetv]; exact hpos)
       (spec_instr (Exec.constR hw₉ 100 1) fun _ => ?_)
     refine ⟨by omega, ?_, fun r hr => ?_, fun r h1 hr => ?_, ?_, ?_, ?_⟩
-    · config_simp; rw [hor, if_pos hpos]; simp
+    · config_simp; rw [hor, ite_eq_left hpos]; simp
     · config_simp; exact hfn_all r hr
     · config_simp; rw [Machine.upd_other _ _ _ h1]; exact hfr_all r h1 hr
     · exact hmem9
@@ -309,7 +309,7 @@ theorem orientStmt_exec {Q : Polygon} (hPQ : ShearRel P Q) (hQ : Q.Simple) (c : 
     · exact hout9
   · refine spec_ifLtR_false (by rw [e243, e240, hdetv]; exact hpos) (spec_skip hw₉ ?_)
     refine ⟨by omega, ?_, hfn_all, hfr_all, hmem9, hrm9, hout9⟩
-    rw [hor, if_neg hpos, hc₉]; config_simp; simp
+    rw [hor, ite_eq_right hpos, hc₉]; config_simp; simp
 
 end Orient
 

@@ -109,7 +109,7 @@ theorem sideLeft_congr {W W' : Polygon} {p p' : ℕ} {t : ℝ} (ht : t ≠ 0)
     (ha : W.vtx p = W'.vtx p') (hb : W.vtx ((p + 1) % W.n) = W'.vtx ((p' + 1) % W'.n))
     (x : Point) : sideLeft W p t x ↔ sideLeft W' p' t x := by
   unfold sideLeft sidePrev sideNext sidePt
-  rw [if_neg ht, if_neg ht, ha, hb]
+  rw [ite_eq_right ht, ite_eq_right ht, ha, hb]
 
 /-- **The box twin**: a query position on a vertical side of the box satisfies `LHGeo` in the
 model of `C₁` when it is not above the top of `C₁`. -/
@@ -179,15 +179,15 @@ theorem endQ_facts {Q : Polygon} {N : NF} (hN : IsNF (chainModel J.right) Q N) {
   have hc : N.chords.getD (j / 2) ⟨0, 0, 0, 0, 0⟩ = N.chord (j / 2) := rfl
   rw [hc] at hq
   by_cases hp : j % 2 = 0
-  · rw [if_pos hp] at hq
+  · rw [ite_eq_left hp] at hq
     simp only [Prod.mk.injEq] at hq
     obtain ⟨rfl, rfl, rfl⟩ := hq
-    rw [if_pos hp, if_pos hp]
+    rw [ite_eq_left hp, ite_eq_left hp]
     exact ⟨rfl, by simp [dirOf]⟩
-  · rw [if_neg hp] at hq
+  · rw [ite_eq_right hp] at hq
     simp only [Prod.mk.injEq] at hq
     obtain ⟨rfl, rfl, rfl⟩ := hq
-    rw [if_neg (show ¬ j % 2 = 0 from hp), if_neg (show j % 2 ≠ 0 from hp)]
+    rw [ite_eq_right (show ¬ j % 2 = 0 from hp), ite_eq_right (show j % 2 ≠ 0 from hp)]
     exact ⟨rfl, by simp [dirOf]⟩
 
 /-- **The first hit of `C`** is a candidate when that of `C₂` is and, below the top of `C₁`,

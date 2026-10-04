@@ -139,7 +139,7 @@ theorem wr_mono {B B' : ℕ → Bool} (hB : ∀ r, B r = true → B' r = true) {
     (h : wr B s = true) : wr B' s = true := by
   induction s <;> simp_all [wr, wrOK_mono hB]
 
-theorem wrOK_ren {f : ℕ → ℕ} (hf : ∀ r, f (f r) = r) (B : ℕ → Bool) (i : Instr) :
+theorem wrOK_ren {f : ℕ → ℕ} (_hf : ∀ r, f (f r) = r) (B : ℕ → Bool) (i : Instr) :
     wrOK B (Instr.ren f i) = wrOK (fun r => B (f r)) i := by
   cases i <;> simp [wrOK, Instr.ren]
 

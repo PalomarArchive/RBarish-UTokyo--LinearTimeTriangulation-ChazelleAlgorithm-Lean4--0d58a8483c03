@@ -47,7 +47,7 @@ structure SlotI (W D S L deg : ℕ) (ex : List ℕ) (c₀ c : Config) : Prop whe
 theorem slotLoop_exec {P : Polygon} {W D S L deg : ℕ} {ex : List ℕ} {c₀ : Config}
     (hw : WordsBounded W c₀) (h81 : c₀.nreg 90081 = 0) (h02 : c₀.nreg 90002 = D)
     (h78 : c₀.nreg 90078 = S) (h79 : c₀.nreg 90079 = deg) (h80 : c₀.nreg 90080 = L)
-    (h19 : c₀.nreg 90019 = 1) (hlen : ex.length = deg) (hdeg : deg ≤ D)
+    (h19 : c₀.nreg 90019 = 1) (hlen : ex.length = deg) (_hdeg : deg ≤ D)
     (hsrc : ∀ t, t < deg → c₀.nmem (L + t) = ex.getD t 0)
     (hdisj : ∀ t, t < deg → L + t < S ∨ S + D ≤ L + t) (hSW : S + D ≤ W) (hLW : L + deg ≤ W) :
     ∃ c' k, Exec P W slotLoop c₀ c' k ∧ k ≤ 9 * D + 2 ∧
@@ -84,14 +84,14 @@ theorem slotLoop_exec {P : Polygon} {W D S L deg : ℕ} {ex : List ℕ} {c₀ : 
         by_cases hlt : t < deg
         · refine spec_ifLtN_true (by rw [d81, d79]; exact hlt) ?_
           exec_block
-          · config_simp; rw [d80, d81]; omega
+          · rw [d80, d81]; omega
           · refine ⟨by omega, ?_, fun r a1 a2 => by simp [upd, a1, a2]⟩
             config_simp
             rw [d82, d80, d81, dm, hm _ (hdisj t hlt), hsrc t hlt]
         · refine spec_ifLtN_false (by rw [d81, d79]; exact hlt) ?_
           exec_block
           · omega
-          · refine ⟨by omega, ?_, fun r a1 a2 => by simp [upd, a1, a2]⟩
+          · refine ⟨by omega, ?_, fun r a1 a2 => by simp [upd, a2]⟩
             config_simp
             rw [d82, dm, List.getD_eq_getElem?_getD, List.getElem?_eq_none (by omega)]; rfl
       obtain ⟨q2, qr⟩ := q
@@ -104,7 +104,7 @@ theorem slotLoop_exec {P : Polygon} {W D S L deg : ℕ} {ex : List ℕ} {c₀ : 
       · config_simp; rw [f19, f81]; omega
       · config_simp
         rw [Machine.upd_other _ _ _ a1, qr r a3 a4, hc₁]
-        simp only [upd, a2, if_false]
+        simp only [upd, a2, ite_false]
         exact hr r a1 a2 a3 a4
       · config_simp at hu; rw [f19, f81] at hu
         config_simp; rw [q2]
@@ -146,7 +146,7 @@ theorem wrS_regLoop : wrS Binit regLoop = true := by decide
 set_option maxHeartbeats 1000000 in
 theorem regHead_exec {P : Polygon} {W : ℕ} {d : Dm} (c : Config) (hw : WordsBounded W c)
     {RB LB r S dg w : ℕ} {ex : List ℕ} (hB : Bases c d) (h70 : c.nreg 90070 = r)
-    (h71 : c.nreg 90071 = RB + 5 * r) (h78 : c.nreg 90078 = S) (h22 : c.nreg 90022 = LB)
+    (h71 : c.nreg 90071 = RB + 5 * r) (h78 : c.nreg 90078 = S) (_h22 : c.nreg 90022 = LB)
     (h19 : c.nreg 90019 = 1) (h20 : c.nreg 90020 = 3) (h21 : c.nreg 90021 = 2)
     (hrec : RegRec c.nmem RB LB r dg w ex) (hr : r < d.R) (hRB : RB + 5 * r + 5 ≤ d.b0)
     (hW : d.b0 + d.oEnd ≤ W) :
@@ -165,12 +165,11 @@ theorem regHead_exec {P : Polygon} {W : ℕ} {d : Dm} (c : Config) (hw : WordsBo
   unfold regHead
   exec_block
   all_goals try omega
-  all_goals try (config_simp; simp only [hB.bDeg, hB.bWt, hB.bExb, h70, h71, h78, h22, h19,
+  all_goals try (config_simp; simp only [hB.bDeg, hB.bWt, hB.bExb, h70, h71, h78, h19,
     h20, h21, hrec.deg, v1, v2]; omega)
   refine ⟨rfl, ?_, ?_, rfl, ?_, fun q a1 a2 a3 a4 a5 a6 => by
     config_simp; simp [upd, a1, a2, a3, a4, a5, a6]⟩ <;> config_simp <;>
-    simp only [hB.bDeg, hB.bWt, hB.bExb, h70, h71, h78, h22, h19, h20, h21, hrec.deg, v1, v2]
-  all_goals omega
+    simp only [hB.bDeg, hB.bWt, hB.bExb, h70, h71, h78, h19, h20, h21, hrec.deg, v1, v2]
 
 /-- The region-loop invariant. -/
 structure RegI (W R D RB : ℕ) (d : Dm) (rg : ℕ → RRec) (c₀ c : Config) : Prop where
@@ -251,13 +250,13 @@ theorem regBody_exec {P : Polygon} {W R D RB LB : ℕ} {d : Dm} {rg : ℕ → RR
     (by rw [vr _ (by decide), q79]) v80 (by rw [vr _ (by decide), l19]) rfl hdr
     (fun t ht' => by
       have hLr' := hLr (by omega)
-      rw [vm, hL', if_neg (by omega), qm, Machine.upd_other _ _ _ (by omega),
+      rw [vm, hL', ite_eq_right (by omega), qm, Machine.upd_other _ _ _ (by omega),
         Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega), e3,
         hm _ (by left; omega)]
       exact hrc.lst t ht')
     (fun t ht' => by
       have hLr' := hLr (by omega)
-      left; rw [hL', if_neg (by omega), e3]; omega)
+      left; rw [hL', ite_eq_right (by omega), e3]; omega)
     (by omega)
     (by
       rw [hL']
@@ -284,7 +283,7 @@ theorem regBody_exec {P : Polygon} {W R D RB LB : ℕ} {d : Dm} {rg : ℕ → RR
         c₃.nmem = c₂.nmem) := by
     unfold regTail
     exec_block
-    · config_simp; rw [f78, f02]; omega
+    · rw [f78, f02]; omega
     · config_simp; rw [f71, f76]; omega
     · config_simp; rw [f70, f19]; omega
     · refine ⟨rfl, ?_, ?_, ?_, fun q a1 a2 a3 => by simp [upd, a1, a2, a3], rfl⟩ <;> config_simp

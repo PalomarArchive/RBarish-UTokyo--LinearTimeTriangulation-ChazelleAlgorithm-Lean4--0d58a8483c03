@@ -155,7 +155,7 @@ theorem ancX_next {a v : ℕ} (hv : v < R) :
       · exact hkeep w haw hwv hwa h2
 
 /-- Within a component that is not cut, no chord is chosen. -/
-theorem no_chosen_in {t w : ℕ} (ht : t < R) (htop : IsTop pch σ.rem t)
+theorem no_chosen_in {t w : ℕ} (_ht : t < R) (htop : IsTop pch σ.rem t)
     (hncut : σ.act t = 1 → best t = t) (hw : w < R) (htw : AncX R prg pch σ.rem t w) (hwt : w ≠ t) :
     ¬ Chosen σ top best chOf (pch w) := by
   intro hc
@@ -165,7 +165,7 @@ theorem no_chosen_in {t w : ℕ} (ht : t < R) (htop : IsTop pch σ.rem t)
   exact hwt (hb.symm.trans (hncut ha))
 
 /-- In a cut component, the only chosen chord is the parent chord of the best candidate. -/
-theorem chosen_in_cut {t w : ℕ} (ht : t < R) (htop : IsTop pch σ.rem t) (hw : w < R)
+theorem chosen_in_cut {t w : ℕ} (_ht : t < R) (htop : IsTop pch σ.rem t) (hw : w < R)
     (htw : AncX R prg pch σ.rem t w) (hwt : w ≠ t) (hc : Chosen σ top best chOf (pch w)) :
     w = best t := by
   have hw0 : w ≠ 0 := fun e => AncX.not_top htw (Ne.symm hwt) (Or.inl e)

@@ -200,7 +200,7 @@ theorem down_meets {O : OracleIface} {sL sB : Stmt} {κTr κL κB n₀ C : ℕ}
   -- the base
   have hbase : 16 > rd c₄ bDownDrv 0 ∨ P.n < n₀ := by
     by_cases h : n₀ ≤ P.n
-    · rw [if_pos h] at hg₄; left; show c₄.nreg 210000 < 16; omega
+    · rw [ite_eq_left h] at hg₄; left; show c₄.nreg 210000 < 16; omega
     · right; omega
   obtain ⟨c₅, k₅, e₅, hk₅, ⟨N, hN, hNF, hFull⟩, hF₅⟩ := hB P W c₄ hw₄
     ⟨hE₄, rd c₄ bDownDrv 0, hlp₄, by omega, hInv₄⟩ (by
@@ -255,7 +255,7 @@ theorem down_log {O : OracleIface} {h sH sRT sX sB sRd sBase : Stmt}
           IsCanonicalNF (chainModel C) (Qof P) N (topGran P.n) 4)
       (fun P _ c' => InvAt lvCnt P c' (topGrade P.n))
       (fun P _ => κTr * (P.n + 1)))
-    (hBm : Meets sBase drvBands
+    (_hBm : Meets sBase drvBands
       (fun P W c => EnvD (gradeCtx O) P W c ∧
         ∃ lam, lam ≤ topGrade P.n ∧ (lam < 16 ∨ P.n < n₀) ∧ InvAt lvCnt P c lam)
       (fun P _ c' => ∃ N, Robust (c'.nreg ALLOC) c'.nmem (fun m => NFAt m (rd c' bDownDrv 6) N) ∧
@@ -399,9 +399,9 @@ theorem down_log {O : OracleIface} {h sH sRT sX sB sRd sBase : Stmt}
       obtain ⟨hwd, hEd, hlpd, hInvd, hgd, h15d, hroomd⟩ := hI0
       have hn₀n : n₀ ≤ P.n := by
         by_contra hc
-        rw [if_neg hc] at hgd; omega
+        rw [ite_eq_right hc] at hgd; omega
       have h16 : 16 ≤ rd d bDownDrv 0 := by
-        rw [if_pos hn₀n] at hgd; show 16 ≤ d.nreg 210000; omega
+        rw [ite_eq_left hn₀n] at hgd; show 16 ≤ d.nreg 210000; omega
       have hpotd := pot_of_le (f := f) h16
       have hK := InvAt.len_le hInvd
       have hcost : κL * ((rd d bDownDrv 3 + 1) * (lemma41Nat (nextLvl (rd d bDownDrv 0)) + 1)) +
@@ -483,7 +483,7 @@ theorem down_log {O : OracleIface} {h sH sRT sX sB sRd sBase : Stmt}
   refine ⟨evs ++ [], hcont [] (.stop ?_), ?_⟩
   · rintro ⟨h16, hn'⟩
     rw [hn] at hn'
-    rw [if_pos hn'] at hg₄
+    rw [ite_eq_left hn'] at hg₄
     exact hte (by omega)
   · simpa [Function.comp_def] using hdec
 

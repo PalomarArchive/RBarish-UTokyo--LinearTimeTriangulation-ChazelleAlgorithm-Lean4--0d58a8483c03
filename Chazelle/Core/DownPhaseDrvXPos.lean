@@ -47,7 +47,7 @@ theorem cyc_end {n a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn : x < n) 
         · have := max_lt hu h; linarith
         · have := le_max_right u x; have := max_lt hu h; linarith
         · have := max_lt hu h; linarith
-        · unfold sideInArc; rw [if_pos h]
+        · unfold sideInArc; rw [ite_eq_left h]
           constructor
           · have := le_max_right u x; have := max_lt hu h; linarith
           · have := max_lt hu h; linarith
@@ -56,11 +56,11 @@ theorem cyc_end {n a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn : x < n) 
         · have := max_lt hu hy; linarith
         · have := le_max_right u 0; have := max_lt hu hy; linarith
         · have := max_lt hu hy; linarith
-        · unfold sideInArc; rw [if_neg (not_lt.2 h.le)]
+        · unfold sideInArc; rw [ite_eq_right (not_lt.2 h.le)]
           right; have := max_lt hu hy; linarith
     unfold sideInArc at hnot hpt
     by_cases hab : a < b
-    · simp only [if_pos hab] at hnot hpt
+    · simp only [ite_eq_left hab] at hnot hpt
       obtain ⟨z, -, hz2, hz3, -⟩ := hpt (y - 1) (by linarith)
       have hay : a < y := lt_trans hz3 hz2
       have hby : b < y := by
@@ -69,7 +69,7 @@ theorem cyc_end {n a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn : x < n) 
         · exact absurd ⟨hay, lt_of_le_of_ne h (by intro e; exact hyb (by linarith))⟩ hnot
       obtain ⟨z, hz1, -, -, hz4⟩ := hpt b hby
       linarith
-    · simp only [if_neg hab] at hnot hpt
+    · simp only [ite_eq_right hab] at hnot hpt
       push Not at hnot
       have hby : b < y := lt_of_le_of_ne hnot.2 (by intro e; exact hyb (by linarith))
       obtain ⟨z, hz1, hz2, hz3⟩ := hpt b hby
@@ -80,12 +80,12 @@ theorem cyc_end {n a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn : x < n) 
     by_cases hab : a < b
     · have hz := hsub ((max x b + n) / 2) (by have := le_max_left x b; linarith)
         (by have := max_lt hxn hbn; linarith)
-        (by unfold sideInArc; rw [if_neg (not_lt.2 hx.le)]; left
+        (by unfold sideInArc; rw [ite_eq_right (not_lt.2 hx.le)]; left
             have := le_max_left x b; have := max_lt hxn hbn; linarith)
       unfold sideInArc at hz
-      rw [if_pos hab] at hz
+      rw [ite_eq_left hab] at hz
       have := le_max_right x b; have := max_lt hxn hbn; linarith [hz.2]
-    · rw [if_neg hab] at hnot
+    · rw [ite_eq_right hab] at hnot
       push Not at hnot
       exact hyb (le_antisymm hb0 hnot.2)
 
@@ -143,10 +143,10 @@ theorem pEdge_rep (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily Q S) {li
     rw [hpt] at hy
     have hh : h = ivB li Q.n ⌊κ⌋₊ := by
       by_contra hne; exact hdh _ _ hhn (ivB_lt li hp) hne hy
-    rw [if_pos hh]
+    rw [ite_eq_left hh]
   · simp only [pEdge]
     rw [qE_qE li hp]
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hh
     rw [hh] at hy
     have hf0 : 0 ≤ κ - ⌊κ⌋₊ := by have := Nat.floor_le hb.1; linarith
@@ -181,7 +181,7 @@ theorem iparam {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) (hdh : Di
   show (if ((interiorModel Q).wa q).2 = ((interiorModel Q).wb q).2 then 0
     else ((Q.vtx h).2 - ((interiorModel Q).wa q).2) /
       (((interiorModel Q).wb q).2 - ((interiorModel Q).wa q).2)) = τ
-  rw [ha, hb, if_neg hd]
+  rw [ha, hb, ite_eq_right hd]
   have hne : (Q.vtx (ivB li Q.n ((q + 1) % Q.n))).2 - (Q.vtx (ivB li Q.n q)).2 ≠ 0 :=
     sub_ne_zero.2 (Ne.symm hd)
   rw [div_eq_iff hne]
@@ -227,7 +227,7 @@ theorem not_attach_flat {y a b : ℝ} (hab : a < b) {q : ℕ} (hq : q < xK) {t :
   have hy : ((xG).vtx q).2 = y := by linarith
   unfold det at hx
   rw [hxy, ← hflat, hy] at hx
-  simp only [sub_self, mul_zero, zero_mul] at hx
+  simp only [sub_self, mul_zero] at hx
   exact lt_irrefl _ hx
 
 /-- A chord gap of the region is a horizontal edge of `G`. -/

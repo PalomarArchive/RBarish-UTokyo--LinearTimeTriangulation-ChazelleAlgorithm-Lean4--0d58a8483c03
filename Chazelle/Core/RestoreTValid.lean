@@ -42,7 +42,7 @@ theorem Agr.mono {c c' : Config} {S S' : List ℕ} (h : Agr c c' S) (hS : ∀ q 
 
 theorem Agr.of_upd {c c' : Config} {r v : ℕ} (h : c'.nreg = upd c.nreg r v) : Agr c c' [r] :=
   fun q _ _ hq => by
-    rw [h]; simp only [upd]; rw [if_neg (by simpa using hq)]
+    rw [h]; simp only [upd]; rw [ite_eq_right (by simpa using hq)]
 
 theorem Agr.of_band {c c' : Config} (h : ∀ q, 80000 ≤ q → q < 90000 → c'.nreg q = c.nreg q)
     (S : List ℕ) : Agr c c' S := fun q h1 h2 _ => h q h1 h2
@@ -612,8 +612,8 @@ theorem endRead_rs (hE : TGood P W M N c₀) (hI : TInv W c₀ c)
       · rw [v₅, q4]
         unfold endPos
         by_cases hσ : c₀.nreg 83008 = 1
-        · rw [if_pos hσ, h1.2 hσ]; rfl
-        · rw [if_neg hσ, h2.2 hσ]; rfl
+        · rw [ite_eq_left hσ, h1.2 hσ]; rfl
+        · rw [ite_eq_right hσ, h2.2 hσ]; rfl
       · rw [a₅ _ (by norm_num) (by norm_num) (by simp), v4]
         unfold endPos
         split_ifs <;> rfl
@@ -736,13 +736,13 @@ theorem not_clear_iff {M : Model} {P : Polygon} {N : NF} {r : ℕ} {x : WPos} {�
     intro i hi
     have := hne i hi
     by_cases hσ : σb = 1
-    · rw [if_pos hσ] at this; exact ⟨fun _ => this, fun h' => absurd hσ h'⟩
-    · rw [if_neg hσ] at this; exact ⟨fun h' => absurd h' hσ, fun _ => this⟩
+    · rw [ite_eq_left hσ] at this; exact ⟨fun _ => this, fun h' => absurd hσ h'⟩
+    · rw [ite_eq_right hσ] at this; exact ⟨fun h' => absurd h' hσ, fun _ => this⟩
   · rintro ⟨i, hi, h⟩ hc
     obtain ⟨h1, h2⟩ := hc i hi
     by_cases hσ : σb = 1
-    · rw [if_pos hσ] at h; exact h1 hσ h
-    · rw [if_neg hσ] at h; exact h2 hσ h
+    · rw [ite_eq_left hσ] at h; exact h1 hσ h
+    · rw [ite_eq_right hσ] at h; exact h2 hσ h
 
 /-- **Contract of the exit scan**: the flag `83046` is `1` iff some exit chord of the region
 leaves the candidate in the direction. -/

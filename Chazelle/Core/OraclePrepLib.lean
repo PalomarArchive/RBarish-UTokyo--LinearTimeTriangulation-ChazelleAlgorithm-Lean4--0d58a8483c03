@@ -31,8 +31,8 @@ def forS (ri rn r1 : ℕ) (body : Stmt) : Stmt :=
   .seq (.instr (.constN ri 0)) (.whileLtN ri rn (.seq body (.instr (.addN ri ri r1))))
 
 /-- **The counting loop.**  `I i c`: the invariant after `i` rounds. -/
-theorem forS_exec {P : Polygon} {W : ℕ} {ri rn r1 : ℕ} {body : Stmt} (hir : ri ≠ rn)
-    (hi1 : ri ≠ r1) {n κ : ℕ} (I : ℕ → Config → Prop)
+theorem forS_exec {P : Polygon} {W : ℕ} {ri rn r1 : ℕ} {body : Stmt} (_hir : ri ≠ rn)
+    (_hi1 : ri ≠ r1) {n κ : ℕ} (I : ℕ → Config → Prop)
     (hI : ∀ i c, I i c → WordsBounded W c ∧ c.nreg rn = n ∧ c.nreg r1 = 1)
     (hstab : ∀ i c v, I i c → WordsBounded W { c with nreg := upd c.nreg ri v } →
       I i { c with nreg := upd c.nreg ri v })
@@ -62,12 +62,12 @@ theorem forS_exec {P : Polygon} {W : ℕ} {ri rn r1 : ℕ} {body : Stmt} (hir : 
       have e₂ := Exec.addN (P := P) hw₁ ri ri r1 (by rw [hr₁, hr1₁]; omega)
       refine ⟨_, _, .seq e₁ e₂, ⟨i + 1, ?_, ?_, by omega⟩, ?_, ?_⟩
       · exact hstab _ _ _ hI₁ e₂.wb_right
-      · simp only [Config.nreg_mk, upd_same]; rw [hr₁, hr1₁]
-      · simp only [Config.nreg_mk, upd_same]; rw [hr₁, hr1₁, hri]
+      · simp only [upd_same]; rw [hr₁, hr1₁]
+      · simp only [upd_same]; rw [hr₁, hr1₁, hri]
         have : (n - (i + 1)) * (κ + 3) + (κ + 3) = (n - i) * (κ + 3) := by
           rw [← Nat.succ_mul]; congr 1; omega
         omega
-      · simp only [Config.nreg_mk, upd_same]; rw [hr₁, hr1₁, hri]; omega)
+      · simp only [upd_same]; rw [hr₁, hr1₁, hri]; omega)
     ⟨0, I₀, by rw [hc₀]; simp, Nat.zero_le _⟩
   obtain ⟨-, hrn, -⟩ := hI i c' hI'
   rw [hi, hrn] at hstop
@@ -141,8 +141,8 @@ theorem scatS_exec {P : Polygon} {W : ℕ} {ri rn r1 ra rv : ℕ} {body : Stmt} 
     (fun i d ⟨hw, hr, _⟩ => ⟨hw, by rw [hr rn hBn (Ne.symm hir)]; exact hn,
       by rw [hr r1 hB1 (Ne.symm hi1)]; exact h1⟩)
     (fun i d v ⟨_, hr, hrr, hm, hrm, ho, hJd⟩ hw' => ⟨hw', fun r hB hri => by
-        simp only [Config.nreg_mk]; rw [upd_other _ _ _ hri]; exact hr r hB hri, hrr, hm, hrm, ho,
-      hJ d _ hJd (fun r _ hri => by simp only [Config.nreg_mk]; rw [upd_other _ _ _ hri])
+        simp only; rw [upd_other _ _ _ hri]; exact hr r hB hri, hrr, hm, hrm, ho,
+      hJ d _ hJd (fun r _ hri => by simp only; rw [upd_other _ _ _ hri])
         (fun _ _ => rfl)⟩)
     (fun i d hin ⟨hwd, hr, hrr, hm, hrm, ho, hJd⟩ hri => by
       obtain ⟨d₁, k₁, e₁, hk₁, f₁, ha₁, hv₁⟩ := hbody i d hin hJd hwd hri
@@ -155,7 +155,7 @@ theorem scatS_exec {P : Polygon} {W : ℕ} {ri rn r1 ra rv : ℕ} {body : Stmt} 
       · exact f₁.2.2.2.1.trans hrm
       · exact f₁.2.2.2.2.trans ho
       · refine hJ d _ hJd (fun r hB _ => f₁.1 r hB) (fun a ha => ?_)
-        simp only [Config.nmem_mk]
+        simp only
         rw [ha₁, upd_other _ _ _ (fun e => by have := hg i hin; omega), f₁.2.2.1])
     hw hnW (fun d hwd h0 hr hm hrr hrm ho => ⟨hwd, fun r _ hri => hr r hri,
       fun r _ => by rw [hrr], by rw [hm]; rfl, hrm, ho,
@@ -240,9 +240,9 @@ theorem emitS_exec {P : Polygon} {W : ℕ} {ri rn r1 rf rv1 rv2 rR1 rR2 rc rt : 
     (fun i d ⟨hw, hr, _⟩ => ⟨hw, by rw [hr rn hBn (Ne.symm hin) hnc hnt]; exact hn,
       by rw [hr r1 hB1 (Ne.symm hi1) h1c h1t]; exact h1⟩)
     (fun i d v ⟨_, hr, hrr, hc, hp, hm, hrm, ho, hJd⟩ hw' => ⟨hw', fun r hB hri hrc hrt => by
-        simp only [Config.nreg_mk]; rw [upd_other _ _ _ hri]; exact hr r hB hri hrc hrt, hrr,
-      by simp only [Config.nreg_mk]; rw [upd_other _ _ _ (Ne.symm hic)]; exact hc, hp, hm, hrm,
-      ho, hJ d _ hJd (fun r _ hri _ _ => by simp only [Config.nreg_mk]; rw [upd_other _ _ _ hri])
+        simp only; rw [upd_other _ _ _ hri]; exact hr r hB hri hrc hrt, hrr,
+      by simp only; rw [upd_other _ _ _ (Ne.symm hic)]; exact hc, hp, hm, hrm,
+      ho, hJ d _ hJd (fun r _ hri _ _ => by simp only; rw [upd_other _ _ _ hri])
         (fun _ _ => rfl)⟩)
     (fun i d hin' ⟨hwd, hr, hrr, hc, hp, hm, hrm, ho, hJd⟩ hri => by
       obtain ⟨d₁, k₁, e₁, hk₁, f₁, hn₁, hs₁⟩ := hbody i d hin' hJd hwd hri
@@ -283,13 +283,12 @@ theorem emitS_exec {P : Polygon} {W : ℕ} {ri rn r1 rf rv1 rv2 rR1 rR2 rc rt : 
           have u5 := upd_other d₁.nreg rt (d₁.nreg rR2 + d₁.nreg rc) hct
           have u6 := upd_other d₁.nreg rt (d₁.nreg rR2 + d₁.nreg rc) h1t
           exec_block
-          · config_simp; rw [hR1₁, hc₁]; omega
+          · rw [hR1₁, hc₁]; omega
           · config_simp; rw [u1, u2, hR2₁, hc₁]; omega
           · config_simp; rw [u1, u2, u5, u6, hc₁, h1₁]; omega
           · refine ⟨rfl, ?_, ?_, rfl, rfl, rfl⟩
             · config_simp
               rw [u1, u2, u5, u6, hR2₁, hc₁, h1₁]
-              try (funext r; simp only [upd]; split_ifs <;> first | omega | rfl)
             · config_simp
               rw [u3, u1, u2, u4, hR1₁, hR2₁, hc₁, hv1, hv2]
         have hne12 : ∀ t, t < n → R1 + c₀ + t ≠ R2 + (c₀ + L.length) := fun t ht => by omega

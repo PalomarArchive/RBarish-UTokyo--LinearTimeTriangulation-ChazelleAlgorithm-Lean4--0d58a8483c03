@@ -118,7 +118,7 @@ theorem region_sub_dom (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily Q S
   exact hset z hz (hzt ▸ C.top_mem_set)
 
 /-- **Every host point is a chain vertex.** -/
-theorem host_vertex (h3' : 3 ≤ nk (interiorModel Q) S R) {i : ℕ}
+theorem host_vertex (_h3' : 3 ≤ nk (interiorModel Q) S R) {i : ℕ}
     (hi : i < nk (interiorModel Q) S R) :
     ∃ k, k ≤ (hostChain Q S R g h3).m ∧
       (hostChain Q S R g h3).vertex k = hostPt (interiorModel Q).W (hk (interiorModel Q) S R i) := by

@@ -149,7 +149,7 @@ theorem sortTask : SortTask := by
     rw [fr₃.2.2.1 a (by rw [A₂]; omega)]; exact m₁ a ha
   have ctx₄ : SsCtx J d2 RB S A m₀ c₄ :=
     ⟨kr₄ (sw 2) (by ssoSrt) (by ssoSrt) (by ssoSrt) (by ssoSrt),
-      (kr₄ cGW (by simp [cGW, sw]) (by simp [cGW, sw]) (by simp [cGW, sw, sB, aB])
+      (kr₄ cGW (by simp [cGW, sw]) (by simp [cGW, sw]) (by simp [cGW, sw])
         (by simp [cGW, sw])).trans hgw,
       kr₄ gRB (by ssoSrt) (by ssoSrt) (by ssoSrt) (by ssoSrt), kr₄ gRC (by ssoSrt) (by ssoSrt) (by ssoSrt) (by ssoSrt),
       (kr₄ K0 (by ssoSrt) (by ssoSrt) (by ssoSrt) (by ssoSrt)).trans k0,

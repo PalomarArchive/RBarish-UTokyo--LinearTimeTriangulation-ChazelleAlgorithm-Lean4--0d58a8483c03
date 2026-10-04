@@ -155,7 +155,7 @@ theorem leafCmpG_exec {P : Polygon} {W : ℕ} {M : Model} {R : ℕ} (hR : RegsOK
       ⟨by rw [hc₂]; simp only [upd_same]; exact b₁.1,
         by rw [hc₂]; simp only [upd_same]; exact b₁.2⟩
     refine b2.of_eq ?_
-    simp only [Config.nreg_mk, upd, show R + 246 ≠ R + 247 by omega, ↓reduceIte]
+    simp only [upd, show R + 246 ≠ R + 247 by omega, ↓reduceIte]
     exact f₃.1 _ (opW_R hBx hR (by omega) (by omega))
   · exact ⟨by simp only [upd_same]; exact b₃.1, by simp only [upd_same]; exact b₃.2⟩
   · have g3 : FrameB (BcmpG R Bx) c₂ c₃ := frameB_mono f₃ (fun r hr => by simp [BcmpG, hr])

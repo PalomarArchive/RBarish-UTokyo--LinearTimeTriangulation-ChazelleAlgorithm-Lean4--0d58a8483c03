@@ -32,7 +32,7 @@ variable {Q : Polygon} {S : Set (Set Point)} {R : Set Point}
 /-- **The start of a cyclic interval**: if `x` is not in `(a, b)` but the gap `(x, y)` is, then
 `x = a`. -/
 theorem cyc_start {n : ℝ} {a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn : x < n)
-    (hy0 : 0 ≤ y) (hyn : y < n) (ha0 : 0 ≤ a) (han : a < n)
+    (hy0 : 0 ≤ y) (hyn : y < n) (_ha0 : 0 ≤ a) (_han : a < n)
     (hsub : ∀ z, 0 ≤ z → z < n → sideInArc x y z → sideInArc a b z)
     (hnot : ¬ sideInArc a b x) : x = a := by
   -- a point of the gap just after `x`, below any given bound `u > x`
@@ -45,7 +45,7 @@ theorem cyc_start {n : ℝ} {a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn
       · have := lt_min hu h; linarith
       · have := min_le_right u y; linarith
       · apply hsub _ (by have := lt_min hu h; linarith) (by have := min_le_right u y; linarith)
-        unfold sideInArc; rw [if_pos h]
+        unfold sideInArc; rw [ite_eq_left h]
         constructor
         · have := lt_min hu h; linarith
         · have := min_le_right u y; have := lt_min hu h; linarith
@@ -56,11 +56,11 @@ theorem cyc_start {n : ℝ} {a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn
       · have := min_le_right u n; have := lt_min hu hxn; linarith
       · apply hsub _ (by have := lt_min hu hxn; linarith)
           (by have := min_le_right u n; have := lt_min hu hxn; linarith)
-        unfold sideInArc; rw [if_neg (not_lt.2 h.le)]
+        unfold sideInArc; rw [ite_eq_right (not_lt.2 h.le)]
         left; have := lt_min hu hxn; linarith
   unfold sideInArc at hnot hpt
   by_cases hab : a < b
-  · simp only [if_pos hab] at hnot hpt
+  · simp only [ite_eq_left hab] at hnot hpt
     by_contra hne
     rcases lt_or_gt_of_ne hne with h | h
     · obtain ⟨z, h1, h2, -, -, h3, -⟩ := hpt a h
@@ -70,7 +70,7 @@ theorem cyc_start {n : ℝ} {a b x y : ℝ} (hxy : x ≠ y) (hx0 : 0 ≤ x) (hxn
         by_contra hb; push Not at hb; exact hnot ⟨h, hb⟩
       obtain ⟨z, h1, -, -, -, -, h3⟩ := hpt (x + 1) (by linarith)
       linarith
-  · simp only [if_neg hab] at hnot hpt
+  · simp only [ite_eq_right hab] at hnot hpt
     push Not at hnot
     by_contra hne
     have hxa : x < a := lt_of_le_of_ne hnot.1 hne

@@ -21,7 +21,7 @@ theorem stHead_val (m f : ℕ → ℕ) :
     regB m stHead f kE = f cGL ∧ regB m stHead f kH = 0 ∧ regB m stHead f kN = 0 ∧
       regB m stHead f sP = 0 ∧ regB m stHead f aF = 0 ∧ regB m stHead f dF = 0 := by
   simp only [stHead, regB, regI, upd, kE, kH, kN, sP, aF, dF, cGL, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   exact ⟨trivial, trivial, trivial, trivial, trivial, trivial⟩
 
 /-- The registers of the head. -/

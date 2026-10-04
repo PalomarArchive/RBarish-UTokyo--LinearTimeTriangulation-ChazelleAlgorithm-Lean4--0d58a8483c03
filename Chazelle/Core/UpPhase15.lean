@@ -49,7 +49,7 @@ theorem rowBody_exec {c : Config} (hw : WordsBounded W c) {j p x Al : ℕ}
     (h40 : c.nreg 170040 = j) (h41 : c.nreg 170041 = p) (h42 : c.nreg 170042 = x)
     (hA : c.nreg ALLOC = Al) (h20 : c.nreg 170020 = 1) (h21 : c.nreg 170021 = 2)
     (h22 : c.nreg 170022 = 3) (hp3 : 3 ≤ p) (hx : x + 4 ≤ p - 3) (hWp : p ≤ W)
-    (hWA : Al + 3 ≤ W) (hj : 1 ≤ j) :
+    (hWA : Al + 3 ≤ W) (_hj : 1 ≤ j) :
     ∃ c' k, Exec P W rowBody c c' k ∧ k = 15 ∧ WordsBounded W c' ∧
       c'.nreg 170040 = j - 1 ∧ c'.nreg 170041 = p - 3 ∧ c'.nreg 170042 = c.nmem (x + 3) ∧
       c'.nreg ALLOC = Al + 3 ∧
@@ -68,18 +68,18 @@ theorem rowBody_exec {c : Config} (hw : WordsBounded W c) {j p x Al : ℕ}
   · config_simp; simp only [h40, h20]
   · config_simp; simp only [h41, h22]
   · config_simp; simp only [h42, h22, h41, h20, h21, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h22]
   · config_simp; simp only [h42, h22, h41, h20, h21, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [h42, h22, h41, h20, h21, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [h42, h22, h41, h20, h21, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [h42, h22, h41, h20, h21, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · unfold RowBRG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 32000000 in
@@ -111,7 +111,7 @@ theorem rowS_exec {c : Config} (hw : WordsBounded W c) {hp g x cnt R' : ℕ}
     refine ⟨rfl, ‹_›, by config_simp; exact h08, by config_simp; simp only [hA, h08]; omega,
       by config_simp; exact h18, by config_simp; exact hA, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
     unfold RowRG at hr
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have g1 : ∀ r, ¬ RowRG r → c1.nreg r = c.nreg r := fr1
   have c1A : c1.nreg ALLOC = R' := by rw [g1 _ (by unfold RowRG; rw [hAl]; omega)]; exact hA

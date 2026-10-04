@@ -83,7 +83,7 @@ theorem mem_dedup {pr : ℕ → ℕ × ℕ} {s : ℕ → ℕ} {n : ℕ} (hsurj :
         have := Nat.find_min hex (show t0 - 1 < t0 by omega)
         exact this ⟨by omega, by rw [← e, e0]⟩
     unfold dedupF
-    rw [if_pos ⟨h0, hcond⟩, e0]
+    rw [ite_eq_left ⟨h0, hcond⟩, e0]
 
 end
 

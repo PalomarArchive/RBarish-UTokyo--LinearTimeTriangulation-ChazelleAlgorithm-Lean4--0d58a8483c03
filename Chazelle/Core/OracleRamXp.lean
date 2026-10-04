@@ -71,7 +71,7 @@ theorem xpVtx_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
   unfold xpVtx
   exec_block
   · omega
-  · exact ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => by config_simp <;> upd_solve⟩
+  · exact ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => by config_simp; upd_solve⟩
 
 theorem xpEdge_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} {V : QV}
     (hv : QVOK P C V) (c : Config) (hw : WordsBounded W c) (hq : QConst P V c)
@@ -93,7 +93,7 @@ theorem xpEdge_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain}
     · config_simp; rw [hq.six, hq.sS, hwdef]; rw [hv.m] at hE; omega
     · refine ⟨rfl, ?_, fun r hr => ?_⟩
       · config_simp; rw [hq.six, hq.sS, hwdef]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨c₂, k₂, e₂, hk₂, v₂, r₂, -⟩ := modSub_exec (P := P) (r := 120127) (nr := 120019)
     (by decide) c₁ e₁.wb_right (by rw [v₁, r₁ _ (by decide), hq.twoM, hv.m]; rw [hv.m] at hE; omega)
   rw [v₁, r₁ _ (by decide), hq.twoM, hv.m] at v₂
@@ -110,7 +110,7 @@ theorem xpEdge_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain}
     · refine ⟨_, _, .ifLtN_true (by rw [htj, hm2]; exact hlt) (Exec.copyN e₂.wb_right _ _),
         by omega, ?_, fun r hr => ?_⟩
       · config_simp; rw [htj]; unfold tci; rw [ite_eq_left hlt]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
     · have w₂ := e₂.wb_right
       obtain ⟨c₃, k₃, e₃, hk₃, v₃, r₃⟩ : ∃ c₃ k₃, Exec P W
           (block [.subN 120126 120019 120011, .subN 120126 120126 120127]) c₂ c₃ k₃ ∧ k₃ = 2 ∧
@@ -120,7 +120,7 @@ theorem xpEdge_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain}
         refine ⟨rfl, ?_, fun r hr => ?_⟩
         · config_simp
           rw [R₂ _ (by decide), R₂ _ (by decide), hq.twoM, hq.one, htj, hv.m]
-        · config_simp <;> upd_solve
+        · config_simp; upd_solve
       refine ⟨c₃, _, .ifLtN_false (by rw [htj, hm2]; exact hlt) e₃, by omega, ?_, r₃⟩
       rw [v₃]; unfold tci; rw [ite_eq_right hlt]
   have hci := tci_lt C (w - 6)
@@ -140,7 +140,7 @@ theorem xpEdge_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain}
     exec_block
     · omega
     · exact ⟨rfl, by config_simp, by config_simp, by config_simp,
-        fun r h1 h2 h3 => by config_simp <;> upd_solve⟩
+        fun r h1 h2 h3 => by config_simp; upd_solve⟩
   obtain ⟨x123, x124, x125, r₆⟩ := v₆
   have R : ∀ r, (r < 120123 ∨ 120127 < r) → c₆.nreg r = c.nreg r := fun r hr => by
     rw [r₆ r (by omega) (by omega) (by omega), r₅ r (by omega), r₄ r (by omega), r₃ r (by omega),

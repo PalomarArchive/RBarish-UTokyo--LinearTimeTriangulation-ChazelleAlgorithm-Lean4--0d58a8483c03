@@ -77,9 +77,8 @@ theorem baseB_exec {c : Config} (hw : WordsBounded W c) :
       c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   unfold baseB
   exec_block
-  all_goals try (config_simp; omega)
   refine ⟨rfl, ‹_›, by config_simp, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 4000000 in
@@ -93,7 +92,7 @@ theorem epiB_exec {c : Config} (hw : WordsBounded W c) {B : ℕ} (h66 : c.nreg 1
   exec_block
   all_goals try (config_simp; (try simp only [h66, h24]); omega)
   refine ⟨rfl, ‹_›, by config_simp; simp only [h66, h24], fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 end proofs

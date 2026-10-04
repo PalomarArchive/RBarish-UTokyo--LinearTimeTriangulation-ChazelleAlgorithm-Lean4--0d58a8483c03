@@ -45,10 +45,10 @@ theorem bumpS_exec {c : Config} (hw : WordsBounded W c) {E : ℕ} (h1 : c.nreg 1
       rw [e2] at htest
       have ex := Exec.addN (P := P) hw1 ALLOC ALLOC 130001 (by rw [e1]; omega)
       refine ⟨_, 1, ex, ⟨ex.wb_right, ?_, fun r hr => ?_, hm1, hrr1, hrm1, ho1⟩, ?_, ?_⟩
-      · simp only [Config.nreg_mk, Machine.upd_same]; rw [e1]; omega
-      · simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ hr]; exact hr1 r hr
-      · simp only [Config.nreg_mk, Machine.upd_same]; rw [e1]; omega
-      · simp only [Config.nreg_mk, Machine.upd_same]; rw [e1])
+      · simp only [Machine.upd_same]; rw [e1]; omega
+      · simp only; rw [Machine.upd_other _ _ _ hr]; exact hr1 r hr
+      · simp only [Machine.upd_same]; rw [e1]; omega
+      · simp only [Machine.upd_same]; rw [e1])
     ⟨hw, hA, fun r _ => rfl, rfl, rfl, rfl, rfl⟩
   have e2 : c'.nreg 130086 = E := by rw [hr' _ (by rw [hAl]; omega)]; exact hE
   rw [e2] at htest

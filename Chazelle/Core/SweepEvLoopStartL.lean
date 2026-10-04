@@ -99,7 +99,7 @@ theorem stLab_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
   · have h0 : c.nreg aF = 0 := by rw [hK₀.2.1] at h; omega
     have hok : okB W c.nmem vEndL c.nreg := by
       simp only [vEndL, okB, okI, regI, upd, zT, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
       have e1 : c.nreg 240041 = 6 + tpos J.right 0 := g1
       have e2 : c.nreg 240042 = rL1 J := g2
       have e3 : c.nreg 240043 = rL2 J := g3
@@ -108,7 +108,7 @@ theorem stLab_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
       exact ⟨⟨iscrT, by omega⟩, ⟨iscrT, by omega⟩, ⟨iscrT, by omega⟩, trivial⟩
     have hv : regB c.nmem vEndL c.nreg zT = 6 + tpos J.right 0 + rL1 J + rL2 J + rδ J := by
       simp only [vEndL, regB, regI, upd, zT, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
       have e1 : c.nreg 240041 = 6 + tpos J.right 0 := g1
       have e2 : c.nreg 240042 = rL1 J := g2
       have e3 : c.nreg 240043 = rL2 J := g3
@@ -198,7 +198,7 @@ theorem stGap_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
     -- the second gap region
     have hok2 : okB W c₂.nmem gap2L c₂.nreg := by
       simp only [gap2L, okB, okI, regI, upd, zT, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
       have e1 : c₂.nreg 240041 = 6 + tpos J.right 0 := (cst 41 (Or.inl rfl)).trans g1
       have e2 : c₂.nreg 240042 = rL1 J := (cst 42 (Or.inr (Or.inl rfl))).trans g2
       have e4 : c₂.nreg 240044 = rδ J := (cst 44 (Or.inr (Or.inr rfl))).trans g4
@@ -206,7 +206,7 @@ theorem stGap_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
       exact ⟨⟨iscrT, by omega⟩, ⟨iscrT, by omega⟩, trivial⟩
     have hv2 : regB c₂.nmem gap2L c₂.nreg zT = 6 + tpos J.right 0 + rL1 J + rδ J := by
       simp only [gap2L, regB, regI, upd, zT, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
       have e1 : c₂.nreg 240041 = 6 + tpos J.right 0 := (cst 41 (Or.inl rfl)).trans g1
       have e2 : c₂.nreg 240042 = rL1 J := (cst 42 (Or.inr (Or.inl rfl))).trans g2
       have e4 : c₂.nreg 240044 = rδ J := (cst 44 (Or.inr (Or.inr rfl))).trans g4

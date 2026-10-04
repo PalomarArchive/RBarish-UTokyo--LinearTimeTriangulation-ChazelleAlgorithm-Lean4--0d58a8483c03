@@ -273,7 +273,7 @@ theorem fin_irs (hId : IInv W c₀ d) (hK₀ : Consts c₀) (hB : d.nreg kqB ≤
       have h3 : r ≠ kL + 2 := fun h => hr (Or.inr ⟨by omega, by omega⟩)
       have h4 : r ≠ kL + 3 := fun h => hr (Or.inr ⟨by omega, by omega⟩)
       rw [hd']
-      simp only [cpLabL, regB, regI, Config.nreg_mk]
+      simp only [cpLabL, regB, regI]
       rw [upd_other _ _ _ h4, upd_other _ _ _ h3, upd_other _ _ _ h2, upd_other _ _ _ h1,
         upd_other _ _ _ h0]
     · rw [hd']

@@ -131,7 +131,7 @@ theorem shared_iff₁ (hP : J.P.Simple) (Q : Polygon) {x : WPos}
 
 /-! ## The geometric conditions of the local hits -/
 
-theorem sideChain_zero' : sideChain J 0 = J.left := if_pos rfl
+theorem sideChain_zero' : sideChain J 0 = J.left := ite_eq_left rfl
 
 /-- **The query position** of side `0` satisfies `LHGeo` in the model of `C₁`. -/
 theorem lhGeo_query {P : Polygon} {q : ℕ × ℕ × ℕ} (hq : QueryOK J (Qof P) 0 q)
@@ -152,7 +152,7 @@ theorem sideLeft_congr {W W' : Polygon} {p p' : ℕ} {t : ℝ} (ht : t ≠ 0)
     (ha : W.vtx p = W'.vtx p') (hb : W.vtx ((p + 1) % W.n) = W'.vtx ((p' + 1) % W'.n))
     (x : Point) : sideLeft W p t x ↔ sideLeft W' p' t x := by
   unfold sideLeft sidePrev sideNext sidePt
-  rw [if_neg ht, if_neg ht, ha, hb]
+  rw [ite_eq_right ht, ite_eq_right ht, ha, hb]
 
 /-- **The box twin**: a query position on a vertical side of the box satisfies `LHGeo` in the
 model of `C₂` when it is not above the top of `C₂`. -/

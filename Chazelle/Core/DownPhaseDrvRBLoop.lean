@@ -164,7 +164,7 @@ theorem bsBody_exec {c₀ : Config} {m₁ bk : ℕ → ℕ} {n A base Cb Sb Rb D
       exec_block
       all_goals try (config_simp; (try simp only [I.r37, I.r50, I.r36, I.r48, hl1, hl2, hst, hcn]); omega)
       refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> config_simp <;>
-        simp only [I.r37, I.r50, I.r36, I.r48, hl1, hl2, hst, hcn] <;> omega
+        simp only [I.r37, I.r50, I.r36, I.r48, hl1, hl2, hst, hcn]; omega
     exact ⟨d₁, k₁, e₁, hk₁, v55, v54, v50, hm₁, exec_frameM e₁ wrM_bs1⟩
   have g₁ : ∀ r, Bbl r = false → d₁.nreg r = d.nreg r := hf₁.1
   have w₁ := e₁.wb_right
@@ -222,7 +222,7 @@ theorem bsBody_exec {c₀ : Config} {m₁ bk : ℕ → ℕ} {n A base Cb Sb Rb D
     by rw [show d₃.nreg ALLOC = d₂.nreg ALLOC from g₃ _ (by decide)]; have := I.alloc; omega,
     fun a ha => ?_, fun b hb => ?_, fun b hb1 hb2 => ?_, fun r hr hb hra => ?_,
     fun r h1 h2 => ?_, fun r hr hb => ?_, fun a ha => ?_, ?_⟩
-  · rw [hd₃]; simp only [Config.nreg_mk, Machine.upd_same]
+  · rw [hd₃]; simp only [Machine.upd_same]
     rw [v50₂, v34₂]
   · show d₂.nmem a = m₁ a
     rw [hm₂ a (by rw [hA₁]; have := I.alloc; omega) (Or.inl (by omega)), hlow₁ a ha]

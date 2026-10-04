@@ -338,7 +338,7 @@ theorem touches_of_along_before (hM : WalkAx M) {F : Set (Set Point)} (hF : F �
 
 /-- A chord of the family attached at a walk vertex is attached at the position of the vertex
 when some chord is attached at its key. -/
-theorem attach_of_cut (hM : WalkAx M) {F : Set (Set Point)} {p : ℕ} (hk : M.IsCut F ((p : ℝ) + 0)) :
+theorem attach_of_cut (_hM : WalkAx M) {F : Set (Set Point)} {p : ℕ} (hk : M.IsCut F ((p : ℝ) + 0)) :
     ∃ c ∈ F, SideAttach M.W c p 0 := by
   obtain ⟨c, hc, p', t', hA', hkey⟩ := hk
   obtain ⟨hpp, htt⟩ := sideKey_inj le_rfl one_pos hA'.2.1 hA'.2.2.1 hkey

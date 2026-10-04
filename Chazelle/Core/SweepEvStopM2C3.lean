@@ -132,7 +132,7 @@ theorem m2cS_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c₀
       · rcases hq with rfl | rfl <;> rcases h with h | h | h <;>
           simp [pE2, pH2, lE, lH, lD, sw] at h
       · rcases hq with rfl | rfl <;> rcases h with (h | h) | h <;>
-          simp [pE2, pH2, r2F, sw] at h <;> omega
+          simp [pE2, pH2, r2F, sw] at h
     refine ⟨⟨hres, fun _ _ => ⟨by rw [k2 pE2 (Or.inl rfl)]; exact hpe2,
       by rw [k2 pE2 (Or.inl rfl), k2 pH2 (Or.inr rfl)]; exact hpp2,
       by rw [k2 pE2 (Or.inl rfl), k2 pH2 (Or.inr rfl)]; exact harr⟩⟩,

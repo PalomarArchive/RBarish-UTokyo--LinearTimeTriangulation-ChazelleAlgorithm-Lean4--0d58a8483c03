@@ -70,7 +70,7 @@ theorem gamma_pos (hP : C.P.Simple) (hC : IsCanonicalNF (chainModel C) Q N γ 4)
       intro q hq
       rw [Finset.mem_singleton] at hq; subst hq
       refine ⟨by rw [hnW]; omega, show 6 ≤ 6 ∧ 6 < 2 * C.m + 6 by omega, ?_⟩
-      unfold sideInArc; rw [if_neg (lt_irrefl _)]; left; norm_num)
+      unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; left; norm_num)
     have := arcWt_le_gamma hGM hF hsg hU harc
     simp at *; omega
 
@@ -127,7 +127,7 @@ theorem scanLen_le (hP : C.P.Simple) (hC : IsCanonicalNF (chainModel C) Q N γ 4
   have hw := wrap_iff hN hGM hp
   unfold scanLenR
   by_cases hwr : p + 1 < N.arcs.length
-  · rw [if_pos hwr]
+  · rw [ite_eq_left hwr]
     have hab := hw.2 hwr
     rw [hsk, hek] at hab
     have hT := card_le_arcWt (M := chainModel C) (a := sk (chainModel C) Q N p)
@@ -135,7 +135,7 @@ theorem scanLen_le (hP : C.P.Simple) (hC : IsCanonicalNF (chainModel C) Q N γ 4
         intro q hq
         rw [Finset.mem_filter, Finset.mem_Ioo] at hq
         refine ⟨by rw [hnW]; omega, hq.2, ?_⟩
-        rw [hsk, hek]; unfold sideInArc; rw [if_pos hab]
+        rw [hsk, hek]; unfold sideInArc; rw [ite_eq_left hab]
         have h1 : (se : ℝ) + 1 ≤ q := by exact_mod_cast hq.1.1
         have h2 : (q : ℝ) + 1 ≤ ee := by exact_mod_cast hq.1.2
         constructor <;> linarith)
@@ -143,7 +143,7 @@ theorem scanLen_le (hP : C.P.Simple) (hC : IsCanonicalNF (chainModel C) Q N γ 4
       rw [Finset.mem_Ioo] at hq; omega)
     rw [Nat.card_Ioo] at hc
     constructor <;> omega
-  · rw [if_neg hwr]
+  · rw [ite_eq_right hwr]
     have hab : ¬ (sk (chainModel C) Q N p < ek (chainModel C) Q N p) := fun h => hwr (hw.1 h)
     have hab' := hab
     rw [hsk, hek] at hab'
@@ -157,7 +157,7 @@ theorem scanLen_le (hP : C.P.Simple) (hC : IsCanonicalNF (chainModel C) Q N γ 4
         intro q hq
         rw [Finset.mem_filter, Finset.mem_union, Finset.mem_Ioo, Finset.mem_range] at hq
         refine ⟨by rw [hnW]; omega, hq.2, ?_⟩
-        unfold sideInArc; rw [if_neg hab, hsk, hek]
+        unfold sideInArc; rw [ite_eq_right hab, hsk, hek]
         rcases hq.1 with h | h
         · left
           have h1 : (se : ℝ) + 1 ≤ q := by exact_mod_cast h.1

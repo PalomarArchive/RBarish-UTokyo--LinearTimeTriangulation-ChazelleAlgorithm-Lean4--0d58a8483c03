@@ -167,7 +167,7 @@ theorem ssBody_step {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ :
     by_cases hle : KLe (ssKey P J m₀ RB x) (ssKey P J m₀ RB x')
     · -- equal keys: skipped
       have heq : ssKey P J m₀ RB x' = ssKey P J m₀ RB x := KLe.antisymm' hsort hle
-      have b1 : d₃.nreg 30002 = 1 := by rw [hbit, if_pos (hiff.2 hle)]
+      have b1 : d₃.nreg 30002 = 1 := by rw [hbit, ite_eq_left (hiff.2 hle)]
       have t : d₃.nreg K0 < d₃.nreg 30002 := by rw [K0₃, b1]; omega
       obtain ⟨d', ex', hI'⟩ := adv d₃ O e₃.wb_right qX₃
         (by rw [k₃ srJ (kb _ (by ssoSrt) (by ssoSrt)), k₂ srJ (by ssoSrt) (by ssoSrt), qJ₁])
@@ -188,7 +188,7 @@ theorem ssBody_step {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ :
       refine ⟨d', _, .seq e₁ (.seq (.ifLtN_true hlt (.seq e₂ (.seq e₃
         (.ifLtN_true t (.skip e₃.wb_right))))) ex'), by simp [ssRd]; omega, by simp [ssRd]; omega, hI'⟩
     · -- a new key: written
-      have b0 : d₃.nreg 30002 = 0 := by rw [hbit, if_neg (fun h => hle (hiff.1 h))]
+      have b0 : d₃.nreg 30002 = 0 := by rw [hbit, ite_eq_right (fun h => hle (hiff.1 h))]
       have t : ¬ d₃.nreg K0 < d₃.nreg 30002 := by rw [K0₃, b0]; omega
       have hne : ∀ y, L[j - 1]? = some y → ssKey P J m₀ RB y ≠ ssKey P J m₀ RB x := by
         intro y hy h

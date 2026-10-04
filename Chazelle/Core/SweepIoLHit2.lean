@@ -118,7 +118,7 @@ theorem boxHole_ok (C : Chain) (hP : C.P.Simple) (Q : Polygon) {e h : ℕ} (he :
     rw [k0, k1]
     unfold sideInArc
     push_cast
-    rw [if_pos (by linarith)]
+    rw [ite_eq_left (by linarith)]
     constructor <;> linarith
   · simp only [List.mem_singleton] at hg
     subst hg
@@ -302,7 +302,7 @@ theorem lhHoles_irs {C : Chain} (hI : IInv W c₀ c) (hK : Consts c₀) (hctx : 
     have hpar0 : 0 < (chainModel C).param (Qof P) x := ShootCut.box_param_pos' C (Qof P) hbox hpp.1 hy
     have hok : okB W c.nmem boxL c.nreg := by
       simp only [boxL, okB, okI, regI, upd, lE, K1, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+      simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_false]
       have e1 : c.nreg 240611 = 1 := k1
       have eE : c.nreg 241103 = c.nreg lE := rfl
       refine ⟨⟨iscr_sw (by norm_num) (by norm_num), by omega⟩, iscr_sw (by norm_num) (by norm_num),

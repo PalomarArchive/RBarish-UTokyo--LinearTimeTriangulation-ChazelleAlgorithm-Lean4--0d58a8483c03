@@ -29,7 +29,7 @@ variable {J : Merge.Junction}
 
 /-- A chord of `F₂⁺` going east (west) from a point `w` of `C₂`, and a chord of `S₂` going the same
 way from `w`: the first lies in the second. -/
-theorem slb_sub_same_way (hP : J.P.Simple) {S₂ : Set (Set Point)}
+theorem slb_sub_same_way (_hP : J.P.Simple) {S₂ : Set (Set Point)}
     (hS₂ : S₂ ⊆ Merge.augChords J.right) {e c : Set Point} (he : e ∈ F₂plus J S₂)
     (hc : c ∈ S₂) {w : Point} (hwe : w ∈ e) (hwc : w ∈ c)
     (hdir : ((∀ z ∈ e, w.1 ≤ z.1) ∧ ∀ z ∈ c, w.1 ≤ z.1) ∨

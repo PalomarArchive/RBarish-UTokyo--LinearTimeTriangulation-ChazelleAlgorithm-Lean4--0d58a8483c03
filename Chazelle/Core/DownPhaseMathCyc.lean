@@ -96,10 +96,10 @@ theorem two_chords_vertex (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily 
   set zm : Point := (y.1 - ε, Y) with hzm
   have hdp : dist zp y = ε := by
     rw [Prod.dist_eq]
-    simp [hzp, Real.dist_eq, hyc.1, abs_of_pos hε0, hε0.le]
+    simp [hzp, hyc.1, abs_of_pos hε0, hε0.le]
   have hdm : dist zm y = ε := by
     rw [Prod.dist_eq]
-    simp [hzm, Real.dist_eq, hyc.1, abs_of_pos hε0, hε0.le]
+    simp [hzm, hyc.1, abs_of_pos hε0, hε0.le]
   have hzpy : zp ≠ y := by
     intro h; have := congrArg Prod.fst h; simp [hzp] at this; linarith
   have hzmy : zm ≠ y := by
@@ -383,8 +383,11 @@ theorem arcGap_step {i : ℕ} (hi : i < nk (interiorModel Q) S R)
     linarith
   · exact ⟨fun _ => hyv, fun hni => absurd (by rw [hyv, Nat.floor_natCast]) hni⟩
 
+omit hQ hFam hne hR in
 /-- The gaps of an arc are arc gaps. -/
-theorem arcData_gap {l r : ℝ} {i_l d : ℕ} (harc : (interiorModel Q).IsArc S R l r)
+theorem arcData_gap (_hQ : Q.Simple) (_hFam : (interiorModel Q).ChordFamily Q S) (_hne : S.Nonempty)
+    (_hR : R ∈ (interiorModel Q).regions S) {l r : ℝ} {i_l d : ℕ}
+    (harc : (interiorModel Q).IsArc S R l r)
     (hD : ArcData (interiorModel Q) S R l r i_l d) {j : ℕ} (hj : j < d) :
     ArcGap (interiorModel Q) S R ((i_l + j) % nk (interiorModel Q) S R) := by
   refine ⟨l, r, harc, fun x hx0 hxn hin => hD.gaps j hj x hx0 hxn ?_⟩
@@ -506,7 +509,7 @@ theorem arc_run (hdh : DistinctHeights Q) {l r : ℝ} {i_l d : ℕ}
       rw [hkk] at hin
       have hlr : l < r := lt_of_le_of_ne h (fun e => (WalkAx.arc_cuts hne harc).2.2 e)
       unfold sideInArc at hin
-      rw [if_pos hlr] at hin
+      rw [ite_eq_left hlr] at hin
       have h1 : (p : ℝ) < k := lt_trans hlp hin.1
       have h2 : (k : ℝ) < p + 1 := lt_trans hin.2 hrp1
       have h1' : p < k := by exact_mod_cast h1
@@ -531,7 +534,7 @@ theorem arc_run (hdh : DistinctHeights Q) {l r : ℝ} {i_l d : ℕ}
     have hzcut : I.IsCut S z := ⟨c, hc, pz, tz, hAz, hez⟩
     have hzin : ¬ sideInArc l r z := fun h => harc.2.2.2.2.2.1 _ h hzcut
     unfold sideInArc at hzin
-    rw [if_neg (not_lt.2 hrl.le)] at hzin
+    rw [ite_eq_right (not_lt.2 hrl.le)] at hzin
     push Not at hzin
     have hrz : r < z := lt_of_le_of_ne hzin.2 hzr
     have hzfl : ⌊z⌋₊ = p := by

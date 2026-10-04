@@ -108,7 +108,7 @@ theorem Contracts.subset {M : Model} {γ : ℕ} {T S : Set (Set Point)} (h : Con
     S ⊆ T := by
   induction h with
   | refl => exact subset_rfl
-  | step _ _ ih => exact Set.diff_subset.trans ih
+  | step _ _ ih => exact Set.sdiff_subset.trans ih
 
 /-- **Granularity enforcement** (§3.3, pp. 510–511): `S'` is obtained from `T` by successive
 removals of removable chords (`Contracts`, the paper's contraction rule), and is a γ-canonical

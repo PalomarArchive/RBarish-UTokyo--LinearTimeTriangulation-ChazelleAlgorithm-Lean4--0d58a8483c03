@@ -44,7 +44,7 @@ theorem famOf_append_new (M : Model) (Q : Polygon) (L : List (ℕ × ℕ × ℕ)
     (newL : List (ℕ × (ℕ × ℕ × ℕ))) :
     famOf M Q (L ++ newL.map Prod.snd) = famOf M Q L ∪ Restore.newSet M Q newL := by
   ext x
-  simp only [famOf, Restore.newSet, Set.mem_setOf_eq, Set.mem_union, List.mem_append,
+  simp only [famOf, Restore.newSet, Set.mem_ofPred_eq, Set.mem_union, List.mem_append,
     List.mem_map]
   constructor
   · rintro ⟨y, hy | ⟨p, hp, rfl⟩, rfl⟩
@@ -448,7 +448,6 @@ theorem roundMeetsL_of {sF sB : Stmt} {κf : ℕ → ℕ} {κB : ℕ} {F G H : �
   · intro P W c hw pre hroom c' k ex L L' E₁ E₁' hSc hSc'
     obtain ⟨hEnv, hd4, hγ1, hγn, L₀, E₀, hSt, hdeg, hsg⟩ := pre
     obtain ⟨hG, hW3, hWh, -, hXh, hcap⟩ := hEnv
-    beta_reduce at hroom
     have hSt₀ := hSt
     obtain ⟨hD6, hDa, hK, -, -, -, -, -, -, -, -⟩ := hSt₀
     simp only [rd, bandReg, bDownDrv, Nat.reduceMul, Nat.reduceAdd] at hD6 hDa hK

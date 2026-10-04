@@ -80,7 +80,7 @@ theorem nChords_build (hQ : Q.Simple) (hL : ChordTriplesOK (interiorModel Q) Q L
   simpa [NF.nChords] using h
 
 /-- The arcs of region `r` of `buildNF` in record order. -/
-theorem region_arcs_build {r : ℕ} (hK : 0 < L.length) (hr : r < L.length + 1) :
+theorem region_arcs_build {r : ℕ} (_hK : 0 < L.length) (hr : r < L.length + 1) :
     ((buildNF (interiorModel Q) Q L E).region r).arcs =
       BuildNF.regArcs (interiorModel Q) Q L E r := by
   unfold NF.region buildNF

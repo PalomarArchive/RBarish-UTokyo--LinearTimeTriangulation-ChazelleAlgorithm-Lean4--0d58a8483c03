@@ -25,21 +25,21 @@ section Cases
 variable {E : Env} {st : St}
 
 theorem step_dead (h : st.live st.cur ≠ 1) : st.step E = st.pop := by
-  unfold St.step; rw [if_neg h]
+  unfold St.step; rw [ite_eq_right h]
 
 theorem step_keep (h : st.live st.cur = 1)
     (hd : 3 ≤ st.deg (st.s0 st.cur) ∧ 3 ≤ st.deg (st.s1 st.cur)) : st.step E = st.pop := by
-  unfold St.step; rw [if_pos h, if_pos hd]
+  unfold St.step; rw [ite_eq_left h, ite_eq_left hd]
 
 theorem step_heavy (h : st.live st.cur = 1)
     (hd : ¬ (3 ≤ st.deg (st.s0 st.cur) ∧ 3 ≤ st.deg (st.s1 st.cur)))
     (hm : E.γ < st.mu E st.cur) : st.step E = st.pop := by
-  unfold St.step; rw [if_pos h, if_neg hd, if_pos hm]
+  unfold St.step; rw [ite_eq_left h, ite_eq_right hd, ite_eq_left hm]
 
 theorem step_rm (h : st.live st.cur = 1)
     (hd : ¬ (3 ≤ st.deg (st.s0 st.cur) ∧ 3 ≤ st.deg (st.s1 st.cur)))
     (hm : ¬ E.γ < st.mu E st.cur) : st.step E = st.remove st.cur (st.mu E st.cur) := by
-  unfold St.step; rw [if_pos h, if_neg hd, if_neg hm]
+  unfold St.step; rw [ite_eq_left h, ite_eq_right hd, ite_eq_right hm]
 
 end Cases
 

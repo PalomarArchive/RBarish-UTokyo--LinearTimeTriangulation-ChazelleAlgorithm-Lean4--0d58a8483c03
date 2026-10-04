@@ -29,7 +29,7 @@ open Chazelle.Geometry (lerp point_ext)
 variable {M : Model}
 
 /-- **The exit point is not on a walk edge through the origin.** -/
-theorem no_common_edge (hM : WalkAx M) {z : Point} {σ T : ℝ} (hσ : σ = 1 ∨ σ = -1) (hT : 0 < T)
+theorem no_common_edge (hM : WalkAx M) {z : Point} {σ T : ℝ} (_hσ : σ = 1 ∨ σ = -1) (hT : 0 < T)
     (hdom : ∀ t, 0 < t → t < T → rayPt z σ t ∈ M.D) {p : ℕ} (hp : p < M.W.n) {t₁ t₂ : ℝ}
     (ht₁ : 0 ≤ t₁) (ht₁1 : t₁ ≤ 1) (ht₂ : 0 ≤ t₂) (ht₂1 : t₂ ≤ 1)
     (hz : sidePt M.W p t₁ = z) (hw : sidePt M.W p t₂ = rayPt z σ T) : False := by

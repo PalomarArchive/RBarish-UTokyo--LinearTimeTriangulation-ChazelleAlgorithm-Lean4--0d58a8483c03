@@ -55,11 +55,11 @@ theorem off_box {p : ℕ} (hp : p ≤ 5) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
         have : (0 : ℝ) ≤ (tpos J.whole J.m₁ : ℝ) := Nat.cast_nonneg _
         linarith
       linarith
-    rw [if_neg this, hn]
+    rw [ite_eq_right this, hn]
   rw [hoff]
   unfold rlen at hrl
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · rw [if_pos h] at hrl
+  · rw [ite_eq_left h] at hrl
     rw [hrl]
     have h' : (2 * J.whole.m : ℝ) < 2 * J.m₂ + tpos J.whole J.m₁ := by
       have : 2 * J.whole.m < 2 * J.m₂ + tpos J.whole J.m₁ := by omega
@@ -68,7 +68,7 @@ theorem off_box {p : ℕ} (hp : p ≤ 5) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1)
     have hT' : (tpos J.whole J.m₁ : ℝ) < 2 * J.whole.m := by exact_mod_cast hT
     push_cast
     constructor <;> linarith
-  · rw [if_neg h] at hrl
+  · rw [ite_eq_right h] at hrl
     rw [hrl]
     have h' : 2 * J.m₂ + tpos J.whole J.m₁ ≤ 2 * J.whole.m := by omega
     have h'' : (2 * J.m₂ : ℝ) + tpos J.whole J.m₁ ≤ 2 * J.whole.m := by exact_mod_cast h'

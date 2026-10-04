@@ -90,15 +90,15 @@ theorem after_pos_eps (hP : J.P.Simple) {S₂ : Set (Set Point)}
       hoff', ?_⟩
     · intro hcut
       obtain ⟨k0, k1⟩ := Corr.key_mem hp (show 0 ≤ t + s' by linarith) (show t + s' < 1 by linarith)
-      exact hgap _ hcut (by have := k0; push_cast at this ⊢; linarith)
-        (by have := k1; push_cast at this ⊢; linarith) ⟨by rw [hoff']; linarith,
+      exact hgap _ hcut (by have := k0; linarith)
+        (by have := k1; linarith) ⟨by rw [hoff']; linarith,
           by rw [hoff', hoff]; linarith⟩
     · rintro x hx hx0 hxn ⟨h5, h6⟩
       exact hgap x hx hx0 hxn ⟨h5, by rw [hoff]; rw [hoff'] at h6; linarith⟩
 
 /-- **The direction of a chord at a position is unique.** -/
 theorem dirAt_unique (hP : J.P.Simple) {e : Set Point} (he : e ∈ Merge.augChords J.whole)
-    {p : ℕ} {t d d' : ℝ} (hA : SideAttach (chainModel J.whole).W e p t)
+    {p : ℕ} {t d d' : ℝ} (_hA : SideAttach (chainModel J.whole).W e p t)
     (h : DirAt (chainModel J.whole).W e p t d) (h' : DirAt (chainModel J.whole).W e p t d') :
     d = d' := by
   have hM : WalkAx (chainModel J.whole) := FactsChain.walkAx J.whole hP

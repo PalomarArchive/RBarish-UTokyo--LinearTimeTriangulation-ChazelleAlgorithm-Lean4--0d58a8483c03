@@ -99,7 +99,7 @@ theorem slfAddrL_val (m f : ℕ → ℕ) :
     simp only [slfAddrL, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       simp only [dstI] <;> exact fun h => hq h.symm)⟩
-  simp only [slfAddrL, regB, regI, upd_same, upd_other _ _ _ hB, upd_other _ _ _ hC]
+  simp only [slfAddrL, regB, regI, upd_same, upd_other _ _ _ hC]
   ring
 
 set_option maxHeartbeats 8000000 in
@@ -120,7 +120,7 @@ theorem slfEmit_irs {pe ph dc : ℕ} (hpe : pe ≠ slfX) (hph : ph ≠ slfX) (hd
   have hK1X : K1 ≠ slfX := by unfold K1 slfX sw; omega
   have hK1C : K1 ≠ gRC := by unfold K1 gRC sw; omega
   have hok : okB W c.nmem slfAddrL c.nreg := by
-    simp only [slfAddrL, okB, okI, regI, upd_same, upd_other _ _ _ hB, upd_other _ _ _ hC]
+    simp only [slfAddrL, okB, okI, regI, upd_same, upd_other _ _ _ hC]
     refine ⟨hsX, ⟨hsX, by omega⟩, ⟨hsX, by omega⟩, ⟨hsX, by omega⟩, ⟨hsX, by omega⟩,
       ⟨hsX, by omega⟩, ⟨hsX, by omega⟩, ⟨hsX, by omega⟩, ⟨hsX, by omega⟩, ⟨hsX, by omega⟩,
       ⟨hsX, by omega⟩, ⟨hsX, by omega⟩, trivial⟩

@@ -116,14 +116,14 @@ theorem t5_exec {P : Polygon} {W : ℕ} {rd rs rb : ℕ} (h1 : rd ≠ rs) (h2 : 
         (∀ r, r ≠ rd → c'.nreg r = c.nreg r) ∧ c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧
         c'.rmem = c.rmem ∧ c'.output = c.output) := by
     exec_block
+    · omega
     · config_simp; omega
-    · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
-    · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
-    · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
+    · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
+    · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
     · refine ⟨rfl, ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
-          first | omega | simp_all)
-      · config_simp <;> upd_solve
+      · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
+          first | omega)
+      · config_simp; upd_solve
   subst hk
   exact ⟨c', ex, hq⟩
 
@@ -169,10 +169,10 @@ theorem nodeBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32
         c₁.nmem = c.nmem ∧ c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output) := by
     have hw := h.wb
     exec_block
-    · config_simp; rw [h.ls]; exact hLBt
+    · rw [h.ls]; exact hLBt
     · refine ⟨rfl, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [h.ls, hmem]; rfl
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x80, r₁, m₁, rr₁, rm₁, o₁⟩ := v₁
   have hq₁ : QConst P V c₁ := h.q.congr fun r h1 h2 => r₁ r (by omega) (by omega)
   have hb₁ : BestOK P.n V.s V.m c₁ := by
@@ -219,7 +219,7 @@ theorem nodeBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32
         {x | ∃ t', t' < t ∧ x ∈ arcPts c₀.nmem V C (nodeArc c₀.nmem V v t')} ∪
           arcPts c₀.nmem V C j := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_union]
+      simp only [Set.mem_ofPred_eq, Set.mem_union]
       constructor
       · rintro ⟨t', ht', hx⟩
         rcases Nat.lt_succ_iff_lt_or_eq.1 ht' with h' | rfl
@@ -249,10 +249,10 @@ theorem nodeScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 3
   by_cases hvA : v < V.A
   swap
   · refine ⟨c, _, .ifLtN_false (by rw [hq.A]; exact hvA) (.skip hw), by
-      unfold nodeCost; rw [if_neg hvA]; omega,
+      unfold nodeCost; rw [ite_eq_right hvA]; omega,
       FrameB.refl _ _, hb, ?_⟩
     have e : nodePts c.nmem V C v = ∅ := by
-      ext x; simp only [nodePts, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      ext x; simp only [nodePts, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       exact fun h => hvA h.1
     rw [e, Set.union_empty]; exact hS
   obtain ⟨hSB, hj0, hRB, hLB, hlist⟩ := hm.node v hvA
@@ -268,10 +268,10 @@ theorem nodeScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 3
         (∀ r, r ≠ 120091 → r ≠ 120092 → c₁.nreg r = c.nreg r) ∧ c₁.nmem = c.nmem ∧
         c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output) := by
       exec_block
-      · config_simp; rw [hq.SB]; exact hSB
+      · rw [hq.SB]; exact hSB
       · refine ⟨rfl, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
         · config_simp; rw [hq.SB]; rfl
-        · config_simp <;> upd_solve
+        · config_simp; upd_solve
     subst hk; exact ⟨c₁, e, hq'⟩
   obtain ⟨x92, r₁, m₁, rr₁, rm₁, o₁⟩ := v₁
   obtain ⟨c₂, e₂, v₂, r₂, m₂, rr₂, rm₂, o₂⟩ := t5_exec (P := P) (rd := 120093) (rs := 120092)
@@ -283,7 +283,7 @@ theorem nodeScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 3
   have x94 : c₃.nreg 120094 = nodeReg c.nmem V v := by
     rw [hc₃]; config_simp; rw [v₂, m₂, m₁]; rfl
   have r₃ : ∀ r, r ≠ 120094 → c₃.nreg r = c₂.nreg r := fun r hr => by
-    rw [hc₃]; config_simp <;> upd_solve
+    rw [hc₃]; config_simp; upd_solve
   obtain ⟨c₄, e₄, v₄, r₄, m₄, rr₄, rm₄, o₄⟩ := t5_exec (P := P) (rd := 120095) (rs := 120094)
     (rb := 120045) (by decide) (by decide) c₃ e₃.wb_right (by
       rw [x94, r₃ _ (by decide), r₂ _ (by decide), r₁ _ (by decide) (by decide), hq.RB]; omega)
@@ -312,7 +312,7 @@ theorem nodeScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 3
     · refine ⟨rfl, ?_, ?_, by config_simp, fun r h1 h2 h3 h4 => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [v₄, m₄']; rfl
       · config_simp; rw [v₄, hq4, hq47, m₄', Nat.add_comm]; rfl
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x96, x97, x98, r₅, m₅, rr₅, rm₅, o₅⟩ := v₅
   -- the frame of the head
   have exh : Exec P W nodeHead c c₅ (2 + (4 + (1 + (4 + k₅)))) :=
@@ -342,11 +342,11 @@ theorem nodeScan_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 3
     have := I₆.t_le; rw [I₆.na] at hex; omega
   refine ⟨c₆, _, .ifLtN_true (by rw [hq.A]; exact hvA) (.seq exh e₆), ?_, I₆.fr, I₆.b, ?_⟩
   · rw [x98] at hk₆
-    unfold nodeCost; rw [if_pos hvA]; omega
+    unfold nodeCost; rw [ite_eq_left hvA]; omega
   · have e : nodePts c.nmem V C v =
         {x | ∃ t, t < c₆.nreg 120098 ∧ x ∈ arcPts c.nmem V C (nodeArc c.nmem V v t)} := by
       ext x
-      simp only [nodePts, Set.mem_setOf_eq, ht6]
+      simp only [nodePts, Set.mem_ofPred_eq, ht6]
       exact ⟨fun h => h.2, fun h => ⟨hvA, h⟩⟩
     rw [e]; exact I₆.hit
 

@@ -36,7 +36,7 @@ theorem cyc_unwrap {n l a b y : ℝ} (hl : 0 ≤ l ∧ l < n) (ha : 0 ≤ a ∧ 
   unfold sideInArc
   split_ifs at * <;> constructor <;> intro h <;> cyc_close2
 
-theorem unwrapK_self {n l : ℝ} : unwrapK n l l = l := by unfold unwrapK; rw [if_pos le_rfl]
+theorem unwrapK_self {n l : ℝ} : unwrapK n l l = l := by unfold unwrapK; rw [ite_eq_left le_rfl]
 
 theorem unwrapK_bounds {n l x : ℝ} (hl : 0 ≤ l ∧ l < n) (hx : 0 ≤ x ∧ x < n) :
     l ≤ unwrapK n l x ∧ unwrapK n l x < l + n := by
@@ -104,7 +104,7 @@ theorem ukey_eq_unwrap {i₀ j : ℕ} (hi₀ : i₀ < nk M F U) (hj : j < nk M F
 
 omit hM hF hfin in
 theorem ukey_zero {i₀ : ℕ} (hi₀ : i₀ < nk M F U) : ukey M F U i₀ 0 = hk M F U i₀ := by
-  unfold ukey; rw [add_zero, if_pos hi₀]
+  unfold ukey; rw [add_zero, ite_eq_left hi₀]
 
 end
 
@@ -243,10 +243,10 @@ theorem unwrapK_wrapK {n l y : ℝ} (_hl : 0 ≤ l) (_hn : 0 < n) (hy1 : l ≤ y
     unwrapK n l (wrapK n y) = y := by
   unfold wrapK
   by_cases h1 : y < n
-  · rw [if_pos h1]; unfold unwrapK; rw [if_pos hy1]
-  · rw [if_neg h1]; unfold unwrapK
+  · rw [ite_eq_left h1]; unfold unwrapK; rw [ite_eq_left hy1]
+  · rw [ite_eq_right h1]; unfold unwrapK
     have : ¬ l ≤ y - n := by push Not; linarith
-    rw [if_neg this]; ring
+    rw [ite_eq_right this]; ring
 
 /-- **The walk point of an unwrapped key** in the closed key interval of walk edge `p` (taken
 modulo `n`). -/

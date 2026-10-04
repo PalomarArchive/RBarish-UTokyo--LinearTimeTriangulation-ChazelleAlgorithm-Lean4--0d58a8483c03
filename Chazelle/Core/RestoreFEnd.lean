@@ -51,7 +51,7 @@ def endIn (s p : ℕ) : Stmt :=
 /-- **The in-stretch bit.** -/
 theorem endIn_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FInv E.W c₀ c)
     {s p : ℕ} (hs : SReg s) (hs7 : s + 7 ≠ s) (hps : p ≠ s) (h31 : s ≠ 81131)
-    (h35 : s ≠ 81135) (h11 : s ≠ 81011) (h7 : s + 7 ≠ 81011) (hb7 : c.nreg (s + 7) ≤ 1) :
+    (h35 : s ≠ 81135) (h11 : s ≠ 81011) (_h7 : s + 7 ≠ 81011) (hb7 : c.nreg (s + 7) ≤ 1) :
     FRS B E.P E.W c₀ (endIn s p) c 10 (fun c' =>
       BitIs c' s (c.nreg 81131 ≤ c.nreg p ∧ c.nreg p < c.nreg 81135 ∧
         (c.nreg 81131 < c.nreg p ∨ c.nreg (s + 7) = 1)) ∧
@@ -106,12 +106,12 @@ def endMap (s p : ℕ) : Stmt :=
 
 /-- **The host position of an end.** -/
 theorem endMap_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FInv E.W c₀ c)
-    {s p : ℕ} (hs : SReg s) (hs9 : SReg (s + 9)) (hp1 : p ≠ s + 1) (hp9 : p ≠ s + 9)
+    {s p : ℕ} (hs : SReg s) (hs9 : SReg (s + 9)) (_hp1 : p ≠ s + 1) (_hp9 : p ≠ s + 9)
     (hsF : ∀ q, FFix q → q ≠ s + 1 ∧ q ≠ s + 2 ∧ q ≠ s + 9) (h7 : s + 7 ≠ s + 2)
     (h71 : s + 7 ≠ s + 1) (h79 : s + 7 ≠ s + 9) (h1 : s + 1 ≠ 81130) (h9 : s + 9 ≠ 81130)
     (h55 : 81155 ≠ s + 1 ∧ 81155 ≠ s + 2 ∧ 81155 ≠ s + 9)
     (hp : c.nreg 81131 ≤ c.nreg p) (hg : c.nreg 81130 < E.M.W.n)
-    (hd : c.nreg p - c.nreg 81131 < E.M.W.n) (hb7 : c.nreg (s + 7) ≤ 1) :
+    (hd : c.nreg p - c.nreg 81131 < E.M.W.n) (_hb7 : c.nreg (s + 7) ≤ 1) :
     FRS B E.P E.W c₀ (endMap s p) c 10 (fun c' =>
       c'.nreg (s + 1) = (c.nreg 81130 + (c.nreg p - c.nreg 81131)) % E.M.W.n ∧
       (c.nreg (s + 7) = 1 → c'.nreg (s + 2) = c.nreg 81155) ∧
@@ -132,7 +132,7 @@ theorem endMap_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI :
   have e₁ : ∀ q, c₁.nreg q = regB c.nmem [.subN (s + 1) p 81131, .subN (s + 9) 81017 81130]
       c.nreg q := fun q => by rw [h₁]
   have v1 : c₁.nreg (s + 1) = c.nreg p - c.nreg 81131 := by
-    rw [e₁]; simp [regB, regI, upd, show s + 1 ≠ s + 9 by omega]
+    rw [e₁]; simp [regB, regI, upd]
   have v9 : c₁.nreg (s + 9) = n - c.nreg 81130 := by
     rw [e₁]; simp [regB, regI, upd, n17, show s ≠ 81016 by omega, show s ≠ 81129 by omega]
   have f₁ : ∀ q, q ≠ s + 1 → q ≠ s + 9 → c₁.nreg q = c.nreg q := fun q h1 h2 => by
@@ -154,7 +154,7 @@ theorem endMap_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI :
       have e' : ∀ q, c'.nreg q = regB c₁.nmem [.addN (s + 1) (s + 1) 81130] c₁.nreg q :=
         fun q => by rw [h']
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]⟩
-      rw [e']; simp only [regB, regI, upd, if_true]
+      rw [e']; simp only [regB, regI, upd, ite_true]
       rw [v1, w30, Nat.mod_eq_of_lt (by rw [v1, v9] at hc; omega)]; omega
     · have okc : okB E.W c₁.nmem [.subN (s + 1) (s + 1) (s + 9)] c₁.nreg := by
         simp only [okB, okI]; exact ⟨Or.inl (Or.inl ⟨by omega, by omega⟩), trivial⟩
@@ -162,7 +162,7 @@ theorem endMap_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI :
       have e' : ∀ q, c'.nreg q = regB c₁.nmem [.subN (s + 1) (s + 1) (s + 9)] c₁.nreg q :=
         fun q => by rw [h']
       refine ⟨?_, fun q hq => by rw [e']; simp [regB, regI, upd, hq]⟩
-      rw [e']; simp only [regB, regI, upd, if_true]
+      rw [e']; simp only [regB, regI, upd, ite_true]
       rw [v1, v9] at hc ⊢
       have e2 : c.nreg 81130 + (c.nreg p - c.nreg 81131) =
           (c.nreg p - c.nreg 81131 - (n - c.nreg 81130)) + n := by omega
@@ -186,7 +186,7 @@ theorem endMap_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI :
       rw [e']; simp [regB, regI, upd, hq]
     refine ⟨by rw [f' _ (by omega), g₃ _ (by omega), u1], fun _ => ?_, fun h0 => by
       rw [g11, g7, h0] at hc; omega, fin c' f'⟩
-    rw [e']; simp only [regB, regI, upd, if_true]
+    rw [e']; simp only [regB, regI, upd, ite_true]
     rw [g₃ _ h55.2.1, g₂ _ h55.1, f₁ _ h55.1 h55.2.2]
   · exact (FRS.ifF hc (FRS.skip (K := 0) hI₃ ⟨by rw [g₃ _ (by omega), u1],
       fun h1 => by rw [g11, g7, h1] at hc; omega, fun _ => u2, fin c₃ (fun _ _ => rfl)⟩)).mono

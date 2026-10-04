@@ -149,11 +149,11 @@ theorem bitO_exec (c : Config) (hw : WordsBounded W c) (hW : 1 ≤ W) :
     by_cases h : (0 : ℝ) < c.rreg 100
     · refine spec_ifLtR_true (by config_simp; simpa using h) ?_
       refine spec_instr (Exec.constN ‹WordsBounded _ _› _ _ hW) fun _ => ?_
-      refine ⟨by omega, by config_simp <;> omega, by config_simp; simp [h], by config_simp,
+      refine ⟨by omega, by config_simp; omega, by config_simp; simp [h], by config_simp,
         rfl⟩
     · refine spec_ifLtR_false (by config_simp; simpa using h) ?_
       refine spec_skip ‹WordsBounded _ _› ?_
-      refine ⟨by omega, by config_simp <;> omega, by config_simp; simp [h],
+      refine ⟨by omega, by config_simp; omega, by config_simp; simp [h],
         by config_simp, rfl⟩
   exact ⟨c', k, e, hk, h1, h2, h3, exec_frameM e wrM_bitO, hm⟩
 

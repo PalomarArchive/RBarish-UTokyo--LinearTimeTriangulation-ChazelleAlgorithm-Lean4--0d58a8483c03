@@ -207,8 +207,8 @@ theorem cnt_step {A B : ℕ} (hA : 1 ≤ A) {lam p K K' n G : ℕ} (h16 : 16 ≤
   · -- both levels above the threshold
     have hlam : cntLam A B ≤ lam := by omega
     right
-    have e1 : cnt A B lam = cntBase A B := by unfold cnt; rw [if_pos hlam]
-    have e2 : cnt A B (Cost.ceilBeta lam + 11) = cntBase A B := by unfold cnt; rw [if_pos hbig]
+    have e1 : cnt A B lam = cntBase A B := by unfold cnt; rw [ite_eq_left hlam]
+    have e2 : cnt A B (Cost.ceilBeta lam + 11) = cntBase A B := by unfold cnt; rw [ite_eq_left hbig]
     obtain ⟨h8, h32⟩ := big_of_ge hlam
     rw [e1, e2]
     refine ⟨rfl, by unfold cntBase; omega, by unfold cntBase; omega, h8, h32⟩
@@ -216,12 +216,12 @@ theorem cnt_step {A B : ℕ} (hA : 1 ≤ A) {lam p K K' n G : ℕ} (h16 : 16 ≤
     left
     have e2 : cnt A B (Cost.ceilBeta lam + 11) =
         (cntG A B)^[cntLam A B - (Cost.ceilBeta lam + 11)] (cntBase A B) := by
-      unfold cnt; rw [if_neg hbig]
+      unfold cnt; rw [ite_eq_right hbig]
     obtain ⟨k, hk, ek⟩ : ∃ k, k + 1 ≤ cntLam A B - (Cost.ceilBeta lam + 11) ∧
         cnt A B lam = (cntG A B)^[k] (cntBase A B) := by
       by_cases hl : cntLam A B ≤ lam
-      · exact ⟨0, by omega, by unfold cnt; rw [if_pos hl]; rfl⟩
-      · exact ⟨cntLam A B - lam, by omega, by unfold cnt; rw [if_neg hl]⟩
+      · exact ⟨0, by omega, by unfold cnt; rw [ite_eq_left hl]; rfl⟩
+      · exact ⟨cntLam A B - lam, by omega, by unfold cnt; rw [ite_eq_right hl]⟩
     rw [e2, ek, ← Function.iterate_succ_apply' (cntG A B)]
     exact iterate_le_iterate hA B _ hk
 

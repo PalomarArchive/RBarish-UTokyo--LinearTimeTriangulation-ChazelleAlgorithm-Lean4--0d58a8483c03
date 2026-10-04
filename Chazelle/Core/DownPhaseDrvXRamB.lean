@@ -77,9 +77,9 @@ theorem x_if {a b : ℕ} {t e : Stmt} {d : Config} {K : ℕ} {f g : ℕ → ℕ}
       NRegs d d' (if d.nreg a < d.nreg b then f else g) := by
   by_cases h : d.nreg a < d.nreg b
   · obtain ⟨d', k, ex, hk, hn⟩ := ht h
-    exact ⟨d', k + 1, .ifLtN_true h ex, by omega, by rw [if_pos h]; exact hn⟩
+    exact ⟨d', k + 1, .ifLtN_true h ex, by omega, by rw [ite_eq_left h]; exact hn⟩
   · obtain ⟨d', k, ex, hk, hn⟩ := he h
-    exact ⟨d', k + 2, .ifLtN_false h ex, by omega, by rw [if_neg h]; exact hn⟩
+    exact ⟨d', k + 2, .ifLtN_false h ex, by omega, by rw [ite_eq_right h]; exact hn⟩
 
 theorem x_ifR {a b r : ℕ} {t e : Stmt} {d : Config} {K : ℕ} {v₁ v₂ : ℕ}
     (ht : d.nreg a < d.nreg b → ∃ d' k, Exec P W t d d' k ∧ k ≤ K ∧ NRegs d d' (upd d.nreg r v₁))
@@ -90,8 +90,8 @@ theorem x_ifR {a b r : ℕ} {t e : Stmt} {d : Config} {K : ℕ} {v₁ v₂ : ℕ
   obtain ⟨d', k, ex, hk, hn⟩ := x_if ht he
   refine ⟨d', k, ex, hk, ?_⟩
   by_cases h : d.nreg a < d.nreg b
-  · rw [if_pos h] at hn ⊢; exact hn
-  · rw [if_neg h] at hn ⊢; exact hn
+  · rw [ite_eq_left h] at hn ⊢; exact hn
+  · rw [ite_eq_right h] at hn ⊢; exact hn
 
 /-- Sequencing with an `NRegs` first part. -/
 theorem x_seq {s t : Stmt} {d : Config} {K₁ K₂ : ℕ} {Q₁ Q₂ : Config → Prop}
@@ -235,7 +235,7 @@ theorem lookRun_exec (d : Config) (hw : WordsBounded W d) {n a ℓ cum : ℕ}
     · refine spec_ifLtN_true c1 ?_
       refine spec_skip hw ?_
       exec_block
-      · config_simp; omega
+      · omega
       · config_simp; omega
       · refine ⟨by omega, by config_simp; omega, fun _ => ⟨by config_simp, by config_simp,
           by config_simp⟩, fun h _ => absurd c1 (by omega)⟩
@@ -298,7 +298,7 @@ theorem lookPt_exec (d : Config) (hw : WordsBounded W d) {cum : ℕ}
     · refine spec_ifLtN_true c1 ?_
       refine spec_skip hw ?_
       exec_block
-      · config_simp; omega
+      · omega
       · refine ⟨by omega, by config_simp; omega, fun _ => ⟨by config_simp, by config_simp,
           by config_simp⟩, fun h => absurd c1 (by omega)⟩
     · refine spec_ifLtN_false c1 ?_
@@ -306,7 +306,7 @@ theorem lookPt_exec (d : Config) (hw : WordsBounded W d) {cum : ℕ}
       · refine spec_ifLtN_true c2 ?_
         refine spec_skip hw ?_
         exec_block
-        · config_simp; omega
+        · omega
         · refine ⟨by omega, by config_simp; omega, fun _ => ⟨by config_simp, by config_simp,
             by config_simp⟩, fun h => absurd c2 (by omega)⟩
       · refine spec_ifLtN_false c2 ?_
@@ -418,7 +418,7 @@ theorem lookBody_exec (d : Config) (hw : WordsBounded W d) {n p cum : ℕ} {it :
       (∀ r, r ≠ 217091 → r ≠ 217092 → d3.nreg r = d2.nreg r) := by
     unfold lookNx
     exec_block
-    · config_simp; omega
+    · omega
     · config_simp; omega
     · config_simp; omega
     · config_simp; omega

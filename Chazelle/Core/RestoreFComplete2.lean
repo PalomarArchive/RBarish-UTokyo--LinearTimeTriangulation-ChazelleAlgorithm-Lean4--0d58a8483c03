@@ -36,8 +36,8 @@ theorem faced_after {M : Model} (hGM : GoodModel M) {Q : Polygon} {F : Set (Set 
     obtain ⟨-, -, -, -, hc, -⟩ := harc
     rcases hc with ⟨hl, hr, -⟩ | ⟨-, rfl, rfl⟩
     · constructor
-      · by_contra h; push_neg at h; exact hfree l hl ⟨h.1, h.2⟩
-      · by_contra h; push_neg at h; exact hfree r hr ⟨h.1, h.2⟩
+      · by_contra h; push Not at h; exact hfree l hl ⟨h.1, h.2⟩
+      · by_contra h; push Not at h; exact hfree r hr ⟨h.1, h.2⟩
     · have : (0 : ℝ) ≤ p := Nat.cast_nonneg p
       exact ⟨Or.inl this, Or.inl this⟩
   have hconst : ∀ z : ℝ, (p : ℝ) < z → z ≤ p + t' → sideInArc l r z := by
@@ -68,10 +68,10 @@ theorem unwrap_off {n s k : ℕ} {t : ℝ} (hs : s < n) (ht0 : 0 ≤ t) (hkn : (
     exact_mod_cast this
   unfold unwrapK
   by_cases h : s + k < n
-  · rw [Nat.mod_eq_of_lt h, if_pos (by push_cast; linarith)]; push_cast; ring
+  · rw [Nat.mod_eq_of_lt h, ite_eq_left (by push_cast; linarith)]; push_cast; ring
   · have e : (s + k) % n = s + k - n := by
       rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
-    rw [e, if_neg (by
+    rw [e, ite_eq_right (by
       have : ((s + k - n : ℕ) : ℝ) = (s : ℝ) + k - n := by rw [Nat.cast_sub (by omega)]; push_cast; ring
       rw [this]; linarith)]
     rw [Nat.cast_sub (by omega)]; push_cast; ring

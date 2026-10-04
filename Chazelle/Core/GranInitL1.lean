@@ -88,7 +88,7 @@ theorem chBody_exec {P : Polygon} {W K CB : ℕ} {d : Dm} {chords : ℕ → CRec
   · have := hr r hr'
     simp only [Binit, decide_eq_false_iff_not] at hr'
     simp only [upd]
-    split_ifs <;> first | omega | exact this
+    split_ifs <;> first | omega
   · config_simp at hu; simp only [c19] at hu
     by_cases hui : u = c.nreg 90070
     · subst hui
@@ -219,7 +219,7 @@ theorem stkLoop_exec {P : Polygon} {W : ℕ} {d : Dm} {c₀ : Config}
       have c19 : c.nreg 90019 = 1 := by rw [hr _ (by decide), h19]
       unfold stkBody
       exec_block
-      · config_simp; rw [b43]; omega
+      · rw [b43]; omega
       · config_simp; rw [c19]; omega
       · refine ⟨⟨by assumption, ?_, ?_, fun r hr' => ?_, fun u hu => ?_, fun a ha => ?_⟩, by omega,
           ?_⟩

@@ -100,10 +100,10 @@ theorem stageB2_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     by_cases h0 : y = 0
     · subst h0
       simp only [Nat.add_zero]; rw [hp0]
-      unfold BTree.up; rw [if_pos hRroot.symm]
+      unfold BTree.up; rw [ite_eq_left hRroot.symm]
     · rw [hp4 y (by omega) hy]
       unfold BTree.up
-      rw [if_neg (by rw [hRroot]; exact h0)]
+      rw [ite_eq_right (by rw [hRroot]; exact h0)]
       show _ = c2.nmem (g.base 17 + c2.nmem (g.base 26 + y))
       have := hlt2 y hy
       rw [hf3.2.2.2.2 (g.base 26 + y) (by omega), hf3.2.2.2.2 _ (by omega)]

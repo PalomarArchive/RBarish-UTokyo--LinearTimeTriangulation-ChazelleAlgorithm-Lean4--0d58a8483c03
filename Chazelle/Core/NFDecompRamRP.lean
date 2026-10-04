@@ -151,7 +151,7 @@ theorem singS_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB 
     · refine ifEqN_eq (by rw [r71, hR2.two]; exact hs) ?_
       clear hw
       exec_block
-      · config_simp; rw [r20']; omega
+      · rw [r20']; omega
       · config_simp; rw [r20', hR2.one]; omega
       · refine ⟨by omega, rfl, by same_tac, ?_⟩
         config_simp; rw [r20', hR2.one, hy, ite_eq_left hs]; ring
@@ -317,8 +317,8 @@ theorem topR_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB L
           · subst h0; simp [rpv, RPF, ht, ha, hs]
           by_cases h13 : f = 13
           · subst h13; simp [rpv, RPF, ht, ha, hs]
-          · simp only [h0, h13, false_and, if_false, true_and]
-            unfold rpv; simp only [ht, ha, hs, h0, h13, if_true]; split_ifs <;> simp_all
+          · simp only [h0, h13, false_and, ite_false, true_and]
+            unfold rpv; simp only [ht, ha, hs, h0, h13, ite_true]; split_ifs <;> simp_all
         · simp [hur]
       · rw [r23, ite_eq_left hsing, s2.1 60023 (by simp), s1.1 60023 (by simp)]
     · refine ifEqN_ne (by rw [r75, r20']; exact hs) ?_
@@ -335,8 +335,8 @@ theorem topR_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB L
           · subst h14; simp [rpv, RPF, ht, ha, hs]
           by_cases h15 : f = 15
           · subst h15; simp [rpv, RPF, ht, ha, hs]
-          · simp only [h14, h15, false_and, if_false, true_and]
-            unfold rpv; simp only [ht, ha, hs, h14, h15, if_true, if_false]; split_ifs <;> simp_all
+          · simp only [h14, h15, false_and, ite_false, true_and]
+            unfold rpv; simp only [ht, ha, hs, h14, h15, ite_true, ite_false]; split_ifs <;> simp_all
         · simp [hur]
       · rw [ite_eq_right hsing, Nat.add_zero, s3.1 60023 (by simp), s2.1 60023 (by simp),
           s1.1 60023 (by simp)]
@@ -347,7 +347,7 @@ theorem topR_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB L
     · rw [m1]
       by_cases hur : u = r
       · subst hur
-        unfold rpv; simp only [ht, ha, if_true, if_false]; split_ifs <;> simp_all
+        unfold rpv; simp only [ht, ha, ite_true, ite_false]; split_ifs <;> simp_all
       · simp [hur]
     · rw [ite_eq_right hsing, Nat.add_zero, s1.1 60023 (by simp)]
 
@@ -372,16 +372,16 @@ theorem ntR_exec' {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB L
     · rw [ite_eq_left hpd, fv_store hr hu, fv_store hr hu, fv_store hr hu]
       by_cases hur : u = r
       · subst hur
-        unfold rpv; simp only [ht, hpd, if_true, if_false, RPF]; split_ifs <;> simp_all
+        unfold rpv; simp only [ht, hpd, ite_true, ite_false, RPF]; split_ifs <;> simp_all
       · simp [hur]
     · rw [ite_eq_right hpd]
       by_cases hur : u = r
       · subst hur
-        unfold rpv; simp only [ht, hpd, if_true, if_false]; split_ifs <;> simp_all
+        unfold rpv; simp only [ht, hpd, ite_false]; split_ifs <;> simp_all
       · simp [hur]
 
 /-- The field-`7` store does not change the other region-pass values. -/
-theorem rpv_store7 {m : ℕ → ℕ} {r v f : ℕ} (hr : r < R) (hf : f ≠ 7) (hf' : f < 19)
+theorem rpv_store7 {m : ℕ → ℕ} {r v f : ℕ} (hr : r < R) (hf : f ≠ 7) (_hf' : f < 19)
     (hb : fv m A R 8 r = r → fv m A R 13 r = 1 → fv m A R 9 r < R)
     (hp : fv m A R 8 r ≠ r → fv m A R 4 r < R) :
     rpv (upd m (A + 12 + 7 * R + r) v) A R f r = rpv m A R f r := by
@@ -394,10 +394,10 @@ theorem rpv_store7 {m : ℕ → ℕ} {r v f : ℕ} (hr : r < R) (hf : f ≠ 7) (
   by_cases h8 : fv m A R 8 r = r
   · by_cases h13 : fv m A R 13 r = 1
     · have := hb h8 h13
-      simp only [e 4 _ (by norm_num) this, e 5 _ (by norm_num) this, h8, h13, if_true]
-    · simp only [h8, h13, if_true, if_false]
+      simp only [e 4 _ (by norm_num) this, e 5 _ (by norm_num) this, h8, h13, ite_true]
+    · simp only [h8, h13, ite_true, ite_false]
   · have := hp h8
-    simp only [e 12 _ (by norm_num) this, h8, if_false]
+    simp only [e 12 _ (by norm_num) this, h8, ite_false]
 
 /-- **One step of the region pass.** -/
 theorem rpBody_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB LB c)
@@ -502,10 +502,10 @@ theorem rpv_congr {m m' : ℕ → ℕ} {r : ℕ} (hr : r < R)
   · by_cases h13 : fv m A R 13 r = 1
     · have := hb h8 h13
       simp only [n 4 (by norm_num) (by unfold RPF; omega) _ this,
-        n 5 (by norm_num) (by unfold RPF; omega) _ this, h8, h13, if_true]
-    · simp only [h8, h13, if_true, if_false]
+        n 5 (by norm_num) (by unfold RPF; omega) _ this, h8, h13, ite_true]
+    · simp only [h8, h13, ite_true, ite_false]
   · have := hp h8
-    simp only [n 12 (by norm_num) (by unfold RPF; omega) _ this, h8, if_false]
+    simp only [n 12 (by norm_num) (by unfold RPF; omega) _ this, h8, ite_false]
 
 /-- Counting a filter over `range (j + 1)`. -/
 theorem card_filter_succ (p : ℕ → Prop) [DecidablePred p] (j : ℕ) :

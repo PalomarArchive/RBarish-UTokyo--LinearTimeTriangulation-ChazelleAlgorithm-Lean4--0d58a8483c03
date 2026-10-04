@@ -55,11 +55,11 @@ theorem normOf_facts {M : Model} {Q : Polygon} {n : ℕ} {u : WPos} (hu : Proper
   obtain ⟨e, h⟩ := u
   unfold normOf
   by_cases hp : M.param Q ⟨e, h⟩ = 0
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     obtain ⟨p1, k1⟩ := param_zero_same hp
     refine ⟨⟨⟨by rw [param_vtx], by rw [param_vtx]; norm_num, by simp⟩, Or.inl rfl⟩, rfl,
       p1.symm, k1.symm, Or.inl rfl⟩
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have h0 : 0 < M.param Q ⟨e, h⟩ := lt_of_le_of_ne hu.1 (Ne.symm hp)
     exact ⟨⟨hu, Or.inr h0⟩, rfl, rfl, rfl, Or.inr h0⟩
 
@@ -116,13 +116,13 @@ theorem tNormK_rs {s : ℕ} (hs : Scr s ∧ Scr (s + 1) ∧ Scr (s + 2) ∧ Scr 
       (Nat.zero_le _)).mono (by norm_num) fun c₂ hc₂ => ?_)
     have e2s : c₂.nreg s = c.nreg s := by rw [hc₂, upd_ne (by omega), k1s]
     refine ⟨e2s, ?_, (a1.trans (Agr.of_upd hc₂)).mono (by simp)⟩
-    rw [e2s, hc₂, upd_eq]; unfold normOf; rw [if_pos hp0]
+    rw [e2s, hc₂, upd_eq]; unfold normOf; rw [ite_eq_left hp0]
   · -- positive parameter
     refine RS.ifF (by rw [bo, k23]; omega) ((RS.skip hI₁ (K := 1) (Q := fun c' =>
       c'.nreg s = c.nreg s ∧ ⟨c'.nreg s, c'.nreg (s + 1)⟩ =
         normOf M (Qof P) ⟨c.nreg s, c.nreg (s + 1)⟩ ∧ Agr c c' [s + 1, s + 2, s + 3])
       ⟨k1s, ?_, a1.mono (by simp)⟩))
-    rw [k1s, k1h]; unfold normOf; rw [if_neg (ne_of_gt hpos)]
+    rw [k1s, k1h]; unfold normOf; rw [ite_eq_right (ne_of_gt hpos)]
 
 /-- **Normalising a position.** -/
 theorem tNorm_rs {s : ℕ} (hs : Scr s ∧ Scr (s + 1) ∧ Scr (s + 2) ∧ Scr (s + 3) ∧ Scr (s + 4))
@@ -145,7 +145,7 @@ theorem tNorm_rs {s : ℕ} (hs : Scr s ∧ Scr (s + 1) ∧ Scr (s + 2) ∧ Scr (
   · -- a vertex: already normal
     have hz : c.nreg (s + 1) = 0 := by rw [i22] at hh; omega
     refine RS.ifF hh (RS.skip hI ⟨rfl, ?_, Agr.refl _ _⟩)
-    unfold normOf; rw [if_pos (by rw [hz]; rfl)]; rw [hz]
+    unfold normOf; rw [ite_eq_left (by rw [hz]; rfl)]; rw [hz]
   have h0 : 0 < c.nreg (s + 1) := by rw [i22] at hh; exact hh
   refine RS.ifT hh ?_
   refine RS.mono (K := 1 + (11010 + 6 + 2 + 2)) ?_ (by norm_num) (fun _ h => h)
@@ -179,7 +179,7 @@ theorem tNorm_rs {s : ℕ} (hs : Scr s ∧ Scr (s + 1) ∧ Scr (s + 2) ∧ Scr (
         exact box_param_pos C (x := ⟨c.nreg s, c.nreg (s + 1)⟩) h6 hp.1 (hy C rfl)
       refine RS.ifT hb (RS.skip hI₁ (fin c₁ ⟨rfl, ?_, Agr.refl _ _⟩))
       rw [k1 s (by omega), k1 (s + 1) (by omega)]
-      unfold normOf; rw [if_neg (ne_of_gt hpos)]
+      unfold normOf; rw [ite_eq_right (ne_of_gt hpos)]
     · refine RS.ifF hb ((tNormK_rs hs' hE hI₁ p1 e1 z1 (fun C' _ => ?_) hroom1).mono
         (by norm_num) fin)
       have v4 : c₁.nreg (s + 4) = 6 := by rw [hc₁, upd_eq]

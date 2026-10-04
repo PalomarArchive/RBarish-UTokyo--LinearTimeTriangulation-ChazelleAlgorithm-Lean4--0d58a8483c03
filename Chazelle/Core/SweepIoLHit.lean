@@ -87,7 +87,7 @@ theorem nbrRegsL_val (m f : ℕ → ℕ) :
     regB m nbrRegsL f lR2 = m (f lAB + 5 * m (f lSB + f lJN)) := by
   simp only [nbrRegsL, regOfL, List.cons_append, List.nil_append, regB, regI, upd, lX, lY, lSB,
     lAB, lJP, lJ, lJN, lR0, lR1, lR2, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   exact ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem nbrRegsL_other (m f : ℕ → ℕ) {q : ℕ} (h1 : q ≠ lX) (h2 : q ≠ lY) (h3 : q ≠ lR0)
@@ -106,7 +106,7 @@ theorem nbrHead_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk4 : f K4 = 4) (hk6 :
   have e4 : f 240613 = 4 := hk4
   have e6 : f 240612 = 6 := hk6
   simp only [nbrHead, regB, regI, upd, lX, lA, lSB, lAB, lNF, K1, K4, K6, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e4, e6]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e4, e6]
   exact ⟨trivial, trivial, trivial⟩
 
 theorem nbrHead_other (m f : ℕ → ℕ) {q : ℕ} (h1 : q ≠ lX) (h2 : q ≠ lA) (h3 : q ≠ lSB)
@@ -125,7 +125,7 @@ theorem nbrHead_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk4 : f K4 = 4) (hk6 : 
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [nbrHead, okB, okI, regI, upd, lX, lA, lSB, lAB, lNF, K1, K4, K6, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e4, e6]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e4, e6]
   exact ⟨⟨s 1112 (by norm_num) (by norm_num), by omega⟩, s 1114 (by norm_num) (by norm_num),
     ⟨s 1112 (by norm_num) (by norm_num), by omega⟩, s 1115 (by norm_num) (by norm_num),
     ⟨s 1112 (by norm_num) (by norm_num), by omega⟩, s 1116 (by norm_num) (by norm_num), trivial⟩
@@ -145,7 +145,7 @@ theorem nbrRegsL_ok (m f : ℕ → ℕ) (hb : ∀ p, p = lJP ∨ p = lJ ∨ p = 
     iscr_sw (by omega) (by omega)
   simp only [nbrRegsL, regOfL, List.cons_append, List.nil_append, okB, okI, regI, upd, lX, lY,
     lSB, lAB, lJP, lJ, lJN, lR0, lR1, lR2, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   refine ⟨⟨s 1112 (by norm_num) (by norm_num), a1'⟩, s 1112 (by norm_num) (by norm_num),
     ⟨s 1113 (by norm_num) (by norm_num), by omega⟩, ⟨s 1113 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 1113 (by norm_num) (by norm_num), by omega⟩, ⟨s 1113 (by norm_num) (by norm_num), by omega⟩,
@@ -179,10 +179,10 @@ theorem put3_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC + 3 
     exec_block
     all_goals try (config_simp; omega)
     refine ⟨rfl, ?_, ?_, fun r h1 h2 => ?_, ?_, rfl, rfl, rfl⟩
-    · config_simp <;> omega
+    · config_simp; omega
     · config_simp
     · config_simp
-      simp only [upd, if_neg h1, if_neg h2]
+      simp only [upd, ite_eq_right h1, ite_eq_right h2]
     · config_simp
       simp only [k1, mem3]
   obtain ⟨c', k, ex, hk, h1, h2, h3, h4, h5, h6, h7⟩ := ex
@@ -195,7 +195,7 @@ theorem put3_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC + 3 
   have ha' : a < c₀.nreg 9999 := ha
   unfold mem3
   simp only [upd]
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-- The neighbouring spine positions. -/
 theorem nbrJ_irs (hI : IInv W c₀ c) (hK : Consts c) {A j : ℕ} (hA : c.nreg lA = A)
@@ -212,11 +212,11 @@ theorem nbrJ_irs (hI : IInv W c₀ c) (hK : Consts c) {A j : ℕ} (hA : c.nreg l
     · refine (IRS.ifT h0 (IRS.reg hI (iscr_sw (by unfold lJP sw; norm_num) (by unfold lJP sw; norm_num))
         (Exec.subN hI.hw lJP lA K1))).mono (by omega) ?_
       rintro c' rfl
-      rw [hA, k1, show predP A j = A - 1 by unfold predP; rw [if_pos (by omega)]]
+      rw [hA, k1, show predP A j = A - 1 by unfold predP; rw [ite_eq_left (by omega)]]
     · refine (IRS.ifF h0 (IRS.reg hI (iscr_sw (by unfold lJP sw; norm_num) (by unfold lJP sw; norm_num))
         (Exec.subN hI.hw lJP lJ K1))).mono le_rfl ?_
       rintro c' rfl
-      rw [hj, k1, show predP A j = j - 1 by unfold predP; rw [if_neg (by omega)]]
+      rw [hj, k1, show predP A j = j - 1 by unfold predP; rw [ite_eq_right (by omega)]]
   refine IRS.seq step1 ?_ |>.mono (K := 3 + (1 + 3)) (by omega) (fun _ h => h)
   rintro c₁ hI₁ - - hc1
   have c1J : c₁.nreg lJ = j := by
@@ -254,7 +254,7 @@ theorem nbrJ_irs (hI : IInv W c₀ c) (hK : Consts c) {A j : ℕ} (hA : c.nreg l
   by_cases hn : j + 1 < A
   · have hc : c₂.nreg lJN < c₂.nreg lA := by rw [v2N, v2A]; exact hn
     refine (IRS.ifT hc (IRS.skip (K := 1) hI₂ ?_)).mono (by omega) (fun _ h => h)
-    refine ⟨v2P, by rw [v2N]; unfold succP; rw [if_pos hn], v2r, by rw [hc2, hc1]⟩
+    refine ⟨v2P, by rw [v2N]; unfold succP; rw [ite_eq_left hn], v2r, by rw [hc2, hc1]⟩
   · have hc : ¬ c₂.nreg lJN < c₂.nreg lA := by rw [v2N, v2A]; exact hn
     refine (IRS.ifF hc (IRS.reg hI₂ (iscr_sw (by unfold lJN sw; norm_num) (by unfold lJN sw; norm_num))
         (Exec.constN hI₂.hw lJN 0 (Nat.zero_le _)))).mono le_rfl ?_
@@ -262,7 +262,7 @@ theorem nbrJ_irs (hI : IInv W c₀ c) (hK : Consts c) {A j : ℕ} (hA : c.nreg l
     have w1 : upd c₂.nreg lJN 0 lJP = predP A j := by
       rw [upd_other _ _ _ (by unfold lJP lJN sw; norm_num)]; exact v2P
     have w2 : upd c₂.nreg lJN 0 lJN = succP A j := by
-      rw [upd_same]; unfold succP; rw [if_neg hn]
+      rw [upd_same]; unfold succP; rw [ite_eq_right hn]
     have w3 : ∀ r, r ≠ lJP → r ≠ lJN → upd c₂.nreg lJN 0 r = c.nreg r := by
       intro r h1 h2; rw [upd_other _ _ _ h2]; exact v2r r h1 h2
     exact ⟨w1, w2, w3, by show c₂.nmem = c.nmem; rw [hc2, hc1]⟩
@@ -456,11 +456,11 @@ theorem lh1_irs {C : Chain} {N : NF} {E : ℕ} (hI : IInv W c₀ c) (hK : Consts
   · rw [hlist, c5J]
     unfold mem3 Sweep.nbrRegs
     rcases (by omega : i = 0 ∨ i = 1 ∨ i = 2) with rfl | rfl | rfl
-    · simp (disch := omega) only [upd, Nat.add_zero, if_neg, if_true, ite_true]; rfl
-    · simp (disch := omega) only [upd, if_neg, if_true, ite_true]; rfl
-    · simp (disch := omega) only [upd, if_neg, if_true, ite_true]; rfl
+    · simp (disch := omega) only [upd, Nat.add_zero, ite_eq_right, ite_true]; rfl
+    · simp (disch := omega) only [upd, ite_eq_right, ite_true]; rfl
+    · simp (disch := omega) only [upd, ite_eq_right, ite_true]; rfl
   · rw [hlist]; unfold mem3; simp only [upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   · have h1 : r ≠ lL := nl r lL (by unfold LSet lL sw; omega) hrl
     rw [k5 r hra h1,
       c4r r (nl r lX (by unfold LSet lX sw; omega) hrl) (nl r lY (by unfold LSet lY sw; omega) hrl)

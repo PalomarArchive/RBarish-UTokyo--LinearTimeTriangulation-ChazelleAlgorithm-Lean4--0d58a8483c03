@@ -101,7 +101,7 @@ theorem vertex_mem_walk {k : ℕ} (hk : k ≤ C.m) :
   obtain ⟨i, hi, hidx, -⟩ := C.sideIdx_visit C.sideBeta (j := k) (by omega)
   refine ⟨i + 6, by rw [sideWalk_n]; omega, ?_⟩
   rw [C.sideWalk_vtx_tour _ hi.le, sideTour, hidx]
-  congr 1; unfold sideE; split_ifs <;> omega
+  congr 1; unfold sideE; split_ifs; omega
 
 /-- The two traversals of a chain edge by the tour of the double boundary. -/
 theorem tour_edges {k : ℕ} (hk : k < C.m) :

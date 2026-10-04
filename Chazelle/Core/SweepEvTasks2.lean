@@ -73,7 +73,7 @@ def RunTask : Prop :=
 /-! ## The initialisation -/
 
 /-- The facts of the precondition `Pre` for given `H J N₁ N₂` (the body of its existential). -/
-def PreAt (X : MemCtx) (Ok : Polygon → Model → Prop) (P : Polygon) (c : Config) (H : Host)
+def PreAt (_X : MemCtx) (Ok : Polygon → Model → Prop) (P : Polygon) (c : Config) (H : Host)
     (J : Merge.Junction) (N₁ N₂ : NF) : Prop :=
   JunctionAt c.nmem (rd c bSweep 0) (rd c bSweep 1) (rd c bSweep 2) (Qof P) H J ∧
     J.P.Simple ∧

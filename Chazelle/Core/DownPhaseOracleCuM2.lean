@@ -70,7 +70,7 @@ theorem chain_mono {K : WPos → ℝ} {ps : List Pc} {sa ea : WPos} (hne : ps �
       obtain ⟨a1, a2⟩ := ih (by omega)
       have hti := ht i hi
       unfold sideInArc at hti
-      rw [if_pos a2] at hti
+      rw [ite_eq_left a2] at hti
       rw [← hc i hi]
       exact ⟨by linarith [hti.1], hti.2⟩
   intro i hi
@@ -78,7 +78,7 @@ theorem chain_mono {K : WPos → ℝ} {ps : List Pc} {sa ea : WPos} (hne : ps �
   by_cases hlast : i + 1 < ps.length
   · have hti := ht i hlast
     unfold sideInArc at hti
-    rw [if_pos a2] at hti
+    rw [ite_eq_left a2] at hti
     exact ⟨a1, hti.1, hti.2.le⟩
   · have : i = ps.length - 1 := by omega
     subst this

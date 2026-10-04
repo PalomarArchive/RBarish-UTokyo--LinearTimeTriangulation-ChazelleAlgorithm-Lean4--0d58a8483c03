@@ -29,7 +29,7 @@ namespace Hardening
 
 namespace Rational
 
-open Exec Machine Program
+open Exec Machine _root_.Chazelle.Hardening.Program
 
 public section
 

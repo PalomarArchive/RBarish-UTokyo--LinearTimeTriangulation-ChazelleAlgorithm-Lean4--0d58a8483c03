@@ -64,8 +64,7 @@ theorem firstStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 13000
       · refine ⟨le_refl _, ‹_›, by config_simp; rw [hi2, r3], by config_simp; exact hn2, ?_, ?_⟩
         · refine PFr.of_eq hf2 (fun r hr => ?_) (fun a ha => ?_)
           · simp only [Machine.upd_apply]; unfold FirstRG at hr; split_ifs <;> omega
-          · config_simp
-            rw [r2, r1, hi2, rv, Machine.upd_other _ _ _ (by omega)]
+          · rw [r2, r1, hi2, rv, Machine.upd_other _ _ _ (by omega)]
         · intro u hu hex
           config_simp
           rw [r2, r1, hi2, rv, Machine.upd_apply]

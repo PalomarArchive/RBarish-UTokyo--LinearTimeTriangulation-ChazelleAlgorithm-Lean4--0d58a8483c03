@@ -200,14 +200,14 @@ theorem onETail_exec (c : Config) (hw : WordsBounded W c) {a a' : ℕ} (h37 : c.
     exec_block
     · omega
     refine ⟨by omega, by config_simp, ?_, ?_⟩
-    · config_simp; rw [h37]; simp only [ShootCut.edgeOf]; rw [if_pos hne.symm]
+    · config_simp; rw [h37]; simp only [ShootCut.edgeOf]; rw [ite_eq_left hne.symm]
     · config_simp
   · by_cases h1 : q < a'
     · refine spec_ifLtN_true (by rw [h38, h40]; exact h1) ?_
       exec_block
       · omega
       refine ⟨by omega, by config_simp, ?_, ?_⟩
-      · config_simp; rw [h38]; simp only [ShootCut.edgeOf]; rw [if_neg (by omega)]
+      · config_simp; rw [h38]; simp only [ShootCut.edgeOf]; rw [ite_eq_right (by omega)]
       · config_simp
     · have h2 : a' < q := by omega
       refine spec_ifLtN_false (by rw [h38, h40]; exact h1) ?_
@@ -215,7 +215,7 @@ theorem onETail_exec (c : Config) (hw : WordsBounded W c) {a a' : ℕ} (h37 : c.
       exec_block
       · omega
       refine ⟨by omega, by config_simp, ?_, ?_⟩
-      · config_simp; rw [h38]; simp only [ShootCut.edgeOf]; rw [if_neg (by omega)]
+      · config_simp; rw [h38]; simp only [ShootCut.edgeOf]; rw [ite_eq_right (by omega)]
       · config_simp
 
 /-- **The edge point.** -/
@@ -269,7 +269,7 @@ theorem genI_exec (c : Config) (hw : WordsBounded W c) {cs L S v : ℕ} (hR : HR
       k₁ = 1 ∧ c₁.nreg 170134 = e - 6 ∧ (∀ r, r ≠ 170134 → c₁.nreg r = c.nreg r) := by
     exec_block
     refine ⟨rfl, by config_simp; rw [he, h33], fun r hr => ?_⟩
-    simp only [Config.nreg_mk, upd, if_neg hr]
+    simp only [Config.nreg_mk, upd, ite_eq_right hr]
   have R₁ := kR hR (fun r hr => r₁ r (by omega))
   obtain ⟨k₂, e₂, hk₂⟩ := cvI_exec (P := P) c₁ e₁.wb_right R₁ b34 (by omega)
   have w₂ := e₂.wb_right
@@ -282,7 +282,7 @@ theorem genI_exec (c : Config) (hw : WordsBounded W c) {cs L S v : ℕ} (hR : HR
     exec_block
     · config_simp; rw [b34, R₁.r11]; omega
     refine ⟨rfl, by config_simp, by config_simp; rw [b34, R₁.r11], fun r h1 h2 h3 => ?_⟩
-    simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2, if_neg h3]
+    simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]
   have R₃ := kR R₁ (fun r hr => r₃ r (by omega) (by omega) (by omega))
   obtain ⟨k₄, e₄, hk₄⟩ := cvI_exec (P := P) c₃ e₃.wb_right R₃ b34' (by omega)
   have w₄ := e₄.wb_right
@@ -292,7 +292,7 @@ theorem genI_exec (c : Config) (hw : WordsBounded W c) {cs L S v : ℕ} (hR : HR
       c₅.nreg 170137 = a ∧ (∀ r, r ≠ 170138 → r ≠ 170136 → c₅.nreg r = c₃.nreg r) := by
     exec_block
     refine ⟨rfl, by config_simp, by config_simp; exact b37, fun r h1 h2 => ?_⟩
-    simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2]
+    simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2]
   have R₅ := kR R₃ (fun r hr => r₅ r (by omega) (by omega))
   have w₅ := e₅.wb_right
   have k₅' : ∀ r, (r < 170130 ∨ 170141 ≤ r) → c₅.nreg r = c.nreg r := fun r hr => by
@@ -301,7 +301,7 @@ theorem genI_exec (c : Config) (hw : WordsBounded W c) {cs L S v : ℕ} (hR : HR
   have hh' : c₅.nreg 140012 = h := by rw [k₅' _ (by omega)]; exact hh
   -- the decision
   by_cases hv : h = 0 ∨ h - 1 = a
-  · rw [if_pos hv]
+  · rw [ite_eq_left hv]
     -- `vtxA` (possibly after the two comparisons)
     have hA : ∃ c' k, Exec P W (.ifLtN 170012 140012
         (.seq (block [.subN 170139 140012 170011])
@@ -325,7 +325,7 @@ theorem genI_exec (c : Config) (hw : WordsBounded W c) {cs L S v : ℕ} (hR : HR
         config_simp at s'; rw [b37'] at s'; exact s'
     obtain ⟨c', k, e', hk, s'⟩ := hA
     exact ⟨c', _, .seq e₁ (.seq e₂ (.seq e₃ (.seq e₄ (.seq e₅ e')))), by omega, s'⟩
-  · rw [if_neg hv]
+  · rw [ite_eq_right hv]
     push Not at hv
     have hB : ∃ c' k, Exec P W (.ifLtN 170012 140012
         (.seq (block [.subN 170139 140012 170011])
@@ -383,7 +383,7 @@ theorem hsI_exec (c : Config) (hw : WordsBounded W c) {cs L S v : ℕ} (hR : HRe
   · refine spec_ifLtN_true (by rw [b11, a33]; exact h6) ?_
     obtain ⟨c₂, k₂, e₂, hk₂, s₂⟩ := vtxV_exec (P := P) c₁ w₁ (by omega)
     refine ⟨c₂, k₂, e₂, by omega, ?_⟩
-    rw [if_pos (Or.inl h6)]
+    rw [ite_eq_left (Or.inl h6)]
     rw [R₁.r79] at s₂
     exact s₂
   refine spec_ifLtN_false (by rw [b11, a33]; exact h6) ?_
@@ -391,12 +391,12 @@ theorem hsI_exec (c : Config) (hw : WordsBounded W c) {cs L S v : ℕ} (hR : HRe
   · refine spec_ifLtN_true (by rw [b11, a35]; exact h7) ?_
     obtain ⟨c₂, k₂, e₂, hk₂, s₂⟩ := genI_exec (P := P) c₁ w₁ R₁ b11 b12 a33 (by omega) h7
     refine ⟨c₂, k₂, e₂, by omega, ?_⟩
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact s₂
   · refine spec_ifLtN_false (by rw [b11, a35]; exact h7) ?_
     obtain ⟨c₂, k₂, e₂, hk₂, s₂⟩ := vtxV_exec (P := P) c₁ w₁ (by omega)
     refine ⟨c₂, k₂, e₂, by omega, ?_⟩
-    rw [if_pos (Or.inr (by omega))]
+    rw [ite_eq_left (Or.inr (by omega))]
     rw [R₁.r79] at s₂
     exact s₂
 

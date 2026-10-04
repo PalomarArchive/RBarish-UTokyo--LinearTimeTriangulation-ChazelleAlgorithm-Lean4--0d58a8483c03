@@ -59,7 +59,7 @@ theorem fuseList_set {S₁ S₂ : Set (Set Point)} {L₀ L₁ : List (ℕ × ℕ
   · rw [fused_eq_shots, show endQ (S₁ ∪ S₂) ∪ vtxQ J J.m₁ ∪ topQ J ∪ capQ J = fuseZ J S₁ S₂ from rfl,
       ← shots_eq_of J hC.1 hC.2, shots_union, ← e₀, ← e₁]
     ext c
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨x, hx, rfl⟩
       rcases List.mem_append.1 ((hD x).1 hx) with h | h
@@ -90,7 +90,7 @@ theorem fuseList_ok (hP : J.P.Simple) (hQ : DistinctHeights Q) (hgen : SharedGen
   refine ⟨⟨⟨?_, ?_, ?_⟩, ?_, fun x hx => (hatt x hx).1, fun x hx => (hatt x hx).2⟩, hset, ?_⟩
   · have : {c | ∃ x ∈ D, c = (recOf x).toSet (chainModel J.whole) Q} =
         (fun x => (recOf x).toSet (chainModel J.whole) Q) '' {x | x ∈ D} := by
-      ext c; simp only [Set.mem_setOf_eq, Set.mem_image]
+      ext c; simp only [Set.mem_ofPred_eq, Set.mem_image]
       constructor
       · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩
       · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩

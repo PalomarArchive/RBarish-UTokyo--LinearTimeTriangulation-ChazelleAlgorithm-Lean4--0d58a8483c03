@@ -56,7 +56,7 @@ theorem group_rep {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) {xs xe
     {i₁ d₁ J₁ : ℕ}
     (hD : ArcData (interiorModel Q) (N.F (interiorModel Q) Q) R ((interiorModel Q).key Q xs)
       ((interiorModel Q).key Q xe) i₁ d₁)
-    (hJ : J₁ = 0 ↔ ArcGap (interiorModel Q) (N.F (interiorModel Q) Q) R
+    (_hJ : J₁ = 0 ↔ ArcGap (interiorModel Q) (N.F (interiorModel Q) Q) R
       ((i₁ + d₁ + 1) % nk (interiorModel Q) (N.F (interiorModel Q) Q) R))
     (hJ1 : J₁ ≤ 1)
     (hnext : (interiorModel Q).key Q xn = hk (interiorModel Q) (N.F (interiorModel Q) Q) R
@@ -116,12 +116,12 @@ theorem group_rep {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) {xs xe
     unfold runCnt
     rcases hend with ⟨hint, hfr⟩ | ⟨hni, hfr⟩
     · have hat : atVtx li Q.n xe = true := (atVtx_iff hN hdh hli hxe).2 hint
-      rw [if_pos hat, add_zero, ← hfls, ← hfle]
+      rw [ite_eq_left hat, add_zero, ← hfls, ← hfle]
       exact runCnt_arith (by rw [hfls]; exact hes) (by omega) hdn hfr
     · have hat : atVtx li Q.n xe = false := by
         by_contra h
         exact hni ((atVtx_iff hN hdh hli hxe).1 (by simpa using h))
-      rw [if_neg (by rw [hat]; decide), ← hfls, ← hfle,
+      rw [ite_eq_right (by rw [hat]; decide), ← hfls, ← hfle,
         show ⌊I.key Q xe⌋₊ + 1 + Q.n - 1 = ⌊I.key Q xe⌋₊ + Q.n by omega]
       exact runCnt_arith2 (by rw [hfls]; exact hes) (by omega) hfr
   have hrun : RepFrom li Q S R ((runItems li Q.n xs xe).flatMap (wpts li Q.n)) (i₁ + 1) ∧
@@ -129,9 +129,9 @@ theorem group_rep {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) {xs xe
     unfold runItems
     rw [hcnt]
     by_cases hd1 : d₁ - 1 = 0
-    · rw [if_pos hd1]
+    · rw [ite_eq_left hd1]
       exact ⟨repFrom_nil li _, by simp [hd1]⟩
-    · rw [if_neg hd1]
+    · rw [ite_eq_right hd1]
       obtain ⟨hlen, hget⟩ := run_wpts (li := li) (by omega) hes (show d₁ - 1 < Q.n by omega)
         (by omega)
       refine ⟨fun j hj => ?_, hlen⟩
@@ -162,7 +162,7 @@ theorem group_rep {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) {xs xe
     · have hpx : partner N r xe = xn := by
         apply chordPos_eq hN hdh hpos hxn
         rw [hpkey, hnext, hJ0, add_zero, hq₁m]
-      rw [if_pos hpx]
+      rw [ite_eq_left hpx]
       exact ⟨repFrom_nil _ _, by simp [hJ0]⟩
     · have hJ1' : J₁ = 1 := by omega
       have hpx : partner N r xe ≠ xn := by
@@ -172,7 +172,7 @@ theorem group_rep {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) {xs xe
         have e2 : I.key Q (partner N r xe) = hk I S R ((m + 1) % K) := hpkey
         rw [h] at e2
         exact hk_succ_ne hM hFam.2.1 hFam.1 (by omega) (Nat.mod_lt _ (by omega)) (e2.symm.trans e1)
-      rw [if_neg hpx]
+      rw [ite_eq_right hpx]
       refine ⟨repFrom_single ?_, by simp [hJ1']⟩
       rw [hq₁m]
       apply ptSym_rep hN hdh hli hpos hpkey.symm hpex

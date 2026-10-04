@@ -97,7 +97,7 @@ theorem prev_succ {p n : ℕ} (hp : p < n) : ((p + n - 1) % n + 1) % n = p := by
   · rw [show p + n - 1 = (p - 1) + n by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt (show p - 1 < n by omega), Nat.sub_add_cancel h0, Nat.mod_eq_of_lt hp]
 
-theorem cornerS_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) {c : Config} (hw : WordsBounded W c)
+theorem cornerS_exec (_hG : GoodEnv P) (hW : P.n + 3 ≤ W) {c : Config} (hw : WordsBounded W c)
     {bit : ℕ} (hmd : c.nmem (c.nreg 83000 + 1) = bit) (hD : c.nreg 83000 + 1 ≤ W)
     (hp : c.nreg 83005 < P.n) (h23 : c.nreg 83023 = 1) :
     ∃ c' k, Exec P W cornerS c c' k ∧ k ≤ 50 ∧

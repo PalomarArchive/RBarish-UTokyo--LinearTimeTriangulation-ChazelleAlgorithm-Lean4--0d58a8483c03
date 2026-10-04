@@ -66,7 +66,7 @@ theorem vnt_iff : VNotTop J ↔ VNotTopM J := by
     rw [hs]; omega
 
 /-- The chain of side `1` is `C₂`. -/
-theorem sideChain_one : sideChain J 1 = J.right := if_neg one_ne_zero
+theorem sideChain_one : sideChain J 1 = J.right := ite_eq_right one_ne_zero
 
 /-- **The first hit of `C` from the first hits of `C₂` and `C₁`** (below both tops). -/
 theorem whole_of_genuineL {z : Point} (hz₁ : z.2 ≤ J.right.top.2) (hz₂ : z.2 ≤ J.left.top.2)

@@ -105,10 +105,10 @@ theorem vtxPts_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
         c₁.nmem = c.nmem ∧ c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output) := by
     exec_block
     all_goals try omega
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hX]; omega)
     refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 a4 a5 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hX]
     all_goals exact hk
   obtain ⟨q00, q26, q01, qr₁, qm₁, qrr₁, qrm₁, qo₁⟩ := q
@@ -132,7 +132,7 @@ theorem vtxPts_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     have r26 : c₂.nreg 70125 = kk := by rw [frameB_reg F₂ (by omega), q26]
     exec_block
     refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
       hhv, r26]
   obtain ⟨q24, q10, qr₃, qm₃, qrr₃, qrm₃, qo₃⟩ := q
   have w₃ := e₃.wb_right
@@ -151,7 +151,7 @@ theorem vtxPts_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     exec_block
     all_goals try omega
     refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
   obtain ⟨q52, q53, qr₅, qm₅, qrr₅, qrm₅, qo₅⟩ := q
   have w₅ := e₅.wb_right
   have m₅ : c₅.nmem = c.nmem := by rw [qm₅, F₄.2.2.1, m₃]
@@ -202,7 +202,7 @@ theorem vtxPts_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     exec_block
     all_goals try omega
     refine ⟨rfl, ?_, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
   have w₇ := e₇.wb_right
   have k67 : ∀ r, Bprim r = false → r ≠ 70128 → r ≠ 70129 → r ≠ ALLOC → r ≠ 50203 →
       c₇.nreg r = c₅.nreg r := fun r h1 h2 h3 h4 h5 => by rw [qr₇ r h5, r₆ r h1 h2 h3 h4]

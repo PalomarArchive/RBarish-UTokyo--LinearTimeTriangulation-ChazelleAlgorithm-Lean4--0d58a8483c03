@@ -32,7 +32,7 @@ theorem labLay_good {g : GV} {W : ℕ} (hμ : g.μ ≤ g.N) (hO : g.bO + g.N ≤
   all_goals simp only [labLay, Disj] at *
   · rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
       refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
-  all_goals first | omega | (refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega)
+  all_goals first | omega
 
 /-- The layout registers of the labelling. -/
 def labCopies : List (ℕ × ℕ) :=

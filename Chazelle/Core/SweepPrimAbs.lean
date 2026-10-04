@@ -98,10 +98,10 @@ theorem hostEdge_onLine {Q : Polygon} (hD : DistinctHeights Q) (hn : 2 ≤ Q.n) 
     | vtx j =>
       simp only [HostEdgeOK, hostEdgeIdx, SymPt.Lt, SymPt.eval] at hok hl₁ hl₂ ⊢
       by_cases hj : j = (i + 1) % Q.n
-      · rw [if_pos hj]
+      · rw [ite_eq_left hj]
         refine ⟨hl₁, onLine_left Q i, ?_⟩
         rw [hj]; exact onLine_right (edge_heights_ne hD hn hl₁)
-      · rw [if_neg hj]
+      · rw [ite_eq_right hj]
         have hi : i = (j + 1) % Q.n := by rcases hok with h | h; exacts [absurd h hj, h]
         refine ⟨hl₂, ?_, onLine_left Q j⟩
         rw [hi]; exact onLine_right (edge_heights_ne hD hn hl₂)
@@ -127,7 +127,7 @@ theorem getD_of_getElem? {α : Type} {l : List α} {q : ℕ} {a d : α} (h : l[q
 
 /-- **The abscissa of a point inside a tour edge** is that of the point `onEdge E (h - 1)` of the
 edge `E = hostEdgeIdx` of `Q` carrying the host edge. -/
-theorem tour_abs {P : Polygon} (hG : GoodEnv P) {H : Host} {C : Chain} (hCP : C.P = H.poly (Qof P))
+theorem tour_abs {P : Polygon} (hG : GoodEnv P) {H : Host} {C : Chain} (_hCP : C.P = H.poly (Qof P))
     (hreg : HostRegular P.n H) (hNn : C.P.n = (H.pts P.n).length) {i : ℕ} (hi : i < 2 * C.m)
     {s₁ s₂ : SymPt}
     (h1 : (H.pts P.n)[(C.s + C.sideIdx C.sideBeta i) % (H.pts P.n).length]? = some s₁)
@@ -259,19 +259,19 @@ theorem edgeIdxS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W 
       · have t2 : c₃.nreg 50140 < c₃.nreg 50137 := by rw [q40', j3]; exact ha
         obtain ⟨c₄, e₄, v₄, r₄⟩ := fin 50137 (Or.inl rfl)
         refine ⟨c₄, _, .ifLtN_true t1 (.seq eb (.seq e₃ (.ifLtN_true t2 e₄))), by omega, ?_, r₄⟩
-        rw [v₄, j3]; simp only [hostEdgeIdx]; rw [if_neg (by omega)]
+        rw [v₄, j3]; simp only [hostEdgeIdx]; rw [ite_eq_right (by omega)]
       have t2 : ¬ c₃.nreg 50140 < c₃.nreg 50137 := by rw [q40', j3]; exact ha
       by_cases hb : j < (i + 1) % P.n
       · have t3 : c₃.nreg 50137 < c₃.nreg 50140 := by rw [q40', j3]; exact hb
         obtain ⟨c₄, e₄, v₄, r₄⟩ := fin 50137 (Or.inl rfl)
         refine ⟨c₄, _, .ifLtN_true t1 (.seq eb (.seq e₃ (.ifLtN_false t2 (.ifLtN_true t3 e₄)))),
           by omega, ?_, r₄⟩
-        rw [v₄, j3]; simp only [hostEdgeIdx]; rw [if_neg (by omega)]
+        rw [v₄, j3]; simp only [hostEdgeIdx]; rw [ite_eq_right (by omega)]
       · have t3 : ¬ c₃.nreg 50137 < c₃.nreg 50140 := by rw [q40', j3]; exact hb
         obtain ⟨c₄, e₄, v₄, r₄⟩ := fin 50131 (Or.inr rfl)
         refine ⟨c₄, _, .ifLtN_true t1 (.seq eb (.seq e₃ (.ifLtN_false t2 (.ifLtN_false t3 e₄)))),
           by omega, ?_, r₄⟩
-        rw [v₄, i3]; simp only [hostEdgeIdx]; rw [if_pos (by omega)]
+        rw [v₄, i3]; simp only [hostEdgeIdx]; rw [ite_eq_left (by omega)]
 
 
 /-! ## The machine: `absKey` -/
@@ -420,7 +420,7 @@ theorem absInt_exec {P : Polygon} {W : ℕ} {H : Host} {C : Chain} (c : Config)
       hE₄.r32 i₁' i₂ l₁ l₂
     have q02 : c₅.nreg 50202 = hc := by
       rw [r₅ _ (by decide) (by decide) (by decide), f₄.1 _ (by decide), hc₃]
-      simp only [Config.nreg_mk]
+      simp only
       rw [upd_other _ _ _ (by decide), f₂.1 _ (by decide), r₁ _ (by decide) (by decide), h02]
     have q32 : c₅.nreg 50032 = 1 := by
       rw [r₅ _ (by decide) (by decide) (by decide), hE₄.r32]

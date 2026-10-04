@@ -108,7 +108,7 @@ theorem zeroLoop_irs (hI : IInv W c₀ c) (hK : Consts c) {T : ℕ} (hT : c.nreg
     rintro c₁ hI₁ - - rfl
     refine (allocOne_irs hI₁ (by simp only; rw [h3 _ n1, k1]) (by simp only; omega)).mono le_rfl ?_
     rintro c'' rfl
-    simp only [I, Config.nreg_mk, Config.nmem_mk, upd_same]
+    simp only [I, upd_same]
     refine ⟨⟨by omega, by omega, fun r hr => ?_, fun x hx1 hx2 => ?_, fun x hx => ?_⟩, by omega⟩
     · rw [upd_other _ _ _ hr, h3 r hr]
     · rw [h3 _ n0, k0]
@@ -143,7 +143,7 @@ theorem allocLoop_irs (hI : IInv W c₀ c) (hK : Consts c) {U : ℕ} (hU : c.nre
     obtain ⟨h1, h2, h3, h4⟩ := hc
     refine (allocOne_irs hI' (by rw [h3 _ n1, k1]) (by omega)).mono le_rfl ?_
     rintro c'' rfl
-    simp only [I, Config.nreg_mk, Config.nmem_mk, upd_same]
+    simp only [I, upd_same]
     refine ⟨⟨by omega, by omega, fun r hr => ?_, h4⟩, by omega⟩
     rw [upd_other _ _ _ hr, h3 r hr]
 
@@ -174,7 +174,7 @@ theorem prepMid_irs (hI : IInv W c₀ c) (hK : Consts c) {K₁ K₂ : ℕ} (h1 :
   simp only [K0, K1, sw, ALLOC, pK1, pK2] at h1 h2 hroom k0 k1
   refine (IRS.block prepMid hI ?_).mono le_rfl ?_
   · simp [prepMid, okB, okI, regI, upd, pK2, pK1, pS, p2, p4, p8, p16, p32, p64, pU, lB, lC, sw,
-      ALLOC, IScr, K0, K1, h1, h2, k0, k1]
+      ALLOC, IScr, K0, K1, h1, h2, k1]
     omega
   · rintro c' rfl
     simp [prepMid, regB, regI, upd, pK2, pK1, pS, p2, p4, p8, p16, p32, p64, pU, lB, lC, sw,

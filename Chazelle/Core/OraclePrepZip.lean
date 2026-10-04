@@ -55,7 +55,7 @@ theorem zipBody_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c
     rw [key_endPos]
   have hGM : GoodModel (chainModel C) := Or.inl ⟨C, h.simple, rfl⟩
   by_cases hI : InI C ((chainModel C).key C.P (endPos N d x))
-  · rw [if_pos hI] at fl₁
+  · rw [ite_eq_left hI] at fl₁
     have ht : c₁.nreg 120012 < c₁.nreg 110104 := by rw [h₁.pk.zero, fl₁]; exact Nat.one_pos
     obtain ⟨c₂, k₂, e₂, hk₂, f₂, q, hqA, hq, n₂, s₂⟩ := locS_exec e₁.wb_right h₁ x₁ hxA d o₁ hI mir₁
     have ex : Exec P W (zipBody d) c c₂ _ :=
@@ -73,31 +73,31 @@ theorem zipBody_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c
       rw [hkx'] at hq'
       unfold zipF
       cases d
-      · simp only [Bool.false_eq_true, if_false] at hI hq' ⊢
+      · simp only [Bool.false_eq_true, ite_false] at hI hq' ⊢
         have hex : ∃ p, p < N.arcs.length ∧
             After C (Qof P) N p (mk C (ek (chainModel C) (Qof P) N x)) := ⟨q, hqN, hq'⟩
         obtain ⟨ha, hA'⟩ := aftArc_spec C (Qof P) N hex
         unfold zipEk
-        rw [if_pos ⟨hI, hex⟩, after_unique h.isNF h.simple hne ha hqN hA' hq', normP_comm]
-      · simp only [if_true] at hI hq' ⊢
+        rw [ite_eq_left ⟨hI, hex⟩, after_unique h.isNF h.simple hne ha hqN hA' hq', normP_comm]
+      · simp only [ite_true] at hI hq' ⊢
         have hex : ∃ p, p < N.arcs.length ∧
             Before C (Qof P) N p (mk C (sk (chainModel C) (Qof P) N x)) := ⟨q, hqN, hq'⟩
         obtain ⟨hb, hB'⟩ := befArc_spec C (Qof P) N hex
         unfold zipSk
-        rw [if_pos ⟨hI, hex⟩, before_unique h.isNF h.simple hne hb hqN hB' hq']
+        rw [ite_eq_left ⟨hI, hex⟩, before_unique h.isNF h.simple hne hb hqN hB' hq']
     · have hA1 := arcs_le_one_of_empty h.isNF hGM (Set.not_nonempty_iff_eq_empty.1 hne)
       rw [normP_none_of_le_one hA1 (by omega) (by omega)]
       unfold zipF
       cases d
-      · simp only [Bool.false_eq_true, if_false]
+      · simp only [Bool.false_eq_true, ite_false]
         unfold zipEk; split_ifs
         · exact normP_none_of_le_one hA1 (aftArc_lt C (Qof P) N _) (by omega)
         · rfl
-      · simp only [if_true]
+      · simp only [ite_true]
         unfold zipSk; split_ifs
         · exact normP_none_of_le_one hA1 (by omega) (befArc_lt C (Qof P) N _)
         · rfl
-  · rw [if_neg hI] at fl₁
+  · rw [ite_eq_right hI] at fl₁
     have ht : ¬ c₁.nreg 120012 < c₁.nreg 110104 := by rw [h₁.pk.zero, fl₁]; exact Nat.lt_irrefl 0
     have e₂ := Exec.constN (P := P) e₁.wb_right 110290 0 (Nat.zero_le _)
     have ex : Exec P W (zipBody d) c _ _ := .seq e₁ (.ifLtN_false (t := locS d) ht e₂)
@@ -108,10 +108,10 @@ theorem zipBody_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c
       rw [hkx] at hI
       unfold zipF
       cases d
-      · simp only [Bool.false_eq_true, if_false] at hI ⊢
-        unfold zipEk; rw [if_neg (fun h' => hI h'.1)]
-      · simp only [if_true] at hI ⊢
-        unfold zipSk; rw [if_neg (fun h' => hI h'.1)]
+      · simp only [Bool.false_eq_true, ite_false] at hI ⊢
+        unfold zipEk; rw [ite_eq_right (fun h' => hI h'.1)]
+      · simp only [ite_true] at hI ⊢
+        unfold zipSk; rw [ite_eq_right (fun h' => hI h'.1)]
     refine ⟨_, _, ex, by omega, fr, fun _ => by config_simp, fun z hz => ?_⟩
     rw [hnone] at hz; cases hz
 
@@ -161,10 +161,10 @@ theorem zS_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : Co
     · omega
     · refine ⟨rfl, ?_, rfl, rfl, rfl, rfl⟩
       config_simp; rw [hA, hAl]
-      funext r; simp only [upd]; split_ifs <;> first | omega | rfl
+      funext r; simp only [upd]; split_ifs <;> first | omega
   have R₁ : ∀ r, BZS r = false → c₁.nreg r = c.nreg r := fun r hr => by
     simp only [BZS, Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
-    rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have h₁ : ZEnv P W lo C N V c₁ := h.stable (fun r hr => R₁ r (by
       simp only [BZS, Bool.or_eq_false_iff, decide_eq_false_iff_not]
       refine ⟨⟨?_, BZB_keep (Or.inl hr)⟩, ?_⟩ <;>

@@ -40,11 +40,11 @@ theorem kl_succ (P : Polygon) (v : XV) (NR : NF) (i : ℕ) :
 
 theorem xL_kept {P : Polygon} {v : XV} {NR : NF} {i : ℕ} (h : kR P v (NR.chord i)) :
     xL P v NR (i + 1) = xL P v NR i ++ [xT P v NR i] := by
-  unfold xL; rw [kl_succ, if_pos h, List.map_append]; rfl
+  unfold xL; rw [kl_succ, ite_eq_left h, List.map_append]; rfl
 
 theorem xL_not {P : Polygon} {v : XV} {NR : NF} {i : ℕ} (h : ¬ kR P v (NR.chord i)) :
     xL P v NR (i + 1) = xL P v NR i := by
-  unfold xL; rw [kl_succ, if_neg h, List.append_nil]
+  unfold xL; rw [kl_succ, ite_eq_right h, List.append_nil]
 
 theorem xL_length_le (P : Polygon) (v : XV) (NR : NF) (i : ℕ) : (xL P v NR i).length ≤ i := by
   unfold xL kl
@@ -59,14 +59,14 @@ theorem endPos_append {L M : List (ℕ × ℕ × ℕ)} {q : ℕ} (hq : q < 2 * L
 theorem endPos_last_l (L : List (ℕ × ℕ × ℕ)) (x : ℕ × ℕ × ℕ) :
     endPos (L ++ [x]) (2 * L.length) = (recOf x).lpos := by
   unfold endPos
-  rw [if_pos (by omega), show 2 * L.length / 2 = L.length by omega,
+  rw [ite_eq_left (by omega), show 2 * L.length / 2 = L.length by omega,
     List.getD_append_right _ _ _ _ (le_refl _), Nat.sub_self]
   rfl
 
 theorem endPos_last_r (L : List (ℕ × ℕ × ℕ)) (x : ℕ × ℕ × ℕ) :
     endPos (L ++ [x]) (2 * L.length + 1) = (recOf x).rpos := by
   unfold endPos
-  rw [if_neg (by omega), show (2 * L.length + 1) / 2 = L.length by omega,
+  rw [ite_eq_right (by omega), show (2 * L.length + 1) / 2 = L.length by omega,
     List.getD_append_right _ _ _ _ (le_refl _), Nat.sub_self]
   rfl
 
@@ -133,9 +133,9 @@ theorem loopS_exec (E : XE P W v N NR ras A0 mem0) (d : Config) (hw : WordsBound
           · rw [List.getD_append _ _ _ _ hq']
             obtain ⟨x1, x2, x3⟩ := clist q hq'
             refine ⟨?_, ?_, ?_⟩
-            · rw [stMem_apply]; split_ifs <;> first | omega | exact x1
-            · rw [stMem_apply]; split_ifs <;> first | omega | exact x2
-            · rw [stMem_apply]; split_ifs <;> first | omega | exact x3
+            · rw [stMem_apply]; split_ifs <;> first | omega
+            · rw [stMem_apply]; split_ifs <;> first | omega
+            · rw [stMem_apply]; split_ifs <;> first | omega
           · subst hq'
             rw [List.getD_append_right _ _ _ _ (le_refl _), Nat.sub_self]
             refine ⟨?_, ?_, ?_⟩
@@ -145,7 +145,7 @@ theorem loopS_exec (E : XE P W v N NR ras A0 mem0) (d : Config) (hw : WordsBound
         · rw [m']
           by_cases hq' : q < 2 * (xL P v NR i).length
           · rw [endPos_append hq', ← cbkt q hq', stMem_apply]
-            split_ifs <;> first | omega | rfl
+            split_ifs <;> first | omega
           · rcases (show q = 2 * (xL P v NR i).length ∨ q = 2 * (xL P v NR i).length + 1 by omega)
               with hq'' | hq''
             · subst hq''

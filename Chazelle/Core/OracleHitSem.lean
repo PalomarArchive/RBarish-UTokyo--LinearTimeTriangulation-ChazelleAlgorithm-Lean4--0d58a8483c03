@@ -40,12 +40,12 @@ variable {Q s hz σ z}
 theorem vOf_of_spans {ci : ℕ} (h : Spans Q (eIdx Q.n s ci) hz) :
     vOf Q s hz σ z ci = σ * (xe Q (eIdx Q.n s ci) hz - z.1) := by
   classical
-  unfold vOf; rw [if_pos h]
+  unfold vOf; rw [ite_eq_left h]
 
 theorem spans_of_vOf_pos {ci : ℕ} (h : 0 < vOf Q s hz σ z ci) : Spans Q (eIdx Q.n s ci) hz := by
   classical
   by_contra hn
-  unfold vOf at h; rw [if_neg hn] at h; norm_num at h
+  unfold vOf at h; rw [ite_eq_right hn] at h; norm_num at h
 
 /-- **The origin data of the scan**: a symbolic origin `z` (`some z`), or a box origin on the
 side the ray comes from (`none`). -/

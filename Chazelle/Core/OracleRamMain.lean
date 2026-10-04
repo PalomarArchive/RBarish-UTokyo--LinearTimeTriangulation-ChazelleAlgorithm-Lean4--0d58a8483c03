@@ -146,14 +146,14 @@ theorem mainS_exec (hcov : ArcCoverSpec) {P : Polygon} {W : ℕ} (hG : GoodEnv P
   have hsel01 : sel.1 = 0 ∨ sel.1 = 1 := by
     rw [hsel]; unfold selOf
     by_cases h : c.nreg 120140 = 1 ∧ (bD = none ∨ CBof P C V bD (c.nreg 120141))
-    · rw [if_pos h]; unfold chordSel; split_ifs <;> simp
-    · rw [if_neg h]; rcases bD with _ | cD <;> simp [boxSel]
+    · rw [ite_eq_left h]; unfold chordSel; split_ifs <;> simp
+    · rw [ite_eq_right h]; rcases bD with _ | cD <;> simp [boxSel]
   have hselm : sel.1 = 0 → sel.2 < V.m := by
     rw [hsel]; unfold selOf
     by_cases h : c.nreg 120140 = 1 ∧ (bD = none ∨ CBof P C V bD (c.nreg 120141))
-    · rw [if_pos h]; unfold chordSel
+    · rw [ite_eq_left h]; unfold chordSel
       split_ifs <;> simp <;> rw [hv.m] <;> exact tci_lt C _
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       rcases hbd : bD with _ | cD
       · simp [boxSel]
       · simp only; intro _; exact hbDm cD hbd
@@ -231,7 +231,7 @@ theorem mainS_exec (hcov : ArcCoverSpec) {P : Polygon} {W : ℕ} (hG : GoodEnv P
       c₈ c₉ k₉ ∧ k₉ = 2 ∧ (c₉.nreg 120005 = c₉.nreg 120050 ∧ c₉.nreg 120006 = c₉.nreg 120051 ∧
         ∀ r, r ≠ 120005 → r ≠ 120006 → c₉.nreg r = c₈.nreg r) := by
     exec_block
-    exact ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => by config_simp <;> upd_solve⟩
+    exact ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => by config_simp; upd_solve⟩
   obtain ⟨o5, o6, r₉⟩ := v₉
   have hbo₉ : bestOf c₉ = bestOf c₈ := by
     unfold bestOf; rw [r₉ 120050 (by decide) (by decide), r₉ 120052 (by decide) (by decide)]

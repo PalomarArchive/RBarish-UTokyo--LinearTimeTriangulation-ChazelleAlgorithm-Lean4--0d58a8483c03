@@ -309,7 +309,7 @@ theorem length_le_of_chords {Q : Polygon} {L₂ : List (ℕ × ℕ × ℕ)}
   have h2 : ((L₂.map fun x => (recOf x).toSet (interiorModel Q) Q).toFinset : Set (Set Point)) ⊆
       chords Q := by
     intro c hc'
-    simp only [List.coe_toFinset, mem_setOf_eq, List.mem_map] at hc'
+    simp only [List.coe_toFinset, mem_ofPred_eq, List.mem_map] at hc'
     obtain ⟨x, hx, rfl⟩ := hc'
     exact hc x hx
   have h3 := Set.ncard_le_ncard h2 (Visibility.chords_finite Q)

@@ -165,18 +165,18 @@ theorem chS_exec (E : XE P W v N NR ras A0 mem0) (d : Config) (hw : WordsBounded
       have hk' : RegIn (Qof P).n v.H v.li v.m v.T v.β (NR.chord i).h (NR.chord i).lp ∨
           RegIn (Qof P).n v.H v.li v.m v.T v.β (NR.chord i).h (NR.chord i).rp := hk
       by_cases hl : RegIn (Qof P).n v.H v.li v.m v.T v.β (NR.chord i).h (NR.chord i).lp
-      · exact ⟨d5, k5 + 2, .ifLtN_false (by rw [hbL, if_pos hl, g4.r27]; omega) e5, by omega,
+      · exact ⟨d5, k5 + 2, .ifLtN_false (by rw [hbL, ite_eq_left hl, g4.r27]; omega) e5, by omega,
           fun _ => ⟨out, c38, c45, c46⟩, fun h => absurd hk h, p39, p40⟩
       · have hr := hk'.resolve_left hl
-        exact ⟨d5, k5 + 2 + 1, .ifLtN_true (by rw [hbL, if_neg hl, g4.r27]; omega)
-          (.ifLtN_false (by rw [bR, if_pos hr, g4.r27]; omega) e5), by omega,
+        exact ⟨d5, k5 + 2 + 1, .ifLtN_true (by rw [hbL, ite_eq_right hl, g4.r27]; omega)
+          (.ifLtN_false (by rw [bR, ite_eq_left hr, g4.r27]; omega) e5), by omega,
           fun _ => ⟨out, c38, c45, c46⟩, fun h => absurd hk h, p39, p40⟩
     · have hl : ¬ RegIn (Qof P).n v.H v.li v.m v.T v.β (NR.chord i).h (NR.chord i).lp :=
         fun h => hk (Or.inl h)
       have hr : ¬ RegIn (Qof P).n v.H v.li v.m v.T v.β (NR.chord i).h (NR.chord i).rp :=
         fun h => hk (Or.inr h)
-      exact ⟨d4, 0 + 1 + 1, .ifLtN_true (by rw [hbL, if_neg hl, g4.r27]; omega)
-        (.ifLtN_true (by rw [bR, if_neg hr, g4.r27]; omega) (.skip hw4)), by omega,
+      exact ⟨d4, 0 + 1 + 1, .ifLtN_true (by rw [hbL, ite_eq_right hl, g4.r27]; omega)
+        (.ifLtN_true (by rw [bR, ite_eq_right hr, g4.r27]; omega) (.skip hw4)), by omega,
         fun h => absurd h hk, fun _ => ⟨m4, by rw [q4 _ (by omega), h38],
           by rw [q4 _ (by omega), h45], by rw [q4 _ (by omega), h46]⟩,
         by rw [q4 _ (by omega), h39], by rw [q4 _ (by omega), h40]⟩

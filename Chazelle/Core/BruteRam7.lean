@@ -96,7 +96,7 @@ def emitB (d : ℕ) : Stmt := .ifLtN (180041 + d) 180011 .skip (emitS d)
 set_option maxHeartbeats 1000000 in
 theorem emitB_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 8 ≤ W) (hW4 : 4 * P.n ≤ W)
     {C : Chain} (hC : C.P = Qof P) (hsn : C.s + C.m + 1 ≤ P.n) {d i : ℕ} (hd : d ≤ 1)
-    (hi : i ≤ 2 * C.m) (c : Config) (hw : WordsBounded W c)
+    (_hi : i ≤ 2 * C.m) (c : Config) (hw : WordsBounded W c)
     (hS : SI C (C.s + C.sideIdx C.sideBeta i) c) (hF : FI C c)
     (hb : c.nreg (180041 + d) ≤ 1) (he : c.nreg (180041 + d) = 1 ↔ Emit C i d)
     (h44 : c.nreg 180044 = i + 6) {L : ℕ} {l : List (ℕ × ℕ × ℕ)} {M : ℕ → ℕ}
@@ -113,7 +113,7 @@ theorem emitB_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 8 ≤ W)
       c'.rmem = c.rmem ∧ c'.output = c.output := by
   have hk := C.sideIdx_le C.sideBeta i
   by_cases hE : Emit C i d
-  · simp only [hE, if_true]
+  · simp only [hE, ite_true]
     obtain ⟨c', k, e, hk', hk7, p24, p19, pm, R, rr, rm, o⟩ := emitS_exec (P := P) (d := d) hG hW hW4 hC
       hsn hd hk c hw hS hF (A := L + 3 * l.length) (len := l.length) (p := i + 6) h24 h19 h44
       (by omega) (by omega)
@@ -124,7 +124,7 @@ theorem emitB_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 8 ≤ W)
     · refine chordList_snoc hl _ ?_
       rw [pm, trip_eq (by rw [hC, show (Qof P).n = P.n from shear_n _ _]; exact hsn)]
     · intro x hx; rw [pm]; simp (disch := omega) only [Machine.upd_other]; exact hM x hx
-  · simp only [hE, if_false, List.append_nil]
+  · simp only [hE, ite_false, List.append_nil]
     have h0 : c.nreg (180041 + d) = 0 := by have := mt he.1 hE; omega
     exact ⟨c, _, .ifLtN_true (by rw [h0, hS.2.2.1]; omega) (.skip hw), by omega, by omega, h24, h19,
       hl, hM,
@@ -282,12 +282,12 @@ theorem advS_exec {P : Polygon} {W : ℕ} {C : Chain} (c : Config) (hw : WordsBo
     · rw [show (tS C + i) % (2 * C.m) + 1 = 2 * C.m by omega, Nat.mod_self]
   by_cases hlt : (tS C + i) % (2 * C.m) + 1 < 2 * C.m
   · refine ⟨c₁, _, .seq e₁ (.ifLtN_true (by rw [q31, k12]; exact hlt) (.skip w₁)), by omega, G₁,
-      q33, q30, fun _ => by rw [q31, hnext, if_pos hlt]⟩
+      q33, q30, fun _ => by rw [q31, hnext, ite_eq_left hlt]⟩
   · have e₂ := Exec.constN (P := P) w₁ 180031 0 (by omega)
     refine ⟨_, _, .seq e₁ (.ifLtN_false (by rw [q31, k12]; exact hlt) e₂), by omega,
       G₁.trans (lp_one (d := 180031) (by omega) ⟨fun q hq => by simp only [decide_eq_false_iff_not] at hq; simp [hq],
         fun _ _ => rfl, rfl, rfl, rfl⟩), by simp [q33], by simp [q30],
-      fun _ => by simp only [Config.nreg_mk, upd_same]; rw [hnext, if_neg hlt]⟩
+      fun _ => by simp only [Config.nreg_mk, upd_same]; rw [hnext, ite_eq_right hlt]⟩
 
 end
 

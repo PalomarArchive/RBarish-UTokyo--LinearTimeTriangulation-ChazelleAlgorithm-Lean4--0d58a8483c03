@@ -19,7 +19,7 @@ open Machine Machine.Stmt Programs SignK
 
 /-- Decide the conditions of nested `if`s by `omega`. -/
 macro "ifs_omega" : tactic =>
-  `(tactic| repeat' (first | rw [if_pos (by omega)] | rw [if_neg (by omega)]))
+  `(tactic| repeat' (first | rw [ite_eq_left (by omega)] | rw [ite_eq_right (by omega)]))
 
 
 /-! ## Write sets allowing natural stores -/
@@ -163,7 +163,7 @@ theorem curS_exec (d : Config) (hw : WordsBounded W d) {c T : ℕ} (hc : d.nmem 
       d₂.nreg 43114 = d.nmem (T + 4 * c + 3) + 1 ∧
       (∀ r, r ≠ 43111 → r ≠ 43113 → r ≠ 43114 → d₂.nreg r = d₁.nreg r) := by
     exec_block
-    · config_simp; rw [a₁, o₁]; omega
+    · rw [a₁, o₁]; omega
     · config_simp; rw [a₁, o₁, o₁', mm₁]; exact hxW
     · refine ⟨rfl, ?_, ?_, fun r r1 r2 r3 => ?_⟩ <;> config_simp
       · rw [a₁, o₁, mm₁]
@@ -199,7 +199,7 @@ theorem topS_exec (d : Config) (hw : WordsBounded W d) {dst : ℕ} (h0 : d.nreg 
     · exact hSW
     · refine ⟨by omega, ?_⟩
       config_simp
-      rw [if_neg hs, h1]
+      rw [ite_eq_right hs, h1]
 
 /-- Five consecutive words written at `b`. -/
 def wr5 (m : ℕ → ℕ) (b v0 v1 v2 v3 v4 : ℕ) (a : ℕ) : ℕ :=
@@ -240,7 +240,7 @@ theorem chordS_exec (d : Config) (hw : WordsBounded W d) {x B CT : ℕ} (hx : d.
     refine ⟨by omega, ?_⟩
     config_simp
     funext a
-    simp only [hx, hB, hCT, h1, if_pos hp, upd_apply, wr5]
+    simp only [hx, hB, hCT, h1, ite_eq_left hp, upd_apply, wr5]
     by_cases e0 : a = CT + 5 * x
     · subst e0; ifs_omega; congr 1; omega
     by_cases e1 : a = CT + 5 * x + 1
@@ -260,7 +260,7 @@ theorem chordS_exec (d : Config) (hw : WordsBounded W d) {x B CT : ℕ} (hx : d.
     refine ⟨by omega, ?_⟩
     config_simp
     funext a
-    simp only [hx, hB, hCT, h1, if_neg hp, upd_apply, wr5]
+    simp only [hx, hB, hCT, h1, ite_eq_right hp, upd_apply, wr5]
     by_cases e0 : a = CT + 5 * x
     · subst e0; ifs_omega; congr 1; omega
     by_cases e1 : a = CT + 5 * x + 1
@@ -304,7 +304,7 @@ theorem stepS_exec (d : Config) (hw : WordsBounded W d) {x B CT ST : ℕ} (hx : 
     unfold pushS
     refine spec_seq ⟨d₁, k₁, x₁, ?_⟩
     exec_block
-    · config_simp; rw [r₁ _ (by norm_num), r₁ _ (by norm_num), hST]; exact hSW
+    · rw [r₁ _ (by norm_num), r₁ _ (by norm_num), hST]; exact hSW
     · config_simp; rw [r₁ _ (by norm_num), r₁ _ (by norm_num), h1]; exact hsW
     · refine ⟨by omega, ?_, ?_⟩ <;> config_simp
       · rw [r₁ _ (by norm_num), r₁ _ (by norm_num), h1]

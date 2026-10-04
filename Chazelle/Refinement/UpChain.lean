@@ -207,7 +207,7 @@ theorem chainS_log {Step : Polygon → Alg.MergeEv → Prop}
   show NodeD P m (m (c4.nreg ALLOC + 1)) _ _ _ ∧ CellsD P g _ m (m (c4.nreg ALLOC + 3)) i
   rw [e1, e3]
   refine ⟨?_, CellsD.congr i x (fun j hj => by simp [show j ≠ i by omega]) (hCD m hmc)⟩
-  simp only [if_true]
+  simp only [ite_true]
   exact NodeD.agree hNW hDS hm3
 
 set_option maxHeartbeats 64000000 in
@@ -275,14 +275,14 @@ theorem chainsL_log {Step : Polygon → Alg.MergeEv → Prop}
       by omega, hw3, hu3, j15, j16, j35, j36, by omega, by rw [Nat.succ_mul]; omega, hM3,
       fun i' hi' => ?_, ?_, hTD3, hCD3⟩
     · rcases Nat.lt_or_ge i' i with h1 | h1
-      · simp only [show i' ≠ i by omega, if_false]; exact hS i' h1
-      · simp only [show i' = i by omega, if_true]; exact hst
+      · simp only [show i' ≠ i by omega, ite_false]; exact hS i' h1
+      · simp only [show i' = i by omega, ite_true]; exact hst
     · rw [flatMap_range_succ]
       have : (List.range i).flatMap (fun j => if j = i then Ei else E j) =
           (List.range i).flatMap E := by
         apply List.flatMap_congr
         intro j hj; rw [List.mem_range] at hj; simp [show j ≠ i by omega]
-      rw [this]; simp only [if_true]
+      rw [this]; simp only [ite_true]
       exact hlg.append hlogi
   obtain ⟨⟨i, Tg, E, hic, hw', hu', i15, -, -, -, -, -, -, hS, hlg, hTD', hCD'⟩, htest⟩ :=
     ExecH.whileLtN_log (P := P) (W := W) (R := Exec P W sM) (a := 170015) (b := 170008)

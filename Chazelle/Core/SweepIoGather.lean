@@ -106,9 +106,9 @@ theorem put4_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC + 4 
     exec_block
     all_goals try (config_simp; omega)
     refine ⟨rfl, ?_, fun r hr => ?_, ?_, rfl, rfl, rfl⟩
-    · config_simp <;> omega
+    · config_simp; omega
     · config_simp
-      simp only [upd, if_neg hr]
+      simp only [upd, ite_eq_right hr]
     · config_simp
       simp only [k1, mem4]
   obtain ⟨c', k, ex, hk, h1, h2, h3, h4, h5, h6⟩ := ex
@@ -120,7 +120,7 @@ theorem put4_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC + 4 
   have ha' : a < c₀.nreg 9999 := ha
   unfold mem4
   simp only [upd]
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-! ## Exact frames from write sets -/
 
@@ -168,7 +168,7 @@ noncomputable def nArc (M : Model) (Q : Polygon) (N : NF) (a : ℕ) : WPos × WP
 theorem regArcs_take_succ (N : NF) (rs : List ℕ) {i : ℕ} (hi : i < rs.length) :
     regArcs N (rs.take (i + 1)) = regArcs N (rs.take i) ++ (N.region (rs.getD i 0)).arcs := by
   unfold regArcs
-  rw [List.take_succ, List.flatMap_append, List.getElem?_eq_getElem hi]
+  rw [List.take_add_one, List.flatMap_append, List.getElem?_eq_getElem hi]
   simp only [Option.toList_some, List.flatMap_cons, List.flatMap_nil, List.append_nil]
   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some]
 
@@ -285,7 +285,7 @@ theorem gRead_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) :
     regB m gRead f gE1 = m (f gA4 + 5 * m (f gLs + f gT) + 4) := by
   have e1 : f 240611 = 1 := hk1
   simp only [gRead, regB, regI, upd, gX, gLs, gT, gA, gA4, gS, gS1, gE, gE1, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   refine ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem gRead_other (m f : ℕ → ℕ) {q : ℕ} (h1 : q ≠ gX) (h2 : q ≠ gA) (h3 : q ≠ gS)
@@ -307,7 +307,7 @@ theorem gRead_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb : f gLs + f gT ≤ W)
   have hb' : f 241010 + f 241008 ≤ W := hb
   have hb2' : f 241011 + 5 * m (f 241010 + f 241008) + 4 ≤ W := hb2
   simp only [gRead, okB, okI, regI, upd, gX, gLs, gT, gA, gA4, gS, gS1, gE, gE1, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1] at s1 s2 s3 s4 s5 s6 ⊢
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1] at s1 s2 s3 s4 s5 s6 ⊢
   refine ⟨⟨s1, hb'⟩, s2, ⟨s1, by omega⟩, ⟨s1, by omega⟩, ⟨s1, by omega⟩, ⟨s1, by omega⟩,
     ⟨s1, by omega⟩, s3, ⟨s1, by omega⟩, s4, ⟨s1, by omega⟩, s5, ⟨s1, by omega⟩, s6, trivial⟩
 
@@ -493,10 +493,10 @@ theorem gArc_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
     have e2 : c₄.nreg 241005 = pre.length := by rw [← w2]; exact k4K
     have e3 : c₄.nreg 241008 = t := k4T
     simp only [okB, okI, regI, upd, gK, gT, K1, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e2, e3]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_false, e1, e2, e3]
     exact ⟨⟨iscr_sw (by norm_num) (by norm_num), hpl⟩, ⟨iscr_sw (by norm_num) (by norm_num), htW⟩,
       trivial⟩
-  refine (IRS.block _ hI₄ hok5).mono (by simp [arcK]) ?_
+  refine (IRS.block _ hI₄ hok5).mono (by simp) ?_
   rintro c₅ rfl
   have r5 : ∀ q, q ≠ gK → q ≠ gT → regB c₄.nmem [.addN gK gK K1, .addN gT gT K1] c₄.nreg q =
       c₄.nreg q := fun q h1 h2 => regB_other _ _ _ (fun i hi => by
@@ -506,12 +506,12 @@ theorem gArc_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
     have e1 : c₄.nreg 240611 = 1 := hK1₄
     have e2 : c₄.nreg 241005 = pre.length := by rw [← w2]; exact k4K
     simp only [regB, regI, upd, gK, gT, K1, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e2]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e2]
   have v5T : regB c₄.nmem [.addN gK gK K1, .addN gT gT K1] c₄.nreg gT = t + 1 := by
     have e1 : c₄.nreg 240611 = 1 := hK1₄
     have e3 : c₄.nreg 241008 = t := k4T
     simp only [regB, regI, upd, gK, gT, K1, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e3]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e3]
   -- the frame from `c` to `c₅`
   have k15 : ∀ q, bandOf q ∉ oracleBands → ¬ GSet q → q ≠ ALLOC →
       regB c₄.nmem [.addN gK gK K1, .addN gT gT K1] c₄.nreg q = c.nreg q := by
@@ -530,7 +530,7 @@ theorem gArc_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
   have nob : ∀ j, 1000 ≤ j → j ≤ 1021 → bandOf (sw j) ∉ oracleBands := fun j h1 h2 =>
     not_oracle_sw (by unfold sw; omega) (by unfold sw; omega)
   have hpre' : regArcs N (rs.take i) ++ (N.region r).arcs.take (t + 1) = pre ++ [a] := by
-    rw [hpre, List.take_succ, List.getElem?_eq_getElem htl, List.append_assoc]
+    rw [hpre, List.take_add_one, List.getElem?_eq_getElem htl, List.append_assoc]
     simp only [Option.toList_some]
     rw [had, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem htl, Option.getD_some]
   have hA5 : regB c₄.nmem [.addN gK gK K1, .addN gT gT K1] c₄.nreg ALLOC = c.nreg ALLOC + 4 := by
@@ -574,7 +574,7 @@ theorem gArc_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
     rw [hmem5]
     unfold mem4
     simp only [upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), w5 a' ha']
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), w5 a' ha']
   · intro q hq hg hqa
     show regB _ _ _ q = _
     rw [k15 q hq hg hqa, w6 q hq hg hqa]
@@ -637,7 +637,7 @@ theorem gArc_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
     rw [hm4, hm3', hA3']
     unfold mem4
     simp only [upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-- The working registers of the gather (not the outputs and not the bases). -/
 def GFree (q : ℕ) : Prop :=
@@ -676,7 +676,7 @@ theorem gRegHead_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) :
     regB m gRegHead f gLs = m (f gR5 + 5 * m (f gL + f gI) + 1) := by
   have e1 : f 240611 = 1 := hk1
   simp only [gRegHead, regB, regI, upd, gX, gL, gI, gR, gR5, gN, gLs, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   exact ⟨trivial, congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem gRegHead_other (m f : ℕ → ℕ) {q : ℕ} (h1 : q ≠ gX) (h2 : q ≠ gR) (h3 : q ≠ gN)
@@ -696,7 +696,7 @@ theorem gRegHead_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb : f gL + f gI ≤ W
   have hb' : f 241001 + f 241006 ≤ W := hb
   have hb2' : f 241012 + 5 * m (f 241001 + f 241006) + 1 ≤ W := hb2
   simp only [gRegHead, okB, okI, regI, upd, gX, gL, gI, gR, gR5, gN, gLs, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1] at s1 s2 s3 s4 ⊢
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1] at s1 s2 s3 s4 ⊢
   refine ⟨⟨s1, hb'⟩, s2, ⟨s1, by omega⟩, ⟨s1, by omega⟩, ⟨s1, by omega⟩, ⟨s1, by omega⟩,
     s3, ⟨s1, by omega⟩, s4, trivial⟩
 
@@ -778,9 +778,9 @@ theorem gReg_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
       · show regB c.nmem gRegHead c.nreg gLs + c₁.nreg gL7 ≤ W
         rw [v1Ls, hL7]; have := hI.hw.1 ALLOC; omega
       · rintro c' rfl
-        refine ⟨rfl, fun q hq => by simp only [Programs.Config.nreg_mk]; rw [upd_other _ _ _ hq],
+        refine ⟨rfl, fun q hq => by simp only; rw [upd_other _ _ _ hq],
           fun _ => ?_⟩
-        simp only [Programs.Config.nreg_mk, upd_same]
+        simp only [upd_same]
         show regB c.nmem gRegHead c.nreg gLs + c₁.nreg gL7 = _
         rw [v1Ls, hL7]; ring
     · have hlt : ¬ c₁.nreg K0 < c₁.nreg gN := by rw [k0]; rw [show c₁.nreg gN = na from v1N]; omega
@@ -817,15 +817,15 @@ theorem gReg_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
   have hctx₃ : ChainCtx P W { c₂ with nreg := upd c₂.nreg gT 0 } dsc C :=
     hctx.transport (k3 _ (hfr gT (by simp [GFree])) (hfr gLs (by simp [GFree]))
       (hfr gX (by simp [GFree])) (hfr gR (by simp [GFree])) (hfr gN (by simp [GFree])))
-      (fun _ _ => by simp only [Programs.Config.nmem_mk]; rw [hm3])
-      (by simp only [Programs.Config.nreg_mk]
+      (fun _ _ => by simp only; rw [hm3])
+      (by simp only
           rw [k3 ALLOC (by unfold gT ALLOC sw; omega) (by unfold gLs ALLOC sw; omega)
             (by unfold gX ALLOC sw; omega) (by unfold gR ALLOC sw; omega)
             (by unfold gN ALLOC sw; omega)])
   have hIn3 : GIn (chainModel C) (Qof P) N cS rs i { c₂ with nreg := upd c₂.nreg gT 0 } := by
-    refine ⟨by simp only [Programs.Config.nreg_mk, upd_same]; exact hGW3, v3I, v3R, v3N,
-      fun hp => ?_, by simp only [Programs.Config.nreg_mk, upd_same]; omega⟩
-    simp only [Programs.Config.nreg_mk]
+    refine ⟨by simp only [upd_same]; exact hGW3, v3I, v3R, v3N,
+      fun hp => ?_, by simp only [upd_same]; omega⟩
+    simp only
     rw [← hrd] at hp ⊢
     rw [upd_other _ _ _ (by unfold gLs gT sw; norm_num), v2Ls hp, hBS, m7, m5,
       ← w5 (c.nmem (B + 5) + 5 * r + 1) (by omega)]
@@ -856,7 +856,7 @@ theorem gReg_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {rs 
     ⟨⟨iscr_sw (by unfold gI sw; norm_num) (by unfold gI sw; norm_num), hiW⟩, trivial⟩
   refine (IRS.block _ hI₄ hok6).mono (by simp) ?_
   rintro c₅ rfl
-  simp only [regB, regI, Programs.Config.nreg_mk, upd_same]
+  simp only [regB, regI, upd_same]
   rw [hgI4, (hK.fix hI₄).2.1]
   refine ⟨GW.step hGW4 rfl (fun q hq => upd_other _ _ _ (fun h => hq (by simp [h, GFree]))), rfl,
     hctx₄.transport (upd_other _ _ _ (hfr gI (by simp [GFree]))) (fun _ _ => rfl)
@@ -884,7 +884,7 @@ theorem gHead_val (m f : ℕ → ℕ) :
     regB m gHead f gA4 = m (f gNF + f K4) ∧ regB m gHead f gR5 = m (f gNF + f K5) ∧
     regB m gHead f gL7 = m (f gNF + f K5 + f K2) := by
   simp only [gHead, regB, regI, upd, gX, gNF, gBase, gK, gI, gA4, gR5, gL7, K4, K5, K2, ALLOC, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
   exact ⟨trivial, trivial, trivial, trivial, trivial, trivial⟩
 
 theorem gHead_other (m f : ℕ → ℕ) {q : ℕ} (h : ¬ GSet q) : regB m gHead f q = f q :=
@@ -921,7 +921,7 @@ theorem gather_irs {dsc : ℕ} {C : Chain} {N : NF} {B E : ℕ} {rs : List ℕ}
       iscr_sw (by omega) (by omega)
     simp only [gHead, okB, okI, regI, upd, gX, gNF, gBase, gK, gI, gA4, gR5, gL7, K4, K5, K2,
       ALLOC, sw]
-    simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e4, e5, e2, eB]
+    simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e4, e5, e2, eB]
     refine ⟨s 1004 (by norm_num) (by norm_num), ⟨s 1005 (by norm_num) (by norm_num), by omega⟩,
       ⟨s 1006 (by norm_num) (by norm_num), by omega⟩, ⟨s 1015 (by norm_num) (by norm_num), by omega⟩,
       s 1011 (by norm_num) (by norm_num), ⟨s 1015 (by norm_num) (by norm_num), by omega⟩,

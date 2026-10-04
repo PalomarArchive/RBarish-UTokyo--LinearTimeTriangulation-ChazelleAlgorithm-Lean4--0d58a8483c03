@@ -189,7 +189,7 @@ theorem kind0_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
     by_cases hc : c₃.nreg 81071 < c₃.nreg 81017
     · refine (FRS.ifT hc (FRS.skip (K := 0) hI₃ (fin c₃ u72 ?_ (fun _ _ => rfl)))).mono
         (by omega) (fun _ h => h)
-      rw [u71, i2, ← Nat.add_assoc, ← mod_step hn0, if_pos (by rw [← i2, ← u71, ← h17]; exact hc)]
+      rw [u71, i2, ← Nat.add_assoc, ← mod_step hn0, ite_eq_left (by rw [← i2, ← u71, ← h17]; exact hc)]
     · have okc : okB E.W c₃.nmem [.constN 81071 0] c₃.nreg := by
         simp only [okB, okI]
         exact ⟨⟨Or.inl (Or.inl ⟨by norm_num, by norm_num⟩), by omega⟩, trivial⟩
@@ -198,8 +198,8 @@ theorem kind0_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
         rw [h₄]
       refine fin c₄ (by rw [e₄]; simp [regB, regI, upd, u72]) ?_
         (fun q hq => by rw [e₄]; simp [regB, regI, upd, hq])
-      rw [e₄]; simp only [regB, regI, upd, if_true]
-      rw [← Nat.add_assoc, ← mod_step hn0, if_neg (by rw [← i2, ← u71, ← h17]; exact hc)]
+      rw [e₄]; simp only [regB, regI, upd, ite_true]
+      rw [← Nat.add_assoc, ← mod_step hn0, ite_eq_right (by rw [← i2, ← u71, ← h17]; exact hc)]
   have hroom₁ : c₁.nreg ALLOC + (tvK E + 9 + 2) * (10 - c₁.nreg 81072) ≤ E.W := by
     rw [hA₁', v72]; unfold k0K at hroom; omega
   have k24 : c.nreg 81024 = 10 := (fx c hI).2.1

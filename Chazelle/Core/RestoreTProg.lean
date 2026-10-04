@@ -199,7 +199,7 @@ theorem postHit_rs (hE : TGood P W M N c₀) (hI : TInv W c₀ c)
 
 /-! ## The start -/
 
-theorem tInit_rs (hE : TGood P W M N c₀) (hI : TInv W c₀ c) :
+theorem tInit_rs (_hE : TGood P W M N c₀) (hI : TInv W c₀ c) :
     RS P W c₀ tInit c 2 (fun c' => c'.nreg 83011 = 0 ∧ c'.nreg 83014 = 0 ∧
       Agr c c' [83011, 83014]) := by
   refine RS.seq (K₂ := 1) (RS.const hI (r := 83011) (scr_out (by norm_num) (by norm_num))

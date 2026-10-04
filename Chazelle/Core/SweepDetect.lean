@@ -35,14 +35,14 @@ variable (C : Chain)
 /-- The ray points from a later origin, backwards. -/
 theorem rayPt_back (a : Point) (σ τ' s : ℝ) :
     rayPt (rayPt a σ τ') (-σ) s = rayPt a σ (τ' - s) := by
-  apply point_ext <;> simp [rayPt] <;> ring
+  apply point_ext <;> simp [rayPt]; ring
 
 /-- **A limit point of a region on a horizontal ray is off the domain** (or in the region): if the
 ray points just after `s₀` lie in the region `U` of an admissible family, and the point at `s₀`
 is not in `U`, then it is off the domain. -/
 theorem not_mem_dom_of_boundary (hP : C.P.Simple) {Q : Polygon} {F : Set (Set Point)}
     (hFam : (chainModel C).ChordFamily Q F) {U : Set Point}
-    (hU : U ∈ (chainModel C).regions F) {a : Point} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {s₀ : ℝ}
+    (hU : U ∈ (chainModel C).regions F) {a : Point} {σ : ℝ} (_hσ : σ = 1 ∨ σ = -1) {s₀ : ℝ}
     (hafter : ∀ᶠ s in 𝓝[>] s₀, rayPt a σ s ∈ U) (hnot : rayPt a σ s₀ ∉ U) :
     rayPt a σ s₀ ∉ C.dom := by
   have hM : WalkAx (chainModel C) := FactsChain.walkAx C hP

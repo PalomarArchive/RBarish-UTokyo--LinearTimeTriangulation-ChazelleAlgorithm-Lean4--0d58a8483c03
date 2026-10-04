@@ -165,10 +165,10 @@ theorem offS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) :
       k ≤ 3 := by
   by_cases h : c.nreg iO < c.nreg (sw 35)
   · refine ⟨1, ?_, by omega⟩
-    rw [if_pos h, upd_eq_self]
+    rw [ite_eq_left h, upd_eq_self]
     exact .ifLtN_true h (.skip hw)
   · refine ⟨3, ?_, le_rfl⟩
-    rw [if_neg h]
+    rw [ite_eq_right h]
     exact .ifLtN_false h (Exec.subN hw _ _ _)
 
 theorem b1S_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) :
@@ -181,14 +181,14 @@ theorem sideSS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
   unfold sideSS
   by_cases h1 : c.nreg iB < c.nreg K1
   · refine ⟨2, ?_, by omega⟩
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact .ifLtN_true h1 (Exec.subN hw _ _ _)
   · by_cases h2 : c.nreg K1 < c.nreg iB
     · refine ⟨4, ?_, by omega⟩
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       exact .ifLtN_false h1 (.ifLtN_true h2 (Exec.subN hw _ _ _))
     · refine ⟨5, ?_, le_rfl⟩
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
       exact .ifLtN_false h1 (.ifLtN_false h2 (Exec.copyN hw _ _))
 
 /-! ## The first part, at the register level -/
@@ -363,8 +363,8 @@ theorem initRA_exec {P : Polygon} {W : ℕ} {c : Config} {H : Host} {J : Merge.J
     rw [vS, hHt, h34, h92]
     unfold Chain.sideS
     by_cases hb : J.right.sideBeta = true
-    · rw [if_pos (hHb.2 hb), if_pos hb]
-    · rw [if_neg (fun h => hb (hHb.1 h)), if_neg hb]; omega
+    · rw [ite_eq_left (hHb.2 hb), ite_eq_left hb]
+    · rw [ite_eq_right (fun h => hb (hHb.1 h)), ite_eq_right hb]; omega
   · show fIA c.nmem c.nreg c2m6 = _
     rw [v2m6, h34, h91]; omega
 

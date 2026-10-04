@@ -37,7 +37,7 @@ theorem nextG_eq_of {lam b x g : ℕ} (hg : g ≤ lam - 1) (hok : GradeOK b x g)
     (hno : g + 1 ≤ lam - 1 → ¬ GradeOK b x (g + 1)) : nextG lam b x = g := by
   apply le_antisymm
   · by_contra hc
-    push_neg at hc
+    push Not at hc
     have hx : x < b := by have := hok.2; have := Nat.one_le_two_pow (n := g); omega
     exact hno (by have := nextG_le lam b x; omega)
       (gradeOK_mono (nextG_spec (lam := lam) hx) hc)
@@ -116,13 +116,13 @@ theorem ascBody_exec {c0 c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ
     refine ⟨Exec.constN (P := P) hw2 160025 1 (by have := hw2.1 160024; omega), ?_⟩
     refine ⟨fun r hr' => ?_, by simp only; rw [hm2, hm], by simp only; rw [hrr2, hrr],
       by simp only; rw [hrm2, hrm], by simp only; rw [ho2, ho], ?_, ?_, ?_, ?_⟩
-    · simp only [Config.nreg_mk]
+    · simp only
       rw [Machine.upd_other _ _ _ (by unfold AscRG at hr'; omega), hr2 r hr', hr r hr']
-    · simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ (by omega), hg2]; exact hgl
-    · simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ (by omega), hg2]; exact hok
-    · simp only [Config.nreg_mk]; rw [Machine.upd_other _ _ _ (by omega),
+    · simp only; rw [Machine.upd_other _ _ _ (by omega), hg2]; exact hgl
+    · simp only; rw [Machine.upd_other _ _ _ (by omega), hg2]; exact hok
+    · simp only; rw [Machine.upd_other _ _ _ (by omega),
         Machine.upd_other _ _ _ (by omega), hg2, hq2]
-    · right; simp only [Config.nreg_mk]
+    · right; simp only
       rw [Machine.upd_same, Machine.upd_other _ _ _ (by omega), hg2, hn]; exact ⟨rfl, rfl⟩
   unfold ascBody
   by_cases hA : c1.nreg 160016 < c1.nreg 160026
@@ -144,8 +144,8 @@ theorem ascBody_exec {c0 c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ
       · config_simp; rw [q1, q2, md]; omega
       · refine ⟨rfl, ‹_›, by config_simp; rw [q1, q2, md], by config_simp; rw [q1, q2, md],
           fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-        simp only [Config.nreg_mk, Machine.upd_apply]
-        split_ifs <;> first | omega | rfl
+        simp only [Machine.upd_apply]
+        split_ifs <;> first | omega
     have fr2 : ∀ r, ¬ AscRG r → c2.nreg r = c.nreg r := fun r hr' => by
       unfold AscRG at hr'; rw [k2r r (by omega) (by omega), k1 r (by omega)]
     have g2 : c2.nreg 160012 = g := by rw [k2r _ (by omega) (by omega), k1 _ (by omega)]
@@ -159,7 +159,7 @@ theorem ascBody_exec {c0 c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ
           have := (dvd_succ_iff hok.1).mp hg1.1; omega))
       refine ⟨_, _, .seq e1 (.ifLtN_true (by rw [h16, k1 _ (by omega), r26]; exact hA)
         (.seq e2 (.ifLtN_true (by rw [h18, t13]; exact hodd) e3))), hI3, ?_⟩
-      simp only [Config.nreg_mk, Machine.upd_same, Machine.upd_other _ _ _ (show (160012 : ℕ) ≠ 160025 by omega)]
+      simp only [Machine.upd_same, Machine.upd_other _ _ _ (show (160012 : ℕ) ≠ 160025 by omega)]
       rw [g2, hf]; omega
     · have heven : (x / 2 ^ g) % 2 = 0 := by rw [h18, t13] at hodd; omega
       have hdv : 2 ^ (g + 1) ∣ x := (dvd_succ_iff hok.1).mpr heven
@@ -178,8 +178,8 @@ theorem ascBody_exec {c0 c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ
         · config_simp; rw [q10, q21, q16, mp]; omega
         · refine ⟨rfl, ‹_›, by config_simp; rw [q10, q21, q16, mp], fun r a1 => ?_, hm2, hrr2,
             hrm2, ho2⟩
-          simp only [Config.nreg_mk, Machine.upd_apply]
-          split_ifs <;> first | omega | rfl
+          simp only [Machine.upd_apply]
+          split_ifs <;> first | omega
       have fr4 : ∀ r, ¬ AscRG r → c4.nreg r = c.nreg r := fun r hr' => by
         unfold AscRG at hr'; rw [k4r r (by omega), fr2 r (by unfold AscRG; omega)]
       have r11' : c4.nreg 160011 = b := by rw [fr4 _ (by unfold AscRG; omega)]; exact r11
@@ -192,7 +192,7 @@ theorem ascBody_exec {c0 c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ
           (by rw [h16, k1 _ (by omega), r26]; exact hA) (.seq e2 (.ifLtN_false
           (by rw [h18, t13]; omega) (.seq e4 (.ifLtN_true (by rw [r11', h19]; exact hB) e5))))),
           hI5, ?_⟩
-        simp only [Config.nreg_mk, Machine.upd_same,
+        simp only [Machine.upd_same,
           Machine.upd_other _ _ _ (show (160012 : ℕ) ≠ 160025 by omega)]
         rw [k4r _ (by omega), g2, hf]; omega
       · rw [r11', h19] at hB
@@ -207,8 +207,8 @@ theorem ascBody_exec {c0 c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ
           exec_block
           refine ⟨rfl, ‹_›, by config_simp; exact q16, by config_simp; exact q17,
             fun r a1 a2 => ?_, hm4, hrr4, hrm4, ho4⟩
-          simp only [Config.nreg_mk, Machine.upd_apply]
-          split_ifs <;> first | omega | rfl
+          simp only [Machine.upd_apply]
+          split_ifs <;> first | omega
         refine ⟨c6, _, .seq e1 (.ifLtN_true
           (by rw [h16, k1 _ (by omega), r26]; exact hA) (.seq e2 (.ifLtN_false
           (by rw [h18, t13]; omega) (.seq e4 (.ifLtN_false (by rw [r11', h19]; exact hB) e6))))),
@@ -232,7 +232,7 @@ theorem ascBody_exec {c0 c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ
       (nextG_eq_of hgl hok (fun h => by omega))
     refine ⟨_, _, .seq e1 (.ifLtN_false
       (by rw [h16, k1 _ (by omega), r26]; exact hA) e3), hI3, ?_⟩
-    simp only [Config.nreg_mk, Machine.upd_same,
+    simp only [Machine.upd_same,
       Machine.upd_other _ _ _ (show (160012 : ℕ) ≠ 160025 by omega)]
     rw [k1 _ (by omega), hf]; omega
 
@@ -256,9 +256,9 @@ theorem ascS_exec {c : Config} (hw : WordsBounded W c) {lam b x D PW : ℕ}
     exec_block
     all_goals try omega
     refine ⟨rfl, ‹_›, ⟨fun r hr' => ?_, rfl, rfl, rfl, rfl, ?_, ?_, ?_, Or.inl ?_⟩, ?_⟩
-    · simp only [Config.nreg_mk, Machine.upd_apply]
+    · simp only [Machine.upd_apply]
       unfold AscRG at hr'
-      split_ifs <;> first | omega | rfl
+      split_ifs <;> first | omega
     · config_simp; omega
     · config_simp; exact gradeOK_zero hx
     · config_simp; rw [h10]; simp

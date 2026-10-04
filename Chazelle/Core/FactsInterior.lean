@@ -60,13 +60,13 @@ theorem filled_iff_of_preconnected (hW : W.Simple) {S : Set Point} (hS : IsPreco
 /-- A preconnected set off the boundary meeting the interior lies in the interior. -/
 theorem subset_interior (hW : W.Simple) {S : Set Point} (hS : IsPreconnected S)
     (hSb : S ⊆ W.boundaryᶜ) {x : Point} (hx : x ∈ S) (hxi : x ∈ W.filled) :
-    S ⊆ W.filled \ W.boundary := fun y hy =>
+    S ⊆ W.filled \ W.boundary := fun _y hy =>
   ⟨(filled_iff_of_preconnected hW hS hSb hx hy).1 hxi, hSb hy⟩
 
 /-- A preconnected set off the boundary meeting the exterior lies in the exterior. -/
 theorem subset_exterior (hW : W.Simple) {S : Set Point} (hS : IsPreconnected S)
     (hSb : S ⊆ W.boundaryᶜ) {x : Point} (hx : x ∈ S) (hxe : x ∉ W.filled) :
-    S ⊆ W.filledᶜ := fun y hy h =>
+    S ⊆ W.filledᶜ := fun _y hy h =>
   hxe ((filled_iff_of_preconnected hW hS hSb hx hy).2 h)
 
 /-! ## Near a point inside an edge -/

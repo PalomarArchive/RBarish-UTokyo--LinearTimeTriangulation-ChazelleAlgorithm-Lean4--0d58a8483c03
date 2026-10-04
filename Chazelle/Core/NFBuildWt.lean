@@ -131,7 +131,7 @@ theorem arcWt_closed {lo hi : ℕ} (hc : ∀ p, p < M.W.n → (M.counted p ↔ l
         sideInArc (ea + fa) (eb + fb) (p + t)} =
         ↑(Finset.Ico (max ea lo) (min (keyCeil eb fb) hi)) := by
       ext p
-      simp only [mem_setOf_eq, Finset.coe_Ico, mem_Ico, mem_arcEdges_iff, if_pos h,
+      simp only [mem_ofPred_eq, Finset.coe_Ico, mem_Ico, mem_arcEdges_iff, ite_eq_left h,
         lt_key_iff hfb, key_lt_succ_iff hfa, max_le_iff, lt_min_iff]
       constructor
       · rintro ⟨hp, hcp, h3, h4⟩
@@ -144,8 +144,8 @@ theorem arcWt_closed {lo hi : ℕ} (hc : ∀ p, p < M.W.n → (M.counted p ↔ l
         sideInArc (ea + fa) (eb + fb) (p + t)} =
         ↑(Finset.Ico lo hi \ Finset.Ico (max (keyCeil eb fb) lo) (min ea hi)) := by
       ext p
-      simp only [mem_setOf_eq, Finset.coe_sdiff, Finset.coe_Ico, mem_diff, mem_Ico,
-        mem_arcEdges_iff, if_neg h, lt_key_iff hfb, key_lt_succ_iff hfa, max_le_iff,
+      simp only [mem_ofPred_eq, Finset.coe_sdiff, Finset.coe_Ico, mem_sdiff, mem_Ico,
+        mem_arcEdges_iff, ite_eq_right h, lt_key_iff hfb, key_lt_succ_iff hfa, max_le_iff,
         lt_min_iff]
       constructor
       · rintro ⟨hp, hcp, h3⟩

@@ -115,7 +115,7 @@ theorem Enc.set_live (h : Enc m d st) {k : ℕ} (hk : k < d.K) (v : ℕ) :
   · intro i hi
     by_cases hq : i = k
     · subst hq; simp
-    · rw [Machine.upd_other _ _ _ (by dm_simp; omega)]
+    · rw [Machine.upd_other _ _ _ (by omega)]
       dsimp only
       rw [Function.update_of_ne hq]
       exact h.live i hi
@@ -857,7 +857,7 @@ theorem Enc.set_ex (h : Enc m d st) {x₀ t₀ : ℕ} (hx₀ : x₀ < d.R) (ht�
     by_cases hq : x = x₀ ∧ t = t₀
     · obtain ⟨rfl, rfl⟩ := hq; simp
     · rw [Machine.upd_other _ _ _ ?_]
-      · dsimp only; rw [if_neg hq]; exact h.ex x t hx ht
+      · dsimp only; rw [ite_eq_right hq]; exact h.ex x t hx ht
       · intro he
         apply hq
         have e1 : d.D * x + t = d.D * x₀ + t₀ := by omega

@@ -74,15 +74,14 @@ theorem storeRec_exec (c : Config) (hw : WordsBounded W c) {a : ℕ} (hA : c.nre
   unfold storeRec
   have hA' : c.nreg 9999 = a := hA
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA', h23, ALLOC]; omega)
   refine ⟨rfl, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl⟩
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hA', h23,
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA', h23,
       ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-      Machine.upd_other, hA', h23, ALLOC]
+  · simp (disch := omega) only [Machine.upd_other, hA', h23, ALLOC]
   · have hr' : r ≠ 9999 := hr
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-- **Storing a record** as a run step. -/
 theorem storeRec_rs (hI : TInv W c₀ c) (hroom : c.nreg ALLOC + 8 ≤ W) :
@@ -95,7 +94,7 @@ theorem storeRec_rs (hI : TInv W c₀ c) (hroom : c.nreg ALLOC + 8 ≤ W) :
   have hA0 := hI.hA
   have mlow : ∀ a, a < c.nreg ALLOC → c'.nmem a = c.nmem a := fun a ha => by
     rw [hm]; simp only [upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   refine ⟨c', k, ex, by omega, ⟨ex.wb_right, fun q h1 h2 => by
       rw [hr q (by unfold ALLOC; omega)]; exact hI.hin q h1 h2, by omega,
       fun a ha => by rw [mlow a (by omega)]; exact hI.hm a ha,
@@ -180,16 +179,16 @@ theorem arcAt_upd4 {m : ℕ → ℕ} {base t j : ℕ} {v0 v1 v2 v3 : ℕ} (hj : 
       (base + 4 * t + 2) v2) (base + 4 * t + 3) v3) base j = ShotList.arcAt m base j := by
   simp only [ShotList.arcAt, upd]
   have h1 : ∀ i, i < 4 → base + 4 * j + i ≠ base + 4 * t := fun i hi => by omega
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-    if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-    if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-    if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+    ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+    ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+    ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem arcAt_upd4_new {m : ℕ → ℕ} {base t : ℕ} {v0 v1 v2 v3 : ℕ} :
     ShotList.arcAt (upd (upd (upd (upd m (base + 4 * t) v0) (base + 4 * t + 1) v1)
       (base + 4 * t + 2) v2) (base + 4 * t + 3) v3) base t = (⟨v0, v1⟩, ⟨v2, v3⟩) := by
   simp only [ShotList.arcAt, upd]
-  simp (disch := omega) only [if_neg, ↓reduceIte]
+  simp (disch := omega) only [ite_eq_right, ↓reduceIte]
 
 set_option maxHeartbeats 1000000 in
 /-- **One arc of the loop.** -/

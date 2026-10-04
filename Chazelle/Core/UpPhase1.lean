@@ -60,9 +60,9 @@ theorem halfBody_exec {c : Config} (hw : WordsBounded W c) {D t y Al : ℕ}
   · config_simp; simp only [hA, h21]
   · config_simp; simp only [h03, h40, h41, h20, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [h03, h40, h41, h20, Machine.upd_apply]; split_ifs <;> omega
-  · config_simp; simp only [h03, h40, h20, Machine.upd_apply]; split_ifs <;> first | omega | rfl
+  · config_simp; simp only [h03, h40, h20, Machine.upd_apply]; split_ifs <;> first | omega
   · unfold HalfBRG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in
@@ -88,7 +88,7 @@ theorem halfS_exec {c : Config} (hw : WordsBounded W c) {n D : ℕ}
     refine ⟨rfl, ‹_›, by config_simp; rw [← hAl, hA], by config_simp, by config_simp,
       by config_simp; simp only [h01, h20], fun r hr => ?_, rfl, rfl, rfl, rfl⟩
     unfold HalfRG at hr
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have r1 : ∀ r, ¬ HalfRG r → c1.nreg r = c.nreg r := fr1
   let I : Config → Prop := fun c' => WordsBounded W c' ∧ ∃ k, 2 * k ≤ n + 2 ∧

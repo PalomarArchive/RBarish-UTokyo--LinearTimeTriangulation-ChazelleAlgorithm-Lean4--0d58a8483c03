@@ -44,7 +44,7 @@ def capBCost : ℕ := 35100
 
 set_option maxHeartbeats 16000000 in
 theorem capB_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (hG : GoodEnv P)
-    (hHW : hostWords P.n ≤ W) {D K : ℕ} (hD : 70000 ≤ D ∧ D < 70100)
+    (hHW : hostWords P.n ≤ W) {D K : ℕ} (_hD : 70000 ≤ D ∧ D < 70100)
     (hK : 70000 ≤ K ∧ K < 70200)
     (hwf : ChainWF P (c.nreg ALLOC) c.nmem (c.nreg D)) (J : Merge.Junction) (i : ℕ)
     {H : Host} (hC : ChainDescAt c.nmem (c.nreg D) (Qof P) H (sideChain J i))
@@ -83,7 +83,7 @@ theorem capB_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
         c₁.nmem = c.nmem ∧ c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output) := by
     exec_block
     refine ⟨rfl, ?_, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
       hX, hk]
   obtain ⟨q00, q10, qr₁, qm₁, qrr₁, qrm₁, qo₁⟩ := q
   have w₁ := e₁.wb_right
@@ -103,7 +103,7 @@ theorem capB_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
         c₃.nmem = c₂.nmem ∧ c₃.rreg = c₂.rreg ∧ c₃.rmem = c₂.rmem ∧ c₃.output = c₂.output) := by
     exec_block
     refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
       r42, r43, r05]
   obtain ⟨q32, q33, q24, qr₃, qm₃, qrr₃, qrm₃, qo₃⟩ := q
   have w₃ := e₃.wb_right
@@ -214,10 +214,10 @@ theorem capS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
         c₁.nmem = c.nmem ∧ c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output) := by
     exec_block
     all_goals try omega
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hX0']; omega)
     refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 a4 a5 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hX, hX0']
     all_goals exact hm2
   obtain ⟨q00, q26, q01, qr₁, qm₁, qrr₁, qrm₁, qo₁⟩ := q
@@ -243,7 +243,7 @@ theorem capS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
         c₃.nmem = c₂.nmem ∧ c₃.rreg = c₂.rreg ∧ c₃.rmem = c₂.rmem ∧ c₃.output = c₂.output) := by
     exec_block
     refine ⟨rfl, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
   obtain ⟨t40, t41, t42, t43, qr₃, qm₃, qrr₃, qrm₃, qo₃⟩ := q
   have ex : Exec P W capS c c₃ (k₁ + (k₂ + k₃)) := .seq e₁ (.seq e₂ e₃)
   refine ⟨c₃, _, ex, by omega, ⟨?_, o1.of_eq t40, fun hx => (o2 hx).of_eq t41,

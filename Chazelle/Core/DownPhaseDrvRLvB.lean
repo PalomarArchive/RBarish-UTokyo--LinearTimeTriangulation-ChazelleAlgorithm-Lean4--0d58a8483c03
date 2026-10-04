@@ -241,7 +241,7 @@ theorem LvCtx.envD {O : OracleIface} {P : Polygon} {W : ℕ} {c₁ : Config} {L 
 
 /-- **The invariant of the region loop** after `j` regions (`Kb` bounds the steps of one
 iteration). -/
-def LvInv (O : OracleIface) (P : Polygon) (W : ℕ) (c₁ : Config) (L : List (ℕ × ℕ × ℕ))
+def LvInv (_O : OracleIface) (P : Polygon) (W : ℕ) (c₁ : Config) (L : List (ℕ × ℕ × ℕ))
     (E : List ℕ) (reg : ℕ → Set Point) (Kb j : ℕ) (c : Config) : Prop :=
   WordsBounded W c ∧ c.nreg 211010 = j ∧ c.nreg 211011 = L.length + 1 ∧
     (∀ q, LvFixed q → c.nreg q = c₁.nreg q) ∧

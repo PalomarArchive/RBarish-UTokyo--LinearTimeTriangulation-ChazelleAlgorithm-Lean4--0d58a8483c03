@@ -240,7 +240,7 @@ theorem corr_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set Po
   · -- case Sh
     have hss : s = s' := (left_box_eq J hsl).symm
     have hA := agree_Sh hT hR.symm hℓ.le hℓ' hss hsl
-    rw [if_pos hsl, if_pos hsl, if_pos hsl]
+    rw [ite_eq_left hsl, ite_eq_left hsl, ite_eq_left hsl]
     refine ⟨hM, hM₁, hFs, hFf, hS₁, hS₁f, hg, hg', by rw [hn]; omega,
       by rw [hn₁]; omega, fun _ => rfl, fun h => absurd h (lt_irrefl 0), hA, ?_,
       hnoV _ (fun h0 => absurd h0 (by omega)), htrans, fun h => absurd h (lt_irrefl 0), hnest⟩
@@ -251,8 +251,8 @@ theorem corr_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set Po
   by_cases hsl' : ℓ ≤ s'
   · -- case N
     have hA := agree_N hT hsl hsl'
-    rw [if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ s < ℓ by omega),
-      if_neg (show ¬ s < ℓ by omega), if_pos hsl', if_pos hsl', if_pos hsl']
+    rw [ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ s < ℓ by omega),
+      ite_eq_right (show ¬ s < ℓ by omega), ite_eq_left hsl', ite_eq_left hsl', ite_eq_left hsl']
     refine ⟨hM, hM₁, hFs, hFf, hS₁, hS₁f, hg, hg', by rw [hn]; omega,
       by rw [hn₁]; omega, fun _ => rfl, fun h => absurd h (lt_irrefl 0), hA, ?_,
       hnoV _ (fun _ => by push_cast; linarith), htrans, fun h => absurd h (lt_irrefl 0), hnest⟩
@@ -264,9 +264,9 @@ theorem corr_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set Po
   have hA1 := agree_G1 hT hsl hsl'
   have hA2 := agree_G2 hT hℓ' hsl hsl'
   have hs'1 : 1 ≤ s' := by omega
-  rw [if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ s < ℓ by omega),
-    if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ ℓ ≤ s' by omega),
-    if_neg (show ¬ ℓ ≤ s' by omega), if_neg (show ¬ ℓ ≤ s' by omega)]
+  rw [ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ s < ℓ by omega),
+    ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ ℓ ≤ s' by omega),
+    ite_eq_right (show ¬ ℓ ≤ s' by omega), ite_eq_right (show ¬ ℓ ≤ s' by omega)]
   refine ⟨hM, hM₁, hFs, hFf, hS₁, hS₁f, hg, hg', by rw [hn]; omega,
     by rw [hn₁]; omega, fun h => absurd h (by norm_num), fun _ => by rw [hn₁]; omega, hA1, ?_,
     hnoV _ (fun h0 => absurd h0 (by omega)), htrans, ?_, hnest⟩
@@ -283,7 +283,7 @@ theorem corr_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set Po
     exact this
   have hprev : sidePrev W k₀ 0 = C₁.sideTour C₁.sideBeta (2 * C₁.m - 1) := by
     unfold sidePrev
-    rw [if_pos rfl, hk₀, mod_pred_mod (by omega) _ hs'1, hA1 (s' - 1) (by omega),
+    rw [ite_eq_left rfl, hk₀, mod_pred_mod (by omega) _ hs'1, hA1 (s' - 1) (by omega),
       show 6 + τ' + (s' - 1) = (2 * C₁.m - 1) + 6 by omega,
       Nat.mod_eq_of_lt (by rw [hn₁]; omega)]
     exact C₁.sideWalk_vtx_tour _ (by omega)
@@ -313,7 +313,7 @@ theorem corr_left (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (Set Po
   have hcast : (s' : ℝ) + ((ℓ - s' : ℕ) : ℝ) = ℓ := by
     exact_mod_cast (show s' + (ℓ - s') = ℓ by omega)
   have hdl : d < ℓ := by
-    have : (d : ℝ) < ℓ := by push_cast at hlt ⊢; linarith
+    have : (d : ℝ) < ℓ := by linarith
     exact_mod_cast this
   have hpd : (6 + τ + d) % W.n = p := add_dOf hg hp
   have hx : sidePt W p t ∈ C₁.set := by

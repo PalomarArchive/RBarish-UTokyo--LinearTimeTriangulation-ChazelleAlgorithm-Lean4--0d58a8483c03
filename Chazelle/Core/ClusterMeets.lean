@@ -94,7 +94,7 @@ theorem clusterProg_meets : Meets clusterProg {bCluster}
     exec_block
     refine ⟨rfl, ‹_›, by config_simp; exact hG3.rbase 48 (by omega),
       by config_simp; exact hG3.rbase 2 (by omega), fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     rw [Machine.upd_other _ _ _ h2, Machine.upd_other _ _ _ h1]
   have hAl : ALLOC = 9999 := rfl
   have hA4 : c4.nreg ALLOC = c.nreg ALLOC := by
@@ -132,7 +132,7 @@ theorem clusterProg_meets : Meets clusterProg {bCluster}
     rw [view_lt hwμ] at hw'
     have hu' := (hflag2 u huμ).not.mp hu
     have hw'' := (hflag2 w hwμ).not.mp hw'
-    push_neg at hu' hw''
+    push Not at hu' hw''
     exact ⟨⟨⟨d, hd⟩, hv, hh⟩, hu'.2, hu'.1, hw''.2, hw''.1⟩
   refine ⟨c5, k1 + (k2 + (k3 + (k4 + k5))),
     .seq x1 (.seq x2 (.seq x3 (.seq x4 x5))), ?_, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
@@ -181,7 +181,7 @@ theorem clusterProg_meets : Meets clusterProg {bCluster}
       (X := (Finset.range g.μ).filter (fun v => c2.nmem (g.base 48 + v) ≠ 1))
       (fun v hv => by
         simp only [Finset.mem_filter, Finset.mem_range] at hv
-        have := (hflag2 v hv.1).not.mp hv.2; push_neg at this
+        have := (hflag2 v hv.1).not.mp hv.2; push Not at this
         exact ⟨hv.1, this.2, this.1⟩)
       (fun x hx y hy h => by
         simp only [Finset.mem_filter, Finset.mem_range] at hx hy

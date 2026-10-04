@@ -47,7 +47,7 @@ theorem hltS_exec (d : Config) (hw : WordsBounded W d) (hW : 1 ≤ W) :
       · omega
       · refine ⟨by omega, ?_⟩
         config_simp
-        rw [if_pos (show Mountain.ylexLT _ _ from Or.inl hy)]
+        rw [ite_eq_left (show Mountain.ylexLT _ _ from Or.inl hy)]
     · refine spec_ifLtR_false (by config_simp; exact hy) ?_
       by_cases hy' : (P.vtx (d.nreg 217161)).2 < (P.vtx (d.nreg 217160)).2
       · refine spec_ifLtR_true (by config_simp; exact hy') ?_
@@ -55,7 +55,7 @@ theorem hltS_exec (d : Config) (hw : WordsBounded W d) (hW : 1 ≤ W) :
         · omega
         · refine ⟨by omega, ?_⟩
           config_simp
-          rw [if_neg (show ¬ Mountain.ylexLT _ _ from ?_)]
+          rw [ite_eq_right (show ¬ Mountain.ylexLT _ _ from ?_)]
           rintro (h | ⟨h, -⟩)
           · exact hy h
           · rw [h] at hy'; exact lt_irrefl _ hy'
@@ -70,13 +70,13 @@ theorem hltS_exec (d : Config) (hw : WordsBounded W d) (hW : 1 ≤ W) :
           · omega
           · refine ⟨by omega, ?_⟩
             config_simp
-            rw [if_pos (show Mountain.ylexLT _ _ from Or.inr ⟨heq, hx⟩)]
+            rw [ite_eq_left (show Mountain.ylexLT _ _ from Or.inr ⟨heq, hx⟩)]
         · refine spec_ifLtR_false (by config_simp; exact hx) ?_
           exec_block
           · omega
           · refine ⟨by omega, ?_⟩
             config_simp
-            rw [if_neg (show ¬ Mountain.ylexLT _ _ from ?_)]
+            rw [ite_eq_right (show ¬ Mountain.ylexLT _ _ from ?_)]
             rintro (h | ⟨-, h⟩)
             · exact hy h
             · exact hx h
@@ -91,7 +91,7 @@ set_option maxHeartbeats 1000000 in
 /-- **`ivBS`**: `dst := ivB li n src`. -/
 theorem ivBS_exec (d : Config) (hw : WordsBounded W d) {src dst n : ℕ} {li : Bool}
     (h20 : d.nreg 217020 = n) (h26 : d.nreg 217026 = liV li) (h27 : d.nreg 217027 = 1)
-    (hsd : src ≠ dst) (hd20 : dst ≠ 217020) (hd27 : dst ≠ 217027) :
+    (hsd : src ≠ dst) (_hd20 : dst ≠ 217020) (_hd27 : dst ≠ 217027) :
     ∃ d' k, Exec P W (ivBS src dst) d d' k ∧ k ≤ 4 ∧
       d'.nreg = upd d.nreg dst (DrvR.ivB li n (d.nreg src)) ∧ d'.rreg = d.rreg ∧
       d'.nmem = d.nmem ∧ d'.rmem = d.rmem ∧ d'.output = d.output := by
@@ -101,8 +101,8 @@ theorem ivBS_exec (d : Config) (hw : WordsBounded W d) {src dst n : ℕ} {li : B
     refine spec_step (Machine.Exec.subN hw _ _ _) (fun hw₁ => ?_)
     refine spec_step (Machine.Exec.subN hw₁ _ _ _) (fun hw₂ => ?_)
     refine spec_nil hw₂ ⟨by omega, ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk, Machine.upd_same, Machine.upd_other _ _ _ hsd, h20, h27,
-      Machine.upd_upd_same, DrvR.ivB, Bool.false_eq_true, if_false]
+    simp only [Machine.upd_same, Machine.upd_other _ _ _ hsd, h20, h27,
+      Machine.upd_upd_same, DrvR.ivB, Bool.false_eq_true, ite_false]
   · refine spec_ifLtN_false (by rw [h26, h27]; simp [liV]) ?_
     refine spec_step (Machine.Exec.copyN hw _ _) (fun hw₁ => ?_)
     refine spec_nil hw₁ ⟨by omega, ?_, rfl, rfl, rfl, rfl⟩
@@ -121,23 +121,23 @@ theorem succS_exec (d : Config) (hw : WordsBounded W d) {src dst n : ℕ}
   refine spec_step (Machine.Exec.addN hw _ _ _ (by rw [h27]; omega)) (fun hw₁ => ?_)
   refine spec_nil hw₁ ?_
   by_cases h : d.nreg src + 1 < n
-  · refine spec_ifLtN_true (by simp only [Config.nreg_mk, Machine.upd_same,
+  · refine spec_ifLtN_true (by simp only [Machine.upd_same,
       Machine.upd_other _ _ _ hd20.symm, h20, h27]; exact h) ?_
     refine spec_skip hw₁ ⟨by omega, ?_, rfl, rfl, rfl, rfl⟩
     rw [h27, Nat.mod_eq_of_lt h]
-  · refine spec_ifLtN_false (by simp only [Config.nreg_mk, Machine.upd_same,
+  · refine spec_ifLtN_false (by simp only [Machine.upd_same,
       Machine.upd_other _ _ _ hd20.symm, h20, h27]; exact h) ?_
     refine spec_step (Machine.Exec.constN hw₁ _ _ (by omega)) (fun hw₂ => ?_)
     refine spec_nil hw₂ ⟨by omega, ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk, Machine.upd_upd_same, h27]
+    simp only [Machine.upd_upd_same, h27]
     rw [show d.nreg src + 1 = n by omega, Nat.mod_self]
 
 set_option maxHeartbeats 1000000 in
 /-- **`qES`**: `dst := qE li n src` (scratch `217104`). -/
 theorem qES_exec (d : Config) (hw : WordsBounded W d) {src dst n : ℕ} {li : Bool}
     (h20 : d.nreg 217020 = n) (h26 : d.nreg 217026 = liV li) (h27 : d.nreg 217027 = 1)
-    (hs : d.nreg src < n) (hnW : n ≤ W) (hsd : src ≠ dst) (hd20 : dst ≠ 217020)
-    (hd27 : dst ≠ 217027) (hd04 : dst ≠ 217104) (hs04 : src ≠ 217104) :
+    (hs : d.nreg src < n) (hnW : n ≤ W) (hsd : src ≠ dst) (_hd20 : dst ≠ 217020)
+    (hd27 : dst ≠ 217027) (_hd04 : dst ≠ 217104) (hs04 : src ≠ 217104) :
     ∃ d' k, Exec P W (qES src dst) d d' k ∧ k ≤ 8 ∧
       d'.nreg dst = DrvR.qE li n (d.nreg src) ∧
       (∀ r, r ≠ dst → r ≠ 217104 → d'.nreg r = d.nreg r) ∧ d'.rreg = d.rreg ∧
@@ -160,23 +160,22 @@ theorem qES_exec (d : Config) (hw : WordsBounded W d) {src dst n : ℕ} {li : Bo
       refine spec_step (Machine.Exec.subN hw₂ _ _ _) (fun hw₃ => ?_)
       refine spec_step (Machine.Exec.subN hw₃ _ _ _) (fun hw₄ => ?_)
       refine spec_nil hw₄ ⟨by omega, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-      · simp only [Config.nreg_mk, Machine.upd_same, Machine.upd_upd_same,
-          Machine.upd_other _ _ _ hsd, Machine.upd_other _ _ _ hd20.symm,
-          Machine.upd_other _ _ _ hd27.symm, g20, g27, gs, DrvR.qE, Bool.false_eq_true, if_false,
-          if_pos h]
+      · simp only [Machine.upd_same, Machine.upd_upd_same,
+          Machine.upd_other _ _ _ hsd, Machine.upd_other _ _ _ hd27.symm, g20, g27, gs, DrvR.qE, Bool.false_eq_true, ite_false,
+          ite_eq_left h]
         omega
-      · simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, g _ h2]
+      · simp only [Machine.upd_other _ _ _ h1, g _ h2]
     · refine spec_ifLtN_false (by show ¬ f 217104 < f 217020; rw [g04, g20]; exact h) ?_
       refine spec_step (Machine.Exec.subN hw₁ _ _ _) (fun hw₂ => ?_)
       refine spec_nil hw₂ ⟨by omega, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-      · simp only [Config.nreg_mk, Machine.upd_same, g20, g27, DrvR.qE, Bool.false_eq_true,
-          if_false, if_neg h]
-      · simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, g _ h2]
+      · simp only [Machine.upd_same, g20, g27, DrvR.qE, Bool.false_eq_true,
+          ite_false, ite_eq_right h]
+      · simp only [Machine.upd_other _ _ _ h1, g _ h2]
   · refine spec_ifLtN_false (by rw [h26, h27]; simp [liV]) ?_
     refine spec_step (Machine.Exec.copyN hw _ _) (fun hw₁ => ?_)
     refine spec_nil hw₁ ⟨by omega, ?_, fun r h1 _ => ?_, rfl, rfl, rfl, rfl⟩
     · simp [DrvR.qE]
-    · simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1]
+    · simp only [Machine.upd_other _ _ _ h1]
 
 
 open Classical in
@@ -256,17 +255,17 @@ theorem posLtCore_exec (d : Config) (hw : WordsBounded W d) {n : ℕ} {li : Bool
     · refine spec_ifLtN_true c1 ?_
       exec_block
       · omega
-      · refine ⟨by omega, ?_⟩; config_simp; rw [if_neg (by omega)]
+      · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_right (by omega)]
     · refine spec_ifLtN_false c1 ?_
       by_cases c2 : d6.nreg 217162 < d6.nreg 217156
       · refine spec_ifLtN_true c2 ?_
         exec_block
         · omega
-        · refine ⟨by omega, ?_⟩; config_simp; rw [if_neg (by omega)]
+        · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_right (by omega)]
       · refine spec_ifLtN_false c2 ?_
         exec_block
         · omega
-        · refine ⟨by omega, ?_⟩; config_simp; rw [if_pos (by omega)]
+        · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_left (by omega)]
   refine ⟨d7, k1 + (k2 + (k3 + (k4 + (k5 + (k6 + k7))))),
     .seq e1 (.seq e2 (.seq e3 (.seq e4 (.seq e5 (.seq e6 e7))))), by omega, ?_⟩
   rw [h7, b56, hc6]
@@ -287,31 +286,31 @@ theorem posLtS_exec (d : Config) (hw : WordsBounded W d) {n : ℕ} {li : Bool}
     · refine spec_ifLtN_true c1 ?_
       exec_block
       · omega
-      · refine ⟨by omega, ?_⟩; config_simp; rw [if_pos c1]
+      · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_left c1]
     · refine spec_ifLtN_false c1 ?_
       by_cases c2 : d.nreg 217152 < d.nreg 217150
       · refine spec_ifLtN_true c2 ?_
         exec_block
         · omega
-        · refine ⟨by omega, ?_⟩; config_simp; rw [if_neg c1, if_pos c2]
+        · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_right c1, ite_eq_left c2]
       · refine spec_ifLtN_false c2 ?_
         by_cases c3 : d.nreg 217151 < d.nreg 217153
         · refine spec_ifLtN_true c3 ?_
           refine spec_use (posLtCore_exec d hw h20 h26 h27 hae hnW hW) ?_
           intro d' k hk _ hv
           refine ⟨by omega, ?_⟩
-          rw [hv, if_neg c1, if_neg c2, if_neg (show ¬ d.nreg 217151 = d.nreg 217153 by omega)]
+          rw [hv, ite_eq_right c1, ite_eq_right c2, ite_eq_right (show ¬ d.nreg 217151 = d.nreg 217153 by omega)]
         · refine spec_ifLtN_false c3 ?_
           by_cases c4 : d.nreg 217153 < d.nreg 217151
           · refine spec_ifLtN_true c4 ?_
             refine spec_use (posLtCore_exec d hw h20 h26 h27 hae hnW hW) ?_
             intro d' k hk _ hv
             refine ⟨by omega, ?_⟩
-            rw [hv, if_neg c1, if_neg c2, if_neg (show ¬ d.nreg 217151 = d.nreg 217153 by omega)]
+            rw [hv, ite_eq_right c1, ite_eq_right c2, ite_eq_right (show ¬ d.nreg 217151 = d.nreg 217153 by omega)]
           · refine spec_ifLtN_false c4 ?_
             exec_block
             · omega
-            · refine ⟨by omega, ?_⟩; config_simp; rw [if_neg c1, if_neg c2, if_pos (show d.nreg 217151 = d.nreg 217153 by omega)]
+            · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_right c1, ite_eq_right c2, ite_eq_left (show d.nreg 217151 = d.nreg 217153 by omega)]
   exact ⟨d', k, ex, hk, hv, exec_frameB ex wr_posLt⟩
 
 end exec

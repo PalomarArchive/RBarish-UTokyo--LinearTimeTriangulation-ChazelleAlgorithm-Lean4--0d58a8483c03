@@ -40,7 +40,7 @@ theorem desc_count {P : Polygon} {mem : ℕ → ℕ} {MD : ℕ} {M : Model}
     refine ⟨⟨fun h => absurd h (by decide), fun p hp => ?_⟩, fun h => absurd h (by decide), ?_⟩
     · simp [interiorModel]
     · unfold szOf cntIn
-      simp only [Bool.false_eq_true, ite_false, if_neg (show (1 : ℕ) ≠ 0 by decide),
+      simp only [Bool.false_eq_true, ite_false, ite_eq_right (show (1 : ℕ) ≠ 0 by decide),
         Nat.sub_zero]
       show P.n = (interiorWalk (Qof P)).n
       rw [NFLoc.interiorWalk_n]

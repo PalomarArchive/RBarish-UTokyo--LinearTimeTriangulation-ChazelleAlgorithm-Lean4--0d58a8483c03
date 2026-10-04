@@ -80,7 +80,7 @@ theorem orgLoad_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk3 : f K3 = 3) :
   have e1 : f 240611 = 1 := hk1
   have e3 : f 240616 = 3 := hk3
   simp only [orgLoad, regB, regI, upd, oX, oK, oH, oL, oR, oUp, oDn, oC, oFC, K1, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e3]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e3]
   refine ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring), congrArg m (by ring),
     congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
@@ -106,7 +106,7 @@ theorem orgLoad_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk3 : f K3 = 3) (hb : f
       m (f 240004 + 3) + 5 * f 242200 := by ring
     rw [this]; exact hh
   simp only [orgLoad, okB, okI, regI, upd, oX, oK, oH, oL, oR, oUp, oDn, oC, oFC, K1, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e3]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e3]
   refine ⟨⟨s 2202 (by norm_num) (by norm_num), by omega⟩, s 2202 (by norm_num) (by norm_num),
     ⟨s 2202 (by norm_num) (by norm_num), by omega⟩, ⟨s 2202 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 2202 (by norm_num) (by norm_num), by omega⟩, ⟨s 2202 (by norm_num) (by norm_num), by omega⟩,
@@ -183,31 +183,31 @@ theorem orgPick_irs (hI : IInv W c₀ c) (hk1 : c.nreg K1 = 1) (hs : c.nreg oS �
   · have hs0 : c.nreg oS = 0 := by omega
     refine (IRS.ifT h0 (IRS.block (P := P) [.copyN oE oL, .copyN oFE oR, .constN oD 1] hI ?_)).mono
       (by simp) ?_
-    · simp only [okB, okI, regI, upd, oE, oFE, oD, oL, oR, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    · simp only [okB, okI, oE, oFE, oD, sw]
+      simp only [Nat.reduceAdd]
       exact ⟨iscr_sw (by norm_num) (by norm_num), iscr_sw (by norm_num) (by norm_num),
         ⟨iscr_sw (by norm_num) (by norm_num), by have := hW.1 K1; rw [hk1] at this; exact this⟩, trivial⟩
     · rintro c' rfl
       refine ⟨rfl, ?_, ?_, ?_, fun q h1 h2 h3 => ?_⟩
-      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, if_pos hs0]
-      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, if_pos hs0]
-      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, if_pos hs0]
+      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, ite_eq_left hs0]
+      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, ite_eq_left hs0]
+      · simp [regB, regI, upd, oD, sw, ite_eq_left hs0]
       · simp only [regB, regI, upd]
-        rw [if_neg h3, if_neg h2, if_neg h1]
+        rw [ite_eq_right h3, ite_eq_right h2, ite_eq_right h1]
   · have hs1 : c.nreg oS ≠ 0 := by omega
     refine (IRS.ifF h0 (IRS.block (P := P) [.copyN oE oR, .copyN oFE oL, .constN oD 0] hI ?_)).mono
       (by simp) ?_
-    · simp only [okB, okI, regI, upd, oE, oFE, oD, oL, oR, sw]
-      simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+    · simp only [okB, okI, oE, oFE, oD, sw]
+      simp only [Nat.reduceAdd]
       exact ⟨iscr_sw (by norm_num) (by norm_num), iscr_sw (by norm_num) (by norm_num),
         ⟨iscr_sw (by norm_num) (by norm_num), Nat.zero_le _⟩, trivial⟩
     · rintro c' rfl
       refine ⟨rfl, ?_, ?_, ?_, fun q h1 h2 h3 => ?_⟩
-      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, if_neg hs1]
-      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, if_neg hs1]
-      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, if_neg hs1]
+      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, ite_eq_right hs1]
+      · simp [regB, regI, upd, oE, oFE, oD, oL, oR, sw, ite_eq_right hs1]
+      · simp [regB, regI, upd, oD, sw, ite_eq_right hs1]
       · simp only [regB, regI, upd]
-        rw [if_neg h3, if_neg h2, if_neg h1]
+        rw [ite_eq_right h3, ite_eq_right h2, ite_eq_right h1]
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in

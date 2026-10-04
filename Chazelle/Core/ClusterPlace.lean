@@ -96,7 +96,7 @@ theorem exists_plPos (hinj : ∀ v w, v < μ → w < μ → key v = key w → v 
     rw [hv.2] at *; simp only [Finset.mem_Ico]; omega
   have hcard : (T.image (plPos μ bo key)).card = cntBelow bo μ b := by
     rw [Finset.card_image_of_injOn (fun v hv w hw h => by
-      simp only [hT, Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hv hw
+      simp only [hT, Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq] at hv hw
       exact plPos_inj hinj hv.1 hw.1 h)]
     rfl
   have heq := Finset.eq_of_subset_of_card_le hsub (by rw [hcard, Nat.card_Ico, cntLt_succ]; omega)
@@ -147,7 +147,7 @@ theorem cB_full {n b : ℕ} (h : ∀ w, w < μ → key w < n) : cB μ bo key n b
   · rintro ⟨h1, h2, _⟩; exact ⟨h1, h2⟩
   · rintro ⟨h1, h2⟩; exact ⟨h1, h2, h w h1⟩
 
-theorem plPos_lt_μ {v : ℕ} (hv : v < μ) (hb : bo v < μ) : plPos μ bo key v < μ := by
+theorem plPos_lt_μ {v : ℕ} (hv : v < μ) (_hb : bo v < μ) : plPos μ bo key v < μ := by
   have := plPos_lt (bo := bo) (key := key) hv; have := cntLt_le bo μ (bo v + 1); omega
 
 /-- **The invariant of the placement scan** (counters at `a1`, items at `a2`, positions at
@@ -174,17 +174,17 @@ theorem PlInv.step (hinj : ∀ v w, v < μ → w < μ → key v = key w → v = 
   refine ⟨fun b hb' => ?_, fun w hw => ?_, fun w hw hbw hkw => ?_⟩
   · rw [cB_succ_of hinj hv hk]
     by_cases hbb : bo v = b
-    · subst hbb; rw [Machine.upd_same, if_pos rfl, hqe]; omega
+    · subst hbb; rw [Machine.upd_same, ite_eq_left rfl, hqe]; omega
     · rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega),
-        Machine.upd_other _ _ _ (by omega), hI.cnt b hb', if_neg hbb, Nat.add_zero]
+        Machine.upd_other _ _ _ (by omega), hI.cnt b hb', ite_eq_right hbb, Nat.add_zero]
   · rw [Machine.upd_other _ _ _ (by omega)]
     by_cases hwv : w = v
-    · subst hwv; rw [Machine.upd_same, if_pos ⟨hb, by omega⟩]
+    · subst hwv; rw [Machine.upd_same, ite_eq_left ⟨hb, by omega⟩]
     · rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega), hI.pos w hw]
       have : key w ≠ j := fun h => hwv (hinj w v hw hv (by omega))
       by_cases hc : bo w < μ ∧ key w < j
-      · rw [if_pos hc, if_pos ⟨hc.1, by omega⟩]
-      · rw [if_neg hc, if_neg (fun h => hc ⟨h.1, by omega⟩)]
+      · rw [ite_eq_left hc, ite_eq_left ⟨hc.1, by omega⟩]
+      · rw [ite_eq_right hc, ite_eq_right (fun h => hc ⟨h.1, by omega⟩)]
   · have hqw := plPos_lt_μ (key := key) hw hbw
     rw [Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega)]
     by_cases hwv : w = v
@@ -203,8 +203,8 @@ theorem PlInv.skip {a1 a2 a3 : ℕ} {m0 m : ℕ → ℕ} {j : ℕ}
   · rw [cB_succ_none (fun w hw hk h => hn w hw hk (by omega))]; exact hI.cnt b hb
   · rw [hI.pos w hw]
     by_cases hc : bo w < μ ∧ key w < j
-    · rw [if_pos hc, if_pos ⟨hc.1, by omega⟩]
-    · rw [if_neg hc, if_neg (fun h => hc ⟨h.1, by
+    · rw [ite_eq_left hc, ite_eq_left ⟨hc.1, by omega⟩]
+    · rw [ite_eq_right hc, ite_eq_right (fun h => hc ⟨h.1, by
         rcases Nat.lt_or_ge (key w) j with h' | h'
         · exact h'
         · exact absurd h.1 (hn w hw (by omega))⟩)]

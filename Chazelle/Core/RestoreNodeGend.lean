@@ -51,14 +51,14 @@ theorem ray_ne' {z : Point} {σ T : ℝ} (hσ : σ = 1 ∨ σ = -1) (hT : 0 < T)
 
 /-- **A failed end test, in offsets.** -/
 theorem end_gend (hS : Stretch M Cα g g' L) (hGα : WalkAx (chainModel Cα)) (hM : WalkAx M)
-    {Q : Polygon} {S : Set (Set Point)} (hSA : S ⊆ M.Adm) (hfin : S.Finite) (hne : S.Nonempty)
+    {S : Set (Set Point)} (hSA : S ⊆ M.Adm) (hfin : S.Finite) (hne : S.Nonempty)
     {R : Set Point} {ai bi aj bj : ℝ} (hAi : M.IsArc S R ai bi) (hAj : M.IsArc S R aj bj)
     (hij : ai ≠ aj)
     -- the node chord and its other end in the piece chain's walk
     {c : Set Point} (hc : c ∈ (chainModel Cα).Adm) {pO : ℕ} {tO : ℝ}
     (hO : SideAttach (chainModel Cα).W c pO tO)
     -- the end, at offset `d + t` of the stretch
-    {d : ℕ} (hd : d < L) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) (hdt : 0 < (d : ℝ) + t)
+    {d : ℕ} (hd : d < L) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) (_hdt : 0 < (d : ℝ) + t)
     {σ L₀ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hL₀ : 0 < L₀)
     (hceq : c = Chazelle.segment (sidePt M.W ((g + d) % M.W.n) t)
       (rayPt (sidePt M.W ((g + d) % M.W.n) t) σ L₀))

@@ -131,12 +131,12 @@ theorem frSideA_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c
       rw [ht]
       by_cases hY : (N₂.arc (sj N₂ j)).e.edge = c.nreg fpE ∧
           nhgt (chainModel J.right) (Qof P) (N₂.arc (sj N₂ j)).e = 0
-      · rw [vd, if_pos ⟨hv.1, hv.2, hY⟩]
+      · rw [vd, ite_eq_left ⟨hv.1, hv.2, hY⟩]
         exact face_after_eq hP₂ hNF hfe hj ((key_eq_nat_iff ppe _).2 hY)
-      · rw [vd, if_neg (fun h => hY h.2.2)]
+      · rw [vd, ite_eq_right (fun h => hY h.2.2)]
         exact face_after_ne hP₂ hNF hfe hj hl1 hl2 (fun h => hY ((key_eq_nat_iff ppe _).1 h))
     · have hc := fr_noncut hP₂ hNF hpre hv
-      rw [vd, if_neg (fun h => hv ⟨h.1, h.2.1⟩)]
+      rw [vd, ite_eq_right (fun h => hv ⟨h.1, h.2.1⟩)]
       exact frc_after hNF hj hfe ht0 ht1 (hl1 hc)
   · rw [hm2 a (by rw [hAl1]; exact ha), hm1]
   · rw [fr2 r h1 h2 (fr_rA h3) h4]
@@ -195,12 +195,12 @@ theorem frSideB_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c
       rw [ht]
       by_cases hY : (N₂.arc (sj N₂ j)).s.edge = c.nreg fqE ∧
           nhgt (chainModel J.right) (Qof P) (N₂.arc (sj N₂ j)).s = 0
-      · rw [vd, if_pos ⟨hv.1, hv.2, hY⟩]
+      · rw [vd, ite_eq_left ⟨hv.1, hv.2, hY⟩]
         exact face_before_eq hP₂ hNF hfe hj ((key_eq_nat_iff pps _).2 hY)
-      · rw [vd, if_neg (fun h => hY h.2.2)]
+      · rw [vd, ite_eq_right (fun h => hY h.2.2)]
         exact face_before_ne hP₂ hNF hfe hj hl1 hl2 (fun h => hY ((key_eq_nat_iff pps _).1 h))
     · have hc := fr_noncut hP₂ hNF hpre hv
-      rw [vd, if_neg (fun h => hv ⟨h.1, h.2.1⟩)]
+      rw [vd, ite_eq_right (fun h => hv ⟨h.1, h.2.1⟩)]
       exact frc_before hNF hj hfe ht0 ht1 (hl1 hc)
   · rw [hm2 a (by rw [hAl1]; exact ha), hm1]
   · rw [fr2 r h1 h2 (fr_rA h3) h4]

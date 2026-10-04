@@ -257,7 +257,7 @@ theorem tab_match (hA : AEnv P W X Ok J H N₁ N₂ E c₀) (hX : AuxCore P J N�
     · exact h
   have hT' := hT
   unfold tabOf at hT'
-  rw [if_pos hflag] at hT'
+  rw [ite_eq_left hflag] at hT'
   simp only [Option.some.injEq, Prod.mk.injEq] at hT'
   obtain ⟨g1, g2⟩ := hT'
   obtain ⟨-, -, -, -, -, -, htb⟩ := hX

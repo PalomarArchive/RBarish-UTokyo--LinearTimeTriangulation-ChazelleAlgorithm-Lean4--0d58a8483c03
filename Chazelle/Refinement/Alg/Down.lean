@@ -132,8 +132,8 @@ theorem LeafSrc.forall_step {a len : ℕ} {evs : List MergeEv} {S₀ : Set (Set 
     (h : LeafSrc Step Q T a len evs S₀) : ∀ e ∈ evs, Step e := by
   unfold LeafSrc at h
   by_cases h65 : len < 65
-  · rw [if_pos h65] at h; rw [h.1]; simp
-  · rw [if_neg h65] at h; exact h.forall_step
+  · rw [ite_eq_left h65] at h; rw [h.1]; simp
+  · rw [ite_eq_right h65] at h; exact h.forall_step
 
 theorem PieceRun.forall_step {H : Host} {γ₀ : ℕ} :
     ∀ {p : Piece} {evs : List MergeEv} {Sp : Set (Set Point)},

@@ -69,6 +69,7 @@ noncomputable def csucc (d : D) : D :=
   if h : (above g k d).Nonempty then pickMin k _ h
   else pickMin k (fiber g d) ⟨d, mem_fiber_self g d⟩
 
+omit [DecidableEq D] in
 /-- Characterisation of the cyclic successor. -/
 theorem csucc_spec (d : D) : g (csucc g k d) = g d ∧
     ((k d < k (csucc g k d) ∧ ∀ f, g f = g d → k d < k f → k (csucc g k d) ≤ k f) ∨
@@ -89,6 +90,7 @@ variable {g k}
 /-- The key is injective on each vertex. -/
 def KeyInj (g k : D → ℕ) : Prop := ∀ a b, g a = g b → k a = k b → a = b
 
+omit [DecidableEq D] in
 /-- **Uniqueness**: a dart with the characterising property is the cyclic successor. -/
 theorem csucc_eq (hinj : KeyInj g k) {d e : D} (he : g e = g d)
     (h : (k d < k e ∧ ∀ f, g f = g d → k d < k f → k e ≤ k f) ∨
@@ -101,6 +103,7 @@ theorem csucc_eq (hinj : KeyInj g k) {d e : D} (he : g e = g d)
   · exact absurd (h1 e he) (by omega)
   · exact le_antisymm (h2 e he) (h4 _ hg)
 
+omit [DecidableEq D] in
 /-- The cyclic successor is injective. -/
 theorem csucc_injective (hinj : KeyInj g k) : Function.Injective (csucc g k) := by
   intro a b hab
@@ -122,12 +125,15 @@ theorem csucc_injective (hinj : KeyInj g k) : Function.Injective (csucc g k) := 
 noncomputable def csuccPerm (hinj : KeyInj g k) : Perm D :=
   Equiv.ofBijective (csucc g k) (Finite.injective_iff_bijective.1 (csucc_injective hinj))
 
+omit [DecidableEq D] in
 @[simp] theorem csuccPerm_apply (hinj : KeyInj g k) (d : D) : csuccPerm hinj d = csucc g k d :=
   rfl
 
+omit [DecidableEq D] in
 /-- The rotation preserves vertices. -/
 theorem g_csucc (d : D) : g (csucc g k d) = g d := (csucc_spec g k d).1
 
+omit [DecidableEq D] in
 /-- **The rotation cycles are the vertices.** -/
 theorem csucc_sameCycle (hinj : KeyInj g k) {d e : D} (h : g d = g e) :
     (csuccPerm hinj).SameCycle d e := by
@@ -248,7 +254,9 @@ theorem encA2 {x w : ℕ} (hc : (w, x) ∈ L) (hno : ∀ w', (x, w') ∉ L)
     have := (hOK _ hp).2.1
     exact ⟨by omega, hp, by omega, by omega⟩
 
-theorem encA3 {x : ℕ} (hx : x < N) (hno : ∀ p ∈ L, p.1 ≠ x ∧ p.2 ≠ x) :
+omit hNC hOK in
+theorem encA3 (_hNC : NonCross L) (hOK : ∀ c ∈ L, ChordOK N c) {x : ℕ} (hx : x < N)
+    (hno : ∀ p ∈ L, p.1 ≠ x ∧ p.2 ≠ x) :
     Enc N L x = Enc N L ((x + N - 1) % N) := by
   ext p
   rw [mem_Enc, mem_Enc]
@@ -1236,8 +1244,7 @@ theorem view_inj (hV : B.Valid) {d d' : ℕ} (hd : d < 2 * B.E) (hd' : d' < 2 * 
   unfold E at hd hd'
   unfold view at h
   split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 <;> simp only [View.spF.injEq,
-    View.spB.injEq, View.inP.injEq, View.inM.injEq, View.outP.injEq, View.outM.injEq,
-    reduceCtorEq] at h <;> first
+    View.spB.injEq, View.inP.injEq, View.inM.injEq, View.outP.injEq, View.outM.injEq] at h <;> first
     | omega
     | (rw [getD_eq (by omega), getD_eq (by omega), hIn.getElem_inj_iff] at h; omega)
     | (rw [getD_eq (by omega), getD_eq (by omega), hOn.getElem_inj_iff] at h; omega)

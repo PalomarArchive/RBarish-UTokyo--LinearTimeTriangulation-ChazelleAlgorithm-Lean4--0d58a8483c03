@@ -59,7 +59,7 @@ theorem m1Task : M1Task := by
       exact m1cK1_irs E hI hD hpos (by omega) (by omega) (by omega)
     · rw [hK.2.2.2.2.2.1] at h1
       have hk2 : c.nreg oKd = 2 := by omega
-      have hMe : M = N₁.nChords + N₂.nChords + 1 := by rw [hMd, if_neg (by omega)]
+      have hMe : M = N₁.nChords + N₂.nChords + 1 := by rw [hMd, ite_eq_right (by omega)]
       have hp1 : κB * (N₁.nChords + 1) * (F (c₀.nreg (sw 5)) + 1) ≤ κB * M * Q :=
         Nat.mul_le_mul (Nat.mul_le_mul_left _ (by omega)) (by omega)
       exact m1cK2_irs hBr E hI hD hk2 (by omega) (by omega)

@@ -98,8 +98,9 @@ theorem AncX.antisymm {a b : ℕ} (hab : AncX R prg pch rem a b) (hba : AncX R p
   have h2 := (hba.pos_le h ha).2.1
   omega
 
+omit h in
 /-- The last step of an ancestor path. -/
-theorem AncX.back_iff {a s : ℕ} :
+theorem AncX.back_iff (_h : Rooted R K up dn ord pos prg pch) {a s : ℕ} :
     AncX R prg pch rem a s ↔ a = s ∨ (s < R ∧ s ≠ 0 ∧ rem (pch s) ≠ 1 ∧ AncX R prg pch rem a (prg s)) := by
   constructor
   · intro hs
@@ -301,7 +302,9 @@ omit h in
 theorem self_mem_sub {u : ℕ} (hu : u < R) : u ∈ sub R prg pch rem u :=
   mem_sub.2 ⟨hu, ReflTransGen.refl⟩
 
-theorem sz_pos {u : ℕ} (hu : u < R) : 1 ≤ sz R prg pch rem u :=
+omit h in
+theorem sz_pos (_h : Rooted R K up dn ord pos prg pch) {u : ℕ}
+    (hu : u < R) : 1 ≤ sz R prg pch rem u :=
   Finset.card_pos.2 ⟨u, self_mem_sub hu⟩
 
 /-- **The size recurrence**: `sz u = 1 + Σ sz c` over the children `c` of `u` in its component. -/
@@ -422,7 +425,7 @@ region has at most `D` tree neighbours, there is a non-top region `c` of the com
 `n - 1 ≤ D · min (sz c) (n - sz c)`. -/
 theorem exists_good
     (hdeg : ∀ v, v < R → (kids R prg pch rem0 v).card + (if v = 0 then 0 else 1) ≤ D)
-    {t : ℕ} (ht : t < R) (htop : IsTop pch rem t) (hn : 2 ≤ sz R prg pch rem t) :
+    {t : ℕ} (ht : t < R) (_htop : IsTop pch rem t) (hn : 2 ≤ sz R prg pch rem t) :
     ∃ c, c < R ∧ AncX R prg pch rem t c ∧ c ≠ t ∧
       sz R prg pch rem t - 1 ≤ D * min (sz R prg pch rem c) (sz R prg pch rem t - sz R prg pch rem c) := by
   classical

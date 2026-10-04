@@ -131,7 +131,7 @@ theorem ssWr_step {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ : �
     {B1 : ℕ} {d₀ d : Config} {O : List ℕ} {x : ℕ}
     (hw : WordsBounded W d) (hS : RB + 11 * S ≤ A₀) (hAB : A₀ ≤ B1) (hroom : B1 + 10 * S + 1 ≤ W)
     (hctx : SsCtx J d2 RB S A₀ m₀ d) (hb1 : d.nreg sB = B1) (hb2 : d.nreg aB = B1 + 5 * S)
-    (hmem : ∀ a, a < B1 → d.nmem a = d₀.nmem a) (hx : d.nreg srX = x) (hxS : x < S)
+    (_hmem : ∀ a, a < B1 → d.nmem a = d₀.nmem a) (hx : d.nreg srX = x) (hxS : x < S)
     (hC : d.nreg sC = O.length) (hO : O.length < S)
     (hst : StopRecsAt d.nmem B1 (O.map (rawRec m₀ RB)))
     (hax : AuxRecsAt d.nmem (B1 + 5 * S) (O.map (rawAux m₀ RB))) :
@@ -152,20 +152,20 @@ theorem ssWr_step {P : Polygon} {W : ℕ} {J : Merge.Junction} {d2 RB S A₀ : �
   have wD : ∀ t, t < 5 → d'.nmem (B1 + 5 * O.length + t) = m₀ (RB + 11 * x + ssOff t) :=
     fun t ht => by
       rw [hmem']; unfold ssWM
-      rw [if_pos (by omega), show B1 + 5 * O.length + t - (B1 + 5 * O.length) = t by omega]
+      rw [ite_eq_left (by omega), show B1 + 5 * O.length + t - (B1 + 5 * O.length) = t by omega]
       exact src _ (by unfold ssOff; split_ifs <;> omega)
   have wE : ∀ t, t < 5 → d'.nmem (B1 + 5 * S + 5 * O.length + t) = m₀ (RB + 11 * x + 6 + t) :=
     fun t ht => by
       rw [hmem']; unfold ssWM
-      rw [if_neg (by omega), if_pos (by omega),
+      rw [ite_eq_right (by omega), ite_eq_left (by omega),
         show B1 + 5 * S + 5 * O.length + t - (B1 + 5 * S + 5 * O.length) = t by omega]
       rw [show RB + 11 * x + 6 + t = RB + 11 * x + (6 + t) by omega]
       exact src _ (by omega)
   have kD : ∀ a, a < B1 + 5 * O.length → d'.nmem a = d.nmem a := fun a ha => by
-    rw [hmem']; unfold ssWM; rw [if_neg (by omega), if_neg (by omega)]
+    rw [hmem']; unfold ssWM; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   have kE : ∀ a, a < B1 + 5 * S + 5 * O.length → (a < B1 + 5 * O.length ∨
       B1 + 5 * O.length + 5 ≤ a) → d'.nmem a = d.nmem a := fun a ha ha' => by
-    rw [hmem']; unfold ssWM; rw [if_neg (by omega), if_neg (by omega)]
+    rw [hmem']; unfold ssWM; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   refine ⟨d', k, ex, hk, by rw [hsC, hC]; simp, ?_, ?_, fun a ha => kD a (by omega),
     hr, hrr, hrm, ho⟩
   · rw [List.map_append, List.map_singleton]
@@ -220,8 +220,7 @@ set_option maxRecDepth 20000 in
 theorem ssRd_val (m f : ℕ → ℕ) : regB m ssRd f srX = m (f srSB + f srJ) ∧
     ∀ r, r ≠ srA → r ≠ srX → regB m ssRd f r = f r := by
   refine ⟨?_, fun r h1 h2 => ?_⟩
-  · simp only [ssRd, regB, regI, srA, srX, srSB, srJ, sw, Nat.reduceAdd, upd_same, ne_eq, upd_other,
-      Nat.reduceEqDiff, not_false_eq_true]
+  · simp only [ssRd, regB, regI, srA, srX, srSB, srJ, sw, Nat.reduceAdd, upd_same]
   · simp only [ssRd, regB, regI]; rw [upd_other _ _ _ h2, upd_other _ _ _ h1]
 
 set_option maxRecDepth 20000 in

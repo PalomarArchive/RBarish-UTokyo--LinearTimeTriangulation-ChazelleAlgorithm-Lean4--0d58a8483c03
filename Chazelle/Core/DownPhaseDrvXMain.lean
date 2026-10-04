@@ -31,7 +31,7 @@ theorem keyBkt_congr {Q : Polygon} {N N' : NF} (ha : N.arcs = N'.arcs) (x : WPos
   rfl
 
 theorem liV_decide {x : ℕ} (hx : x ≤ 1) : liV (decide (x = 1)) = x := by
-  unfold liV; by_cases h : x = 1 <;> simp [h] <;> omega
+  unfold liV; by_cases h : x = 1 <;> simp [h]; omega
 
 set_option maxHeartbeats 8000000 in
 /-- **The extraction meets its contract**, given the two pieces of glue. -/
@@ -62,8 +62,8 @@ theorem extractRamSpec_of (hA : XEGlue) (hB : PostMath) : DrvR.ExtractRamSpec :=
     show _ = tS C.m C.topIdx C.sideBeta
     unfold tS
     by_cases hb : C.sideBeta = true
-    · rw [if_pos (sM5.2 hb), if_pos hb]
-    · rw [if_neg (fun h => hb (sM5.1 h)), if_neg hb]
+    · rw [ite_eq_left (sM5.2 hb), ite_eq_left hb]
+    · rw [ite_eq_right (fun h => hb (sM5.1 h)), ite_eq_right hb]
   -- padding
   obtain ⟨d2, k2, e2, hk2, n2⟩ := padS_exec (P := P) d1 hw1 a43 a47 a27 (Nat.zero_le _)
     (by omega)

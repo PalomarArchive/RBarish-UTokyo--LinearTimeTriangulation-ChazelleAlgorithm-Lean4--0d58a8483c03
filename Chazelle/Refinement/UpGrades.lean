@@ -99,11 +99,11 @@ theorem gradesL_log {Step : Polygon → Alg.MergeEv → Prop}
           T g'' i' := fun g'' i' h'' => by simp [show g'' ≠ g by omega]
       rw [upStep_iff]
       rcases Nat.lt_or_ge g' g with h1 | h1
-      · simp only [show g' ≠ g by omega, if_false]
+      · simp only [show g' ≠ g by omega, ite_false]
         exact (upStep_iff.mp (hS g' i h1 hi)).congr hcongr
       · have hgg : g' = g := by omega
         subst hgg
-        simp only [if_true]
+        simp only [ite_true]
         exact (hsteps i hi).congr hcongr
     · rw [upMergesUpTo_succ]
       exact hlg.append hlogg

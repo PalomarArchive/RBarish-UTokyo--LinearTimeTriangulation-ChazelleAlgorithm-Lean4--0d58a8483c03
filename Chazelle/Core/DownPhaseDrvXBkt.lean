@@ -132,15 +132,21 @@ variable (hK : 0 < L.length) (hsort : E.Pairwise (codeLe M Q L))
   (hE : E.length = 2 * L.length)
 include hK hsort hE
 
-theorem arcsLen : (buildNF M Q L E).arcs.length = (gapStarts M Q L E).length := by
+omit hK hsort hE in
+theorem arcsLen (hK : 0 < L.length) (_hsort : E.Pairwise (codeLe M Q L))
+    (_hE : E.length = 2 * L.length) : (buildNF M Q L E).arcs.length = (gapStarts M Q L E).length := by
   rw [DownDrv.buildNF_arcs hK, List.length_map]
 
-theorem keyS {j : ℕ} (hj : j < (gapStarts M Q L E).length) :
+omit hK hsort hE in
+theorem keyS (hK : 0 < L.length) (_hsort : E.Pairwise (codeLe M Q L))
+    (_hE : E.length = 2 * L.length) {j : ℕ} (hj : j < (gapStarts M Q L E).length) :
     M.key Q ((buildNF M Q L E).arc j).s = kE M Q L E (gsX M Q L E j) := by
   have h := DownDrv.buildNF_arc (M := M) (Q := Q) (L := L) (E := E) hK hj
   unfold NF.arc; rw [h]; rfl
 
-theorem keyE {j : ℕ} (hj : j < (gapStarts M Q L E).length) :
+omit hK hsort hE in
+theorem keyE (hK : 0 < L.length) (_hsort : E.Pairwise (codeLe M Q L))
+    (_hE : E.length = 2 * L.length) {j : ℕ} (hj : j < (gapStarts M Q L E).length) :
     M.key Q ((buildNF M Q L E).arc j).e = kE M Q L E ((gsX M Q L E j + 1) % E.length) := by
   have h := DownDrv.buildNF_arc (M := M) (Q := Q) (L := L) (E := E) hK hj
   unfold NF.arc; rw [h]; rfl
@@ -255,15 +261,15 @@ theorem keyBkt_eq {N : NF} {A : ℕ} (hA : N.arcs.length = A)
     · intro h; exact hinc j' c h hc
   unfold keyBkt bktF
   by_cases hS : kx = ks j
-  · rw [if_pos hS, hcount j hj.le (fun j' hj' => by rw [hS]; exact hbelow j hj j' hj'),
-      if_pos ⟨j, by rw [hA]; exact hj, hS.symm⟩]
-  · rw [if_neg hS]
+  · rw [ite_eq_left hS, hcount j hj.le (fun j' hj' => by rw [hS]; exact hbelow j hj j' hj'),
+      ite_eq_left ⟨j, by rw [hA]; exact hj, hS.symm⟩]
+  · rw [ite_eq_right hS]
     by_cases hE : kx = ke j
     · have hj2 : (j + 1) % A < A := Nat.mod_lt _ (by omega)
       have hE' : kx = ks ((j + 1) % A) := hE.trans (hnext j hj)
-      rw [if_pos hE, hcount _ hj2.le (fun j' hj' => by rw [hE']; exact hbelow _ hj2 j' hj'),
-        if_pos ⟨_, by rw [hA]; exact hj2, hE'.symm⟩]
-    · rw [if_neg hE]
+      rw [ite_eq_left hE, hcount _ hj2.le (fun j' hj' => by rw [hE']; exact hbelow _ hj2 j' hj'),
+        ite_eq_left ⟨_, by rw [hA]; exact hj2, hE'.symm⟩]
+    · rw [ite_eq_right hE]
       have hin : sideInArc (ks j) (ke j) kx := by
         rcases hon with h | h | h
         · exact absurd h hS
@@ -273,9 +279,9 @@ theorem keyBkt_eq {N : NF} {A : ℕ} (hA : N.arcs.length = A)
         rintro ⟨j', hj', he⟩
         rw [hA] at hj'
         exact hfree j j' hj hj' (by rw [show (interiorModel Q).key Q (N.arc j').s = kx from he]; exact hin)
-      rw [if_neg hnoeq]
+      rw [ite_eq_right hnoeq]
       by_cases hG : ks j < kx
-      · rw [if_pos hG, hcount (j + 1) (by omega) fun j' hj' => ?_]
+      · rw [ite_eq_left hG, hcount (j + 1) (by omega) fun j' hj' => ?_]
         · ring
         · constructor
           · intro h; by_contra h'
@@ -291,7 +297,7 @@ theorem keyBkt_eq {N : NF} {A : ℕ} (hA : N.arcs.length = A)
             · exact lt_trans (hinc j' j h' hj) hG
             · exact hG
       · have hlt : kx < ks j := lt_of_le_of_ne (not_lt.1 hG) (fun e => hS e)
-        rw [if_neg hG, hcount 0 (Nat.zero_le _) fun j' hj' => ?_]
+        rw [ite_eq_right hG, hcount 0 (Nat.zero_le _) fun j' hj' => ?_]
         constructor
         · intro h
           exfalso
@@ -336,7 +342,7 @@ theorem param_eq {x : WPos} (hx1 : 1 ≤ x.hgt) (hq : x.edge < Q.n) :
       else ((Q.vtx h).2 - ((interiorModel Q).wa e).2) /
         (((interiorModel Q).wb e).2 - ((interiorModel Q).wa e).2)) = _
     simp only at ha hb hd ⊢
-    rw [ha, hb, if_neg hd, Nat.add_sub_cancel]
+    rw [ha, hb, ite_eq_right hd, Nat.add_sub_cancel]
 
 /-- On one walk edge, the parameter order is the height order (reversed on a descending edge). -/
 theorem param_lt_iff {x y : WPos} (hx1 : 1 ≤ x.hgt) (hy1 : 1 ≤ y.hgt) (hxy : x.edge = y.edge)
@@ -370,7 +376,9 @@ theorem param_lt_iff {x y : WPos} (hx1 : 1 ≤ x.hgt) (hy1 : 1 ≤ y.hgt) (hxy :
       · exact absurd (h.2 h') (not_lt.2 hdown.le)
       · linarith
 
-theorem key_floor {x : WPos} (hx : ProperPos (interiorModel Q) Q Q.n x) :
+omit hli hdh hn in
+theorem key_floor (_hli : li = true ↔ Mountain.LeftInside Q) (_hdh : DistinctHeights Q)
+    (_hn : 2 ≤ Q.n) {x : WPos} (hx : ProperPos (interiorModel Q) Q Q.n x) :
     (x.edge : ℝ) ≤ (interiorModel Q).key Q x ∧ (interiorModel Q).key Q x < x.edge + 1 := by
   obtain ⟨h0, h1, -⟩ := hx
   unfold Model.key; constructor <;> linarith

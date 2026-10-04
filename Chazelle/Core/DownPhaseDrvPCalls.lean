@@ -151,7 +151,7 @@ theorem clogS_exec (c : Config) (hw : WordsBounded W c) {m : ℕ} (h02 : c.nreg 
     exec_block
     all_goals first | omega | skip
     refine ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2]
+    simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2]
   let I : Config → Prop := fun d => WordsBounded W d ∧ d.nreg 218023 = 2 ^ d.nreg 218019 ∧
     (1 ≤ d.nreg 218019 → 2 ^ (d.nreg 218019 - 1) < m) ∧
     (∀ r, r ≠ 218019 → r ≠ 218023 → d.nreg r = c.nreg r) ∧ d.nmem = c.nmem ∧
@@ -177,7 +177,7 @@ theorem clogS_exec (c : Config) (hw : WordsBounded W c) {m : ℕ} (h02 : c.nreg 
           omega
         refine ⟨rfl, by config_simp; ring, by config_simp; rw [h21'], fun r h1 h2 => ?_,
           rfl, rfl, rfl, rfl⟩
-        simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2]
+        simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2]
       obtain ⟨m'', rr'', rm'', o''⟩ := m'
       refine ⟨d', k, e, ⟨e.wb_right, ?_, ?_, fun r h1 h2 => (r' r h1 h2).trans (rd' r h1 h2),
         m''.trans md, rr''.trans rrd, rm''.trans rmd, o''.trans od⟩, by omega, ?_⟩

@@ -44,7 +44,7 @@ theorem arcList_lt {m : ℕ → ℕ} {B E' : ℕ} {N : NF} (h : NFWithin m B E' 
       exact this)
 
 /-- The ends of a found chord are proper positions of the walk at a vertex height. -/
-theorem endPos_props (hGM : GoodModel M) {N : NF} {reg : ℕ → Set Point} {r : ℕ}
+theorem endPos_props (_hGM : GoodModel M) {N : NF} {reg : ℕ → Set Point} {r : ℕ}
     {t : ℕ × ℕ × ℕ} (hf : Restore.FoundOK M (Qof P) N reg r t) {s : ℕ} (hs : s < 2) :
     (endPos t s).edge < M.W.n ∧ 1 ≤ (endPos t s).hgt ∧ ProperPos M (Qof P) P.n (endPos t s) ∧
       Chazelle.Chain.SideAttach M.W ((recOf t).toSet M (Qof P)) (endPos t s).edge

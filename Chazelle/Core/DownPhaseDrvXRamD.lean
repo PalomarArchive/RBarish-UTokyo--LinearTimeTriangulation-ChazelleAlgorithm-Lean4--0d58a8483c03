@@ -79,7 +79,7 @@ set_option maxHeartbeats 2000000 in
 /-- `dst := posLt (a, b) (c, e)`. -/
 theorem posLtOn_exec (d : Config) (hw : WordsBounded W d) {a b c e dst n : ℕ} {li : Bool}
     (h20 : d.nreg 217020 = n) (h26 : d.nreg 217026 = liV li) (h27 : d.nreg 217027 = 1)
-    (hae : d.nreg a < n) (hnW : n ≤ W) (hW : 1 ≤ W) (ha : a < 217150) (hb : b < 217150)
+    (hae : d.nreg a < n) (hnW : n ≤ W) (hW : 1 ≤ W) (_ha : a < 217150) (hb : b < 217150)
     (hc : c < 217150) (he : e < 217150) :
     ∃ d' k, Exec P W (posLtOn a b c e dst) d d' k ∧ k ≤ 60 ∧
       d'.nreg dst = posLtF P li n (d.nreg a) (d.nreg b) (d.nreg c) (d.nreg e) := by
@@ -162,34 +162,34 @@ theorem bktFS_exec (d : Config) (hw : WordsBounded W d) {A j : ℕ} (hj : j < A)
         · refine spec_ifLtN_true (by rw [h27]; exact c3) ?_
           exec_block
           · omega
-          · refine ⟨by omega, ?_⟩; config_simp; rw [if_pos c1, if_pos c2, if_pos c3]
+          · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_left c1, ite_eq_left c2, ite_eq_left c3]
         · refine spec_ifLtN_false (by rw [h27]; exact c3) ?_
           exec_block
+          · omega
           · config_simp; omega
-          · config_simp; omega
-          · refine ⟨by omega, ?_⟩; config_simp; rw [if_pos c1, if_pos c2, if_neg c3]; omega
+          · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_left c1, ite_eq_left c2, ite_eq_right c3]; omega
       · refine spec_ifLtN_false (by rw [h27]; exact c2) ?_
         refine spec_seq ?_
         exec_block
-        · config_simp; omega
+        · omega
         by_cases c4 : j + 1 < A
         · refine spec_ifLtN_true (by config_simp; omega) ?_
           exec_block
           · config_simp; omega
           · config_simp; omega
           · refine ⟨by omega, ?_⟩; config_simp
-            rw [if_pos c1, if_neg c2, Nat.mod_eq_of_lt c4]; omega
+            rw [ite_eq_left c1, ite_eq_right c2, Nat.mod_eq_of_lt c4]; omega
         · refine spec_ifLtN_false (by config_simp; omega) ?_
           exec_block
           · omega
           · refine ⟨by omega, ?_⟩; config_simp
             have h0 : (j + 1) % A = 0 := by rw [show j + 1 = A by omega, Nat.mod_self]
-            rw [if_pos c1, if_neg c2, h0] <;> omega
+            rw [ite_eq_left c1, ite_eq_right c2, h0]
     · refine spec_ifLtN_false (by rw [h27]; exact c1) ?_
       exec_block
+      · omega
       · config_simp; omega
-      · config_simp; omega
-      · refine ⟨by omega, ?_⟩; config_simp; rw [if_neg c1]; omega
+      · refine ⟨by omega, ?_⟩; config_simp; rw [ite_eq_right c1]; omega
   exact ⟨d', k, ex, hk, hv, exec_frameB ex wr_bktF⟩
 
 /-- The registers `arcRdS` writes. -/

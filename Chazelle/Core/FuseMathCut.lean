@@ -38,7 +38,7 @@ namespace FuseMath
 /-! ## Free directions from the left sectors of the walk -/
 
 theorem rayPt_sub (p : Point) (σ ε : ℝ) : rayPt p σ ε - p = ε • ((σ, 0) : Point) := by
-  ext <;> simp [rayPt] <;> ring
+  ext <;> simp [rayPt]; ring
 
 theorem sideLeft_rayPt {W : Polygon} {p : ℕ} {t σ ε : ℝ} (hε : 0 < ε) :
     sideLeft W p t (rayPt (sidePt W p t) σ ε) ↔ sideLeft W p t (rayPt (sidePt W p t) σ 1) := by
@@ -270,7 +270,7 @@ theorem vkey_nbrs (hP : J.P.Simple) {k : ℕ} (hk : k < (chainModel J.whole).W.n
     · left; rw [show C.sideIdx C.sideBeta j = J.m₁ - 1 by omega]; rfl
   refine ⟨by omega, ?_, ?_⟩
   · unfold sidePrev
-    rw [if_pos rfl, WalkEmbed.cm_W]
+    rw [ite_eq_left rfl, WalkEmbed.cm_W]
     rcases Nat.eq_zero_or_pos i with rfl | hi0
     · right; right
       rw [C.sideWalk_prev_six, C.sideWalk_vtx_five]
@@ -586,7 +586,7 @@ theorem inner_cap_cut (hP : J.P.Simple) (hgen : SharedGeneric J) (S₁ S₂ : Se
     have hPk : W.vtx (k - 1) = Pp := by
       show _ = sidePrev W k 0
       unfold sidePrev
-      rw [if_pos rfl, show k + W.n - 1 = (k - 1) + W.n by omega, Nat.add_mod_right,
+      rw [ite_eq_left rfl, show k + W.n - 1 = (k - 1) + W.n by omega, Nat.add_mod_right,
         Nat.mod_eq_of_lt (by omega)]
     have hO : capOrigin J = lerp v Pp τ := by
       rw [show capOrigin J = lerp v (capFar J) τ from rfl, ← hPr]

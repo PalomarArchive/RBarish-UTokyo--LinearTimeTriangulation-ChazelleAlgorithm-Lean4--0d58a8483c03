@@ -195,7 +195,7 @@ theorem phB_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) (h
     have g11 : c₃.nreg 120011 = 1 := by rw [k12₃ _ (by norm_num) (by norm_num), PL.one]
     unfold setB
     exec_block
-    · config_simp; rw [g30, g48]; omega
+    · rw [g30, g48]; omega
     · config_simp; rw [g30, g48, g11]; omega
     · config_simp; rw [g30, g48, g11, cnt]; omega
     · exact ⟨rfl, by config_simp; rw [g30, g48, g11], by config_simp; rw [g30, g48, g11, cnt]⟩

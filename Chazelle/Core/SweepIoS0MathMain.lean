@@ -93,12 +93,12 @@ theorem case_C4 (hP : J.P.Simple) {Q : Polygon} {N₂ : NF} {T : ℕ → Option 
   rcases ho with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · refine key (2 * k) (by omega) ?_ ?_
     · unfold endOrigin
-      rw [if_pos (by omega), show 2 * k / 2 = k by omega, hck]
-    · unfold endDir; rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega), show 2 * k / 2 = k by omega, hck]
+    · unfold endDir; rw [ite_eq_left (by omega)]
   · refine key (2 * k + 1) (by omega) ?_ ?_
     · unfold endOrigin
-      rw [if_neg (by omega), show (2 * k + 1) / 2 = k by omega, hck]
-    · unfold endDir; rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega), show (2 * k + 1) / 2 = k by omega, hck]
+    · unfold endDir; rw [ite_eq_right (by omega)]
 
 /-- **(C3): the top chords.** -/
 theorem case_C3 (hP : J.P.Simple) {Q : Polygon} {N₂ : NF}
@@ -140,21 +140,21 @@ theorem case_C3 (hP : J.P.Simple) {Q : Polygon} {N₂ : NF}
     rw [ho']
     unfold SweepIo.stopOrig
     by_cases hk0 : r.2.2.1 = 0
-    · rw [if_pos hk0]
+    · rw [ite_eq_left hk0]
       exfalso
       have hsm : J.shared ∈ e := by
         have := ho'e; rw [ho'] at this; unfold SweepIo.stopOrig at this
-        rwa [if_pos hk0] at this
+        rwa [ite_eq_left hk0] at this
       rcases hends _ hsm hsh_off with h | h
       · exact J.right.not_mem_set_of_mem_dom (h ▸ hzR) J.shared_mem_right
       · exact htopL (h ▸ J.shared_mem_left)
     by_cases hk1 : r.2.2.1 = 1
     swap
-    · rw [if_neg hk0, if_neg hk1]
-    rw [if_neg hk0, if_pos hk1]
+    · rw [ite_eq_right hk0, ite_eq_right hk1]
+    rw [ite_eq_right hk0, ite_eq_left hk1]
     · have hme : endOrigin J Q N₂ (2 * r.2.2.2.1 + if dirOf r.2.2.2.2 = 1 then 0 else 1) ∈ e := by
         have := ho'e; rw [ho'] at this; unfold SweepIo.stopOrig at this
-        rwa [if_neg hk0, if_pos hk1] at this
+        rwa [ite_eq_right hk0, ite_eq_left hk1] at this
       set j := 2 * r.2.2.2.1 + if dirOf r.2.2.2.2 = 1 then 0 else 1 with hj
       have hj2 : j / 2 = r.2.2.2.1 := by rw [hj]; split_ifs <;> omega
       by_cases hk : r.2.2.2.1 < N₂.nChords

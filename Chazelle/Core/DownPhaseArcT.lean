@@ -227,7 +227,7 @@ theorem arcWt_le (hM₁ : WalkAx M₁) (hF₁ : F₁ ⊆ M₁.Adm) (hfin₁ : F�
       refine ⟨xx, hxx, nonVtx_of_wrapK hvw, ?_⟩
       rw [hw, Nat.floor_eq_iff hxn]
       exact ⟨by linarith, by linarith⟩
-    have e : g p = hex.choose := by rw [hg]; simp only [dif_pos hex]
+    have e : g p = hex.choose := by rw [hg]; simp only [dite_eq_left hex]
     rw [e]
     exact hex.choose_spec
   by_cases hE : (edgesIn M₂ a b).Nonempty
@@ -319,7 +319,7 @@ theorem arcWt_le (hM₁ : WalkAx M₁) (hF₁ : F₁ ⊆ M₁.Adm) (hfin₁ : F�
         rw [← hXU]; exact hfX
       · intro y hy
         unfold sideInArc
-        rw [if_neg (lt_irrefl _)]
+        rw [ite_eq_right (lt_irrefl _)]
         left
         linarith [hy.1, (h.range aa hIa).1]
   -- the injection of edges

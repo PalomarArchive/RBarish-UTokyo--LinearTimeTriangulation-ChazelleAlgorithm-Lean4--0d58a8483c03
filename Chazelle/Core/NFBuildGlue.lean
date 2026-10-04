@@ -110,13 +110,13 @@ theorem first_parity {i : ℕ} (hi : i < L.length) :
   · rw [he1] at hcode
     refine ⟨fun _ => hlt, fun _ => ?_⟩
     by_contra hodd
-    rw [if_neg hodd] at hcode
+    rw [ite_eq_right hodd] at hcode
     have := congrArg (fun e : Ev => e.2.1) hcode
     simp only [eL, eR] at this
     exact hne this.symm
   · rw [he1] at hcode
     refine ⟨fun hev => ?_, fun hlt => absurd hlt (not_lt.2 hle)⟩
-    rw [if_pos hev] at hcode
+    rw [ite_eq_left hev] at hcode
     have := congrArg (fun e : Ev => e.2.1) hcode
     simp only [eL, eR] at this
     exact absurd this hne
@@ -136,8 +136,8 @@ theorem chordRec_eq {i : ℕ} (hi : i < L.length) :
   unfold chordRec
   rw [h.outside_eq hi, word_eq]
   by_cases hk : kl M Q L i < kr M Q L i
-  · rw [if_pos hk, if_pos hk, if_pos (hp.2 hk), if_pos (hp.2 hk)]
-  · rw [if_neg hk, if_neg hk, if_neg (fun h' => hk (hp.1 h')), if_neg (fun h' => hk (hp.1 h'))]
+  · rw [ite_eq_left hk, ite_eq_left hk, ite_eq_left (hp.2 hk), ite_eq_left (hp.2 hk)]
+  · rw [ite_eq_right hk, ite_eq_right hk, ite_eq_right (fun h' => hk (hp.1 h')), ite_eq_right (fun h' => hk (hp.1 h'))]
 
 /-- The word is a parenthesis word. -/
 theorem word_ok : BuildStack.NoCross (E.map (· / 2)) ∧ BuildStack.Twice (E.map (· / 2)) := by

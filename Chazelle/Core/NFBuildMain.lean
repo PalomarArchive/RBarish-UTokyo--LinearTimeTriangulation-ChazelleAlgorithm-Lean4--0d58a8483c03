@@ -114,7 +114,7 @@ theorem wrM2_of_wrM {B BN BR : ℕ → Bool} (hN : ∀ r, B r = true → BN r = 
   | instr i =>
     simp only [wrM] at h; simp only [wrM2]
     cases i <;> simp only [wrOKM, wrOK] at h <;> simp only [wrOKM2] <;>
-      first | exact hN _ h | exact hR _ h | exact h | rfl
+      first | exact hN _ h | exact hR _ h | exact h
   | seq s t ihs iht =>
     simp only [wrM, Bool.and_eq_true] at h; simp only [wrM2, ihs h.1, iht h.2, Bool.and_self]
   | ifLtN a b s t ihs iht =>
@@ -132,8 +132,7 @@ theorem wrM2_phaseB : wrM2 BphaseB BRb phaseB = true := by
     · cases hb : Bpass r
       · rw [hb] at hr; exact absurd hr (by simp)
       · by_contra hc
-        simp only [BphaseB, decide_eq_true_eq, not_or, not_and, not_lt, Bool.not_eq_true,
-          decide_eq_false_iff_not] at hc
+        simp only [BphaseB, decide_eq_true_eq, not_or, not_and, not_lt] at hc
         have : Bpass r = false := Bpass_false (by omega)
         rw [this] at hb; exact absurd hb (by simp)
     · cases hb : Bpass r
@@ -252,7 +251,7 @@ theorem buildNFRam : BuildNF.BuildNFRamSpec := by
       exact ⟨E, hperm, hsort, by rw [h40003]; exact hAH, by rw [h40003]; exact hNF⟩
     · refine ⟨fun r hr hra => ?_, fun r hr => ?_, fun a ha => ?_, fun a ha => ?_, ?_, ?_, ?_⟩
       · rw [F₂.1 r (BphaseB_false hr hra), F₁.1 r hr hra, g₀ r (by
-          intro h; subst h; simp [bandOf, bBuild, bSort, bSign] at hr)]
+          intro h; subst h; simp [bandOf, bSort, bSign] at hr)]
       · rw [exec_frameM2 x₂ wrM2_phaseB r (BRb_false hr), F₁.2.1 r hr]
       · rw [hlow a (by omega), hlow₁ a ha]
       · rw [F₂.2.2.1, F₁.2.2.2.1 a (by rw [hc0A]; exact ha)]

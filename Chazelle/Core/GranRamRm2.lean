@@ -116,7 +116,7 @@ theorem wbStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Con
         rw [hm₂ _ (by right; omega), qm, htmp t ht]
       unfold wbBody
       exec_block
-      · config_simp; rw [r44]; omega
+      · rw [r44]; omega
       · config_simp; rw [r103]; omega
       · config_simp; rw [r43, r108]; omega
       · config_simp; rw [r43, r108]; omega
@@ -137,28 +137,28 @@ theorem wbStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Con
             by_cases hx' : x = X
             · simp only [hx', true_and]
               by_cases hu : u = t
-              · rw [if_pos (by omega), if_pos hu, hu]
-              · rw [if_neg hu]
+              · rw [ite_eq_left (by omega), ite_eq_left hu, hu]
+              · rw [ite_eq_right hu]
                 by_cases hu' : u < t
-                · rw [if_pos (by omega), if_pos hu']
-                · rw [if_neg (by omega), if_neg hu']
+                · rw [ite_eq_left (by omega), ite_eq_left hu']
+                · rw [ite_eq_right (by omega), ite_eq_right hu']
             · simp [hx']
           · simp only [St.wb, Function.update_apply]
             by_cases hu : u = top - 1 + t
-            · rw [if_pos hu, if_pos ⟨by omega, by omega⟩, hu]
+            · rw [ite_eq_left hu, ite_eq_left ⟨by omega, by omega⟩, hu]
               congr 1; omega
-            · rw [if_neg hu]
+            · rw [ite_eq_right hu]
               by_cases hu' : top - 1 ≤ u ∧ u < top - 1 + t
-              · rw [if_pos hu', if_pos ⟨hu'.1, by omega⟩]
-              · rw [if_neg hu', if_neg (by omega)]
+              · rw [ite_eq_left hu', ite_eq_left ⟨hu'.1, by omega⟩]
+              · rw [ite_eq_right hu', ite_eq_right (by omega)]
         · intro r a1 a2 a3
           config_simp
-          simp only [upd, a1, a2, a3, if_false]
+          simp only [upd, a1, a2, a3, ite_false]
           exact hr₂ r a1 a2 a3
         · intro a ha
           config_simp
           simp only [upd]
-          rw [if_neg (by rw [r43, r108]; omega), if_neg (by rw [r103]; omega)]
+          rw [ite_eq_right (by rw [r43, r108]; omega), ite_eq_right (by rw [r103]; omega)]
           exact hm₂ a ha
         · config_simp; rw [r19]; omega) I0
   obtain ⟨hw', ht', henc', hr', hm'⟩ := I'
@@ -204,7 +204,7 @@ theorem tailStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : C
   rw [← hD.K] at hcc
   unfold tailStmt
   exec_block
-  · config_simp; rw [hC.bDeg, h64]; omega
+  · rw [hC.bDeg, h64]; omega
   · config_simp; rw [hC.bWt, h64]; omega
   · config_simp; rw [hC.bLive, h62]; omega
   · omega
@@ -218,7 +218,7 @@ theorem tailStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : C
     · intro a ha
       rw [hC.bDeg, h64, hC.bWt, hC.bLive, h62]
       simp only [upd]
-      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-! ## The ring -/
 
@@ -234,7 +234,7 @@ def St.optUnl (S : St) (b : Bool) (j : ℕ) : St :=
 
 theorem unlinkS_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Config}
     (hw : WordsBounded W c) (hC : Cst c E d) (henc : Enc c.nmem d S) (hD : DimOK E d W)
-    {rn j : ℕ} (h5 : rn ≠ 90105) (h6 : rn ≠ 90106) (h7 : rn ≠ 90107) (hj : c.nreg rn = j)
+    {rn j : ℕ} (h5 : rn ≠ 90105) (h6 : rn ≠ 90106) (_h7 : rn ≠ 90107) (hj : c.nreg rn = j)
     (hjA : j < d.A) (hp : S.prv j < d.A) (hn : S.nxt j < d.A) :
     ∃ c' k, Exec P W (unlinkS rn) c c' k ∧ k = 8 ∧ Enc c'.nmem d (S.optUnl true j) ∧
       (∀ r, r ≠ 90105 → r ≠ 90106 → r ≠ 90107 → c'.nreg r = c.nreg r) ∧
@@ -245,18 +245,18 @@ theorem unlinkS_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Co
   have en : c.nmem (d.b0 + d.oNxt + j) = S.nxt j := henc.nxt j hjA
   unfold unlinkS
   exec_block
-  · config_simp; simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6, Machine.upd_other _ _ _ h7]; rw [hC.bPrv, hj]; omega
-  · config_simp; simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6, Machine.upd_other _ _ _ h7]; rw [hC.bNxt, hj]; omega
-  · config_simp; simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6, Machine.upd_other _ _ _ h7]; rw [hC.bNxt, hC.bPrv, hj, ep]; omega
-  · config_simp; simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6, Machine.upd_other _ _ _ h7]; rw [hC.bPrv, hC.bNxt, hj, en]; omega
+  · rw [hC.bPrv, hj]; omega
+  · config_simp; simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6]; rw [hC.bNxt, hj]; omega
+  · config_simp; rw [hC.bNxt, hC.bPrv, hj, ep]; omega
+  · config_simp; simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6]; rw [hC.bPrv, hC.bNxt, hj, en]; omega
   · refine ⟨rfl, ?_, fun r a1 a2 a3 => by simp [upd, a1, a2, a3], ?_⟩ <;> config_simp <;>
-      simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6, Machine.upd_other _ _ _ h7]
+      simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6]
     · rw [hC.bPrv, hC.bNxt, hj, ep, en]
       exact (henc.set_nxt hp (S.nxt j)).set_prv hn (S.prv j)
     · intro a ha
       rw [hC.bPrv, hC.bNxt, hj, ep, en]
       simp only [upd]
-      rw [if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-- Decrement the count at position `r rn`. -/
 def decS (rn : ℕ) : Stmt := block [.addN 90105 90038 rn, .loadN 90106 90105,
@@ -264,7 +264,7 @@ def decS (rn : ℕ) : Stmt := block [.addN 90105 90038 rn, .loadN 90106 90105,
 
 theorem decS_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Config}
     (hw : WordsBounded W c) (hC : Cst c E d) (henc : Enc c.nmem d S) (hD : DimOK E d W)
-    {rn j : ℕ} (h5 : rn ≠ 90105) (h6 : rn ≠ 90106) (hj : c.nreg rn = j) (hjA : j < d.A) :
+    {rn j : ℕ} (_h5 : rn ≠ 90105) (_h6 : rn ≠ 90106) (hj : c.nreg rn = j) (hjA : j < d.A) :
     ∃ c' k, Exec P W (decS rn) c c' k ∧ k = 4 ∧
       Enc c'.nmem d { S with cnt := Function.update S.cnt j (S.cnt j - 1) } ∧
       (∀ r, r ≠ 90105 → r ≠ 90106 → c'.nreg r = c.nreg r) ∧
@@ -274,15 +274,14 @@ theorem decS_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Confi
   have ec : c.nmem (d.b0 + d.oCnt + j) = S.cnt j := henc.cnt j hjA
   unfold decS
   exec_block
-  · config_simp; simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6]; rw [hC.bCnt, hj]; omega
-  · refine ⟨rfl, ?_, fun r a1 a2 => by simp [upd, a1, a2], ?_⟩ <;> config_simp <;>
-      simp (config := { failIfUnchanged := false }) only [Machine.upd_other _ _ _ h5, Machine.upd_other _ _ _ h6]
+  · rw [hC.bCnt, hj]; omega
+  · refine ⟨rfl, ?_, fun r a1 a2 => by simp [upd, a1, a2], ?_⟩ <;> config_simp
     · rw [hC.bCnt, hj, ec, hC.one]
       exact henc.set_cnt hjA _
     · intro a ha
       rw [hC.bCnt, hj]
       simp only [upd]
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
 
 /-- Unlink position `r rn` iff the bit `r rb` is set. -/
 theorem optUnl_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Config}
@@ -358,7 +357,7 @@ theorem ringStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : C
   · refine E₄.st_congr (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
       (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ _ _ => rfl) (fun j _ => ?_)
       (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    simp only [St.rg, optUnl_cnt, Function.update_apply, if_neg (Ne.symm hne)]
+    simp only [St.rg, optUnl_cnt, Function.update_apply, ite_eq_right (Ne.symm hne)]
   · intro r a1 a2 a3
     rw [r₄ r a1 a2, r₃ r a1 a2, r₂ r a1 a2 a3, r₁ r a1 a2 a3]
   · intro a ha

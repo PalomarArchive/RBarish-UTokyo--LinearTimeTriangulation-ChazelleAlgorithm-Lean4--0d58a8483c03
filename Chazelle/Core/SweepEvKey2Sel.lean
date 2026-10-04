@@ -44,7 +44,7 @@ def kqSel : Stmt := .seq kqSelB (.seq selS selW)
 def SelR (r : ℕ) : Prop := OffR r ∨ r = kqSE ∨ r = kqSH ∨ r = kqX
 
 /-- A candidate position. -/
-def CandK (P : Polygon) (J : Merge.Junction) (c : Config) (e h : ℕ) : Prop :=
+def CandK (_P : Polygon) (_J : Merge.Junction) (c : Config) (e h : ℕ) : Prop :=
   (c.nreg bF = 1 ∧ e = c.nreg bE ∧ h = c.nreg bH) ∨
   (c.nreg sP < c.nreg sC ∧ e = stopE c (c.nreg sP) ∧ h = stopH c (c.nreg sP)) ∨
   (c.nreg wX = 0 ∧ e = c.nreg wE ∧ h = c.nreg wH)
@@ -121,7 +121,7 @@ theorem selB_irs (hI : IInv W c₀ c) (hK₀ : Consts c₀) (hW : 1 ≤ W) :
     have v1 : d.nreg kqF = 1 := by rw [hd]; simp [regB, regI, upd, kqF, kqE, kqH, sw]
     have v2 : d.nreg kqE = c₁.nreg bE := by rw [hd]; simp [regB, regI, upd, kqF, kqE, kqH, bE, sw]
     have v3 : d.nreg kqH = c₁.nreg bH := by
-      rw [hd]; simp [regB, regI, upd, kqF, kqE, kqH, bE, bH, sw]
+      rw [hd]; simp [regB, regI, upd, kqF, kqE, kqH, bH, sw]
     rw [eE] at v2; rw [eH] at v3; rw [eF] at h1
     refine ⟨fr1.trans fr2, by omega, ⟨fun _ => Or.inl h1, fun _ => v1⟩, fun _ => ⟨Or.inl ⟨h1, v2, v3⟩,
       fun _ => by rw [v2, v3], fun h => h.elim, fun h => h.elim⟩⟩
@@ -236,7 +236,7 @@ theorem selW_irs (hK₀ : Consts c₀) (hH : CandHyp P J c)
     have fr1 : EFr SelR d d₁ := by
       rw [hd₁]; exact kqEfr_block _ (by simp [dstI, SelR]) (by unfold SelR; kqr)
     have s1 : d₁.nreg kqSE = d.nreg wE := by rw [hd₁]; simp [regB, regI, upd, kqSE, kqSH, wE, sw]
-    have s2 : d₁.nreg kqSH = d.nreg wH := by rw [hd₁]; simp [regB, regI, upd, kqSE, kqSH, wE, wH, sw]
+    have s2 : d₁.nreg kqSH = d.nreg wH := by rw [hd₁]; simp [regB, regI, upd, kqSE, kqSH, wH, sw]
     rw [eWE] at s1; rw [eWH] at s2
     have k1 : ∀ r, r = kqF ∨ r = kqE ∨ r = kqH → d₁.nreg r = d.nreg r := fun r hr => by
       rw [hd₁]

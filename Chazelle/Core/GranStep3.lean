@@ -56,8 +56,12 @@ variable (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E) {P : Set Poi
     (st.cl E (st.s0 c)) (st.cl E (st.s1 c)))
 include hE h hc hs
 
+omit hE h hc hs in
 /-- The relabelling of the first side. -/
-theorem rm_s0 {i : ℕ} (hi : i ∈ st.L E) (hic : i ≠ c) (μ : ℕ) :
+theorem rm_s0 (hE : E.Good) (h : Inv E st) (hc : c ∈ st.L E)
+    (_hs : Merge.IsSplit E.M.D (st.F E \ {cs E.M E.Q E.N c})
+    (cs E.M E.Q E.N c) P (st.cl E (st.s0 c)) (st.cl E (st.s1 c))) {i : ℕ} (hi : i ∈ st.L E)
+    (hic : i ≠ c) (μ : ℕ) :
     (st.remove c μ).s0 i = if st.s0 i = st.s1 c then st.s0 c else st.s0 i := by
   show (if i ∈ st.exl (st.s1 c) ∧ i ≠ c ∧ st.s0 i = st.s1 c then st.s0 c else st.s0 i) = _
   by_cases e : st.s0 i = st.s1 c
@@ -65,11 +69,15 @@ theorem rm_s0 {i : ℕ} (hi : i ∈ st.L E) (hic : i ≠ c) (μ : ℕ) :
       refine (exl_Y hE h hc i).2 ⟨hi, ?_⟩
       rw [← e]
       exact ((h.sides i hi).2.2.2 _ (St.cl_spec (st := st) hE (h.sides i hi).1).1).2 (Or.inl rfl)
-    rw [if_pos ⟨hmem, hic, e⟩, if_pos e]
-  · rw [if_neg (fun h' => e h'.2.2), if_neg e]
+    rw [ite_eq_left ⟨hmem, hic, e⟩, ite_eq_left e]
+  · rw [ite_eq_right (fun h' => e h'.2.2), ite_eq_right e]
 
+omit hE h hc hs in
 /-- The relabelling of the second side. -/
-theorem rm_s1 {i : ℕ} (hi : i ∈ st.L E) (hic : i ≠ c) (μ : ℕ) :
+theorem rm_s1 (hE : E.Good) (h : Inv E st) (hc : c ∈ st.L E)
+    (_hs : Merge.IsSplit E.M.D (st.F E \ {cs E.M E.Q E.N c})
+    (cs E.M E.Q E.N c) P (st.cl E (st.s0 c)) (st.cl E (st.s1 c))) {i : ℕ} (hi : i ∈ st.L E)
+    (hic : i ≠ c) (μ : ℕ) :
     (st.remove c μ).s1 i = if st.s1 i = st.s1 c then st.s0 c else st.s1 i := by
   show (if i ∈ st.exl (st.s1 c) ∧ i ≠ c ∧ st.s1 i = st.s1 c then st.s0 c else st.s1 i) = _
   by_cases e : st.s1 i = st.s1 c
@@ -78,8 +86,8 @@ theorem rm_s1 {i : ℕ} (hi : i ∈ st.L E) (hic : i ≠ c) (μ : ℕ) :
       rw [← e]
       exact ((h.sides i hi).2.2.2 _ (St.cl_spec (st := st) hE (h.sides i hi).2.1).1).2
         (Or.inr rfl)
-    rw [if_pos ⟨hmem, hic, e⟩, if_pos e]
-  · rw [if_neg (fun h' => e h'.2.2), if_neg e]
+    rw [ite_eq_left ⟨hmem, hic, e⟩, ite_eq_left e]
+  · rw [ite_eq_right (fun h' => e h'.2.2), ite_eq_right e]
 
 /-- The class after the removal of an old class. -/
 theorem rm_cl_g {x : ℕ} (hx : x < E.R) (μ : ℕ) :
@@ -107,8 +115,11 @@ theorem rm_cl_s1 {i : ℕ} (hi : i ∈ st.L E) (hic : i ≠ c) (μ : ℕ) :
       rm_cl_in hE h hc hs (h.sides c hc).2.1 (Or.inr rfl)]
   · rfl
 
+omit hE h hc hs in
 /-- The merged region is not an old region. -/
-theorem g_eq_P_iff {W : Set Point} (hW : W ∈ E.M.regions (st.F E)) :
+theorem g_eq_P_iff (_hE : E.Good) (_h : Inv E st) (hc : c ∈ st.L E)
+    (hs : Merge.IsSplit E.M.D (st.F E \ {cs E.M E.Q E.N c}) (cs E.M E.Q E.N c) P (st.cl E (st.s0 c))
+    (st.cl E (st.s1 c))) {W : Set Point} (hW : W ∈ E.M.regions (st.F E)) :
     (if W = st.cl E (st.s0 c) ∨ W = st.cl E (st.s1 c) then P else W) = P ↔
       W = st.cl E (st.s0 c) ∨ W = st.cl E (st.s1 c) := by
   split_ifs with hw
@@ -151,8 +162,8 @@ theorem sides_rm {i : ℕ} (hi : i ∈ st.L E) (hic : i ≠ c) (μ : ℕ) :
       · exact hne (e0.trans e1.symm)
     · have hP' : (if st.cl E (st.s1 i) = st.cl E (st.s0 c) ∨ st.cl E (st.s1 i) = st.cl E (st.s1 c)
           then P else st.cl E (st.s1 i)) ≠ P := he ▸ hP
-      rw [if_neg (fun h' => hP (if_pos h'))] at he
-      rw [if_neg (fun h' => hP' (if_pos h'))] at he
+      rw [ite_eq_right (fun h' => hP (ite_eq_left h'))] at he
+      rw [ite_eq_right (fun h' => hP' (ite_eq_left h'))] at he
       exact hne he
   · by_cases hZP : Z = P
     · subst hZP
@@ -234,7 +245,7 @@ theorem cls_rm (hlow : st.deg (st.s0 c) < 3 ∨ st.deg (st.s1 c) < 3) {x : ℕ}
       refine exl_of_list _ _ hdeg fun t ht => ?_
       show (if st.s0 c = st.s0 c ∧ t < (st.newEx c).length then (st.newEx c).getD t 0
         else st.ex (st.s0 c) t) = _
-      rw [if_pos ⟨rfl, ht⟩]
+      rw [ite_eq_left ⟨rfl, ht⟩]
     rw [hcl, hdeg, hexl]
     refine ⟨(deg_P hE h hc hs).symm, ?_, newEx_nodup hE h hc hs, fun i => ?_,
       newEx_le hE h hc hs hlow⟩
@@ -242,7 +253,7 @@ theorem cls_rm (hlow : st.deg (st.s0 c) < 3 ∨ st.deg (st.s1 c) < 3) {x : ℕ}
       rw [Function.update_self]
       exact h.mu_eq hE hc hs
     · rw [mem_newEx hE h hc hs]
-      simp only [mem_diff, mem_singleton_iff]
+      simp only [mem_sdiff, mem_singleton_iff]
       tauto
   · have hxX : x ≠ st.s0 c := fun e => h1 (by rw [e])
     obtain ⟨hcx, hxP⟩ := cl_out hE h hc hs hxlt h1 h2
@@ -257,7 +268,7 @@ theorem cls_rm (hlow : st.deg (st.s0 c) < 3 ∨ st.deg (st.s1 c) < 3) {x : ℕ}
       funext t
       show (if x = st.s0 c ∧ (t : ℕ) < (st.newEx c).length then (st.newEx c).getD t 0
         else st.ex x t) = _
-      rw [if_neg (fun h' => hxX h'.1)]
+      rw [ite_eq_right (fun h' => hxX h'.1)]
     obtain ⟨d1, w1, n1, m1, l1⟩ := h.cls x hxR
     rw [hcl, hdeg, hexl]
     refine ⟨by rw [deg_other hE h hc hs hcx hxP]; exact d1, ?_, n1, fun i => ?_, l1⟩
@@ -265,7 +276,7 @@ theorem cls_rm (hlow : st.deg (st.s0 c) < 3 ∨ st.deg (st.s1 c) < 3) {x : ℕ}
       rw [Function.update_of_ne hxX, weight_other' hE h hc hs hcx hxP]
       exact w1
     · rw [m1]
-      simp only [mem_diff, mem_singleton_iff]
+      simp only [mem_sdiff, mem_singleton_iff]
       constructor
       · rintro ⟨hi, ht⟩
         refine ⟨⟨hi, fun e => ?_⟩, ht⟩

@@ -89,11 +89,11 @@ theorem cut_append (A B : List (List ℕ)) (d : ℕ × ℕ) :
 
 theorem cut_cons_of_isDiag {m : List ℕ} {rest : List (List ℕ)} {d : ℕ × ℕ} (h : IsDiag P m d) :
     cut P (m :: rest) d = splitFst m d :: splitSnd m d :: cut P rest d := by
-  unfold cut; rw [List.flatMap_cons, if_pos h]; rfl
+  unfold cut; rw [List.flatMap_cons, ite_eq_left h]; rfl
 
 theorem cut_cons_of_not_isDiag {m : List ℕ} {rest : List (List ℕ)} {d : ℕ × ℕ}
     (h : ¬ IsDiag P m d) : cut P (m :: rest) d = m :: cut P rest d := by
-  unfold cut; rw [List.flatMap_cons, if_neg h]; rfl
+  unfold cut; rw [List.flatMap_cons, ite_eq_right h]; rfl
 
 /-- Cutting along a diagonal of no piece changes nothing. -/
 theorem cut_eq_self {pcs : List (List ℕ)} {d : ℕ × ℕ} (h : ∀ m ∈ pcs, ¬ IsDiag P m d) :
@@ -118,10 +118,10 @@ theorem mem_cut {pcs : List (List ℕ)} {d : ℕ × ℕ} {m' : List ℕ} (h : m'
   obtain ⟨m, hm, h'⟩ := h
   refine ⟨m, hm, ?_⟩
   by_cases hd : IsDiag P m d
-  · rw [if_pos hd] at h'
+  · rw [ite_eq_left hd] at h'
     simp only [List.mem_cons, List.not_mem_nil, or_false] at h'
     exact Or.inl ⟨hd, h'⟩
-  · rw [if_neg hd, List.mem_singleton] at h'
+  · rw [ite_eq_right hd, List.mem_singleton] at h'
     exact Or.inr ⟨hd, h'⟩
 
 theorem seqSplit_append (A B : List (List ℕ)) (D : List (ℕ × ℕ)) :
@@ -270,9 +270,9 @@ theorem Good.cut {σ : ℝ} {pcs : List (List ℕ)} {d : ℕ × ℕ} {E : List (
     · have hnc : NonCross P d e := (List.pairwise_cons.1 h.noncross).1 e he
       rcases Chazelle.Split.isDiag_split_cases (h.simple m hm) hd hde hnc with
         ⟨-, -, h1⟩ | ⟨-, -, -, h2⟩
-      · exact ⟨_, hmem _ (by rw [if_pos hd]; exact List.mem_cons_self), h1⟩
-      · exact ⟨_, hmem _ (by rw [if_pos hd]; simp), h2⟩
-    · exact ⟨m, hmem _ (by rw [if_neg hd]; exact List.mem_singleton_self _), hde⟩
+      · exact ⟨_, hmem _ (by rw [ite_eq_left hd]; exact List.mem_cons_self), h1⟩
+      · exact ⟨_, hmem _ (by rw [ite_eq_left hd]; simp), h2⟩
+    · exact ⟨m, hmem _ (by rw [ite_eq_right hd]; exact List.mem_singleton_self _), hde⟩
   noncross := (List.pairwise_cons.1 h.noncross).2
 
 /-- The invariant passes through sequential cutting. -/
@@ -373,9 +373,9 @@ theorem selectLast_self {p : ℕ → Bool} {x : ℕ} :
   | z :: l, h => by
     rw [selectLast_cons]
     by_cases hz : p z = true
-    · rw [if_pos hz, h z List.mem_cons_self hz]
+    · rw [ite_eq_left hz, h z List.mem_cons_self hz]
       exact selectLast_self fun z' hz' => h z' (List.mem_cons_of_mem _ hz')
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       exact selectLast_self fun z' hz' => h z' (List.mem_cons_of_mem _ hz')
 
 /-- **Selection of the unique passing member**: if `x ∈ l` is the only member satisfying `p`,
@@ -387,9 +387,9 @@ theorem selectLast_eq_of_unique {l : List ℕ} {p : ℕ → Bool} {x : ℕ} (hx 
   | cons a l ih =>
     rw [selectLast_cons]
     by_cases ha : p a = true
-    · rw [if_pos ha, huniq a List.mem_cons_self ha]
+    · rw [ite_eq_left ha, huniq a List.mem_cons_self ha]
       exact selectLast_self fun z hz => huniq z (List.mem_cons_of_mem _ hz)
-    · rw [if_neg ha]
+    · rw [ite_eq_right ha]
       rcases List.mem_cons.1 hx with rfl | hx'
       · exact absurd hpx ha
       · exact ih hx' (fun z hz hpz => huniq z (List.mem_cons_of_mem _ hz) hpz) _
@@ -556,7 +556,7 @@ variable {S : LState} {a b x y : ℕ}
 
 theorem surgery_vtx_old {z : ℕ} (hz : z < S.cnt) : (surgery S a b x y).vtx z = S.vtx z := by
   simp only [surgery, upd]
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem surgery_vtx_x' : (surgery S a b x y).vtx S.cnt = a := by
   simp only [surgery, upd]; simp
@@ -597,38 +597,38 @@ theorem surgery_spec {c : List ℕ} {rest : List (List ℕ)} (hR : Repr S (c :: 
   have nxt_old : ∀ z, z ≠ y → z ≠ c.getD (len - 1) 0 → z < N → S'.nxt z = S.nxt z := by
     intro z h1 h2 h3
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_neg (by rw [hpx]; exact h2), if_neg (by omega), if_neg h1]
+    rw [ite_eq_right (by omega), ite_eq_right (by rw [hpx]; exact h2), ite_eq_right (by omega), ite_eq_right h1]
   have nxt_y : S'.nxt y = x := by
     have h1 := hg_ne L (len - 1) (by omega) (by omega) (by omega)
     have h2 := hg_lt L (by omega)
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_neg (by rw [hpx]; exact h1), if_neg (by omega)]; simp
+    rw [ite_eq_right (by omega), ite_eq_right (by rw [hpx]; exact h1), ite_eq_right (by omega)]; simp
   have nxt_px : S'.nxt (c.getD (len - 1) 0) = N := by
     have h2 := hg_lt (len - 1) (by omega)
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_pos hpx.symm]
+    rw [ite_eq_right (by omega), ite_eq_left hpx.symm]
   have nxt_N : S'.nxt N = N + 1 := by
     simp only [hS', surgery, upd]; simp [hN]
   have nxt_N1 : S'.nxt (N + 1) = c.getD (L + 1) 0 := by
     have h2 := hg_lt (len - 1) (by omega)
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_neg (by rw [hpx]; omega), if_pos rfl, hny]
+    rw [ite_eq_right (by omega), ite_eq_right (by rw [hpx]; omega), ite_eq_left rfl, hny]
   have prv_old : ∀ z, z ≠ x → z ≠ c.getD (L + 1) 0 → z < N → S'.prv z = S.prv z := by
     intro z h1 h2 h3
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by rw [hny]; exact h2), if_neg h1]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by rw [hny]; exact h2), ite_eq_right h1]
   have prv_x : S'.prv x = y := by
     have h1 := hg_ne 0 (L + 1) (by omega) (by omega) (by omega)
     have h2 := hg_lt 0 (by omega)
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by rw [hny]; exact h1)]; simp
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by rw [hny]; exact h1)]; simp
   have prv_ny : S'.prv (c.getD (L + 1) 0) = N + 1 := by
     have h2 := hg_lt (L + 1) (by omega)
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_neg (by omega), if_pos hny.symm]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left hny.symm]
   have prv_N : S'.prv N = c.getD (len - 1) 0 := by
     simp only [hS', surgery, upd]
-    rw [if_neg (by omega), if_pos rfl, hpx]
+    rw [ite_eq_right (by omega), ite_eq_left rfl, hpx]
   have prv_N1 : S'.prv (N + 1) = N := by
     simp only [hS', surgery, upd]; simp [hN]
   -- the first new cycle
@@ -715,8 +715,7 @@ theorem surgery_spec {c : List ℕ} {rest : List (List ℕ)} (hR : Repr S (c :: 
     conv_rhs => rw [← List.take_append_drop (L + 1) c]
     rw [List.perm_iff_count]
     intro v
-    simp only [List.count_append, List.count_cons, List.count_nil, List.cons_append,
-      List.nil_append]
+    simp only [List.count_append, List.count_cons, List.count_nil, List.cons_append]
     omega
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [hperm.nodup_iff, List.nodup_append]
@@ -749,7 +748,7 @@ theorem surgery_spec {c : List ℕ} {rest : List (List ℕ)} (hR : Repr S (c :: 
         if v = b then (N + 1) :: S.cop b else if v = a then N :: S.cop a else S.cop v := rfl
     rw [hvz, hcz]
     rcases lt_trichotomy z N with hz | hz | hz
-    · rw [if_neg (show ¬ z = N + 1 by omega), if_neg (show ¬ z = N by omega)]
+    · rw [ite_eq_right (show ¬ z = N + 1 by omega), ite_eq_right (show ¬ z = N by omega)]
       split_ifs with h1 h2
       · subst h1
         rw [List.mem_cons, hcop]
@@ -770,7 +769,7 @@ theorem surgery_spec {c : List ℕ} {rest : List (List ℕ)} (hR : Repr S (c :: 
         · rintro ⟨-, h⟩; exact ⟨by omega, h⟩
         · rintro ⟨-, h⟩; exact ⟨hz, h⟩
     · subst hz
-      rw [if_neg (show ¬ N = N + 1 by omega), if_pos rfl]
+      rw [ite_eq_right (show ¬ N = N + 1 by omega), ite_eq_left rfl]
       split_ifs with h1 h2
       · subst h1
         simp only [List.mem_cons, hnc _ _ le_rfl, or_false]
@@ -782,7 +781,7 @@ theorem surgery_spec {c : List ℕ} {rest : List (List ℕ)} (hR : Repr S (c :: 
         intro _ h; exact h2 h.symm
     · by_cases hz1 : z = N + 1
       · subst hz1
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         split_ifs with h1 h2
         · subst h1; simp
         · subst h2
@@ -792,7 +791,7 @@ theorem surgery_spec {c : List ℕ} {rest : List (List ℕ)} (hR : Repr S (c :: 
           · rintro ⟨-, h⟩; exact absurd h.symm hab
         · simp only [hnc _ _ (by omega : N ≤ N + 1), false_iff, not_and]
           intro _ h; exact h1 h.symm
-      · rw [if_neg hz1, if_neg (show ¬ z = N by omega)]
+      · rw [ite_eq_right hz1, ite_eq_right (show ¬ z = N by omega)]
         have hzN : ¬ z < N + 2 := by omega
         simp only [hzN, false_and, iff_false]
         split_ifs with h1 h2
@@ -1213,7 +1212,7 @@ theorem triangulates_of_rotations (hP : P.Simple) {D : List (ℕ × ℕ)} (hD : 
       rw [← subPoly_rotate, ← hr]; exact hw0
     have hw' := weakTriangulates_rotate _ r hw
     rw [n_subPoly] at hw'
-    have e : T' m' = (T (g m')).map (relabel r m'.length) := by rw [hT']; simp only [dif_pos h]; rfl
+    have e : T' m' = (T (g m')).map (relabel r m'.length) := by rw [hT']; simp only [dite_eq_left h]; rfl
     refine ⟨by rw [e]; exact hw', ?_⟩
     rw [e, List.map_map]
     apply List.map_congr_left
@@ -1252,7 +1251,7 @@ noncomputable def runCost (P : Polygon) (σ : ℝ) : LState → List (ℕ × ℕ
   | S, d :: D => (S.cop d.1).length + (S.cop d.2).length + runCost P σ (step P σ S d) D
 
 /-- One step adds one copy of each endpoint. -/
-theorem length_cop_step (S : LState) {d : ℕ × ℕ} (hd : d.1 ≠ d.2) (v : ℕ) :
+theorem length_cop_step (S : LState) {d : ℕ × ℕ} (_hd : d.1 ≠ d.2) (v : ℕ) :
     ((step P σ S d).cop v).length =
       (S.cop v).length + (if d.1 = v ∨ d.2 = v then 1 else 0) := by
   show (upd (upd S.cop d.1 (S.cnt :: S.cop d.1)) d.2 ((S.cnt + 1) :: S.cop d.2) v).length = _
@@ -1261,7 +1260,7 @@ theorem length_cop_step (S : LState) {d : ℕ × ℕ} (hd : d.1 ≠ d.2) (v : �
   · subst h2; simp
   · by_cases h1 : v = d.1
     · subst h1; simp [h2]
-    · rw [if_neg h2, if_neg h1, if_neg (by tauto)]; rfl
+    · rw [ite_eq_right h2, ite_eq_right h1, ite_eq_right (by tauto)]; rfl
 
 /-- **Cost bound.**  If every vertex has, together with its future incident diagonals, at most
 `B` copies, then the run performs at most `2 B` wedge tests per diagonal. -/
@@ -1282,9 +1281,9 @@ theorem runCost_le {B : ℕ} : ∀ (D : List (ℕ × ℕ)) (S : LState), (∀ d 
       rw [length_cop_step S hd v]
       have := hB v
       rw [List.countP_cons] at this
-      split_ifs at this ⊢ with h h' h' <;> simp_all <;> omega)
+      split_ifs at this ⊢ with h h' h' <;> simp_all; omega)
     show (S.cop d.1).length + (S.cop d.2).length + runCost P σ (step P σ S d) D ≤ _
-    simp only [true_or, or_true, decide_true, if_true] at h1 h2
+    simp only [true_or, or_true, decide_true, ite_true] at h1 h2
     rw [List.length_cons, show 2 * B * (D.length + 1) = 2 * B * D.length + 2 * B by ring]
     omega
 

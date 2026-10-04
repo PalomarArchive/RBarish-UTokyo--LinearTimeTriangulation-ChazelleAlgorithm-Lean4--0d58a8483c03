@@ -135,7 +135,7 @@ theorem hdS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {A
   · refine ⟨rfl, fun r a b d => ?_, rfl, rfl, rfl, ?_, by config_simp; rw [hA],
       by config_simp; rw [hA, h2, h1]⟩
     · config_simp
-      simp only [upd_apply, a, b, d, if_false]
+      simp only [upd_apply, a, b, d, ite_false]
     · config_simp; rw [hA, h1, h52, h62, h50]
 
 /-! ## The map stage -/
@@ -392,7 +392,7 @@ theorem mapS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {
       have e1 := hm' a (by rw [hA9]; omega)
       rw [e1, mm₉]
       simp only [upd_apply]
-      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
     have below9 : ∀ a, a < F + N → m' a = c₇.nmem a := fun a ha => by
       rw [below9' a (by omega), mm₈, scat_below (fun i _ => by omega) ha]
     have hsort' : SortedSeq (fun d => (View.tail N (B.view d), View.key N (B.view d)))

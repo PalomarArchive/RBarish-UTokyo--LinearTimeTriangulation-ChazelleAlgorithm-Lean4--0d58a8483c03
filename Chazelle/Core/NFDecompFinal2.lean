@@ -120,7 +120,7 @@ theorem chain_out {r : ℕ} (hr : R ≤ r) (i : ℕ) (hi : 1 ≤ i) :
     · rw [ih hi', hroot]
 
 /-- The regions of the low (high) side of a chord in the normal form. -/
-theorem side_iff {k r : ℕ} (hk : k < K) (s : ℕ) (hs : s ≤ 1) :
+theorem side_iff {k r : ℕ} (hk : k < K) (s : ℕ) (_hs : s ≤ 1) :
     ReflTransGen ((N').AdjAvoid k) (if s = 0 then ((N').chord k).dn else ((N').chord k).up) r ↔
       r ∈ sideSet R prg pch isdn chOf s k := by
   obtain ⟨c1, c2, c3⟩ := hch k hk

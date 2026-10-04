@@ -207,7 +207,7 @@ theorem fwd_end2 (hP : J.P.Simple) {Q : Polygon}
     {p₀ : ℕ} {t₀ : ℝ} (hp₀ : p₀ < (chainModel J.whole).W.n) (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1)
     (hnc₀ : ¬ (chainModel J.whole).IsCut (F₂plus J S₂) (p₀ + t₀))
     (hfG₀ : (chainModel J.whole).Faces p₀ t₀ G)
-    (ho₀ : ((rL1 J + rL2 J : ℕ) : ℝ) <
+    (_ho₀ : ((rL1 J + rL2 J : ℕ) : ℝ) <
       off (chainModel J.whole).W.n ((6 + tpos J.whole J.m₁ : ℕ) : ℝ) (p₀ + t₀)) :
     off (chainModel J.whole).W.n ((6 + tpos J.whole J.m₁ : ℕ) : ℝ) (pz + tz) = 0 ∨
       (((rL1 J + rL2 J : ℕ) : ℝ) ≤

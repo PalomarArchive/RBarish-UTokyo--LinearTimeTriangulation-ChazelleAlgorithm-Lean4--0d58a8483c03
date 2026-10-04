@@ -84,10 +84,10 @@ theorem slfEmits_spec : SlfEmitsSpec := by
   set t₀ := (chainModel J.whole).param (Qof P) ⟨c.nreg (oF0 + 1), c.nreg (oF0 + 2)⟩ with ht₀
   set t₁ := (chainModel J.whole).param (Qof P) ⟨c.nreg (a1F + 1), c.nreg (a1F + 2)⟩ with ht₁
   have hE0 : c.nreg slfO ≠ 1 → (Lst J : ℝ) ≤ oW J (c.nreg (oF0 + 1) + t₀) := fun h => by
-    have := bit0.2; unfold slfOff at this; by_contra hc; push_neg at hc
+    have := bit0.2; unfold slfOff at this; by_contra hc; push Not at hc
     exact h (this.2 hc)
   have hE1 : c.nreg (slfO + 4) ≠ 1 → (Lst J : ℝ) ≤ oW J (c.nreg (a1F + 1) + t₁) := fun h => by
-    have := bit1.2; unfold slfOff at this; by_contra hc; push_neg at hc
+    have := bit1.2; unfold slfOff at this; by_contra hc; push Not at hc
     exact h (this.2 hc)
   have hN0 : c.nreg slfO = 1 → oW J (c.nreg (oF0 + 1) + t₀) < Lst J := fun h => by
     have := bit0.2; unfold slfOff at this; exact this.1 h
@@ -100,7 +100,7 @@ theorem slfEmits_spec : SlfEmitsSpec := by
     intro h
     obtain ⟨q1, q2, q3⟩ := slfRec_words (cc := c₁) (w2 h)
     have hc' := slfRec_congr (m := c₂.nmem) (m' := c'.nmem) (RB := c.nreg gRB) (j := c.nreg gRC)
-      (fun i hi => m3 _ (Or.inl (by rw [g2, if_neg h]; omega)))
+      (fun i hi => m3 _ (Or.inl (by rw [g2, ite_eq_right h]; omega)))
     rw [← hc'.1] at q1
     rw [← hc'.2.1] at q2
     rw [← hc'.2.2] at q3
@@ -147,23 +147,23 @@ theorem slfEmits_spec : SlfEmitsSpec := by
     fun _ p t hA hL => ?_, fun a ha hs => ?_, ?_, fun r hr hS hrA => ?_⟩
   · -- validity
     by_cases hlt : i < c₂.nreg gRC
-    · have hE : c.nreg slfO ≠ 1 := by intro h; rw [g2, if_pos h] at hlt; omega
-      have hi : i = c.nreg gRC := by rw [g2, if_neg hE] at hlt; omega
+    · have hE : c.nreg slfO ≠ 1 := by intro h; rw [g2, ite_eq_left h] at hlt; omega
+      have hi : i = c.nreg gRC := by rw [g2, ite_eq_right hE] at hlt; omega
       rw [hi]; exact (rec0 hE).1
-    · have hE : c.nreg (slfO + 4) ≠ 1 := by intro h; rw [g3, if_pos h] at hi2; omega
-      have hi : i = c₂.nreg gRC := by rw [g3, if_neg hE] at hi2; omega
+    · have hE : c.nreg (slfO + 4) ≠ 1 := by intro h; rw [g3, ite_eq_left h] at hi2; omega
+      have hi : i = c₂.nreg gRC := by rw [g3, ite_eq_right hE] at hi2; omega
       rw [hi]; exact (rec1 hE).1
   · -- completeness
     rcases attach_two E.hP E.hNF₂ hD arr0 arr1 hA with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · have hE : c.nreg slfO ≠ 1 := fun h => absurd (hN0 h) (not_lt.2 hL)
       obtain ⟨-, hr⟩ := rec0 hE
-      refine ⟨c.nreg gRC, le_rfl, by rw [g3, g2, if_neg hE]; split_ifs <;> omega, ?_, ?_, ?_⟩
+      refine ⟨c.nreg gRC, le_rfl, by rw [g3, g2, ite_eq_right hE]; split_ifs <;> omega, ?_, ?_, ?_⟩
       · rw [hr]
       · rw [hr]
       · rw [hr]
     · have hE : c.nreg (slfO + 4) ≠ 1 := fun h => absurd (hN1 h) (not_lt.2 hL)
       obtain ⟨-, hr⟩ := rec1 hE
-      refine ⟨c₂.nreg gRC, by rw [g2]; omega, by rw [g3, if_neg hE]; omega, ?_, ?_, ?_⟩
+      refine ⟨c₂.nreg gRC, by rw [g2]; omega, by rw [g3, ite_eq_right hE]; omega, ?_, ?_, ?_⟩
       · rw [hr]
       · rw [hr]
       · rw [hr]

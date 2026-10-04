@@ -232,7 +232,7 @@ theorem cnt_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FI
   · have hne : (E.N.region E.r).chords ≠ [] := by
       intro h; rw [v15, h, k0] at a; simp at a
     refine (FRS.ifT a (FRS.skip (K := 0) hI₁ ⟨v30, ?_, f₁⟩)).mono (by omega) (fun _ h => h)
-    rw [v32]; unfold kOf; rw [if_neg hne]
+    rw [v32]; unfold kOf; rw [ite_eq_right hne]
   · have he : (E.N.region E.r).chords = [] := by
       rw [v15, k0] at a; exact List.length_eq_zero_iff.1 (by omega)
     have ok2 : okB E.W c₁.nmem [.constN 81032 0] c₁.nreg := by

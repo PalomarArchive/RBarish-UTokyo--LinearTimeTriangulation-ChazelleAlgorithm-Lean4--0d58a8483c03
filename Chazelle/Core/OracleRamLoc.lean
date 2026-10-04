@@ -140,10 +140,10 @@ theorem myLoc_exec (hcov : ArcCoverSpec) {P : Polygon} {W : ℕ} {c : Config}
       exact Bool.false_ne_true this)
   have w₃ := e₃.wb_right
   have c12 : c₃.nreg 120012 = 0 := by
-    rw [hL₃.1 _ (by simp [bSign, bOQuery, bandOf]) (by simp [bandOf, bLocate]) (by decide),
+    rw [hL₃.1 _ (by simp [bSign, bandOf]) (by simp [bandOf, bLocate]) (by decide),
       R₂ _ (by decide) (by decide), h12]
   have c11 : c₃.nreg 120011 = 1 := by
-    rw [hL₃.1 _ (by simp [bSign, bOQuery, bandOf]) (by simp [bandOf, bLocate]) (by decide),
+    rw [hL₃.1 _ (by simp [bSign, bandOf]) (by simp [bandOf, bLocate]) (by decide),
       R₂ _ (by decide) (by decide), h11]
   obtain ⟨c₄, k₄, e₄, hk₄, v₄⟩ : ∃ c₄ k₄, Exec P W myFinish c₃ c₄ k₄ ∧ k₄ ≤ 3 ∧
       c₄.nreg 120170 = (if 0 < t then t - 1 else A - 1) := by

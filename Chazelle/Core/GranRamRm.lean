@@ -104,7 +104,7 @@ theorem Dm.lay (d : Dm) : d.oExb + d.R = d.oEx ∧ d.oEx + d.R * d.D ≤ d.oTmp 
     d.oCnt = d.oEx + d.R * d.D ∧ d.oNxt = d.oCnt + d.A ∧ d.oPrv = d.oNxt + d.A ∧
     d.oEg = d.oPrv + d.A ∧ d.oPz = d.oEg + d.A ∧ d.oStk = d.oPz + d.A := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp only [Dm.oS0, Dm.oS1, Dm.oNd0, Dm.oNd1, Dm.oDeg, Dm.oWt, Dm.oExb, Dm.oEx,
+  simp only [Dm.oS0, Dm.oS1, Dm.oDeg, Dm.oWt, Dm.oExb, Dm.oEx,
     Dm.oCnt, Dm.oNxt, Dm.oPrv, Dm.oEg, Dm.oPz, Dm.oStk, Dm.cap, Dm.oTmp, Dm.oList, Dm.oEnd] <;>
   omega
 
@@ -163,7 +163,7 @@ theorem gather_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : Co
           c₁.nreg r = c.nreg r) ∧ c₁.nmem = c.nmem) := by
     unfold rmHead
     exec_block
-    · config_simp; rw [hC.bExb, h64]; omega
+    · rw [hC.bExb, h64]; omega
     · config_simp; rw [hC.bExb, h65]; omega
     · omega
     · omega
@@ -249,12 +249,12 @@ theorem condStore_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W
   unfold condStore
   by_cases h1 : c.nreg a < c.nreg b
   · exact ⟨c, _, .ifLtN_true h1 (.skip hw), by omega, rfl,
-      (if_neg (show ¬ c.nreg a = c.nreg b by omega)).symm⟩
+      (ite_eq_right (show ¬ c.nreg a = c.nreg b by omega)).symm⟩
   by_cases h2 : c.nreg b < c.nreg a
   · exact ⟨c, _, .ifLtN_false h1 (.ifLtN_true h2 (.skip hw)), by omega, rfl,
-      (if_neg (show ¬ c.nreg a = c.nreg b by omega)).symm⟩
+      (ite_eq_right (show ¬ c.nreg a = c.nreg b by omega)).symm⟩
   · exact ⟨_, _, .ifLtN_false h1 (.ifLtN_false h2 (Exec.storeN hw p v)), by omega, rfl,
-      (if_pos (show c.nreg a = c.nreg b by omega)).symm⟩
+      (ite_eq_left (show c.nreg a = c.nreg b by omega)).symm⟩
 
 theorem Enc.cond_s0 {m : ℕ → ℕ} {d : Dm} {S : St} (h : Enc m d S) {e : ℕ} (he : e < d.K)
     (X Y : ℕ) : Enc (if S.s0 e = Y then upd m (d.b0 + d.oS0 + e) X else m) d
@@ -302,7 +302,7 @@ theorem relOne_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Con
       c₁.nreg 90106 = S.s0 e ∧ (∀ r, r ≠ 90105 → r ≠ 90106 → c₁.nreg r = c.nreg r) ∧
       c₁.nmem = c.nmem) := by
     exec_block
-    · config_simp; rw [hC.bS0, h102]; omega
+    · rw [hC.bS0, h102]; omega
     · refine ⟨rfl, ?_, ?_, fun r a1 a2 => by simp [upd, a1, a2], rfl⟩ <;> config_simp
       · rw [hC.bS0, h102]
       · rw [hC.bS0, h102, henc.s0 e he]
@@ -321,7 +321,7 @@ theorem relOne_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {S : St} {c : Con
       rw [r₂, qr _ (by decide) (by decide), hC.bS1]
     have c102 : c₂.nreg 90102 = e := by rw [r₂, qr _ (by decide) (by decide), h102]
     exec_block
-    · config_simp; rw [c32, c102]; omega
+    · rw [c32, c102]; omega
     · refine ⟨rfl, ?_, ?_, fun r a1 a2 => by simp [upd, a1, a2, r₂, qr r a1 a2], rfl⟩ <;>
         config_simp
       · rw [c32, c102]
@@ -410,7 +410,7 @@ theorem relStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : C
           (∀ r, r ≠ 90105 → r ≠ 90102 → c₂.nreg r = c₁.nreg r) ∧ c₂.nmem = c₁.nmem) := by
         have s := slot_le (R := d.R) (D := d.D) hY (show t ≤ d.D by omega)
         exec_block
-        · config_simp; rw [hr₁ _ (by decide) (by decide) (by decide) (by decide), h104]; omega
+        · rw [hr₁ _ (by decide) (by decide) (by decide) (by decide), h104]; omega
         · refine ⟨rfl, ?_, fun r a1 a2 => by simp [upd, a1, a2], rfl⟩
           config_simp
           rw [hr₁ _ (by decide) (by decide) (by decide) (by decide), h104,
@@ -482,7 +482,6 @@ theorem relStmt_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : C
       · config_simp; rw [c101, c19]; omega) I0
   obtain ⟨hw', ht', henc', hr', hm'⟩ := I'
   rw [hr' 90067 (by decide) (by decide) (by decide) (by decide)] at hx
-  config_simp at hx
   rw [h67] at hx
   have hfull : c'.nreg 90101 = st.deg (st.s1 cc) := by omega
   rw [hfull, ← exl_length, List.take_length] at henc'

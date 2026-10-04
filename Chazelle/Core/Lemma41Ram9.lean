@@ -161,11 +161,11 @@ theorem carryB_exec {c : Config} (hw : WordsBounded W c) {E ptr prev j : ℕ}
   · config_simp; simp only [hA, h65, h24, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [hA, h65, h24, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [hA, h63, h24, Machine.upd_apply]; split_ifs <;> omega
-  · config_simp; simp only [hA, h24, Machine.upd_apply]; split_ifs <;> first | omega | rfl
+  · config_simp; simp only [hA, h24, Machine.upd_apply]; split_ifs <;> first | omega
   · config_simp; simp only [hA, h83]
   · config_simp; simp only [hA]
   · config_simp; simp only [h64, h24]
-  · simp only [Config.nreg_mk]
+  · simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in
@@ -228,17 +228,17 @@ theorem carryS_exec {X : MemCtx} {c0 c : Config} {A0 B hp hX tgt : ℕ} {ns : Li
       fun q hq => ?_, ?_, fun q hq => ?_⟩
     · rw [hlen'] at hq
       rcases Nat.lt_or_ge q np with hq1 | hq1
-      · simp only [show q ≠ np by omega, if_false]
+      · simp only [show q ≠ np by omega, ite_false]
         obtain ⟨a1, a2, C', b1, b2, b3⟩ := merged c'.nmem (c'.nreg ALLOC) (by omega)
           (fun a ha => hm' a (Or.inl ha)) q hq1
         exact ⟨a1, fun h => by rw [a2 h]; simp [show q - 1 ≠ np by omega], C', b1, b2, b3⟩
       · have hq2 : q = np := by omega
         subst hq2
-        simp only [if_true]
+        simp only [ite_true]
         have hcarry := nd_pairUp_carry ns tgt (by omega)
         rw [← hnp] at hcarry
         refine ⟨by omega, fun h => ?_, C, ?_, ?_, ?_⟩
-        · simp only [show np - 1 ≠ np by omega, if_false]
+        · simp only [show np - 1 ≠ np by omega, ite_false]
           rw [w2, hprev (by omega)]
         · rw [hcarry, s1]
         · rw [hcarry, m1]
@@ -248,8 +248,8 @@ theorem carryS_exec {X : MemCtx} {c0 c : Config} {A0 B hp hX tgt : ℕ} {ns : Li
     · rw [q63, hlen']; simp [show (j + 1) / 2 - 1 = np by omega]
     · rw [hlen'] at hq
       rcases Nat.lt_or_ge q np with hq1 | hq1
-      · simp only [show q ≠ np by omega, if_false]; exact (hee q hq1).1
-      · simp only [show q = np by omega, if_true]; exact cA0
+      · simp only [show q ≠ np by omega, ite_false]; exact (hee q hq1).1
+      · simp only [show q = np by omega, ite_true]; exact cA0
   · -- nothing to carry
     have heven : 2 * np = j := by omega
     refine ⟨c, 2, .ifLtN_false (by rw [c62, c14]; exact hodd) (.skip hwc), by omega, hwc,

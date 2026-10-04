@@ -94,7 +94,7 @@ theorem chainPre_exec (hw : WordsBounded W c) {B m top bit : ℕ} (hB : c.nreg 2
     have ht' : c.nmem (B + 3) = top := ht
     have hb' : c.nmem (B + 3 + 1) = bit := by rw [show B + 3 + 1 = B + 4 by omega]; exact hb
     exec_block
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hB', h23]; omega)
     all_goals try omega
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
@@ -106,7 +106,7 @@ theorem chainPre_exec (hw : WordsBounded W c) {B m top bit : ℕ} (hB : c.nreg 2
     · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hB', h23, hm, ht', hb']; ring
     · simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
     · simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
-    · simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
+    · simp (disch := omega) only [Machine.upd_same]
     · simp only [chainHL, List.mem_cons, List.not_mem_nil, or_false, not_or] at hr
       simp (disch := omega) only [Machine.upd_other]
   exact ⟨c', k, by omega, ex, q97, q98, q99, q100, q101, q90, q96, q103, q104,
@@ -119,16 +119,16 @@ theorem sS_exec (hw : WordsBounded W c) {m top bit : ℕ} (h99 : c.nreg 243099 =
   by_cases g1 : c.nreg 243099 < c.nreg 243023
   · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.subN hw 243102 243100 243098)
     refine ⟨c', _, by omega, .ifLtN_true g1 e, ?_, o⟩
-    rw [v, h100, h98, if_neg (by omega)]
+    rw [v, h100, h98, ite_eq_right (by omega)]
   by_cases g2 : c.nreg 243023 < c.nreg 243099
   · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.subN hw 243102 243100 243098)
     refine ⟨c', _, by omega, .ifLtN_false g1 (.ifLtN_true g2 e), ?_, o⟩
-    rw [v, h100, h98, if_neg (by omega)]
+    rw [v, h100, h98, ite_eq_right (by omega)]
   · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.copyN hw 243102 243098)
     refine ⟨c', _, by omega, .ifLtN_false g1 (.ifLtN_false g2 e), ?_, o⟩
-    rw [v, h98, if_pos (by omega)]
+    rw [v, h98, ite_eq_left (by omega)]
 
-theorem jS_exec (hw : WordsBounded W c) {m S i : ℕ} (hm : 0 < m) (h102 : c.nreg 243102 = S)
+theorem jS_exec (hw : WordsBounded W c) {m S i : ℕ} (_hm : 0 < m) (h102 : c.nreg 243102 = S)
     (h104 : c.nreg 243104 = i) (h100 : c.nreg 243100 = 2 * m) (hS : S ≤ 2 * m) (hi : i ≤ 2 * m)
     (hW : 2 * m ≤ W) :
     ∃ c', ∃ k ≤ 8, Exec P W jS c c' k ∧ c'.nreg 243106 = (S + i) % (2 * m) ∧
@@ -153,8 +153,8 @@ theorem jS_exec (hw : WordsBounded W c) {m S i : ℕ} (hm : 0 < m) (h102 : c.nre
     have w100 : c₂.nreg 243100 = 2 * m := by rw [o₂.1 _ (by simp), g _ (by omega), h100]
     rw [v₃, w6, w100]
     by_cases h2 : S + i - 2 * m < 2 * m
-    · rw [if_pos h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h2]
-    · rw [if_neg h2, show S + i = 2 * m + 2 * m by omega, Nat.add_mod_right, Nat.mod_self]
+    · rw [ite_eq_left h2, Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h2]
+    · rw [ite_eq_right h2, show S + i = 2 * m + 2 * m by omega, Nat.add_mod_right, Nat.mod_self]
       omega
 
 theorem edgeH_exec (hw : WordsBounded W c) {m S j e : ℕ} (h100 : c.nreg 243100 = 2 * m)
@@ -238,11 +238,11 @@ theorem vtxH_exec (hw : WordsBounded W c) {m top S j : ℕ} (h97 : c.nreg 243097
     · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.subN hw 243109 243100 243106)
       refine ⟨c', _, by omega, .ifLtN_true g e, ?_, o⟩
       rw [v, h100, h106]; rw [h97, h106] at g
-      rw [hkd]; unfold sideE; rw [if_neg (by omega)]
+      rw [hkd]; unfold sideE; rw [ite_eq_right (by omega)]
     · obtain ⟨c', e, v, o⟩ := out_instr (P := P) (Exec.copyN hw 243109 243106)
       refine ⟨c', _, by omega, .ifLtN_false g e, ?_, o⟩
       rw [v, h106]; rw [h97, h106] at g
-      rw [hkd]; unfold sideE; rw [if_pos (by omega)]
+      rw [hkd]; unfold sideE; rw [ite_eq_left (by omega)]
   have i1 : ∀ r, r ≠ 243109 → c₁.nreg r = c.nreg r := fun r hr => o₁.1 r (by simp [hr])
   obtain ⟨c₂, k₂, hk₂, e₂, v₂, o₂⟩ := candS_exec (P := P) e₁.wb_right (dst := 243110)
     (jr := 243109) (sr := 243102) (mr := 243100) (by omega) (by omega) (by omega) v₁
@@ -329,12 +329,12 @@ theorem vtxH_exec (hw : WordsBounded W c) {m top S j : ℕ} (h97 : c.nreg 243097
     unfold topH
     by_cases g1 : c₁₃.nreg 243109 < c₁₃.nreg 243098
     · refine ⟨c₁₃, _, by omega, .ifLtN_true g1 (.skip hW13), ?_, fun h => ?_, Out.refl _ _⟩
-      · rw [w09, if_neg (by rw [b109, b98] at g1; omega)]
+      · rw [w09, ite_eq_right (by rw [b109, b98] at g1; omega)]
       · rw [b109, b98] at g1; omega
     by_cases g2 : c₁₃.nreg 243098 < c₁₃.nreg 243109
     · refine ⟨c₁₃, _, by omega, .ifLtN_false g1 (.ifLtN_true g2 (.skip hW13)), ?_,
         fun h => ?_, Out.refl _ _⟩
-      · rw [w09, if_neg (by rw [b109, b98] at g2; omega)]
+      · rw [w09, ite_eq_right (by rw [b109, b98] at g2; omega)]
       · rw [b109, b98] at g2; omega
     have hkt : k = top := by rw [b109, b98] at g1 g2; omega
     obtain ⟨d₁, f₁, u₁, p₁⟩ := out_instr (P := P) (Exec.constN hW13 241309 3 (by omega))
@@ -344,7 +344,7 @@ theorem vtxH_exec (hw : WordsBounded W c) {m top S j : ℕ} (h97 : c.nreg 243097
     obtain ⟨d₄, f₄, u₄, p₄⟩ := out_instr (P := P) (Exec.constN f₃.wb_right 241315 0 (Nat.zero_le _))
     refine ⟨d₄, _, by omega, .ifLtN_false g1 (.ifLtN_false g2 (.seq f₁ (.seq f₂ (.seq f₃ f₄)))),
       ?_, fun _ => ⟨?_, ?_⟩, (((p₁.trans p₂).trans p₃).trans p₄).mono (by simp)⟩
-    · rw [p₄.1 _ (by simp), p₃.1 _ (by simp), p₂.1 _ (by simp), u₁, if_pos hkt]
+    · rw [p₄.1 _ (by simp), p₃.1 _ (by simp), p₂.1 _ (by simp), u₁, ite_eq_left hkt]
     · rw [p₄.1 _ (by simp), u₃, u₂, p₂.1 _ (by simp), p₁.1 _ (by simp), p₁.1 _ (by simp),
         b100, b101, p₁.1 _ (by simp), b96]; omega
     · rw [u₄]

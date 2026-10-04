@@ -75,8 +75,8 @@ theorem flat_vertex' {s : Point × Point} (hs : s ∈ S) (hf : s.1.2 = s.2.2) {w
   · exact ⟨s.2, ⟨s, hs, Or.inr rfl⟩, (hy.trans hf).symm, hmax, hzmax⟩
 
 /-- **A vertex between two domain points of the open side** separated by an obstacle point. -/
-theorem vert_between (hS : GoodH R S t) {Y : ℝ} (hside : SideOK S sL sR Y) {z z' : Point}
-    (hz : z ∈ dom R S) (hz' : z' ∈ dom R S) (hzy : z.2 = Y) (hz'y : z'.2 = Y)
+theorem vert_between (_hS : GoodH R S t) {Y : ℝ} (hside : SideOK S sL sR Y) {z z' : Point}
+    (hz : z ∈ dom R S) (hz' : z' ∈ dom R S) (hzy : z.2 = Y) (_hz'y : z'.2 = Y)
     (hzL : xAt sL Y < z.1) (hz'R : z'.1 < xAt sR Y) {s₀ : ℝ} (hs : z.1 < s₀) (hs' : s₀ < z'.1)
     (hnot : ((s₀, Y) : Point) ∉ dom R S) :
     ∃ v, IsVert S v ∧ v.2 = Y ∧ z.1 < v.1 ∧ v.1 < z'.1 := by
@@ -92,8 +92,8 @@ theorem vert_between (hS : GoodH R S t) {Y : ℝ} (hside : SideOK S sL sR Y) {z 
     exact ⟨v, hv, hvy, h1, lt_of_le_of_lt h2 hs'⟩
 
 /-- **A domain point of the open side lies on a chord**, given a vertex of the closed side. -/
-theorem side_full (hS : GoodH R S t) (h : Trap R S q sL sR y₁ y₂) {G : Set (Set Point)}
-    (hfull : FullAt R S G) {Y : ℝ} (hY1 : y₁ ≤ Y) (hY2 : Y ≤ y₂) (hside : SideOK S sL sR Y)
+theorem side_full (hS : GoodH R S t) (_h : Trap R S q sL sR y₁ y₂) {G : Set (Set Point)}
+    (hfull : FullAt R S G) {Y : ℝ} (_hY1 : y₁ ≤ Y) (_hY2 : Y ≤ y₂) (hside : SideOK S sL sR Y)
     {v : Point} (hv : IsVert S v) (hvY : v.2 = Y) (hvL : xAt sL Y ≤ v.1) (hvR : v.1 ≤ xAt sR Y)
     {p : Point} (hp : p ∈ dom R S) (hpy : p.2 = Y) (h3 : xAt sL Y < p.1)
     (h4 : p.1 < xAt sR Y) : p ∈ ⋃₀ G := by
@@ -208,7 +208,7 @@ theorem ncard_sideH (hS : GoodH R S t) (h : Trap R S q sL sR y₁ y₂) {Y : ℝ
     if hc : c ∈ E then Classical.choose (hE c hc).2 else (0, 0)
   have hzc : ∀ c ∈ E, zc c ∈ c ∧ zc c ∈ dom R S ∧ (zc c).2 = Y ∧
       xAt sL Y ≤ (zc c).1 ∧ (zc c).1 ≤ xAt sR Y := fun c hc => by
-    simp only [zc, dif_pos hc]
+    simp only [zc, dite_eq_left hc]
     exact Classical.choose_spec (hE c hc).2
   set V := {v | IsVert S v ∧ v.2 = Y} with hV
   have hVf : V.Finite := (finite_vertsH hS).subset fun v hv => hv.1

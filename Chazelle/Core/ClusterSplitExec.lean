@@ -64,7 +64,7 @@ theorem popB_exec {S : SS} {c : Config} (hw : WordsBounded W c) (hR : S.Regs c) 
   exec_block
   all_goals try (config_simp; simp only [htp, h1, hs]; omega)
   refine ⟨rfl, ‹_›, rfl, ?_, ?_, ?_, fun r a b c d => ?_, rfl, rfl, rfl⟩
-  · config_simp; simp only [htp, h1, hs]; omega
+  · config_simp; simp only [htp, h1]; omega
   · config_simp; simp only [htp, h1, hs]; rw [show tp + 2 - 1 - 1 = tp by omega]
   · config_simp; simp only [htp, h1, hs]; rw [show tp + 2 - 1 - 1 = tp by omega]
   · simp only [Machine.upd_apply]; split_ifs <;> omega

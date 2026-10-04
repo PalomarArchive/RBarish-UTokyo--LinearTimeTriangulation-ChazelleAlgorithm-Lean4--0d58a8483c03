@@ -225,7 +225,7 @@ theorem winQ_irs (hI : IInv W c₀ c) (hK : Consts c₀) (hb : c.nreg bL ≤ 1 �
       · refine (IRS.ifT b0 cp).mono (by norm_num) ?_
         rintro c₁ ⟨h1, h2, h3⟩
         refine ⟨?_, h2, h3⟩
-        rw [h1]; unfold winVal; rw [if_neg (by omega), if_neg (by omega)]
+        rw [h1]; unfold winVal; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       · have b1 : c.nreg bL = 1 := by omega
         obtain ⟨a1, a2, a3, a4, a5⟩ := hl t0' b1
         refine (IRS.ifF b0 (convS_irs (Or.inr rfl) (Or.inl rfl) hpe ⟨syE, hyX⟩ hI hK a1 a2 a3
@@ -233,7 +233,7 @@ theorem winQ_irs (hI : IInv W c₀ c) (hK : Consts c₀) (hb : c.nreg bL ≤ 1 �
         rintro c₁ ⟨h1, h2, h3⟩
         refine ⟨?_, fun r r1 r2 r3 r4 => h2 r (by
           unfold CvSet; rintro (h | h | h | h) <;> simp_all), h3⟩
-        rw [h1]; unfold winVal; rw [if_pos ⟨t0', b1⟩]
+        rw [h1]; unfold winVal; rw [ite_eq_left ⟨t0', b1⟩]
     · refine IRS.mono (K := 28) (IRS.ifF t0 ?_) le_rfl (fun _ h => h)
       by_cases t1 : c.nreg (accA + 3) < c.nreg K2
       · have t1' : c.nreg (accA + 3) = 1 := by omega
@@ -242,7 +242,7 @@ theorem winQ_irs (hI : IInv W c₀ c) (hK : Consts c₀) (hb : c.nreg bL ≤ 1 �
         · refine (IRS.ifT b0 cp).mono (by norm_num) ?_
           rintro c₁ ⟨h1, h2, h3⟩
           refine ⟨?_, h2, h3⟩
-          rw [h1]; unfold winVal; rw [if_neg (by omega), if_neg (by omega)]
+          rw [h1]; unfold winVal; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
         · have b1 : c.nreg bR = 1 := by omega
           obtain ⟨a1, a2, a3, a4, a5⟩ := hr t1' b1
           refine (IRS.ifF b0 (convS_irs (Or.inl rfl) (Or.inr rfl) hpe ⟨syE, hyX⟩ hI hK a1 a2 a3
@@ -250,11 +250,11 @@ theorem winQ_irs (hI : IInv W c₀ c) (hK : Consts c₀) (hb : c.nreg bL ≤ 1 �
           rintro c₁ ⟨h1, h2, h3⟩
           refine ⟨?_, fun r r1 r2 r3 r4 => h2 r (by
             unfold CvSet; rintro (h | h | h | h) <;> simp_all), h3⟩
-          rw [h1]; unfold winVal; rw [if_neg (by omega), if_pos ⟨t1', b1⟩]
+          rw [h1]; unfold winVal; rw [ite_eq_right (by omega), ite_eq_left ⟨t1', b1⟩]
       · refine (IRS.ifF t1 cp).mono (by norm_num) ?_
         rintro c₁ ⟨h1, h2, h3⟩
         refine ⟨?_, h2, h3⟩
-        rw [h1]; unfold winVal; rw [if_neg (by omega), if_neg (by omega)]
+        rw [h1]; unfold winVal; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   refine (IRS.seq (K₂ := 1) st1 ?_).mono (by norm_num) (fun _ h => h)
   rintro c₁ hI₁ - - ⟨h1, h2, h3⟩
   refine (IRS.instr1 (i := .copyN yH (accA + 2)) hI₁ syH).mono le_rfl ?_

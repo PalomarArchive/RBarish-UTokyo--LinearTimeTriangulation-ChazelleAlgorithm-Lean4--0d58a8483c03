@@ -384,7 +384,7 @@ theorem fwd_endL (hP : J.P.Simple) (hT1 : TopStrict J.left) {Q : Polygon}
     {p₀ : ℕ} {t₀ : ℝ} (hp₀ : p₀ < (chainModel J.whole).W.n) (ht₀ : t₀ ∈ Ioo (0 : ℝ) 1)
     (hnc₀ : ¬ (chainModel J.whole).IsCut (F₁plus J S₁) (p₀ + t₀))
     (hfG₀ : (chainModel J.whole).Faces p₀ t₀ G)
-    (ho₀ : ((lL1 J + lL2 J : ℕ) : ℝ) <
+    (_ho₀ : ((lL1 J + lL2 J : ℕ) : ℝ) <
       off (chainModel J.whole).W.n ((6 + tpos J.whole (J.m₁ + 2 * J.m₂) : ℕ) : ℝ) (p₀ + t₀)) :
     off (chainModel J.whole).W.n ((6 + tpos J.whole (J.m₁ + 2 * J.m₂) : ℕ) : ℝ) (pz + tz) = 0 ∨
       (((lL1 J + lL2 J : ℕ) : ℝ) ≤

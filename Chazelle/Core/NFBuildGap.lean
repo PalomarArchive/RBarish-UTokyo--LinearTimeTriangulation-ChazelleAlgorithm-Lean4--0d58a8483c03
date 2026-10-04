@@ -40,7 +40,7 @@ theorem take_cntBelow {n : ℝ} {S : List Ev} (hs : S.Pairwise (EvLe n)) {x : �
     unfold cntBelow at ih' ⊢
     rw [countP_cons, filter_cons]
     by_cases he : e.2.1 < x
-    · simp only [he, decide_true, if_true]
+    · simp only [he, decide_true, ite_true]
       rw [take_succ_cons, ih']
     · have hgt : x < e.2.1 := lt_of_le_of_ne (not_lt.1 he) (Ne.symm (hx e mem_cons_self))
       have hall : ∀ f ∈ S, ¬ f.2.1 < x := fun f hf h =>
@@ -49,7 +49,7 @@ theorem take_cntBelow {n : ℝ} {S : List Ev} (hs : S.Pairwise (EvLe n)) {x : �
         rw [countP_eq_zero]; intro f hf; simpa using hall f hf
       have h1 : S.filter (fun e => decide (e.2.1 < x)) = [] := by
         rw [filter_eq_nil_iff]; intro f hf; simpa using hall f hf
-      simp only [he, decide_false, if_false, h0, h1, add_zero, Bool.false_eq_true]
+      simp only [he, decide_false, ite_false, h0, h1, add_zero, Bool.false_eq_true]
       rfl
 
 /-- The chord word of the events below a key. -/
@@ -72,12 +72,11 @@ theorem count_two {l : List Ev} (hnd : l.Nodup) {j : ℕ} {a b : Ev} (hab : a �
     · rcases hsub f mem_cons_self hf with rfl | rfl
       · have hbl : b ∈ f :: l ↔ b ∈ l := by
           rw [mem_cons]; exact ⟨fun h => h.resolve_left (Ne.symm hab), Or.inr⟩
-        simp only [hbl, mem_cons_self, if_true, hnd.1, if_false, hf, beq_self_eq_true]
+        simp only [hbl, mem_cons_self, ite_true, hnd.1, ite_false, hf, beq_self_eq_true]
         all_goals omega
       · have hal : a ∈ f :: l ↔ a ∈ l := by
           rw [mem_cons]; exact ⟨fun h => h.resolve_left hab, Or.inr⟩
-        simp only [hal, mem_cons_self, if_true, hnd.1, if_false, hf, beq_self_eq_true]
-        all_goals omega
+        simp only [hal, mem_cons_self, ite_true, hnd.1, ite_false, hf, beq_self_eq_true]
     · have hfa : f ≠ a := fun h => hf (h ▸ ha)
       have hfb : f ≠ b := fun h => hf (h ▸ hb)
       have hal : a ∈ f :: l ↔ a ∈ l := by

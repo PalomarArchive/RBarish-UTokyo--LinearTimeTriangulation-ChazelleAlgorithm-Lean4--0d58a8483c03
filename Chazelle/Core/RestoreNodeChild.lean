@@ -40,7 +40,7 @@ theorem child_side {M : Model} {Q : Polygon} {N : NF} {reg : ℕ → Set Point} 
     (hAB : sidePt M.W pa ta ≠ sidePt M.W pb tb)
     {r : ℕ} (hr : r < N.nRegions) {p : ℕ} (hp : p < M.W.n)
     (hf : ∀ᶠ ε in 𝓝[>] (0 : ℝ), M.Faces p ε (reg r))
-    (hpa : (p : ℝ) ≠ pa + ta) (hpb : (p : ℝ) ≠ pb + tb)
+    (hpa : (p : ℝ) ≠ pa + ta) (_hpb : (p : ℝ) ≠ pb + tb)
     {j : ℕ} (hj : j < N.arcs.length) (hjr : (N.arc j).reg = (N.chord k).dn) :
     ((sideInArc (pa + ta) (pb + tb) p ↔
         (M.key Q (N.arc j).s = pa + ta ∨ sideInArc (pa + ta) (pb + tb) (M.key Q (N.arc j).s))) →

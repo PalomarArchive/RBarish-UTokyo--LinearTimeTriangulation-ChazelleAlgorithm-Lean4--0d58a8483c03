@@ -51,7 +51,7 @@ def AfterOK (S₂ : Set (Set Point)) (p : ℕ) (t : ℝ) (L : Set Point) : Prop 
 /-- **A valid label of a region on a side of an attached chord is a side label** (the region on a
 side is unique). -/
 theorem sideLabel_of_valid (hP : J.P.Simple) {S₂ : Set (Set Point)}
-    (hS₂ : S₂ ⊆ Merge.augChords J.right) (hS₂f : S₂.Finite) {e : Set Point}
+    (hS₂ : S₂ ⊆ Merge.augChords J.right) (_hS₂f : S₂.Finite) {e : Set Point}
     (he : e ∈ F₂plus J S₂) {p : ℕ} {t : ℝ} (hA : SideAttach (chainModel J.whole).W e p t)
     {ρ : ℝ} {G : Set Point} (hG : G ∈ (chainModel J.whole).regions (F₂plus J S₂))
     (hS : SideOf (chainModel J.whole) ρ e G) {L : Set Point} (hV : Valid J S₂ G L) :
@@ -74,7 +74,7 @@ theorem sideLabel_fused (hP : J.P.Simple) {Q : Polygon}
       ((6 + tpos J.whole J.m₁ + d) % (chainModel J.whole).W.n) t)
     {ρ : ℝ} (hρ : ρ = 1 ∨ ρ = -1) {V : Set Point} (hV : V ∈ (chainModel J.right).regions S₂)
     (hVs : SideOf (chainModel J.right) ρ c V) : SideLabel J S₂ e ρ V :=
-  fun G hG hS => valid_of_vlabel J hP hS₂ hF hG hV
+  fun _G hG hS => valid_of_vlabel J hP hS₂ hF hG hV
     ⟨e, c, ρ, d, t, he, hc, hec, hρ, hd, ht0, ht1, hsec, hA, hS, hVs⟩
 
 /-- **Rule for a chord attached alone at a stretch position** `d` (the top chords and the shared

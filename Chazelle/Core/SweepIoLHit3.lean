@@ -48,14 +48,14 @@ theorem chord_far {C : Chain} {N : NF} (hNF : IsNF (chainModel C) (Qof P) N) {k 
   rcases hca with ⟨hd, hlx, hhx⟩ | ⟨hd, hrx, hhx⟩
   · have hx : x = (N.chord k).lpos := by
       unfold CRec.lpos; rw [hlx, hhx]
-    rw [if_pos hd, hx, hla, hrb, hd]
+    rw [ite_eq_left hd, hx, hla, hrb, hd]
     refine ⟨⟨hr0, hr1, by unfold CRec.rpos; simp only; omega⟩, hrp, b - a, by linarith, ?_⟩
     apply Geometry.point_ext <;> simp [rayPt, dirOf]
   · have hx : x = (N.chord k).rpos := by
       unfold CRec.rpos; rw [hrx, hhx]
-    rw [if_neg hd, hx, hla, hrb]
+    rw [ite_eq_right hd, hx, hla, hrb]
     refine ⟨⟨hl0, hl1, by unfold CRec.lpos; simp only; omega⟩, hlp, b - a, by linarith, ?_⟩
-    apply Geometry.point_ext <;> simp [rayPt, dirOf, hd] <;> ring
+    apply Geometry.point_ext <;> simp [rayPt, dirOf, hd]
 
 /-! ## Registers and programs of the scan -/
 
@@ -122,7 +122,7 @@ theorem scanReadL_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) :
     regB m scanReadL f sH1 = m (f sC3 + 5 * m (f sCl + f sT)) + 1 := by
   have e1 : f 240611 = 1 := hk1
   simp only [scanReadL, regB, regI, upd, sX, sY, sCl, sT, sK, sC3, sCh, sLp, sRp, sH1, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   exact ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem scanReadL_other (m f : ℕ → ℕ) {q : ℕ} (h : ¬ SSet q) : regB m scanReadL f q = f q :=
@@ -146,7 +146,7 @@ theorem scanReadL_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb : f sCl + f sT ≤
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [scanReadL, okB, okI, regI, upd, sX, sY, sCl, sT, sK, sC3, sCh, sLp, sRp, sH1, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   refine ⟨⟨s 1130 (by norm_num) (by norm_num), hb'⟩, s 1135 (by norm_num) (by norm_num),
     ⟨s 1130 (by norm_num) (by norm_num), by omega⟩, ⟨s 1130 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 1130 (by norm_num) (by norm_num), by omega⟩, ⟨s 1130 (by norm_num) (by norm_num), by omega⟩,
@@ -260,7 +260,7 @@ def scanTestK : ℕ := 14 + offerFK
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 /-- **The double equality test and the offer.** -/
-theorem eqOffer_irs {a src : ℕ} (ha : a = sLp ∨ a = sRp) (hsrc : src = sLp ∨ src = sRp)
+theorem eqOffer_irs {a src : ℕ} (_ha : a = sLp ∨ a = sRp) (hsrc : src = sLp ∨ src = sRp)
     {C : Chain} {N : NF} {k : ℕ} (hk : k < N.nChords) {Mod : ℕ → Chain} {R₀ : ℝ} {z : Point}
     {L : Set ℝ} (hI : IInv W c₀ c) (hK : Consts c₀) (hG : GoodEnv P) (hW3 : P.n + 3 ≤ W)
     (hctx : ChainCtx P W c lCD C) (hNF : IsNF (chainModel C) (Qof P) N)

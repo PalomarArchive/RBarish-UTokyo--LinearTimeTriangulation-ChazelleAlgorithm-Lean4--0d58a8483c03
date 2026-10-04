@@ -40,8 +40,8 @@ theorem slfRec_words {m : ℕ → ℕ} {RB j pe ph dc : ℕ} {cc : Config}
   have w9 := w 9 (by norm_num)
   have w10 := w 10 (by norm_num)
   simp only [slfWords, List.getD_cons_zero, List.getD_cons_succ, Nat.add_zero] at w0 w1 w2 w3
-  simp only [slfWords, List.getD_cons_zero, List.getD_cons_succ, Nat.add_zero] at w4 w5 w6 w7
-  simp only [slfWords, List.getD_cons_zero, List.getD_cons_succ, Nat.add_zero] at w8 w9 w10
+  simp only [slfWords, List.getD_cons_zero, List.getD_cons_succ] at w4 w5 w6 w7
+  simp only [slfWords, List.getD_cons_zero, List.getD_cons_succ] at w8 w9 w10
   unfold rawRec rawDc rawAux
   rw [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10]
   exact ⟨rfl, rfl, rfl⟩
@@ -91,12 +91,12 @@ theorem slfMaybe_irs {bitr pe ph dc : ℕ} (hpe : pe ≠ slfX) (hph : ph ≠ slf
       (∀ r, r ≠ slfX → r ≠ gRC → c'.nreg r = c.nreg r)) := by
   refine IRS.ite (fun h => ?_) (fun h => ?_)
   · have h1 : c.nreg bitr = 1 := by omega
-    refine IRS.skip hI ⟨by rw [if_pos h1, Nat.add_zero], fun h' => absurd h1 h', fun _ _ => rfl,
+    refine IRS.skip hI ⟨by rw [ite_eq_left h1, Nat.add_zero], fun h' => absurd h1 h', fun _ _ => rfl,
       fun _ _ _ => rfl⟩
   · have h1 : c.nreg bitr ≠ 1 := by omega
     refine (slfEmit_irs hpe hph hdc hI hk1 hA hW).mono (by norm_num) ?_
     rintro c' ⟨a1, a2, a3, a4⟩
-    exact ⟨by rw [a3, if_neg h1], fun _ => a1, a2, a4⟩
+    exact ⟨by rw [a3, ite_eq_right h1], fun _ => a1, a2, a4⟩
 
 end
 

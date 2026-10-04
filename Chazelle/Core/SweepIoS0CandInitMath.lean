@@ -232,7 +232,7 @@ theorem ini_sOf_le (b : ℕ) : sOf b ≤ 1 := by unfold sOf; split_ifs <;> omega
 
 /-- **The origin position of a stop record.** -/
 theorem stopPos_facts {P : Polygon} {J : Merge.Junction} {N : NF} (hP : J.P.Simple)
-    (hN : IsNF (chainModel J.right) (Qof P) N) {kind k b : ℕ} (hkind : kind ≤ 2)
+    (hN : IsNF (chainModel J.right) (Qof P) N) {kind k b : ℕ} (_hkind : kind ≤ 2)
     (hk : kind = 1 → k < N.nChords) :
     (stopPos P J N kind k b).edge < (chainModel J.right).W.n ∧
       ProperPos (chainModel J.right) (Qof P) P.n (stopPos P J N kind k b) ∧
@@ -241,22 +241,22 @@ theorem stopPos_facts {P : Polygon} {J : Merge.Junction} {N : NF} (hP : J.P.Simp
   have ht := tpos_lt J.right 0
   unfold stopPos stopOrig
   by_cases h0 : kind = 0
-  · simp only [if_pos h0]
+  · simp only [ite_eq_left h0]
     have hlt : cstR J 1 < (chainModel J.right).W.n := by
       rw [hn]; show 6 + tpos J.right 0 < _; omega
     have hp0 := Cand1.param_hgt0 (chainModel J.right) (Qof P) (cstR J 1)
     refine ⟨hlt, ⟨by rw [hp0], by rw [hp0]; norm_num, Nat.zero_le _⟩, ?_⟩
     exact (Cand1.shared_iffR hP (Qof P) hlt (by rw [hp0]) (by rw [hp0]; norm_num)).2
       ⟨hp0, Or.inl rfl⟩
-  · simp only [if_neg h0]
+  · simp only [ite_eq_right h0]
     by_cases h1 : kind = 1
-    · simp only [if_pos h1]
+    · simp only [ite_eq_left h1]
       obtain ⟨a1, a2, a3, -⟩ := endPos_facts hN (hk h1) (ini_sOf_le b)
       refine ⟨a1, a2, ?_⟩
       rw [a3]
       congr 1
       unfold sOf; by_cases hb : b = 1 <;> norm_num [hb, dirOf]
-    · simp only [if_neg h1]
+    · simp only [ite_eq_right h1]
       have hlt : (6 : ℕ) < (chainModel J.right).W.n := by rw [hn]; omega
       have hp0 := Cand1.param_hgt0 (chainModel J.right) (Qof P) 6
       refine ⟨hlt, ⟨by rw [hp0], by rw [hp0]; norm_num, Nat.zero_le _⟩, ?_⟩

@@ -30,7 +30,7 @@ variable (J : Merge.Junction) (Q : Polygon)
 
 theorem geoQ_append (i : ℕ) (A B : List (ℕ × ℕ × ℕ)) :
     geoQ J Q i (A ++ B) = geoQ J Q i A ∪ geoQ J Q i B := by
-  ext x; simp only [geoQ, List.mem_append, Set.mem_union, Set.mem_setOf_eq]
+  ext x; simp only [geoQ, List.mem_append, Set.mem_union, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨q, hq | hq, rfl⟩
     · exact Or.inl ⟨q, hq, rfl⟩
@@ -40,7 +40,7 @@ theorem geoQ_append (i : ℕ) (A B : List (ℕ × ℕ × ℕ)) :
     · exact ⟨q, Or.inr hq, rfl⟩
 
 theorem endQ_union (S₁ S₂ : Set (Set Point)) : endQ (S₁ ∪ S₂) = endQ S₁ ∪ endQ S₂ := by
-  ext x; simp only [endQ, Set.mem_union, Set.mem_setOf_eq]
+  ext x; simp only [endQ, Set.mem_union, Set.mem_ofPred_eq]
   constructor
   · rintro (⟨c, hc | hc, rfl⟩ | ⟨c, hc | hc, rfl⟩)
     · exact Or.inl (Or.inl ⟨c, hc, rfl⟩)

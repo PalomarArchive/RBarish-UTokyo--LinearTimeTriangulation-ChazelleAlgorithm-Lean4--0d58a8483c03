@@ -66,7 +66,7 @@ theorem lvInit_exec {c : Config} (hw : WordsBounded W c) {B j γ₀ : ℕ}
   refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp; exact h66,
     by config_simp; simp only [h14, h24], by config_simp; simp only [h33, h24],
     fun r a1 a2 a3 a4 a5 => ?_, rfl, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 8000000 in
@@ -81,13 +81,12 @@ theorem tgtS_exec {c : Config} (hw : WordsBounded W c) :
         c'.nreg 160034 = c.nreg 160032 ∧ (∀ r, r ≠ 160034 → c'.nreg r = c.nreg r) ∧
         c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
       exec_block
-      all_goals try (config_simp; omega)
       refine ⟨rfl, ‹_›, by config_simp, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Config.nreg_mk]
+      simp only
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
-    exact ⟨c', k + 1, .ifLtN_true h e, by omega, hw', by rw [if_pos h]; exact h34, fr, hm, hrr,
+    exact ⟨c', k + 1, .ifLtN_true h e, by omega, hw', by rw [ite_eq_left h]; exact h34, fr, hm, hrr,
       hrm, ho⟩
-  · exact ⟨c, 2, .ifLtN_false h (.skip hw), le_rfl, hw, by rw [if_neg h], fun _ _ => rfl, rfl,
+  · exact ⟨c, 2, .ifLtN_false h (.skip hw), le_rfl, hw, by rw [ite_eq_right h], fun _ _ => rfl, rfl,
       rfl, rfl, rfl⟩
 
 set_option maxHeartbeats 8000000 in
@@ -99,10 +98,9 @@ theorem lvFin_exec {c : Config} (hw : WordsBounded W c) :
       c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
   unfold lvFin
   exec_block
-  all_goals try (config_simp; omega)
   refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp, fun r a1 a2 a3 => ?_, rfl,
     rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in

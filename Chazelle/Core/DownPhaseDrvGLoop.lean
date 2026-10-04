@@ -140,16 +140,16 @@ theorem lfBody_exec {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ} (hsp : PcM
       have hacc : (e₂.nreg 219222 = 0 ∧ pos = 0 ∧ (if pos = 0 then R.γ₀ else γ) = R.γ₀) ∨
           (0 < pos ∧ AccOK P R e₂ pos (if pos = 0 then R.γ₀ else γ)) := by
         rcases hst with ⟨-, hp0, h22⟩ | ⟨-, hp0, A, -⟩
-        · left; refine ⟨?_, hp0, by rw [if_pos hp0]⟩
+        · left; refine ⟨?_, hp0, by rw [ite_eq_left hp0]⟩
           rw [u₂ _ (by omega), u₁ _ (by omega), h22]
         · right; refine ⟨hp0, ?_⟩
-          rw [if_neg (by omega)]
+          rw [ite_eq_right (by omega)]
           exact (A.keep fr₁ fun q hq => u₁ q (by omega)).keep fr₂ fun q hq => u₂ q (by omega)
       have hγb : R.γ₀ ≤ (if pos = 0 then R.γ₀ else γ) ∧
           (if pos = 0 then R.γ₀ else γ) + 1 ≤ R.γ₀ + 2 * i + 1 := by
         rcases hst with ⟨-, hp0, -⟩ | ⟨hi0, hp0, -, h1, h2, -⟩
-        · rw [if_pos hp0]; omega
-        · rw [if_neg (by omega)]; omega
+        · rw [ite_eq_left hp0]; omega
+        · rw [ite_eq_right (by omega)]; omega
       obtain ⟨e₃, k₃, ex₃, hk₃, E₃, A₃, u₃, fr₃⟩ := pcS_exec (P := P) (W := W) hsp hM hF e₂
         ex₂.wb_right E₂ w40 w41 w42 w43 hacc hγb.1 (by omega) (by omega)
         (by rw [hNP]; omega) (by omega) (fun h => absurd h (by norm_num))
@@ -165,8 +165,8 @@ theorem lfBody_exec {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ} (hsp : PcM
         ?_, ?_, fun q hq => ?_, fun q hq hq' => ?_, ?_⟩
       · split_ifs <;> omega
       · rcases hst with ⟨hi0, hp0, -⟩ | ⟨-, hp0, -, -, h2, -⟩
-        · rw [if_pos hp0]; omega
-        · rw [if_neg (by omega)]; omega
+        · rw [ite_eq_left hp0]; omega
+        · rw [ite_eq_right (by omega)]; omega
       · rw [u₃ q (by simp only [bandOf, bDownDrv]; omega) (by omega), u₂ q (by omega)]
       · rw [u₃ q hq (by omega), u₂ q (by omega)]
       · have := fr₂.trans fr₃
@@ -213,7 +213,7 @@ theorem lfBody_exec {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ} (hsp : PcM
     (by rw [hNP]; omega) (by omega) (fun _ => ⟨x3, x4, x6⟩) (fun h => absurd h (by norm_num))
     (fun _ => x7)
     (by have h1 : lfB pc = 2 * pc + 30 := rfl; rw [hA₄]; omega)
-  rw [if_neg (by omega)] at A₅
+  rw [ite_eq_right (by omega)] at A₅
   have hA₅ := fr₅.2.2.2.2.2.2
   have hw₅ := ex₅.wb_right
   have s26 : e₅.nreg 219226 = x.1 := by
@@ -243,7 +243,7 @@ theorem lfBody_exec {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ} (hsp : PcM
       exec_block
       all_goals try (config_simp; (try simp only [s26, s27, s20, s24, E₅.r230, E₅.r231]); omega)
       refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> config_simp <;>
-        simp only [s26, s27, s20, s24, E₅.r230, E₅.r231] <;> ring
+        simp only [s26, s27, s20, s24, E₅.r230, E₅.r231]; ring
     exact ⟨e₆, k₆, ex₆, hk₆, y21, y20, y24, m₆, exec_frameM ex₆ (by decide)⟩
   have fr₆ : Frame drvBands e₅ e₆ k₆ := frame_band (fun q hq => by
     simp only [decide_eq_true_eq] at hq; simp only [bandOf, bDownDrv]; omega) f₆ m₆ k₆
@@ -333,17 +333,17 @@ theorem finCon_exec {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ} (hsp : PcM
     have hacc : (e₂.nreg 219222 = 0 ∧ pos = 0 ∧ (if pos = 0 then R.γ₀ else γ) = R.γ₀) ∨
         (0 < pos ∧ AccOK P R e₂ pos (if pos = 0 then R.γ₀ else γ)) := by
       rcases hst with ⟨-, hp0, h22⟩ | ⟨-, hp0, A, -⟩
-      · left; refine ⟨?_, hp0, by rw [if_pos hp0]⟩
+      · left; refine ⟨?_, hp0, by rw [ite_eq_left hp0]⟩
         rw [u₂ _ (by omega), h22]
       · right; refine ⟨hp0, ?_⟩
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
         exact A.keep fr₂ fun q hq => u₂ q (by omega)
     have hK60 := leaves_length_le hF
     have hγb : R.γ₀ ≤ (if pos = 0 then R.γ₀ else γ) ∧
         (if pos = 0 then R.γ₀ else γ) + 1 ≤ R.γ₀ + 2 * (R.leaves P).length + 1 := by
       rcases hst with ⟨-, hp0, -⟩ | ⟨hi0, hp0, -, h1, h2, -⟩
-      · rw [if_pos hp0]; omega
-      · rw [if_neg (by omega)]; omega
+      · rw [ite_eq_left hp0]; omega
+      · rw [ite_eq_right (by omega)]; omega
     obtain ⟨e₃, k₃, ex₃, hk₃, E₃, A₃, u₃, fr₃⟩ := pcS_exec (P := P) (W := W) hsp hM hF e₂
       ex₂.wb_right E₂ w40 w41 w42 w43 hacc hγb.1 (by omega) (by omega) (by omega) (by omega)
       (fun h => absurd h (by norm_num)) (fun _ => by omega)
@@ -358,8 +358,8 @@ theorem finCon_exec {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ} (hsp : PcM
       ?_, ?_, fun q hq hq' => by rw [u₃ q hq (by omega), u₂ q (by omega)], ?_⟩
     · split_ifs <;> omega
     · rcases hst with ⟨hi0, hp0, -⟩ | ⟨-, hp0, -, -, h2, -⟩
-      · rw [if_pos hp0]; omega
-      · rw [if_neg (by omega)]; omega
+      · rw [ite_eq_left hp0]; omega
+      · rw [ite_eq_right (by omega)]; omega
     · have := fr₂.trans fr₃
       rw [Finset.union_self] at this
       exact this.mono (le_refl _) (by omega)

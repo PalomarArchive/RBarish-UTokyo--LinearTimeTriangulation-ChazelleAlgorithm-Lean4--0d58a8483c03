@@ -68,20 +68,20 @@ theorem pushF_stk {bS s a b : ℕ} {q : (ℕ → ℕ) × ℕ} {L : List (ℕ × 
         (pushF bS s a b q).1 x = q.1 x := by
   unfold pushF optSeg
   by_cases hs : s < b - a
-  · simp only [if_pos hs, List.singleton_append, List.length_cons]
+  · simp only [ite_eq_left hs, List.singleton_append, List.length_cons]
     refine ⟨?_, by rw [htp]; ring, fun x hx => ?_⟩
     · simp only [stkList]
       have e1 : upd (upd q.1 (bS + q.2) a) (bS + q.2 + 1) b (bS + 2 * L.length) = a := by
-        rw [upd_apply, upd_apply, if_neg (by omega), if_pos (by omega)]
+        rw [upd_apply, upd_apply, ite_eq_right (by omega), ite_eq_left (by omega)]
       have e2 : upd (upd q.1 (bS + q.2) a) (bS + q.2 + 1) b (bS + 2 * L.length + 1) = b := by
-        rw [upd_apply, if_pos (by omega)]
+        rw [upd_apply, ite_eq_left (by omega)]
       rw [e1, e2]
       congr 1
-      rw [stkList_congr _ (fun x _ hx => by rw [upd_apply, upd_apply, if_neg (by omega),
-        if_neg (by omega)])]
+      rw [stkList_congr _ (fun x _ hx => by rw [upd_apply, upd_apply, ite_eq_right (by omega),
+        ite_eq_right (by omega)])]
       exact hL
-    · rw [upd_apply, upd_apply, if_neg (by omega), if_neg (by omega)]
-  · simp only [if_neg hs, List.nil_append]
+    · rw [upd_apply, upd_apply, ite_eq_right (by omega), ite_eq_right (by omega)]
+  · simp only [ite_eq_right hs, List.nil_append]
     refine ⟨hL, htp, ?_⟩; simp
 
 section
@@ -165,8 +165,8 @@ theorem stepMem {S : SS} {A0 U : ℕ} (hL : S.Lay A0 U W) {m m2 : ℕ → ℕ} {
     show sepMem mP S.bTMP S.bPOS S.bDF S.μ lo (hi - lo) x = _
     rw [sepMem_apply]
     by_cases h : ∃ i, lo ≤ i ∧ i < hi ∧ mk i ∧ x = S.bPOS + m (S.bACT + i)
-    · rw [if_pos ((hrel x).mpr h), if_pos h]
-    · rw [if_neg (fun h' => h ((hrel x).mp h')), if_neg h]
+    · rw [ite_eq_left ((hrel x).mpr h), ite_eq_left h]
+    · rw [ite_eq_right (fun h' => h ((hrel x).mp h')), ite_eq_right h]
   have hnoPOS : ∀ x, ¬ (S.bPOS ≤ x ∧ x < S.bPOS + S.μ) →
       ¬ ∃ i, lo ≤ i ∧ i < hi ∧ mk i ∧ x = S.bPOS + m (S.bACT + i) := by
     rintro x hx ⟨i, a, b, -, rfl⟩
@@ -180,22 +180,22 @@ theorem stepMem {S : SS} {A0 U : ℕ} (hL : S.Lay A0 U W) {m m2 : ℕ → ℕ} {
   refine ⟨fun x h1 h2 => ?_, fun i a b h => ?_, fun i a b h => ?_, fun i a b h => ?_,
     fun i a b h => ?_, fun i a b h => ?_, fun i a b h => ?_, fun i a b h => ?_,
     fun w hw hn => ?_, A5⟩
-  · rw [hmS, if_neg (hnoPOS x h2)]
+  · rw [hmS, ite_eq_right (hnoPOS x h2)]
     exact A4 x h1 (fun i c d _ => by have := hit i c d; omega)
   · have := cntS_lt a b h (i' := hi)
     have hs' : cntS s0 lo hi + cntS s1 lo hi + cntS s2 lo hi ≤ hi - lo := hsum
-    rw [hmS, if_neg (hnoPOS _ (by omega))]; rw [A1 i a b h, h2tmp i a b]
+    rw [hmS, ite_eq_right (hnoPOS _ (by omega))]; rw [A1 i a b h, h2tmp i a b]
   · have := cntS_lt a b h (i' := hi)
     have hs' : cntS s0 lo hi + cntS s1 lo hi + cntS s2 lo hi ≤ hi - lo := hsum
-    rw [hmS, if_neg (hnoPOS _ (by omega))]; rw [A2 i a b h, h2tmp i a b]
+    rw [hmS, ite_eq_right (hnoPOS _ (by omega))]; rw [A2 i a b h, h2tmp i a b]
   · have := cntS_lt a b h (i' := hi)
     have hs' : cntS s0 lo hi + cntS s1 lo hi + cntS s2 lo hi ≤ hi - lo := hsum
-    rw [hmS, if_neg (hnoPOS _ (by omega))]; rw [A3 i a b h, h2tmp i a b]
-  · rw [hmS, if_pos ⟨i, a, b, h, rfl⟩]
-  · rw [hmS, if_neg (hnotmk i a b (Or.inl h)), ← h2tmp i a b, P0 i a b h]
-  · rw [hmS, if_neg (hnotmk i a b (Or.inr (Or.inl h))), ← h2tmp i a b, P1 i a b h]
-  · rw [hmS, if_neg (hnotmk i a b (Or.inr (Or.inr h))), ← h2tmp i a b, P2 i a b h]
-  · rw [hmS, if_neg (by rintro ⟨i, a, b, -, e⟩; exact hn i a b (by omega))]
+    rw [hmS, ite_eq_right (hnoPOS _ (by omega))]; rw [A3 i a b h, h2tmp i a b]
+  · rw [hmS, ite_eq_left ⟨i, a, b, h, rfl⟩]
+  · rw [hmS, ite_eq_right (hnotmk i a b (Or.inl h)), ← h2tmp i a b, P0 i a b h]
+  · rw [hmS, ite_eq_right (hnotmk i a b (Or.inr (Or.inl h))), ← h2tmp i a b, P1 i a b h]
+  · rw [hmS, ite_eq_right (hnotmk i a b (Or.inr (Or.inr h))), ← h2tmp i a b, P2 i a b h]
+  · rw [hmS, ite_eq_right (by rintro ⟨i, a, b, -, e⟩; exact hn i a b (by omega))]
     refine A4 _ (by omega) (fun i c d _ => ?_)
     rw [h2tmp i c d]
     intro e

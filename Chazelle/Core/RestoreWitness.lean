@@ -37,8 +37,6 @@ theorem side_same {a b u x : ℝ} (hux : u ≤ x) (ha : a < u ∨ x < a) (hb : b
     | (right; linarith)
     | (exact ⟨by linarith, by linarith⟩)
     | (exfalso; rcases h' with h' | h' <;> linarith)
-    | (exfalso; linarith [h'.1, h'.2])
-    | (rcases h' with h' | h' <;> first | (left; linarith) | (right; linarith))
 
 variable {L da db αa αb : ℝ} {sa sb : Prop}
 

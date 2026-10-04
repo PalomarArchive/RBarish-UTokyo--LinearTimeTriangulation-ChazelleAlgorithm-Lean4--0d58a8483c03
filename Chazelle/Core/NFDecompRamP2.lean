@@ -100,7 +100,6 @@ theorem ntBr_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB L
          omega)
       | skip
     refine ⟨rfl, ?_⟩
-    config_simp
     simp only [b3, b7, b8, h40, hq', ht']
     have e1 : A + 12 + 7 * R + r ≠ A + 12 + 8 * R + r := by omega
     have e2 : A + 12 + 7 * R + t ≠ A + 12 + 8 * R + r := by omega
@@ -165,7 +164,7 @@ theorem ntBr_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB L
         | (config_simp; simp (config := { failIfUnchanged := false }) only [b9', b10', r46']; omega)
         | skip
       refine ⟨rfl, ?_⟩
-      config_simp; simp only [b9', b10', r46', r49, r40']
+      simp only [b9', b10', r46', r49, r40']
     refine ⟨_, 4, e4, ⟨by omega, s13.trans (by rw [hc4]; exact Same.upd1 (by simp)), fun x hx => ?_,
       fun f u hf hu => ?_⟩⟩
     · rw [hc4]; config_simp; rw [m3', fv_store_out (by norm_num) ht hx, fv_store_out (by norm_num) ht hx,
@@ -209,9 +208,9 @@ theorem p2Body_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB
       .loadN 60040 60030]) c c1 k1 ∧ k1 = 2 ∧
       c1 = { c with nreg := upd (upd c.nreg 60030 (A + 12 + 1 * R + i)) 60040 r } := by
     exec_block
-    · config_simp; rw [b1, h20]; omega
+    · rw [b1, h20]; omega
     · refine ⟨rfl, ?_⟩
-      config_simp; rw [b1, h20, hr']
+      rw [b1, h20, hr']
   have s1 : Same [60030, 60040] c c1 := by rw [hc1]; same_tac
   have m1 : c1.nmem = c.nmem := by rw [hc1]
   have hw1 := e1.wb_right

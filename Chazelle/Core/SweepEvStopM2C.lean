@@ -76,7 +76,7 @@ def m2c (sh : Stmt) : Stmt :=
 
 variable {P : Polygon} {W : ℕ} {c₀ c : Config}
 
-theorem m2cSet_val (m f : ℕ → ℕ) {e h : ℕ} (he : e ≠ lE ∧ e ≠ lH) (hh : h ≠ lE) :
+theorem m2cSet_val (m f : ℕ → ℕ) {e h : ℕ} (_he : e ≠ lE ∧ e ≠ lH) (hh : h ≠ lE) :
     regB m (m2cSet e h) f lE = f e ∧ regB m (m2cSet e h) f lH = f h ∧
       regB m (m2cSet e h) f lD = f oB ∧
       (∀ q, q ≠ lE → q ≠ lH → q ≠ lD → regB m (m2cSet e h) f q = f q) := by
@@ -85,7 +85,7 @@ theorem m2cSet_val (m f : ℕ → ℕ) {e h : ℕ} (he : e ≠ lE ∧ e ≠ lH) 
   have n3 : lH ≠ lD := by unfold lH lD sw; omega
   have nb : oB ≠ lE ∧ oB ≠ lH := by unfold oB lE lH sw; omega
   refine ⟨?_, ?_, ?_, fun q h1 h2 h3 => ?_⟩ <;>
-    simp [m2cSet, regB, regI, upd, n1, n2, n3, n1.symm, n2.symm, n3.symm, he.1, he.2, hh, nb.1,
+    simp [m2cSet, regB, regI, upd, nb.1,
       nb.2, *]
 
 theorem m2cSet_ok (m f : ℕ → ℕ) (e h : ℕ) : okB W m (m2cSet e h) f :=

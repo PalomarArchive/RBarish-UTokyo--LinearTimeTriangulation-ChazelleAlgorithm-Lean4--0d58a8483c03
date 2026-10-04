@@ -48,7 +48,7 @@ theorem getD_filter_rank {L : List α} {i : ℕ} (d : α) (hi : i < L.length)
     cases i with
     | zero =>
       simp only [List.getD_cons_zero] at hf ⊢
-      simp [rankF, List.filter_cons, hf]
+      simp [rankF, hf]
     | succ k =>
       simp only [List.getD_cons_succ] at hf ⊢
       have ih' := ih (by simp at hi; omega) hf
@@ -69,7 +69,7 @@ theorem rankF_lt_of {L : List α} {i j : ℕ} (d : α) (hij : i < j) (hi : i < L
   have hLi : L.getD i d = L[i] := by
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some]
   rw [hLi] at hf
-  rw [hd, List.take_succ_cons, List.filter_cons, if_pos hf, List.length_cons]
+  rw [hd, List.take_succ_cons, List.filter_cons, ite_eq_left hf, List.length_cons]
   omega
 
 theorem rankF_lt_length {L : List α} {i : ℕ} (d : α) (hi : i < L.length)
@@ -104,7 +104,7 @@ theorem count_codes {L : List α} (d : α) {i : ℕ} (hi : i ≤ L.length) :
     have e1 : (2 * k) / 2 = k := by omega
     have e2 : (2 * k + 1) / 2 = k := by omega
     simp only [List.filter_cons, List.filter_nil, e1, e2]
-    split_ifs <;> simp <;> omega
+    split_ifs <;> simp; omega
 
 end generic
 

@@ -85,7 +85,7 @@ theorem reg_sizes (hG : GoodEnv P) (hok : ChordTriplesOK (interiorModel (Qof P))
     have hnγ : (Qof P).n ≤ γ := n_le_of_empty hQ hE hwt
     refine ⟨fun r _ => ?_, fun _ => by omega, fun r _ j _ => ?_⟩
     · unfold ptsB
-      rw [if_pos hK, wlist_length, host_run_length (by omega)]
+      rw [ite_eq_left hK, wlist_length, host_run_length (by omega)]
       omega
     · unfold arcCnt
       have := Nat.mod_lt ((BuildNF.buildNF (interiorModel (Qof P)) (Qof P) [] E).arc j).e.edge
@@ -102,7 +102,7 @@ theorem reg_sizes (hG : GoodEnv P) (hok : ChordTriplesOK (interiorModel (Qof P))
       simp only [NF.nRegions, BuildNF.buildNF, List.length_map, List.length_range]; exact hr
     refine ⟨fun r hr => ?_, fun h => absurd h hK, fun r hr j hj => ?_⟩
     · unfold ptsB
-      rw [if_neg hK]
+      rw [ite_eq_right hK]
       have h1 := regPts_length_le B (hR r hr) hwt
       have h2 := hdeg _ (B.hregs.1.1 r (hR r hr))
       have h3 : ((interiorModel (Qof P)).deg
@@ -152,7 +152,7 @@ theorem count_le {K c p b : ℕ} (h : K * 2 ^ b ≤ c * (2 ^ p + 2 ^ b)) : K ≤
 /-- A count below the threshold is at most the sum of the counts below it. -/
 theorem cnt_le_sum (cnt : ℕ → ℕ) {Λ lam : ℕ} (h : lam < Λ) :
     cnt lam ≤ ∑ i ∈ Finset.range Λ, cnt i :=
-  Finset.single_le_sum (f := cnt) (fun i _ => Nat.zero_le _) (Finset.mem_range.2 h)
+  Finset.single_le_sum (f := cnt) (fun _i _ => Nat.zero_le _) (Finset.mem_range.2 h)
 
 theorem clog_le_self (m : ℕ) : Nat.clog 2 m ≤ m :=
   Nat.clog_le_of_le_pow (Nat.lt_two_pow_self).le

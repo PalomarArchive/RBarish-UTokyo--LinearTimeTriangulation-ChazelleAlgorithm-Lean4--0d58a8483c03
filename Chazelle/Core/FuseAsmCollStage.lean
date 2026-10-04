@@ -77,8 +77,7 @@ theorem collectS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W 
     exec_block
     all_goals try omega
     refine ⟨rfl, ?_⟩
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Config.rreg_mk, Config.rmem_mk,
-      Config.output_mk, Machine.upd_same, Machine.upd_other, hA', hn₀, ALLOC]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA', hn₀, ALLOC]
     and_intros
     all_goals first | trivial | rfl |
       (intro r h1 h2; simp (disch := omega) only [Machine.upd_other])
@@ -128,8 +127,7 @@ theorem collectS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W 
     exec_block
     all_goals try omega
     refine ⟨rfl, ?_⟩
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Config.rreg_mk, Config.rmem_mk,
-      Config.output_mk, Machine.upd_same, Machine.upd_other, r54, r55, r51]
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other, r54, r55, r51]
     and_intros
     all_goals first | trivial | rfl |
       (intro r h1 h2 h3 h4; simp (disch := omega) only [Machine.upd_other])

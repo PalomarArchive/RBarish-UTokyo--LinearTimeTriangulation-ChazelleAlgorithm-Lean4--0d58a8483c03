@@ -49,9 +49,8 @@ theorem lenS_exec {c : Config} (hw : WordsBounded W c) {n1 s pg : ℕ}
       c1.nreg 170033 = n1 - s ∧ (∀ r, r ≠ 170033 → c1.nreg r = c.nreg r) ∧
       c1.nmem = c.nmem ∧ c1.rreg = c.rreg ∧ c1.rmem = c.rmem ∧ c1.output = c.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp; rw [h28, h16], fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have c10 : c1.nreg 170010 = pg := by rw [fr1 _ (by decide)]; exact h10
   by_cases h : c1.nreg 170033 < c1.nreg 170010
@@ -60,9 +59,8 @@ theorem lenS_exec {c : Config} (hw : WordsBounded W c) {n1 s pg : ℕ}
         c2.nreg 170017 = c1.nreg 170033 ∧ (∀ r, r ≠ 170017 → c2.nreg r = c1.nreg r) ∧
         c2.nmem = c1.nmem ∧ c2.rreg = c1.rreg ∧ c2.rmem = c1.rmem ∧ c2.output = c1.output := by
       exec_block
-      all_goals try (config_simp; omega)
       refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Config.nreg_mk]
+      simp only
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     refine ⟨c2, k1 + (k2 + 1), .seq e1 (.ifLtN_true h e2), by omega, hw2, ?_,
       fun r a1 a2 => by rw [fr2 r a1, fr1 r a2], by rw [hm2, hm1], by rw [hrr2, hrr1],
@@ -73,9 +71,8 @@ theorem lenS_exec {c : Config} (hw : WordsBounded W c) {n1 s pg : ℕ}
         c2.nreg 170017 = c1.nreg 170010 ∧ (∀ r, r ≠ 170017 → c2.nreg r = c1.nreg r) ∧
         c2.nmem = c1.nmem ∧ c2.rreg = c1.rreg ∧ c2.rmem = c1.rmem ∧ c2.output = c1.output := by
       exec_block
-      all_goals try (config_simp; omega)
       refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Config.nreg_mk]
+      simp only
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     refine ⟨c2, k1 + (k2 + 2), .seq e1 (.ifLtN_false h e2), by omega, hw2, ?_,
       fun r a1 a2 => by rw [fr2 r a1, fr1 r a2], by rw [hm2, hm1], by rw [hrr2, hrr1],
@@ -106,9 +103,8 @@ theorem descU_exec0 (hG : GoodEnv P) (hWn : P.n + 3 ≤ W) {c : Config} (hw : Wo
       c2.nreg 170030 = c1.nreg 170060 ∧ (∀ r, r ≠ 170030 → c2.nreg r = c1.nreg r) ∧
       c2.nmem = c1.nmem ∧ c2.rreg = c1.rreg ∧ c2.rmem = c1.rmem ∧ c2.output = c1.output := by
     exec_block
-    all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hH1 : HostAt c1.nmem hp (Host.whole P.n) :=
     hostAt_agree (A := TD) hH rfl (by omega) fun a ha => hm1 a (Or.inl ha)
@@ -163,7 +159,7 @@ theorem descU_execG (hG : GoodEnv P) (hWn : P.n + 3 ≤ W) {c : Config} (hw : Wo
     all_goals try (config_simp; (try simp only [h14, h35]); omega)
     refine ⟨rfl, ‹_›, by config_simp; simp only [h14, h35], by config_simp; simp only [h14, h35],
       fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have g1 : ∀ r, r ≠ 170034 → r ≠ 160035 → c1.nreg r = c.nreg r := fr1
   set BL := c.nmem (R + 6 * i) with hBL
@@ -184,7 +180,7 @@ theorem descU_execG (hG : GoodEnv P) (hWn : P.n + 3 ≤ W) {c : Config} (hw : Wo
       all_goals try (config_simp; (try simp only [l34, c22]); omega)
       refine ⟨rfl, ‹_›, by config_simp; simp only [l34, c22],
         by config_simp; simp only [l34, c22, hm1], fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Config.nreg_mk]
+      simp only
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     set BR := c.nmem (R + 6 * i + 3) with hBR
     obtain ⟨hl2, hsum, hsR⟩ := gradeLen_succ_two (n := P.n) (g := g - 1) (i := i) hn
@@ -216,9 +212,8 @@ theorem descU_execG (hG : GoodEnv P) (hWn : P.n + 3 ≤ W) {c : Config} (hw : Wo
         c4.nreg 170030 = c3.nreg 160037 ∧ (∀ r, r ≠ 170030 → c4.nreg r = c3.nreg r) ∧
         c4.nmem = c3.nmem ∧ c4.rreg = c3.rreg ∧ c4.rmem = c3.rmem ∧ c4.output = c3.output := by
       exec_block
-      all_goals try (config_simp; omega)
       refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Config.nreg_mk]
+      simp only
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     have hA4 : c4.nreg ALLOC = TD + 5 := by rw [fr4 _ (by rw [hAl]; decide)]; exact u3A
     refine ⟨c4, k1 + (k2 + (k3 + k4) + 1) + 2,
@@ -240,9 +235,8 @@ theorem descU_execG (hG : GoodEnv P) (hWn : P.n + 3 ≤ W) {c : Config} (hw : Wo
         c2.nreg 170030 = c1.nreg 160035 ∧ (∀ r, r ≠ 170030 → c2.nreg r = c1.nreg r) ∧
         c2.nmem = c1.nmem ∧ c2.rreg = c1.rreg ∧ c2.rmem = c1.rmem ∧ c2.output = c1.output := by
       exec_block
-      all_goals try (config_simp; omega)
       refine ⟨rfl, ‹_›, by config_simp, fun r a1 => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Config.nreg_mk]
+      simp only
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     have hlen1 := gradeLen_succ_one (n := P.n) (g := g - 1) (i := i) hn (by rw [hgg]; exact hi)
       (by rw [← hcnt]; omega)

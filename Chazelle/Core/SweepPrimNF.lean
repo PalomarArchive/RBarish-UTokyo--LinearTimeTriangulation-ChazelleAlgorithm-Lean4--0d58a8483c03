@@ -134,14 +134,14 @@ theorem nfVal_chord {c : Config} {N : NF} (hN : NFAt c.nmem (c.nreg 50200) N)
     nfVal 3 5 f c = crFld (N.chord (c.nreg 50201)) f := by
   obtain ⟨q0, q1, q2, q3, q4⟩ := hN.2.2.2.2.2.1 _ hi
   unfold nfVal
-  interval_cases f <;> simp only [add_zero, crFld, arFld] <;> assumption
+  interval_cases f <;> simp only [add_zero, crFld] <;> assumption
 
 theorem nfVal_arc {c : Config} {N : NF} (hN : NFAt c.nmem (c.nreg 50200) N)
     (hi : c.nreg 50201 < N.arcs.length) {f : ℕ} (hf : f < 5) :
     nfVal 4 5 f c = arFld (N.arc (c.nreg 50201)) f := by
   obtain ⟨q0, q1, q2, q3, q4⟩ := hN.2.2.2.2.2.2.1 _ hi
   unfold nfVal
-  interval_cases f <;> simp only [add_zero, crFld, arFld] <;> assumption
+  interval_cases f <;> simp only [add_zero, arFld] <;> assumption
 
 theorem nfVal_region {c : Config} {N : NF} (hN : NFAt c.nmem (c.nreg 50200) N)
     (hi : c.nreg 50201 < N.regions.length) {f : ℕ} (hf : f = 0 ∨ f = 2 ∨ f = 4) :

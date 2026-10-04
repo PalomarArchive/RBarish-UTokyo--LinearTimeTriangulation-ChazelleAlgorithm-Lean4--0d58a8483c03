@@ -26,7 +26,7 @@ open Machine Machine.Stmt Programs SignK WalkKey
 def modS : Stmt := .ifLtN 180083 180012 (.instr (.copyN 180082 180083))
   (.instr (.subN 180082 180083 180012))
 
-theorem mod_small {x M : ℕ} (hM : 0 < M) (hx : x < 2 * M) : x % M = if x < M then x else x - M := by
+theorem mod_small {x M : ℕ} (_hM : 0 < M) (hx : x < 2 * M) : x % M = if x < M then x else x - M := by
   split_ifs with h
   · exact Nat.mod_eq_of_lt h
   · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
@@ -277,8 +277,8 @@ theorem emitS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 8 ≤ W)
     fun r hr => by rw [rr₃, G.2.1 r hr], by rw [rm₃, G.2.2.2.1], by rw [o₃, G.2.2.2.2]⟩
   · rw [m₃, G.2.2.1, k35]
     by_cases h0 : d = 0
-    · subst h0; simp only [if_true]; rw [k44, q82]
-    · simp only [if_neg h0]; rw [k44, q82]
+    · subst h0; simp only [ite_true]; rw [k44, q82]
+    · simp only [ite_eq_right h0]; rw [k44, q82]
   · unfold Bem at hr
     simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not, not_or] at hr
     rw [R₃ r hr.2.1 hr.2.2, G.1 r hr.1]

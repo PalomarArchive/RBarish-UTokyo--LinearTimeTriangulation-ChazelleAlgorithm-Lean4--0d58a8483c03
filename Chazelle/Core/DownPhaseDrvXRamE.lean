@@ -205,11 +205,11 @@ theorem bktBody_exec (d : Config) (hw : WordsBounded W d) (hG : GoodEnv P) {li :
             (.ifLtN 217127 217027 .skip (.seq bktFS (block [.constN 217115 1]))) .skip) d7 d9
             (k8 + k9 + 2 + 1) :=
           .ifLtN_true (by rw [p15, c27]; exact c1)
-            (.ifLtN_false (by rw [b27, c27, if_pos c2]; omega) (.seq e8 e9))
+            (.ifLtN_false (by rw [b27, c27, ite_eq_left c2]; omega) (.seq e8 e9))
         refine ⟨d9, _, ex, by omega, ?_, ?_, ?_⟩
-        · rw [n9.same, if_pos ⟨c1, c2⟩]
+        · rw [n9.same, ite_eq_left ⟨c1, c2⟩]
         · rw [n9.other (by decide), w12, b22'', b23'', b25'',
-            if_pos (show d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x from ⟨c1, c2⟩)]
+            ite_eq_left (show d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x from ⟨c1, c2⟩)]
           exact bktF_bits _ _ _ _ _
         · exact (FrameB.trans ⟨fun r hr => f8.1 r (by simp only [BbktF, decide_eq_false_iff_not] at hr ⊢; omega),
             fun r hr => f8.2.1 r (by simp only [BbktF, decide_eq_false_iff_not] at hr ⊢; omega),
@@ -218,19 +218,19 @@ theorem bktBody_exec (d : Config) (hw : WordsBounded W d) (hG : GoodEnv P) {li :
             (.ifLtN 217127 217027 .skip (.seq bktFS (block [.constN 217115 1]))) .skip) d7 d7
             (0 + 1 + 1) :=
           .ifLtN_true (by rw [p15, c27]; exact c1)
-            (.ifLtN_true (by rw [b27, c27, if_neg c2]; omega) (.skip hw7))
+            (.ifLtN_true (by rw [b27, c27, ite_eq_right c2]; omega) (.skip hw7))
         refine ⟨d7, _, ex, by omega, ?_, ?_, FrameB.refl _ _⟩
-        · rw [p15, if_neg (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
+        · rw [p15, ite_eq_right (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
             fun h => c2 h.2)]
-        · rw [p12, if_neg (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
+        · rw [p12, ite_eq_right (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
             fun h => c2 h.2)]
     · have ex : Exec P W (.ifLtN 217115 217027
           (.ifLtN 217127 217027 .skip (.seq bktFS (block [.constN 217115 1]))) .skip) d7 d7
           (0 + 2) := .ifLtN_false (by rw [p15, c27]; exact c1) (.skip hw7)
       refine ⟨d7, _, ex, by omega, ?_, ?_, FrameB.refl _ _⟩
-      · rw [p15, if_neg (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
+      · rw [p15, ite_eq_right (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
           fun h => c1 h.1)]
-      · rw [p12, if_neg (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
+      · rw [p12, ite_eq_right (show ¬ (d.nreg 217115 < 1 ∧ OnArcP (Qof P) li N j x) from
           fun h => c1 h.1)]
   have hw8 := e8.wb_right
   -- advance
@@ -246,7 +246,7 @@ theorem bktBody_exec (d : Config) (hw : WordsBounded W d) (hG : GoodEnv P) {li :
       d9.nreg 217114 = d.nreg 217114 + 1 ∧
       (∀ r, r ≠ 217113 → r ≠ 217114 → d9.nreg r = d8.nreg r) := by
     exec_block
-    · config_simp; omega
+    · omega
     · config_simp; omega
     · refine ⟨by omega, ?_, ?_, fun r h1 h2 => ?_⟩ <;> config_simp
       · omega
@@ -323,14 +323,14 @@ theorem bktS_exec (d : Config) (hw : WordsBounded W d) (hG : GoodEnv P) {li : Bo
       · rw [b15]; split_ifs <;> omega
       · intro h1
         by_cases hc : c.nreg 217115 < 1 ∧ OnArcP (Qof P) li N (ras t) x
-        · exact ⟨t, by omega, hc.2, by rw [b12, if_pos hc]⟩
-        · rw [b15, if_neg hc] at h1
+        · exact ⟨t, by omega, hc.2, by rw [b12, ite_eq_left hc]⟩
+        · rw [b15, ite_eq_right hc] at h1
           obtain ⟨t', ht', hon, hv⟩ := cfound h1
-          exact ⟨t', by omega, hon, by rw [b12, if_neg hc, hv]⟩
+          exact ⟨t', by omega, hon, by rw [b12, ite_eq_right hc, hv]⟩
       · intro h0 t' ht'
         by_cases hc : c.nreg 217115 < 1 ∧ OnArcP (Qof P) li N (ras t) x
-        · rw [b15, if_pos hc] at h0; omega
-        · rw [b15, if_neg hc] at h0
+        · rw [b15, ite_eq_left hc] at h0; omega
+        · rw [b15, ite_eq_right hc] at h0
           rcases Nat.lt_succ_iff_lt_or_eq.1 ht' with h | h
           · exact cnot h0 t' h
           · subst h; exact fun hon => hc ⟨by omega, hon⟩)

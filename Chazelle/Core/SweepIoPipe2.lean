@@ -148,8 +148,8 @@ theorem bitT_irs {dsc bt : ℕ} {C : Chain} (hI : IInv W c₀ c) (hK : Consts c�
     simp only [regB, regI, upd_same, k1₃]
   have kb : ∀ r, r ≠ bt → regB c₃.nmem [.subN bt K1 kO] c₃.nreg r = c₃.nreg r := by
     intro r hr; simp only [regB, regI]; exact upd_other _ _ _ hr
-  refine ⟨by simp only [Config.nreg_mk]; rw [vb]; omega, ?_, fun r h1 h2 h3 h4 => ?_, ?_, ?_⟩
-  · simp only [Config.nreg_mk]; rw [vb]
+  refine ⟨by simp only; rw [vb]; omega, ?_, fun r h1 h2 h3 h4 => ?_, ?_, ?_⟩
+  · simp only; rw [vb]
     have : SignTest 1 (sp.eval (Qof P)) ((SymPt.vtx (c.nreg qH - 1)).eval (Qof P))
         (sp.eval (Qof P)) ↔ C.top.2 < ((Qof P).vtx (c.nreg qH - 1)).2 := by
       rw [hev]; exact Iff.rfl
@@ -157,17 +157,17 @@ theorem bitT_irs {dsc bt : ℕ} {C : Chain} (hI : IInv W c₀ c) (hK : Consts c�
     constructor
     · intro h; exact not_lt.1 (fun h' => by have := o2.2 h'; omega)
     · intro h; have : c₃.nreg kO ≠ 1 := fun h' => absurd (o2.1 h') (not_lt.2 h); omega
-  · simp only [Config.nreg_mk]; rw [kb r h2]
+  · simp only; rw [kb r h2]
     have hsw : ∀ x, sw 3230 ≤ x → x < sw 3300 → True := fun _ _ _ => trivial
     rw [f3 r h1 (fun h => h3 (by rw [h]; unfold kO sw; norm_num)) h4,
       f2 r h1 (by
-        by_contra hh; push_neg at hh
+        by_contra hh; push Not at hh
         simp only [sTq, sw] at hh
         exact h3 ⟨by unfold sw; omega, by unfold sw; omega⟩) h4,
       r1 r (fun h => h3 (by rw [h]; unfold sZ sw; norm_num)) (fun h => h3 (by rw [h]; unfold sZ sw; norm_num))]
-  · simp only [Config.nreg_mk]
+  · simp only
     rw [kb ALLOC (by rcases hbt with rfl | rfl <;> simp [bL, bR, ALLOC, sw])]; omega
-  · intro a ha; simp only [Config.nmem_mk]
+  · intro a ha; simp only
     rw [m3 a (by omega), m2 a (by omega), m1]
 
 /-- **The two bits**: the bit of the query chain is `1`, the other one is tested. -/
@@ -212,14 +212,14 @@ theorem bitsQ_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c₀) {
       simp only [regB, regI, upd_same, k1]
     have hctx₁ : ChainCtx P W { c with nreg := regB c.nmem [.copyN b₁ K1] c.nreg } d C₂ :=
       hctx.transport (v1 d (by unfold IFix at hd; omega)) (fun _ _ => rfl)
-        (by simp only [Config.nreg_mk]; rw [v1 ALLOC (by unfold ALLOC; omega)])
+        (by simp only; rw [v1 ALLOC (by unfold ALLOC; omega)])
     have hA1 : regB c.nmem [.copyN b₁ K1] c.nreg ALLOC = c.nreg ALLOC := v1 _ (by unfold ALLOC; omega)
     have hq1 : regB c.nmem [.copyN b₁ K1] c.nreg qH = c.nreg qH := v1 _ (by unfold qH sw; omega)
     refine (bitT_irs hI₁ hK hctx₁ hd (by rcases hb with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> simp)
-      (by simp only [Config.nreg_mk]; rw [hq1]; exact hqH)
-      (by simp only [Config.nreg_mk]; rw [hA1]; omega)).mono le_rfl ?_
+      (by simp only; rw [hq1]; exact hqH)
+      (by simp only; rw [hA1]; omega)).mono le_rfl ?_
     rintro c' ⟨q1, q2, q3, q4, q5⟩
-    simp only [Config.nreg_mk, Config.nmem_mk, hq1, hA1] at q1 q2 q3 q4 q5
+    simp only [hq1, hA1] at q1 q2 q3 q4 q5
     refine ⟨?_, q1, q2, fun r r0 r1 r2 r3 r4 => ?_, q4, q5⟩
     · rw [q3 b₁ (not_oracle_sw (by omega) (by omega)) hb1.2.2.2.2
         (fun h => by unfold sw at h; omega) (by unfold ALLOC; omega), e1]
@@ -270,15 +270,15 @@ theorem store4_irs {v0 v1 v2 v3 : ℕ} (hI : IInv W c₀ c) (hK : Consts c₀)
   refine (IRS.seq (K₂ := 6) (IRS.store (v := v0) hI hA) ?_).mono (by norm_num) (fun _ h => h)
   rintro c₁ hI₁ - - rfl
   refine IRS.seq (K₂ := 5) (IRS.instr1 (i := .addN tAq pR K1) hI₁ ⟨stA, by
-    simp only [Config.nmem_mk]; rw [k1]; omega⟩) ?_
+    simp only; rw [k1]; omega⟩) ?_
   rintro c₂ hI₂ - - rfl
-  simp only [regI, Config.nreg_mk] at hI₂ ⊢
+  simp only [regI] at hI₂ ⊢
   refine IRS.seq (K₂ := 4) (IRS.store (v := v1) hI₂ (by dsimp only; rw [upd_same, k1]; omega)) ?_
   rintro c₃ hI₃ - - rfl
   refine IRS.seq (K₂ := 3) (IRS.instr1 (i := .addN tAq pR K2) hI₃ ⟨stA, by
     dsimp only; rw [upd_other _ _ _ pRA, upd_other _ _ _ K2A, k2]; omega⟩) ?_
   rintro c₄ hI₄ - - rfl
-  simp only [regI, Config.nreg_mk, Config.nmem_mk] at hI₄ ⊢
+  simp only [regI] at hI₄ ⊢
   refine IRS.seq (K₂ := 2) (IRS.store (v := v2) hI₄ (by
     dsimp only; rw [upd_same, upd_other _ _ _ pRA, upd_other _ _ _ K2A, k2]; omega)) ?_
   rintro c₅ hI₅ - - rfl
@@ -287,14 +287,14 @@ theorem store4_irs {v0 v1 v2 v3 : ℕ} (hI : IInv W c₀ c) (hK : Consts c₀)
     rw [upd_other _ _ _ pRA, upd_other _ _ _ pRA, upd_other _ _ _ K3A, upd_other _ _ _ K3A, k3]
     omega⟩) ?_
   rintro c₆ hI₆ - - rfl
-  simp only [regI, Config.nreg_mk, Config.nmem_mk] at hI₆ ⊢
+  simp only [regI] at hI₆ ⊢
   refine (IRS.store (v := v3) hI₆ (by
     dsimp only; rw [upd_same, upd_other _ _ _ pRA, upd_other _ _ _ pRA, upd_other _ _ _ K3A,
       upd_other _ _ _ K3A, k3]; omega)).mono le_rfl ?_
   rintro c' rfl
   dsimp only
   refine ⟨?_, fun r hr => ?_⟩
-  · simp only [upd_same, upd_other _ _ _ pRA, upd_other _ _ _ K1A, upd_other _ _ _ K2A,
+  · simp only [upd_same, upd_other _ _ _ pRA, upd_other _ _ _ K2A,
       upd_other _ _ _ K3A, upd_other _ _ _ h1, upd_other _ _ _ h2, upd_other _ _ _ h3, k1, k2, k3]
     rfl
   · rw [upd_other _ _ _ hr, upd_other _ _ _ hr, upd_other _ _ _ hr]

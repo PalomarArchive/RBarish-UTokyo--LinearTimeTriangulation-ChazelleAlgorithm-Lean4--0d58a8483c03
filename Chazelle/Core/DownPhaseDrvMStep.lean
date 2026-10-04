@@ -132,9 +132,9 @@ theorem downStepG_level (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily Q 
 chain at a chord gap `g`, or its mirror is the host chain of the mirrored region at a chord gap
 `g` of that region. -/
 theorem extractOK_region {R : Set Point} (X : Extract.Ctx Q S R) {C : Chain}
-    (h : (∃ g, ∃ (hg : g < nk (interiorModel Q) S R), ChordGap (interiorModel Q) S R g ∧
+    (h : (∃ g, ∃ (_hg : g < nk (interiorModel Q) S R), ChordGap (interiorModel Q) S R g ∧
         C = hostChain Q S R g X.three) ∨
-      (∃ g, ∃ (hg : g < nk (interiorModel Q.mir) (mirF S) (mir '' R)),
+      (∃ g, ∃ (_hg : g < nk (interiorModel Q.mir) (mirF S) (mir '' R)),
         ChordGap (interiorModel Q.mir) (mirF S) (mir '' R) g ∧
         C.mir = hostChain Q.mir (mirF S) (mir '' R) g (ctx_mir X).three)) :
     ExtractOK Q S R C := by

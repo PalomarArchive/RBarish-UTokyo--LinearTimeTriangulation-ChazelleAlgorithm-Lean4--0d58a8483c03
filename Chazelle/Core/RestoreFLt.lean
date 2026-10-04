@@ -48,8 +48,7 @@ theorem copy2 {c₁ : Config} {r : ℕ} (hr : CmpR r) (hI₁ : FInv E.W c₀ c�
   refine (FRS.block hB _ hI₁ ok).mono (by simp) (fun c' h' => ?_)
   have e' : ∀ q, c'.nreg q = regB c₁.nmem [.copyN r 50210, .copyN (r + 1) 50211] c₁.nreg q :=
     fun q => by rw [h']
-  refine ⟨by rw [e']; simp [regB, regI, upd, show r ≠ r + 1 by omega,
-      show (50210 : ℕ) ≠ r by omega], by rw [e']; simp [regB, regI, upd,
+  refine ⟨by rw [e']; simp [regB, regI, upd], by rw [e']; simp [regB, regI, upd,
       show (50211 : ℕ) ≠ r by omega], fun q h1 h2 => by rw [e']; simp [regB, regI, upd, h1, h2]⟩
 
 /-- **Host key comparison** as a run step of the search. -/

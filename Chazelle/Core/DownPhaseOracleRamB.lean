@@ -45,8 +45,8 @@ theorem edgeOf_iv (hn : 3 ≤ Q.n) {e : ℕ} (he : e < Q.n) :
   · simp only [hL, ↓reduceIte, ShootCut.edgeOf]
   · simp only [hL, ↓reduceIte, ShootCut.edgeOf]
     by_cases h1 : e + 1 < Q.n
-    · rw [Nat.mod_eq_of_lt h1, if_pos h1]
-      rw [if_neg]
+    · rw [Nat.mod_eq_of_lt h1, ite_eq_left h1]
+      rw [ite_eq_right]
       · omega
       · intro hc
         rcases (show Q.n - 1 - e + 1 < Q.n ∨ Q.n - 1 - e + 1 = Q.n by omega) with h2 | h2
@@ -54,7 +54,7 @@ theorem edgeOf_iv (hn : 3 ≤ Q.n) {e : ℕ} (he : e < Q.n) :
         · rw [h2, Nat.mod_self] at hc; omega
     · rw [show e + 1 = Q.n by omega, Nat.mod_self]
       simp only [lt_irrefl, ↓reduceIte]
-      rw [if_neg]
+      rw [ite_eq_right]
       · omega
       · intro hc
         rw [show Q.n - 1 - e = 0 by omega, Nat.zero_add, Nat.mod_eq_of_lt (by omega)] at hc
@@ -137,17 +137,17 @@ theorem ivF_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   unfold ivF ivV
   by_cases h : c.nreg 170014 < c.nreg 170011
   · exact ⟨_, _, .ifLtN_true h (Exec.subN hw 170096 170019 170095), by omega,
-      by rw [if_pos (by omega)]⟩
+      by rw [ite_eq_left (by omega)]⟩
   · exact ⟨_, _, .ifLtN_false h (Exec.copyN hw 170096 170095), by omega,
-      by rw [if_neg (by omega)]⟩
+      by rw [ite_eq_right (by omega)]⟩
 
 /-- `ivV` is `iv` for the orientation bit of `Q`. -/
 theorem ivV_eq {b : ℕ} (hb : b = 1 ↔ Mountain.LeftInside Q) (hb1 : b ≤ 1) (p : ℕ) :
     ivV b (Q.n - 1) p = iv Q p := by
   unfold ivV iv
   by_cases hL : Mountain.LeftInside Q
-  · rw [if_pos hL, if_neg (by have := hb.2 hL; omega)]
-  · rw [if_neg hL, if_pos (by by_contra h; exact hL (hb.1 (by omega)))]
+  · rw [ite_eq_left hL, ite_eq_right (by have := hb.2 hL; omega)]
+  · rw [ite_eq_right hL, ite_eq_left (by by_contra h; exact hL (hb.1 (by omega)))]
 
 /-- `170096 := iEdge 170095` (the walk edge carrying an edge of `Q`). -/
 def iEdgeF : Stmt :=
@@ -177,17 +177,17 @@ theorem iEdgeF_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
     · refine spec_ifLtN_true (by config_simp; omega) ?_
       exec_block
       refine ⟨by omega, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-      · config_simp; rw [if_pos (by omega), if_pos h2, h19, h11]
+      · config_simp; rw [ite_eq_left (by omega), ite_eq_left h2, h19, h11]
       · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
     · refine spec_ifLtN_false (by config_simp; omega) ?_
       exec_block
       refine ⟨by omega, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-      · config_simp; rw [if_pos (by omega), if_neg h2, h19]
+      · config_simp; rw [ite_eq_left (by omega), ite_eq_right h2, h19]
       · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
   · refine spec_ifLtN_false h ?_
     exec_block
     refine ⟨by omega, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-    · config_simp; rw [if_neg (by omega)]
+    · config_simp; rw [ite_eq_right (by omega)]
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
 
 /-- `iEdgeV` is `iEdge` for the orientation bit of `Q`. -/
@@ -195,8 +195,8 @@ theorem iEdgeV_eq {b : ℕ} (hb : b = 1 ↔ Mountain.LeftInside Q) (hb1 : b ≤ 
     iEdgeV b Q.n p = iEdge Q p := by
   unfold iEdgeV iEdge
   by_cases hL : Mountain.LeftInside Q
-  · rw [if_pos hL, if_neg (by have := hb.2 hL; omega)]
-  · rw [if_neg hL, if_pos (by by_contra h; exact hL (hb.1 (by omega)))]
+  · rw [ite_eq_left hL, ite_eq_right (by have := hb.2 hL; omega)]
+  · rw [ite_eq_right hL, ite_eq_left (by by_contra h; exact hL (hb.1 (by omega)))]
     split_ifs <;> omega
 
 /-! ## The static environment -/
@@ -408,9 +408,9 @@ theorem exec_ite_upd {P : Polygon} {W : ℕ} {a b r : ℕ} {s₁ s₂ : Stmt} {v
       { c with nreg := upd c.nreg r (if c.nreg a < c.nreg b then v₁ else v₂) } k ∧ k ≤ K + 2 := by
   by_cases h : c.nreg a < c.nreg b
   · obtain ⟨k, e, hk⟩ := h₁ h
-    exact ⟨k + 1, by rw [if_pos h]; exact .ifLtN_true h e, by omega⟩
+    exact ⟨k + 1, by rw [ite_eq_left h]; exact .ifLtN_true h e, by omega⟩
   · obtain ⟨k, e, hk⟩ := h₂ h
-    exact ⟨k + 2, by rw [if_neg h]; exact .ifLtN_false h e, by omega⟩
+    exact ⟨k + 2, by rw [ite_eq_right h]; exact .ifLtN_false h e, by omega⟩
 
 theorem exec_skip_upd {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) (r : ℕ) :
     Exec P W .skip c { c with nreg := upd c.nreg r (c.nreg r) } 0 := by

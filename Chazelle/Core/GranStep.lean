@@ -344,7 +344,7 @@ theorem Inv.dd_iff (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E) {n
     · intro h1; exact Or.inr ⟨rfl, h1⟩
 
 /-- The dying positions are the positions of `c` with count `1`. -/
-theorem Inv.dd_cases (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E) {j : ℕ}
+theorem Inv.dd_cases (_hE : E.Good) (_h : Inv E st) {c : ℕ} (_hc : c ∈ st.L E) {j : ℕ}
     (hj : st.dd c j = true) : (j = st.nd0 c ∨ j = st.nd1 c) ∧ st.cnt j = 1 := by
   have hj' := hj
   unfold St.dd at hj'
@@ -395,8 +395,8 @@ theorem Inv.dead_gap (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E)
     obtain ⟨hj', -⟩ := h.dd_cases hE hc hj
     rcases hn with rfl | rfl <;> rcases hj' with rfl | rfl
     · exact Or.inl rfl
-    · right; rw [hm, if_pos rfl]
-    · right; rw [hm, if_neg (h.nd_ne hE hc).symm]
+    · right; rw [hm, ite_eq_left rfl]
+    · right; rw [hm, ite_eq_right (h.nd_ne hE hc).symm]
     · exact Or.inl rfl
   -- two cuts remain
   have hS'adm : st.F E \ {cs E.M E.Q E.N c} ⊆ E.M.Adm :=
@@ -439,7 +439,7 @@ theorem Inv.mu_eq (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E) {P 
   have hcS := St.cs_mem_F hc
   unfold St.mu
   by_cases h1 : st.nlive = 1
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     -- the only live chord is `c`
     have hL1 : st.L E = {c} := by
       have hfin : (st.L E).Finite := (Set.finite_lt_nat E.K).subset fun i hi => hi.1
@@ -451,7 +451,7 @@ theorem Inv.mu_eq (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E) {P 
       rw [← fam_diff hE hc, hL1, sdiff_self]
       ext d; simp [fam]
     rw [weight_merged_empty hE.hM hs he, size_eq hE]
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     have hne' : (st.F E \ {cs E.M E.Q E.N c}).Nonempty := by
       have hfin : (st.L E).Finite := (Set.finite_lt_nat E.K).subset fun i hi => hi.1
       have h2 : 1 < (st.L E).ncard := by
@@ -488,7 +488,7 @@ theorem Inv.mu_eq (hE : E.Good) (h : Inv E st) {c : ℕ} (hc : c ∈ st.L E) {P 
       obtain ⟨hpA, hsA, hgap, hin⟩ := h.dead_gap hE hc hne' hn hcnt
       obtain ⟨rfl, rfl⟩ := gap_unique hg hgap hkin hin
       have : E.M.arcWt (E.key (st.prD c n)) (E.key (st.suD c n)) = st.jw E c n := by
-        unfold St.jw; rw [if_pos hcnt, gw_eq hE h.stat hpA hsA]
+        unfold St.jw; rw [ite_eq_left hcnt, gw_eq hE h.stat hpA hsA]
       rw [this]
       rcases hn with rfl | rfl
       · exact le_max_of_le_right (le_max_left _ _)

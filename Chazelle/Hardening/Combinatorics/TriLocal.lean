@@ -107,7 +107,7 @@ theorem lerp_mem_interior_union {a b c d : Point} (hc : det a b c ≠ 0) (hd : d
     · exact Or.inl ((mem_triangle_iff_bary hc).2 ⟨y1.le, y2.le, h3⟩)
     · right
       refine (mem_triangle_iff_bary hd).2 ⟨y3.le, y4.le, ?_⟩
-      push_neg at h3
+      push Not at h3
       unfold bary₃ at h3 ⊢
       rw [div_eq_div_mul_div_sq hc hd]
       exact (div_pos (mul_pos_of_neg_of_neg h3 hneg)
@@ -168,7 +168,7 @@ theorem mem_of_mem_convexHull_of_subset {a b c x : Point} (h : det a b c ≠ 0) 
 
 /-- A point of the convex hull of a set `S` of vertices of the nondegenerate triangle `a b c`
 with positive first barycentric coordinate forces `a ∈ S`. -/
-theorem mem_of_bary₁_pos {a b c x : Point} (h : det a b c ≠ 0) {S : Set Point}
+theorem mem_of_bary₁_pos {a b c x : Point} (_h : det a b c ≠ 0) {S : Set Point}
     (hS : S ⊆ {a, b, c}) (hx : x ∈ convexHull ℝ S) (hpos : 0 < bary₁ a b c x) : a ∈ S := by
   by_contra ha
   have hsub : S ⊆ {b, c} := by
@@ -184,7 +184,7 @@ theorem mem_of_bary₁_pos {a b c x : Point} (h : det a b c ≠ 0) {S : Set Poin
 
 /-- A point of the convex hull of a set `S` of vertices of the nondegenerate triangle `a b c`
 with positive second barycentric coordinate forces `b ∈ S`. -/
-theorem mem_of_bary₂_pos {a b c x : Point} (h : det a b c ≠ 0) {S : Set Point}
+theorem mem_of_bary₂_pos {a b c x : Point} (_h : det a b c ≠ 0) {S : Set Point}
     (hS : S ⊆ {a, b, c}) (hx : x ∈ convexHull ℝ S) (hpos : 0 < bary₂ a b c x) : b ∈ S := by
   by_contra hb
   have hsub : S ⊆ {a, c} := by

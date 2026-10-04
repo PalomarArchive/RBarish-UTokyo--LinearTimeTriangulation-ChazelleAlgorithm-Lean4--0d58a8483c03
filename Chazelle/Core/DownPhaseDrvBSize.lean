@@ -101,7 +101,7 @@ theorem arcs_length_le (B : BaseCtx Q L E reg li) {r : ℕ}
   have h2 : (((N.region r).arcs.toFinset.image f : Finset (ℝ × ℝ)) : Set (ℝ × ℝ)) ⊆
       {ab : ℝ × ℝ | (interiorModel Q).IsArc S (reg r) ab.1 ab.2} := by
     intro ab hab
-    simp only [Finset.coe_image, List.coe_toFinset, Set.mem_image, Set.mem_setOf_eq] at hab
+    simp only [Finset.coe_image, List.coe_toFinset, Set.mem_image, mem_ofPred_eq] at hab
     obtain ⟨j, hj, rfl⟩ := hab
     exact hmem j hj
   have h3 := Set.ncard_le_ncard h2 hfin
@@ -209,7 +209,7 @@ theorem arcCnt_le (B : BaseCtx Q L E reg li) {r : ℕ}
       intro v hv
       simp only [Finset.coe_Ioo, Set.mem_Ioo] at hv
       refine ⟨by rw [hn]; omega, ?_⟩
-      unfold sideInArc; rw [if_pos hk]
+      unfold sideInArc; rw [ite_eq_left hk]
       have h1 : (s.edge : ℝ) + 1 ≤ v := by exact_mod_cast hv.1
       have h2 : (v : ℝ) + 1 ≤ e.edge := by exact_mod_cast hv.2
       constructor <;> linarith
@@ -237,7 +237,7 @@ theorem arcCnt_le (B : BaseCtx Q L E reg li) {r : ℕ}
       simp only [Finset.coe_union, Finset.coe_Ioo, Finset.coe_Ico, Set.mem_union, Set.mem_Ioo,
         Set.mem_Ico] at hv
       refine ⟨by rw [hn]; omega, ?_⟩
-      unfold sideInArc; rw [if_neg (not_lt.2 hge)]
+      unfold sideInArc; rw [ite_eq_right (not_lt.2 hge)]
       rcases hv with hv | hv
       · left
         have h1 : (s.edge : ℝ) + 1 ≤ v := by exact_mod_cast hv.1
@@ -264,12 +264,12 @@ theorem arcWt_zero (Q : Polygon) : (interiorModel Q).arcWt 0 0 = Q.n := by
   have : {p : ℕ | p < (interiorModel Q).W.n ∧ (interiorModel Q).counted p ∧
       ∃ t : ℝ, 0 < t ∧ t < 1 ∧ sideInArc 0 0 (p + t)} = {p | p < Q.n} := by
     ext p
-    simp only [Set.mem_setOf_eq, hn]
+    simp only [mem_ofPred_eq, hn]
     constructor
     · exact fun h => h.1
     · intro h
       refine ⟨h, trivial, 1 / 2, by norm_num, by norm_num, ?_⟩
-      unfold sideInArc; rw [if_neg (lt_irrefl _)]; left; positivity
+      unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; left; positivity
   rw [this, show {p : ℕ | p < Q.n} = ((Finset.range Q.n : Finset ℕ) : Set ℕ) by ext; simp,
     Set.ncard_coe_finset, Finset.card_range]
 
@@ -286,7 +286,7 @@ theorem n_le_of_empty {Q : Polygon} (hQ : Q.Simple) {E : List ℕ} (hE : E = [])
   have hA : N.arcs = [⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩] := by
     show BuildNF.arcList I Q [] [] = _
     unfold BuildNF.arcList
-    rw [if_pos (show ([] : List (ℕ × ℕ × ℕ)).length = 0 from rfl)]
+    rw [ite_eq_left (show ([] : List (ℕ × ℕ × ℕ)).length = 0 from rfl)]
   have h0 : 0 < N.arcs.length := by rw [hA]; simp
   obtain ⟨hreg, harc⟩ := hAO.1 0 h0
   have ha : N.arc 0 = ⟨0, ⟨0, 0⟩, ⟨0, 0⟩⟩ := by unfold NF.arc; rw [hA]; rfl

@@ -91,12 +91,12 @@ theorem ptSym_rep {N : NF} {R : Set Point} (hN : IsNF (interiorModel Q) Q N)
       have hint := (atVtx_iff hN hdh hli ⟨c, hc, hxc⟩).1 hb'.2
       left
       refine ⟨hint, (hend hint).1 hb'.1, ?_⟩
-      unfold ptSym; rw [if_pos hb, hfl]
+      unfold ptSym; rw [ite_eq_left hb, hfl]
     · right
       refine ⟨fun ⟨hint, hAp⟩ => hb ?_, ?_⟩
       · simp only [Bool.and_eq_true]
         exact ⟨(hend hint).2 hAp, (atVtx_iff hN hdh hli ⟨c, hc, hxc⟩).2 hint⟩
-      · unfold ptSym; rw [if_neg hb, hfl]
+      · unfold ptSym; rw [ite_eq_right hb, hfl]
 
 end
 

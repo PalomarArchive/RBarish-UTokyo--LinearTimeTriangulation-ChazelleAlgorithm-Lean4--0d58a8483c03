@@ -103,7 +103,7 @@ theorem chSort_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
       obtain ⟨d', k, e, hk, v1, v2⟩ : ∃ d' k, Exec P W (block [.addN 60016 30003 60020,
           .copyN 60017 60020]) d d' k ∧ k = 2 ∧ d'.nreg 60016 = A₀ + i ∧ d'.nreg 60017 = i := by
         exec_block
-        · config_simp; rw [g30, hri]; have := SortR.sortCost_ge 500 K; omega
+        · rw [g30, hri]; have := SortR.sortCost_ge 500 K; omega
         · exact ⟨rfl, by config_simp; rw [g30, hri], by config_simp; exact hri⟩
       exact ⟨d', k, e, by omega, exec_frameB e (by decide), v1, v2⟩)
     e₂.wb_right (JK.refl _ _ _) b6 b11 (by have := SortR.sortCost_ge 500 K; omega)
@@ -134,7 +134,7 @@ theorem chSort_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
   -- 4. the sort
   have hband : ∀ r, 120010 ≤ r → r ≤ 120049 → c₄.nreg r = c.nreg r := fun r a b => by
     rw [R₄ r (by omega), R₃ r (by omega) (by omega) (by omega), n₂]
-    config_simp; rw [upd_other _ _ _ (by omega), upd_other _ _ _ (by omega),
+    rw [upd_other _ _ _ (by omega), upd_other _ _ _ (by omega),
       F₁.1 r (by simp only [decide_eq_false_iff_not]; omega)]
   have hJ₄ : ChCJ c c₄.nmem (A₀ + K) K c₄ :=
     ⟨by rw [R₄ _ (by decide), R₃ _ (by decide) (by decide) (by decide), n₂]; config_simp; exact a0,
@@ -218,7 +218,6 @@ theorem chSort_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
     rw [hc₆]; config_simp
     rw [upd_other _ _ _ f, hF5 r hr, R₄ r (by unfold bandOf at hr; omega),
       R₃ r b d e, n₂]
-    config_simp
     rw [upd_other _ _ _ (by unfold bandOf at hr; omega),
       upd_other _ _ _ (by unfold bandOf at hr; omega),
       F₁.1 r (by simp only [decide_eq_false_iff_not]; unfold bandOf at hr; omega)]
@@ -241,7 +240,7 @@ theorem chSort_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 
     · have := List.pairwise_iff_getElem.1 hpw q q' (by omega) (by omega) h
       rw [← NFLoc.getD_of_lt 0 (by omega), ← NFLoc.getD_of_lt 0 (by omega)] at this
       unfold chLeB at this
-      rw [if_pos hA, if_pos hB] at this
+      rw [ite_eq_left hA, ite_eq_left hB] at this
       simp only [decide_eq_true_eq] at this
       exact (hconv _ _ hA hB).1 this
 

@@ -79,7 +79,7 @@ theorem triangulates_of_pairs (hP : P.Simple) {D : List (ℕ × ℕ)} (hD : Enum
     have hw' := weakTriangulates_rotate _ r hw
     rw [n_subPoly] at hw'
     have e : T' m' = (g m').2.map (relabel r m'.length) := by
-      rw [hT']; simp only [dif_pos h]; rfl
+      rw [hT']; simp only [dite_eq_left h]; rfl
     refine ⟨by rw [e]; exact hw', ?_⟩
     rw [e, List.map_map]
     apply List.map_congr_left

@@ -131,12 +131,12 @@ theorem fcS_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB LB
       split_ifs <;> first
         | rfl
         | omega
-        | (simp only [show (a - (A + 12 + 19 * R)) % 3 = 0 by omega,
-            show (a - (A + 12 + 19 * R)) / 3 = j by omega, Nat.add_zero]; done)
-        | (simp only [show (a - (A + 12 + 19 * R)) % 3 = 1 by omega,
-            show (a - (A + 12 + 19 * R)) / 3 = j by omega, Nat.reduceAdd]; done)
-        | (simp only [show (a - (A + 12 + 19 * R)) % 3 = 2 by omega,
-            show (a - (A + 12 + 19 * R)) / 3 = j by omega, Nat.reduceAdd]; done))
+        | (· simp only [show (a - (A + 12 + 19 * R)) % 3 = 0 by omega,
+            show (a - (A + 12 + 19 * R)) / 3 = j by omega, Nat.add_zero])
+        | (· simp only [show (a - (A + 12 + 19 * R)) % 3 = 1 by omega,
+            show (a - (A + 12 + 19 * R)) / 3 = j by omega, Nat.reduceAdd])
+        | (· simp only [show (a - (A + 12 + 19 * R)) % 3 = 2 by omega,
+            show (a - (A + 12 + 19 * R)) / 3 = j by omega, Nat.reduceAdd]))
     ⟨hw1, hf1, by simp only [hc1]; config_simp; omega, fun a => by
       simp only [hc1]; config_simp; rw [ite_eq_right (by omega)]⟩
   have hR' := hR.frame hf'
@@ -177,7 +177,7 @@ theorem hdrS_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB L
   · config_simp
     simp only [b0, b19, o, t, rA, rK, rR, hB]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun a ha => ?_⟩ <;>
-      simp (disch := omega) only [Machine.upd_other, Machine.upd_same] <;> first | rfl | omega
+      simp (disch := omega) only [Machine.upd_other, Machine.upd_same]
 
 end hdr
 

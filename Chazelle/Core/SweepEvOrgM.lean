@@ -56,8 +56,8 @@ theorem endOrigin_eq (J : Merge.Junction) {Q : Polygon} {N : NF}
   unfold endOrigin endDir endPos
   rw [heq]
   by_cases h : j % 2 = 0
-  · rw [if_pos h, if_pos h, if_pos h, Merge.lend_hseg hab.le, hl]; exact ⟨rfl, by simp [h]⟩
-  · rw [if_neg h, if_neg h, if_neg h, Merge.rend_hseg hab.le, hr]
+  · rw [ite_eq_left h, ite_eq_left h, ite_eq_left h, Merge.lend_hseg hab.le, hl]; exact ⟨rfl, by simp [h]⟩
+  · rw [ite_eq_right h, ite_eq_right h, ite_eq_right h, Merge.rend_hseg hab.le, hr]
     exact ⟨rfl, by simp only [h, iff_false]; norm_num⟩
 
 /-- The far end of an end is the other end of the chord. -/
@@ -70,8 +70,8 @@ theorem farOrigin_eq (J : Merge.Junction) {Q : Polygon} {N : NF}
   unfold farEnd
   rw [heq]
   by_cases h : j % 2 = 0
-  · rw [if_pos h, if_pos h, Merge.rend_hseg hab.le, hr]
-  · rw [if_neg h, if_neg h, Merge.lend_hseg hab.le, hl]
+  · rw [ite_eq_left h, ite_eq_left h, Merge.rend_hseg hab.le, hr]
+  · rw [ite_eq_right h, ite_eq_right h, Merge.lend_hseg hab.le, hl]
 
 end Ends
 
@@ -81,7 +81,7 @@ variable (C : Chain)
 
 /-- **A position of a chain model lies on the chain** iff it is a tour position, or the last copy of
 the top (normalised height code `0`). -/
-theorem pos_mem_set_iff (hP : C.P.Simple) {Q : Polygon} {x : WPos}
+theorem pos_mem_set_iff (_hP : C.P.Simple) {Q : Polygon} {x : WPos}
     (hx : x.edge < (chainModel C).W.n) (h0 : 0 ≤ (chainModel C).param Q x)
     (h1 : (chainModel C).param Q x < 1) (hnorm : x.hgt = 0 ↔ (chainModel C).param Q x = 0) :
     (chainModel C).pos Q x ∈ C.set ↔

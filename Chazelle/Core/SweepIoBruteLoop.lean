@@ -67,7 +67,7 @@ theorem bRead_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) :
     regB m bRead f gE1 = m (f bA4 + 5 * f bT + 4) := by
   have e1 : f 240611 = 1 := hk1
   simp only [bRead, regB, regI, upd, bX, bT, bA4, gS, gS1, gE, gE1, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   refine ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem bRead_other (m f : ℕ → ℕ) {q : ℕ} (h : ¬ BSet q) : regB m bRead f q = f q :=
@@ -91,7 +91,7 @@ theorem bRead_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb : f bA4 + 5 * f bT + 4
     iscr_sw (by omega) (by omega)
   have hb' : f 244003 + 5 * f 244005 + 4 ≤ W := hb
   simp only [bRead, okB, okI, regI, upd, bX, bT, bA4, gS, gS1, gE, gE1, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   refine ⟨⟨s 4001 (by norm_num) (by norm_num), by omega⟩, ⟨s 4001 (by norm_num) (by norm_num),
     by omega⟩, ⟨s 4001 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 4001 (by norm_num) (by norm_num), by omega⟩, ⟨s 4001 (by norm_num) (by norm_num), by omega⟩,
@@ -106,7 +106,7 @@ theorem bHead_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk4 : f K4 = 4) :
   have e1 : f 240611 = 1 := hk1
   have e4 : f 240613 = 4 := hk4
   simp only [bHead, regB, regI, upd, bX, bN, bA4, bBase, bT, K1, K4, ALLOC, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e4]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e4]
   exact ⟨trivial, trivial, trivial, trivial⟩
 
 theorem bHead_other (m f : ℕ → ℕ) {q : ℕ} (h : ¬ BSet q) : regB m bHead f q = f q :=
@@ -124,7 +124,7 @@ theorem bHead_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hk4 : f K4 = 4) (hb : f (
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [bHead, okB, okI, regI, upd, bX, bN, bA4, bBase, bT, K1, K4, ALLOC, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1, e4]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1, e4]
   exact ⟨⟨s 4001 (by norm_num) (by norm_num), by omega⟩, s 4002 (by norm_num) (by norm_num),
     ⟨s 4001 (by norm_num) (by norm_num), by omega⟩, s 4003 (by norm_num) (by norm_num),
     s 4004 (by norm_num) (by norm_num), ⟨s 4005 (by norm_num) (by norm_num), by omega⟩, trivial⟩
@@ -288,7 +288,7 @@ theorem bArc_irs {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {i : ℕ}
     have e1 : c₄.nreg 240611 = 1 := hK1₄
     have e3 : c₄.nreg 244005 = i := k4T
     simp only [regB, regI, upd, bT, K1, sw]
-    simp only [Nat.reduceAdd, if_true, e1, e3]
+    simp only [Nat.reduceAdd, ite_true, e1, e3]
   have kk : ∀ q, bandOf q ∉ oracleBands → q ≠ bT → q ≠ bX → q ≠ gS → q ≠ gS1 → q ≠ gE →
       q ≠ gE1 → q ≠ gO → q ≠ gO + 1 → q ≠ ALLOC →
       regB c₄.nmem [.addN bT bT K1] c₄.nreg q = c.nreg q :=
@@ -305,11 +305,11 @@ theorem bArc_irs {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {i : ℕ}
       regB c₄.nmem [.addN bT bT K1] c₄.nreg q = c.nreg q := by
     intro q hq
     rcases hq with rfl | rfl | rfl <;>
-      exact kk _ (nb _ (by norm_num)) (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw])
-        (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw]) (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw])
-        (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw]) (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw])
-        (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw]) (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw])
-        (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw]) (by simp [bT, bX, gS, gS1, gE, gE1, gO, ALLOC, bBase, bN, bA4, sw])
+      exact kk _ (nb _ (by norm_num)) (by simp [bT, bBase, bN, bA4, sw])
+        (by simp [bX, bBase, bN, bA4, sw]) (by simp [gS, bBase, bN, bA4, sw])
+        (by simp [gS1, bBase, bN, bA4, sw]) (by simp [gE, bBase, bN, bA4, sw])
+        (by simp [gE1, bBase, bN, bA4, sw]) (by simp [gO, bBase, bN, bA4, sw])
+        (by simp [gO, bBase, bN, bA4, sw]) (by simp [ALLOC, bBase, bN, bA4, sw])
   have hA5 : regB c₄.nmem [.addN bT bT K1] c₄.nreg ALLOC = c.nreg ALLOC + 4 := by
     rw [r5 _ (by unfold bT ALLOC sw; norm_num), hA4']
   have hmem5 : c₄.nmem = mem4 c.nmem (cS.nreg ALLOC + 4 * i) (c₃.nreg gS) (c₃.nreg gS1)
@@ -333,7 +333,7 @@ theorem bArc_irs {C : Chain} {N : NF} {B E : ℕ} {cS : Config} {i : ℕ}
     rw [hmem5]
     unfold mem4
     simp only [upd]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), w8 a' ha']
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), w8 a' ha']
   · show regB _ _ _ q = _
     rw [kb q hq hb hqa, w9 q hq hb hqa]
 

@@ -84,13 +84,13 @@ theorem edge_ends (li : Bool) {n p : ℕ} (hn : 2 ≤ n) (hp : p < n) :
   cases li with
   | false =>
     right
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     by_cases h : p + 1 < n
-    · rw [if_pos h, Nat.mod_eq_of_lt h, Nat.mod_eq_of_lt (show n - 2 - p + 1 < n by omega)]
+    · rw [ite_eq_left h, Nat.mod_eq_of_lt h, Nat.mod_eq_of_lt (show n - 2 - p + 1 < n by omega)]
       omega
     · have hp' : p = n - 1 := by omega
       subst hp'
-      rw [if_neg h, Nat.sub_add_cancel (by omega : 1 ≤ n), Nat.mod_self]
+      rw [ite_eq_right h, Nat.sub_add_cancel (by omega : 1 ≤ n), Nat.mod_self]
       omega
   | true =>
     left
@@ -113,9 +113,9 @@ theorem walk_vtx {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) {k : �
   classical
   unfold interiorWalk ivB
   by_cases hL : Mountain.LeftInside Q
-  · rw [if_pos hL, if_pos (hli.2 hL)]
+  · rw [ite_eq_left hL, ite_eq_left (hli.2 hL)]
   · have : li = false := by cases li <;> simp_all
-    rw [if_neg hL, this]
+    rw [ite_eq_right hL, this]
     exact FactsInterior.rev_vtx Q k hk
 
 theorem walk_n (Q : Polygon) : (interiorWalk Q).n = Q.n := Mir.interiorWalk_n Q
@@ -231,7 +231,7 @@ theorem noInt_cases {n : ℕ} {x y : ℝ} (hx0 : 0 ≤ x) (hxn : x < n) (hy0 : 0
       rcases hpy'.lt_or_eq with h1 | h1
       · exfalso
         apply h (p + 1) hp1n
-        unfold sideInArc; rw [if_pos hlt]
+        unfold sideInArc; rw [ite_eq_left hlt]
         push_cast at h1 ⊢
         exact ⟨hxp, h1⟩
       · rw [Nat.mod_eq_of_lt hp1n, h1]
@@ -240,7 +240,7 @@ theorem noInt_cases {n : ℕ} {x y : ℝ} (hx0 : 0 ≤ x) (hxn : x < n) (hy0 : 0
     by_cases hp1 : p + 1 < n
     · exfalso
       apply h (p + 1) hp1
-      unfold sideInArc; rw [if_neg (not_lt.2 hgt.le)]
+      unfold sideInArc; rw [ite_eq_right (not_lt.2 hgt.le)]
       left; push_cast; exact hxp
     · have hpn1 : p + 1 = n := by omega
       rw [hpn1, Nat.mod_self]
@@ -248,7 +248,7 @@ theorem noInt_cases {n : ℕ} {x y : ℝ} (hx0 : 0 ≤ x) (hxn : x < n) (hy0 : 0
       rcases hy0.lt_or_eq with h0 | h0
       · exfalso
         apply h 0 (by omega)
-        unfold sideInArc; rw [if_neg (not_lt.2 hgt.le)]
+        unfold sideInArc; rw [ite_eq_right (not_lt.2 hgt.le)]
         right; push_cast; exact h0
       · exact h0.symm
 
@@ -310,8 +310,11 @@ theorem arcGap_noInt {i : ℕ} (hi : i < nk (interiorModel Q) S R)
   refine hk_gap hM hFam.2.1 hFam.1 (by omega) hi
     (Or.inr ⟨k, hkn, rfl, a, b, harc, hsub k (Nat.cast_nonneg k) (by exact_mod_cast hkn) hin⟩) hin
 
+omit hQ hFam hne hR in
 /-- **H-R1, one point**: a representing symbolic point evaluates to the host point. -/
-theorem rep_eval {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q) (hdh : DistinctHeights Q)
+theorem rep_eval (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily Q S) (_hne : S.Nonempty)
+    (_hR : R ∈ (interiorModel Q).regions S) {li : Bool} (hli : li = true ↔ Mountain.LeftInside Q)
+    (hdh : DistinctHeights Q)
     {i : ℕ} (hi : i < nk (interiorModel Q) S R) {s : SymPt} (hs : RepPt li Q S R i s) :
     s.eval Q = hostPt (interiorModel Q).W (hk (interiorModel Q) S R i) := by
   have hM : WalkAx (interiorModel Q) := walkAx_interiorModel hQ

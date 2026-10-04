@@ -94,7 +94,7 @@ theorem regHost_gap (P : Polygon) (L : List (ℕ × ℕ × ℕ)) (E : List ℕ) 
   rw [hcab]
   by_cases hLI : Mountain.LeftInside Q
   · have hl : li = true := hli.2 hLI
-    rw [if_pos hl] at hpts
+    rw [ite_eq_left hl] at hpts
     have hpoly : (regHost li Q.n N r).poly Q = (hostPoly Q S (reg r)).rotate i0 := by
       rw [← hrot]; unfold Host.poly; rw [hpts]
     rw [hpoly, Existence.n_rotate, hKn,
@@ -106,7 +106,7 @@ theorem regHost_gap (P : Polygon) (L : List (ℕ × ℕ × ℕ)) (E : List ℕ) 
       · rfl
       · exact absurd (hli.1 h') hLI
     rw [hl] at hpts
-    simp only [Bool.false_eq_true, if_false] at hpts
+    simp only [Bool.false_eq_true, ite_false] at hpts
     rw [← hl] at hpts
     set P' := (regHost li Q.n N r).poly Q with hP'
     have hverts : P'.vertices = (WP.map (SymPt.eval Q)).reverse := by

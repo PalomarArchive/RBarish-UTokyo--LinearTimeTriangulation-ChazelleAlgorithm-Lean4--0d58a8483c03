@@ -81,7 +81,7 @@ theorem tourB_irs (hT : TabBody tabB κT) (hS : ShrBody shrB κS) (hBr : BruteBo
     ((IRS.block prepL hI₂ (prepL_ok c₂.nmem c₂.nreg)).mono (by simp [prepL]) (fun _ h => h))
     ?_).mono (by omega) (fun _ h => h)
   rintro c₃ hI₃ hA₃ hA₃' rfl
-  simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk] at hA₃ hA₃'
+  simp only at hA₃ hA₃'
   have hA3 : regB c₂.nmem prepL c₂.nreg ALLOC = c₂.nreg ALLOC :=
     po _ (by unfold ALLOC sw; omega)
   have hM₃ : Mid P J z c { c₂ with nreg := regB c₂.nmem prepL c₂.nreg } L :=
@@ -95,12 +95,12 @@ theorem tourB_irs (hT : TabBody tabB κT) (hS : ShrBody shrB κS) (hBr : BruteBo
     (fun h => by
       exfalso
       have : regB c₂.nmem prepL c₂.nreg tE = c.nreg qE := by rw [p1, eE]
-      simp only [Programs.Config.nreg_mk] at h
+      simp only at h
       omega)
-    (by simp only [Programs.Config.nreg_mk]; rw [hA3]; omega)
+    (by simp only; rw [hA3]; omega)
   refine IRS.seq hns ?_
   rintro c₄ hI₄ hA₄ hA₄' ⟨n1, n2, n3, n4, n5⟩
-  simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk] at n1 n2 n3 n4 n5 hA₄ hA₄'
+  simp only at n1 n2 n3 n4 n5 hA₄ hA₄'
   have hM₄ : Mid P J z c c₄ L := mid_keep hM₃
     (fun r a b d => n3 r a (by unfold sw at b; unfold tH sw; omega)
       (by unfold sw at b; unfold nO sw; omega) (by unfold sw at b; unfold nO sw; omega) d) n4 n5
@@ -177,7 +177,7 @@ theorem cand1P_irs (hT : TabBody tabB κT) (hS : ShrBody shrB κS) (hBr : BruteB
   rw [← hLK, ← hKK] at hroom ⊢
   have hbr1 : c.nreg bR = 1 := (hq.hbR.2).2 hz₂
   have hMod : ModB J (c.nreg bL) (c.nreg bR) 1 = J.right := by
-    unfold ModB; rw [if_neg (by omega), if_pos ⟨rfl, hbr1⟩]
+    unfold ModB; rw [ite_eq_right (by omega), ite_eq_left ⟨rfl, hbr1⟩]
   have hloc : (c.nreg qE = 1 ∨ c.nreg qE = 3) ∨ (6 ≤ c.nreg qE ∧ z ∈ J.right.set) := by
     by_cases hb : c.nreg qE = 1 ∨ c.nreg qE = 3
     · exact Or.inl hb

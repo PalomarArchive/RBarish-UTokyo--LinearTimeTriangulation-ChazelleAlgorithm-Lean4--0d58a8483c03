@@ -65,14 +65,14 @@ theorem midF_irs (hI : IInv W c₀ c) {m T : ℕ} (hm : c.nreg ipTm = m) (hT : c
       (by norm_num) ?_
     rintro c' rfl
     refine ⟨?_, fun r hr => ?_, rfl⟩
-    · simp only [regI, upd_same, hT, if_pos h]; ring
+    · simp only [regI, upd_same, hT, ite_eq_left h]; ring
     · simp only [regI]; exact upd_other _ _ _ hr
   · refine (IRS.ifF (by rw [hm, hT]; exact h) (IRS.instr1 (i := .constN ipTM 0) hI
       ⟨iscr_sw (by unfold ipTM sw; omega) (by unfold ipTM sw; omega), Nat.zero_le _⟩)).mono
       (by norm_num) ?_
     rintro c' rfl
     refine ⟨?_, fun r hr => ?_, rfl⟩
-    · simp only [regI, upd_same, if_neg h]
+    · simp only [regI, upd_same, ite_eq_right h]
     · simp only [regI]; exact upd_other _ _ _ hr
 
 set_option maxHeartbeats 1000000 in
@@ -87,7 +87,7 @@ theorem midS_irs (hI : IInv W c₀ c) (hK : Consts c) {m T b : ℕ} (hm : c.nreg
       c'.nreg ipTM = (if b = 1 then 2 * m - 2 * T else if T < m then 2 * T else 0) ∧
       (∀ r, r ≠ ipTM → r ≠ ipT2 → c'.nreg r = c.nreg r) ∧ c'.nmem = c.nmem) := fun hb1 =>
     (midF_irs hI hm hT (by omega)).mono (by norm_num) (fun c' ⟨h1, h2, h3⟩ =>
-      ⟨by rw [h1, if_neg hb1], fun r hr _ => h2 r hr, h3⟩)
+      ⟨by rw [h1, ite_eq_right hb1], fun r hr _ => h2 r hr, h3⟩)
   by_cases h0 : b < 1
   · exact (IRS.ifT (K := 4) (by rw [hb, k1]; exact h0) (hF (by omega))).mono (by norm_num)
       (fun _ h => h)
@@ -97,7 +97,7 @@ theorem midS_irs (hI : IInv W c₀ c) (hK : Consts c) {m T b : ℕ} (hm : c.nreg
     · have hb1 : b = 1 := by omega
       refine (IRS.ifF (K := 4) (by rw [hb, k1]; exact h1) ((IRS.block ipMidB hI ?_).mono
         (K' := 4) (by simp [ipMidB]) (fun _ h => h))).mono le_rfl ?_
-      · simp [ipMidB, okB, okI, regI, upd, ipT2, ipTM, ipTm, ipTt, sw, IScr]
+      · simp [ipMidB, okB, okI, ipT2, ipTM, ipTm, ipTt, sw, IScr]
         simp only [ipTm, sw, Nat.reduceAdd] at hm
         rw [hm]; omega
       · rintro c' rfl
@@ -180,25 +180,25 @@ theorem slotSt_irs (hI : IInv W c₀ c) (hK : Consts c) {B t s : ℕ} (hB : c.nr
   refine IRS.seq (K₁ := 1) (K₂ := 4) (IRS.store hI₁ (by rw [a1]; unfold slotA; omega)) ?_
   rintro c₂ hI₂ - - rfl
   refine IRS.seq (K₁ := 1) (K₂ := 3) (IRS.instr1 hI₂ (i := .addN ipT ipT K1)
-    ⟨iT, by simp only [Config.nreg_mk]; rw [a1, e1]; unfold slotA; omega⟩) ?_
+    ⟨iT, by simp only; rw [a1, e1]; unfold slotA; omega⟩) ?_
   rintro c₃ hI₃ - - rfl
   refine IRS.seq (K₁ := 1) (K₂ := 2) (IRS.store hI₃ (by
-    simp only [regI, Config.nreg_mk, upd_same]; rw [a1]; unfold slotA; omega)) ?_
+    simp only [regI, upd_same]; rw [a1]; unfold slotA; omega)) ?_
   rintro c₄ hI₄ - - rfl
   refine IRS.seq (K₁ := 1) (K₂ := 1) (IRS.instr1 hI₄ (i := .addN ipT ipT K1)
-    ⟨iT, by simp only [regI, Config.nreg_mk, upd_same]; rw [upd_other _ _ _ nT1, a1, e1]
+    ⟨iT, by simp only [regI, upd_same]; rw [upd_other _ _ _ nT1, a1, e1]
             unfold slotA; omega⟩) ?_
   rintro c₅ hI₅ - - rfl
   refine (IRS.store hI₅ (by
-    simp only [regI, Config.nreg_mk, upd_same]; rw [upd_other _ _ _ nT1, a1]
+    simp only [regI, upd_same]; rw [upd_other _ _ _ nT1, a1]
     unfold slotA; omega)).mono le_rfl ?_
   rintro c' rfl
   refine ⟨?_, fun r hr => ?_⟩
-  · simp only [regI, Config.nmem_mk, Config.nreg_mk, upd_same, upd_other _ _ _ nT1,
+  · simp only [regI, upd_same, upd_other _ _ _ nT1,
       upd_other _ _ _ nTE, upd_other _ _ _ nTH]
     rw [a1, e1, a2 _ nTE, a2 _ nTH, a3]
     rfl
-  · simp only [regI, Config.nreg_mk]
+  · simp only [regI]
     rw [upd_other _ _ _ hr, upd_other _ _ _ hr, a2 r hr]
 
 /-! ## The head -/
@@ -244,7 +244,7 @@ theorem hdr_irs (hI : IInv W c₀ c) (hK : Consts c) (hd : c.nreg (sw 21) + 5 �
   have o : ∀ r, r ≠ ipM6 → r ≠ ipTM → r ≠ ipT2 → (regI c₂.nmem (.addN ipM6 ipTM K6) c₂.nreg) r =
       c₁.nreg r := fun r h1 h2 h3 => by
     simp only [regI]; rw [upd_other _ _ _ h1, b2 r h2 h3]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r hr => ?_, by simp only [Config.nmem_mk]; rw [b3, a11]⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, fun r hr => ?_, by simp only; rw [b3, a11]⟩
   · exact (o _ (by unfold ipB ipM6 sw; omega) (by unfold ipB ipTM sw; omega)
       (by unfold ipB ipT2 sw; omega)).trans a1
   · exact (o _ (by unfold pT ipM6 sw; omega) (by unfold pT ipTM sw; omega)
@@ -257,7 +257,7 @@ theorem hdr_irs (hI : IInv W c₀ c) (hK : Consts c) (hd : c.nreg (sw 21) + 5 �
       (by unfold ipKc ipT2 sw; omega)).trans a5
   · exact (o _ (by unfold ipM5 ipM6 sw; omega) (by unfold ipM5 ipTM sw; omega)
       (by unfold ipM5 ipT2 sw; omega)).trans a6
-  · simp only [regI, Config.nreg_mk, upd_same]
+  · simp only [regI, upd_same]
     rw [b1, k6]
   · exact (o r (by unfold ipM6 sw at *; omega) (by unfold ipTM sw at *; omega)
       (by unfold ipT2 sw at *; omega)).trans (a10 r hr)
@@ -284,11 +284,11 @@ theorem tbLd_irs (hI : IInv W c₀ c) {sr AT k s : ℕ} (hsr : sr < sw 4100 ∨ 
       first | exact Ne.symm h1 | exact Ne.symm h2 | exact Ne.symm h3 | exact Ne.symm h4
   have hsr' : sr ≠ 244108 ∧ sr ≠ 244104 ∧ sr ≠ 244111 := by unfold sw at hsr; omega
   refine (IRS.block (tbLd sr) hI ?_).mono (by simp [tbLd]) ?_
-  · simp [tbLd, okB, okI, regI, upd, ipS, ipA, ipT, ipF, ipJ, sw, IScr, hAT, hk, hs, hsr']
+  · simp [tbLd, okB, okI, regI, upd, ipS, ipA, ipT, ipF, ipJ, sw, IScr, hAT, hk, hs]
     omega
   · rintro c' rfl
     refine ⟨?_, ?_, ?_, hfr, rfl⟩
-    all_goals (try simp [tbLd, regB, regI, upd, ipS, ipA, ipT, ipF, ipJ, sw, hAT, hk, hs, hsr'])
+    all_goals (try simp [tbLd, regB, regI, upd, ipS, ipA, ipT, ipF, ipJ, sw, hAT, hk, hs])
     all_goals first | omega | (congr 1; omega)
 
 set_option maxHeartbeats 4000000 in
@@ -316,7 +316,6 @@ theorem tbTg_irs (hI : IInv W c₀ c) (hK : Consts c) {a : ℕ} (ha : c.nreg ipA
   · rintro c' rfl
     refine ⟨?_, ?_, ?_, ?_, hfr, rfl⟩
     all_goals (try simp [tbTg, regB, regI, upd, ipE, ipH, ipA, lsxE, lsxH, oE, oC, K1, sw, k1, ha])
-    all_goals (try (congr 1; omega))
 
 /-! ## The class test -/
 

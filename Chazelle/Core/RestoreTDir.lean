@@ -60,7 +60,7 @@ theorem wr_tTurnP : wr Bturn tTurnP = true := by decide
 /-- The direction procedure's precondition in a run. -/
 theorem locDPre_of (hE : TGood P W M N c₀) (hI : TInv W c₀ c) {c₁ : Config}
     (h00 : c₁.nreg 50000 = c.nreg 83000) (hm : c₁.nmem = c.nmem)
-    (hA : c₁.nreg ALLOC = c.nreg ALLOC) (he : c₁.nreg 50002 < M.W.n) :
+    (_hA : c₁.nreg ALLOC = c.nreg ALLOC) (he : c₁.nreg 50002 < M.W.n) :
     LocDPre P W c₁ := by
   obtain ⟨hMD, hwf⟩ := hI.modelDesc hE
   have hAW := hI.hw.1 ALLOC
@@ -70,7 +70,7 @@ theorem locDPre_of (hE : TGood P W M N c₀) (hI : TInv W c₀ c) {c₁ : Config
 
 /-- The turn code is `1` iff the turn is positive. -/
 theorem sgnCode_eq_one {x : ℝ} : sgnCode x = 1 ↔ 0 < x := by
-  unfold sgnCode; split_ifs <;> simp_all <;> linarith
+  unfold sgnCode; split_ifs <;> simp_all
 
 /-- **The turning tests meet their contract.** -/
 theorem turn_ok : TurnOK tTurnN tTurnP 5200 := by

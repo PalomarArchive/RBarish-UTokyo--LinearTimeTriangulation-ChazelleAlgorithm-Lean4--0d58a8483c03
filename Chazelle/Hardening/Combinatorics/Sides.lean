@@ -98,7 +98,7 @@ theorem ne_of_mem_triSides {P : Polygon} {t : Polygon.Triangle} (hv : P.validTri
 theorem nodup_triSides {P : Polygon} {t : Polygon.Triangle} (hv : P.validTriangle t) :
     (triSides t).Nodup := by
   obtain ⟨h1, h2, h3⟩ := index_ne_of_validTriangle hv
-  simp only [triSides, List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false,
+  simp only [triSides, List.nodup_cons, List.mem_cons, or_false,
     Sym2.eq_iff, not_or, not_and, List.not_mem_nil, not_false_eq_true, List.nodup_nil, and_true]
   omega
 
@@ -119,7 +119,7 @@ theorem count_sideList {P : Polygon} {T : List Polygon.Triangle}
     have hsl : sideList (t :: T) = triSides t ++ sideList T := by simp [sideList]
     rw [hsl, List.count_append, ih (fun u hu => hv u (List.mem_cons_of_mem _ hu)),
       List.countP_cons, count_triSides (hv t (List.mem_cons_self ..)) e]
-    split_ifs <;> simp_all <;> omega
+    split_ifs <;> simp_all; omega
 
 theorem length_sideList (T : List Polygon.Triangle) : (sideList T).length = 3 * T.length := by
   induction T with
@@ -190,7 +190,7 @@ theorem interior_triSet_subset (hP : P.Simple) (hT : P.Triangulates T) {t : Poly
 
 theorem triSet_subset_filled (hT : P.Triangulates T) {t : Polygon.Triangle} (ht : t ∈ T) :
     P.triSet t ⊆ P.filled :=
-  fun x hx => hT.2.2.1 ▸ ⟨t, ht, hx⟩
+  fun _x hx => hT.2.2.1 ▸ ⟨t, ht, hx⟩
 
 theorem disjoint_interior_of_ne (hT : P.Triangulates T) {t u : Polygon.Triangle} (ht : t ∈ T)
     (hu : u ∈ T) (htu : t ≠ u) : Disjoint (interior (P.triSet t)) (interior (P.triSet u)) :=
@@ -256,9 +256,9 @@ theorem side_eq_cycleEdge_of_mem_boundary (hP : P.Simple) (hT : P.Triangulates T
     obtain ⟨σ, hσ⟩ := exists_lerp_of_det_eq_zero hAB hcol.1
     obtain ⟨ρ, hρ⟩ := exists_lerp_of_det_eq_zero hAB hcol.2
     have hσ' : σ ≤ 0 ∨ 1 ≤ σ := by
-      by_contra hcon; push_neg at hcon; exact hvert k hk σ hcon.1 hcon.2 hσ
+      by_contra hcon; push Not at hcon; exact hvert k hk σ hcon.1 hcon.2 hσ
     have hρ' : ρ ≤ 0 ∨ 1 ≤ ρ := by
-      by_contra hcon; push_neg at hcon; exact hvert _ hk1 ρ hcon.1 hcon.2 hρ
+      by_contra hcon; push Not at hcon; exact hvert _ hk1 ρ hcon.1 hcon.2 hρ
     have hτ : τ = (1 - l) * σ + l * ρ := by
       apply lerp_injective hAB
       rw [← lerp_lerp, ← hσ, ← hρ]
@@ -338,7 +338,7 @@ theorem side_eq_cycleEdge_of_mem_boundary (hP : P.Simple) (hT : P.Triangulates T
       have hsq : 0 < l * det (P.vtx x) (P.vtx y) (P.vtx ((k + 1) % P.n)) ^ 2 :=
         mul_pos hl0' (lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hdq)))
       by_contra hc'
-      push_neg at hc'
+      push Not at hc'
       have := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - l) hc'
       linarith
     by_cases hpc : 0 < det (P.vtx x) (P.vtx y) (P.vtx k) * det (P.vtx x) (P.vtx y) c
@@ -348,7 +348,7 @@ theorem side_eq_cycleEdge_of_mem_boundary (hP : P.Simple) (hT : P.Triangulates T
         lt_of_le_of_ne (not_lt.1 hpc) (mul_ne_zero hdp hdc)
       have hprod := mul_pos_of_neg_of_neg hneg hpc'
       by_contra hh
-      push_neg at hh
+      push Not at hh
       have e2 : det (P.vtx x) (P.vtx y) (P.vtx k) *
           det (P.vtx x) (P.vtx y) (P.vtx ((k + 1) % P.n)) *
           (det (P.vtx x) (P.vtx y) (P.vtx k) * det (P.vtx x) (P.vtx y) c) =

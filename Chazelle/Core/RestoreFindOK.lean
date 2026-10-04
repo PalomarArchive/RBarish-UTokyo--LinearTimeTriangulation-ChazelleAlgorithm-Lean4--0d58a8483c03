@@ -138,13 +138,13 @@ theorem findOK_of {sh cu : Stmt} {Bs Bc Bo : Finset ℕ} {F G H : ℕ → ℕ} {
       (H (c.nreg 81003) + Nat.clog 2 (c.nreg 81003) + 1) ≤ W := hroom
   have hA : ∀ t, t < k → ArcOK E t := fun t ht => by
     have hch : (E.N.region E.r).chords ≠ [] := fun h => by
-      rw [hkdef] at ht; unfold kOf at ht; rw [if_pos h] at ht; omega
-    have hk' : k = (E.N.region E.r).arcs.length := by rw [hkdef]; unfold kOf; rw [if_neg hch]
+      rw [hkdef] at ht; unfold kOf at ht; rw [ite_eq_left h] at ht; omega
+    have hk' : k = (E.N.region E.r).arcs.length := by rw [hkdef]; unfold kOf; rw [ite_eq_right hch]
     exact hE.arcOK hch (by rw [← hk']; exact ht)
   have hPG : ∀ t, t < k → PGood E c₀ Kp t := fun t ht => by
     have hch : (E.N.region E.r).chords ≠ [] := fun h => by
-      rw [hkdef] at ht; unfold kOf at ht; rw [if_pos h] at ht; omega
-    have hk' : k = (E.N.region E.r).arcs.length := by rw [hkdef]; unfold kOf; rw [if_neg hch]
+      rw [hkdef] at ht; unfold kOf at ht; rw [ite_eq_left h] at ht; omega
+    have hk' : k = (E.N.region E.r).arcs.length := by rw [hkdef]; unfold kOf; rw [ite_eq_right hch]
     exact pgood_of hE hch (by rw [← hk']; exact ht) k0K_le
       (fun Cα N γ' hQ hcan hγ' hm => k1K_le hE hQ hcan hγ' hm)
   have hrun : FRS B P W c₀ (.seq aCntS (outerLoop cu (testS sh))) c₀

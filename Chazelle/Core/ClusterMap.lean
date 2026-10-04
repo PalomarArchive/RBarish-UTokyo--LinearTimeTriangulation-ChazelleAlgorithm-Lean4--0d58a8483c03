@@ -116,7 +116,7 @@ theorem exists_iterate_eq_self (hf : InjOn f N) {x : ℕ} (hx : x < N) :
 
 open Classical in
 /-- The minimal period of `x` (`1` if `x` is out of range). -/
-noncomputable def per (f : ℕ → ℕ) (N x : ℕ) : ℕ :=
+noncomputable def per (f : ℕ → ℕ) (_N x : ℕ) : ℕ :=
   if h : ∃ p, 0 < p ∧ f^[p] x = x then Nat.find h else 1
 
 theorem per_spec (hf : InjOn f N) {x : ℕ} (hx : x < N) :
@@ -125,7 +125,7 @@ theorem per_spec (hf : InjOn f N) {x : ℕ} (hx : x < N) :
   obtain ⟨p, hp, hpN, hpx⟩ := exists_iterate_eq_self hf hx
   have hex : ∃ p, 0 < p ∧ f^[p] x = x := ⟨p, hp, hpx⟩
   have hper : per f N x = Nat.find hex := by
-    unfold per; rw [dif_pos hex]
+    unfold per; rw [dite_eq_left hex]
   rw [hper]
   refine ⟨(Nat.find_spec hex).1, le_trans (Nat.find_min' hex ⟨hp, hpx⟩) hpN,
     (Nat.find_spec hex).2⟩
@@ -138,12 +138,12 @@ theorem per_pos (hf : InjOn f N) {x : ℕ} (hx : x < N) : 0 < per f N x := (per_
 theorem per_le (hf : InjOn f N) {x : ℕ} (hx : x < N) : per f N x ≤ N := (per_spec hf hx).2.1
 
 /-- No return before the period. -/
-theorem iterate_ne_of_lt_per (hf : InjOn f N) {x : ℕ} (hx : x < N) {j : ℕ} (hj0 : 0 < j)
+theorem iterate_ne_of_lt_per (_hf : InjOn f N) {x : ℕ} (_hx : x < N) {j : ℕ} (hj0 : 0 < j)
     (hj : j < per f N x) : f^[j] x ≠ x := by
   classical
   intro h
   have hex : ∃ p, 0 < p ∧ f^[p] x = x := ⟨j, hj0, h⟩
-  have hper : per f N x = Nat.find hex := by unfold per; rw [dif_pos hex]
+  have hper : per f N x = Nat.find hex := by unfold per; rw [dite_eq_left hex]
   have := Nat.find_min' hex ⟨hj0, h⟩
   omega
 

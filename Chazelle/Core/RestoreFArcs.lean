@@ -43,7 +43,7 @@ theorem FGood.end_ok (hE : FGood E c₀) {x : WPos}
   right
   have hp' : 0 < E.M.param (Qof E.P) x := by
     unfold normOf at hp; split_ifs at hp with hz
-    · simp [param_vtx] at hp
+    · simp at hp
     · exact hp
   rcases hE.kind with ⟨C, -, hM⟩ | hM
   · have hy' := hy C hM

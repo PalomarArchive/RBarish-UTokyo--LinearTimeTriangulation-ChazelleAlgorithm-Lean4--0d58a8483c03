@@ -77,9 +77,9 @@ theorem put1_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC + 1 
     exec_block
     all_goals try (config_simp; omega)
     refine ⟨rfl, ?_, fun r hr => ?_, ?_, rfl, rfl, rfl⟩
-    · config_simp <;> omega
+    · config_simp; omega
     · config_simp
-      simp only [upd, if_neg hr]
+      simp only [upd, ite_eq_right hr]
     · config_simp
   obtain ⟨c', k, ex, hk, h1, h2, h3, h4, h5, h6⟩ := ex
   refine IRS.ofExec hI ex (by omega) (fun r _ hr => h2 r hr) h4 (fun a ha => ?_) h5 h6
@@ -89,7 +89,7 @@ theorem put1_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC + 1 
   have h0 : c₀.nreg 9999 ≤ c.nreg 9999 := hI.hA
   have ha' : a < c₀.nreg 9999 := ha
   simp only [upd]
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- The registers of a slot. -/
 def SlotW (r : ℕ) : Prop := r = sV ∨ r = sA ∨ r = sX ∨ r = sN ∨ r = sE
@@ -100,7 +100,7 @@ theorem addrL_val (m f : ℕ → ℕ) (e : ℕ) (hk2 : f K2 = 2) (hk3 : f K3 = 3
   have hk2' : f 240615 = 2 := hk2
   have hk3' : f 240616 = 3 := hk3
   simp only [addrL, regB, regI, upd, sA, sX, sN, sE, K2, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, hk2', hk3']
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, hk2', hk3']
   exact ⟨by ring, congrArg m (by ring)⟩
 
 theorem addrL_other (m f : ℕ → ℕ) (e : ℕ) {q : ℕ} (hq : ¬ SlotW q) : regB m (addrL e) f q = f q :=
@@ -118,7 +118,7 @@ theorem addrL_ok (m f : ℕ → ℕ) (e : ℕ) (hk2 : f K2 = 2) (hk3 : f K3 = 3)
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [addrL, okB, okI, regI, upd, sA, sX, sN, sE, K2, K3, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, hk2', hk3']
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, hk2', hk3']
   exact ⟨s 4037 (by norm_num) (by norm_num), ⟨s 4034 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 4034 (by norm_num) (by norm_num), by omega⟩, ⟨s 4034 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 4034 (by norm_num) (by norm_num), by omega⟩, ⟨s 4034 (by norm_num) (by norm_num), by omega⟩,
@@ -128,7 +128,7 @@ theorem addrL_ok (m f : ℕ → ℕ) (e : ℕ) (hk2 : f K2 = 2) (hk3 : f K3 = 3)
 theorem labL_val (m f : ℕ → ℕ) (k : ℕ) :
     regB m (labL k) f sV = m (f sA + f k) := by
   simp only [labL, regB, regI, upd, sA, sV, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false]
 
 theorem labL_other (m f : ℕ → ℕ) (k : ℕ) {q : ℕ} (hq : ¬ SlotW q) : regB m (labL k) f q = f q :=
   regB_other m (labL k) f (fun i hi => by
@@ -139,7 +139,7 @@ theorem labL_other (m f : ℕ → ℕ) (k : ℕ) {q : ℕ} (hq : ¬ SlotW q) : r
 theorem labL_ok (m f : ℕ → ℕ) (k : ℕ) (hb : f sA + f k ≤ W) : okB W m (labL k) f := by
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
-  simp only [labL, okB, okI, regI, upd, sA, sV, sw] at hb ⊢
+  simp only [labL, okB, okI, sA, sV, sw] at hb ⊢
   exact ⟨⟨s 4034 (by norm_num) (by norm_num), hb⟩, s 4033 (by norm_num) (by norm_num), trivial⟩
 
 set_option maxHeartbeats 1000000 in
@@ -206,7 +206,7 @@ theorem slot_irs (hI : IInv W c₀ c) (hK : Consts c₀) {e k : ℕ} (he : ¬ Sl
         · show regB c₃.nmem (labL k) c₃.nreg sV = v
           rw [labL_val, eA, o3 k hk, hv]
           unfold slotVal
-          rw [if_pos ⟨hlt, hlt'⟩]
+          rw [ite_eq_left ⟨hlt, hlt'⟩]
         · show regB c₃.nmem (labL k) c₃.nreg q = c.nreg q
           rw [labL_other _ _ k hq, o3 q hq]
       · rw [o3 k hk, eN] at hlt'
@@ -217,12 +217,12 @@ theorem slot_irs (hI : IInv W c₀ c) (hK : Consts c₀) {e k : ℕ} (he : ¬ Sl
           rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
             simp [dstI, sV, sA, sX, sN, sE, sw]), v1, hv]
         unfold slotVal
-        rw [if_neg (fun h => hlt' h.2)]
+        rw [ite_eq_right (fun h => hlt' h.2)]
     · rw [o1 e he, o1 _ (nW _ (by simp))] at hlt
       refine IRS.skip hI₁ ⟨?_, o1, rfl⟩
       rw [v1, hv]
       unfold slotVal
-      rw [if_neg (fun h => hlt h.1)]
+      rw [ite_eq_right (fun h => hlt h.1)]
   · rintro c₂ hI₂ hA₂ hA₂' ⟨v2, o2, m2⟩
     have hK₂ := hK.fix hI₂
     have eA2 : c₂.nreg ALLOC = c.nreg ALLOC := o2 _ (nW _ (by simp))
@@ -285,7 +285,7 @@ theorem slots_irs : ∀ (l : List (ℕ × ℕ)) {c : Config}, IInv W c₀ c → 
       o1 _ (nW _ (by simp)) (by unfold ALLOC sw; omega)
     have rgL : c₁.nreg gL = c.nreg gL := o1 _ (nW _ (by simp)) (by unfold ALLOC gL sw; omega)
     have hmlow : ∀ a, a < c.nreg ALLOC → c₁.nmem a = c.nmem a := fun a ha => by
-      rw [m1]; simp only [upd]; rw [if_neg (by omega)]
+      rw [m1]; simp only [upd]; rw [ite_eq_right (by omega)]
     have hl' : ∀ q ∈ l, ¬ SlotW q.1 ∧ ¬ SlotW q.2 ∧ q.1 ≠ ALLOC ∧ q.2 ≠ ALLOC ∧
         c₁.nreg q.2 ≤ 3 := fun q hq => by
       obtain ⟨a, b, d, f, g⟩ := hl q (List.mem_cons_of_mem _ hq)
@@ -297,7 +297,7 @@ theorem slots_irs : ∀ (l : List (ℕ × ℕ)) {c : Config}, IInv W c₀ c → 
       fun a ha => by rw [f3 a (by omega), hmlow a ha], fun i hi => ?_⟩
     rcases i with _ | i
     · rw [f3 _ (by omega), m1]
-      simp only [upd, add_zero, if_true, List.getD_cons_zero]
+      simp only [upd, add_zero, ite_true, List.getD_cons_zero]
     · have hi' : i < l.length := by simp at hi; omega
       rw [show c.nreg ALLOC + (i + 1) = c₁.nreg ALLOC + i by rw [e1]; ring, f4 i hi',
         r300, r301, rgL, hmlow _ hgL]

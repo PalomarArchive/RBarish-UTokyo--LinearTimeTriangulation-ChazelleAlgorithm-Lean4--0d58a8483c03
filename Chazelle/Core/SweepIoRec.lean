@@ -52,7 +52,7 @@ theorem arrival_of_freeC (C : Chain) (hPC : C.P.Simple) {z : Point} {σ : ℝ}
   have hopen : ∀ s ∈ Set.Ioo (0 : ℝ) 1, Geometry.lerp z (rayPt z σ T) s ∈ C.dom := by
     intro s hs
     rw [show Geometry.lerp z (rayPt z σ T) s = rayPt z σ (s * T) by
-      apply Geometry.point_ext <;> simp [Geometry.lerp, rayPt] <;> ring]
+      apply Geometry.point_ext <;> simp [Geometry.lerp, rayPt]; ring]
     have hTu : T = u / 2 := rfl
     exact hsub ⟨mul_pos hs.1 hT, by have := hs.2; rw [hTu]; nlinarith⟩
   obtain ⟨p, t, hp, ht0, ht1, hpt, hl⟩ :=
@@ -198,17 +198,17 @@ theorem recS_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c₀) (h
     by_cases h1 : c₁.nreg qD < c₁.nreg K1
     · refine (IRS.ifT h1 (IRS.skip (K := 0) hI₁ ?_)).mono (by norm_num) (fun _ h => h)
       rw [q1, kk1] at h1
-      exact ⟨by rw [r1, if_neg (by omega)], fun _ _ => rfl, rfl⟩
+      exact ⟨by rw [r1, ite_eq_right (by omega)], fun _ _ => rfl, rfl⟩
     refine IRS.mono (K := 5) (IRS.ifF h1 ?_) (by norm_num) (fun _ h => h)
     by_cases h2 : c₁.nreg K1 < c₁.nreg qD
     · refine (IRS.ifT h2 (IRS.skip (K := 0) hI₁ ?_)).mono (by norm_num) (fun _ h => h)
       rw [q1, kk1] at h2
-      exact ⟨by rw [r1, if_neg (by omega)], fun _ _ => rfl, rfl⟩
+      exact ⟨by rw [r1, ite_eq_right (by omega)], fun _ _ => rfl, rfl⟩
     refine (IRS.ifF h2 (IRS.instr1 (i := .constN rho 0) hI₁ ⟨hrho, by omega⟩)).mono (by norm_num) ?_
     rintro c' rfl
     rw [q1, kk1] at h1 h2
     refine ⟨?_, fun r hr => ?_, rfl⟩
-    · show upd c₁.nreg rho 0 rho = _; rw [upd_same, if_pos (by omega)]
+    · show upd c₁.nreg rho 0 rho = _; rw [upd_same, ite_eq_left (by omega)]
     · show upd c₁.nreg rho 0 r = _; rw [upd_other _ _ _ hr]
   refine (IRS.seq (K₂ := 35024) st2 ?_).mono (by simp [recK]) (fun _ h => h)
   rintro c₂ hI₂ hA₂ - ⟨r2, k2, hm2⟩
@@ -293,13 +293,13 @@ theorem recS_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c₀) (h
   · refine (IRS.ifT h1 (IRS.skip (K := 0) hI₄ ?_)).mono (by norm_num) (fun _ h => h)
     rw [q4, kk4] at h1
     have hs : ¬ σ = 1 := fun h => by have := hq1.1 h; omega
-    exact hfin c₄ (by rw [v4L, if_neg hs]) (by rw [v4R, if_neg hs]) w4 (fun _ _ _ => rfl) rfl rfl
+    exact hfin c₄ (by rw [v4L, ite_eq_right hs]) (by rw [v4R, ite_eq_right hs]) w4 (fun _ _ _ => rfl) rfl rfl
   refine IRS.mono (K := 15) (IRS.ifF h1 ?_) (by norm_num) (fun _ h => h)
   by_cases h2 : c₄.nreg K1 < c₄.nreg qD
   · refine (IRS.ifT h2 (IRS.skip (K := 0) hI₄ ?_)).mono (by norm_num) (fun _ h => h)
     rw [q4, kk4] at h2
     have hs : ¬ σ = 1 := fun h => by have := hq1.1 h; omega
-    exact hfin c₄ (by rw [v4L, if_neg hs]) (by rw [v4R, if_neg hs]) w4 (fun _ _ _ => rfl) rfl rfl
+    exact hfin c₄ (by rw [v4L, ite_eq_right hs]) (by rw [v4R, ite_eq_right hs]) w4 (fun _ _ _ => rfl) rfl rfl
   rw [q4, kk4] at h1 h2
   have hs : σ = 1 := hq1.2 (by omega)
   refine (IRS.ifF (show ¬ c₄.nreg K1 < c₄.nreg qD by rw [q4, kk4]; omega)
@@ -311,10 +311,10 @@ theorem recS_irs {J : Merge.Junction} (hI : IInv W c₀ c) (hK : Consts c₀) (h
   refine hfin _ ?_ ?_ ?_ (fun r h1 h2 => ?_) rfl ?_
   · show regB c₄.nmem [.copyN rL zP, .copyN rR wP] c₄.nreg rL = _
     simp only [regB, regI]
-    rw [upd_other _ _ _ (by unfold rL rR sw; omega), upd_same, zp4, if_pos hs]
+    rw [upd_other _ _ _ (by unfold rL rR sw; omega), upd_same, zp4, ite_eq_left hs]
   · show regB c₄.nmem [.copyN rL zP, .copyN rR wP] c₄.nreg rR = _
     simp only [regB, regI]
-    rw [upd_same, upd_other _ _ _ (by unfold wP rL sw; omega), w4, if_pos hs]
+    rw [upd_same, upd_other _ _ _ (by unfold wP rL sw; omega), w4, ite_eq_left hs]
   · show regB c₄.nmem [.copyN rL zP, .copyN rR wP] c₄.nreg wP = _
     simp only [regB, regI]
     rw [upd_other _ _ _ (by unfold wP rR sw; omega), upd_other _ _ _ (by unfold wP rL sw; omega), w4]

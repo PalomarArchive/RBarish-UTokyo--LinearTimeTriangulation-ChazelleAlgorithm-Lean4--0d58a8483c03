@@ -42,13 +42,13 @@ def le3 (m : ℕ → ℕ) (T K a b : ℕ) : Bool :=
 
 theorem le3_total (m : ℕ → ℕ) (T K a b : ℕ) : (le3 m T K a b || le3 m T K b a) = true := by
   unfold le3 tle
-  split_ifs <;> simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.true_or, Bool.or_true,
-    Bool.false_or, Bool.or_false] <;> omega
+  split_ifs <;> simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.or_true,
+    Bool.or_false] <;> omega
 
 theorem le3_trans (m : ℕ → ℕ) (T K a b c : ℕ) (h1 : le3 m T K a b = true)
     (h2 : le3 m T K b c = true) : le3 m T K a c = true := by
   unfold le3 tle at *
-  split_ifs at h1 h2 ⊢ <;> simp only [decide_eq_true_eq, Bool.false_eq_true] at h1 h2 ⊢ <;> omega
+  split_ifs at h1 h2 ⊢ <;> simp only [decide_eq_true_eq] at h1 h2 ⊢ <;> omega
 
 /-- Load the triples of the two items into `70210 … 70215`. -/
 def ld3 : Stmt := block [.addN 70210 30000 30000, .addN 70210 70210 30000,
@@ -103,10 +103,10 @@ theorem ld3_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {T
   unfold ld3
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hT, ha, hb]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hT, ha, hb]
   all_goals first | rfl | (congr 1; ring)
 
@@ -127,17 +127,17 @@ theorem cmpT_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
   by_cases c2 : y0 < x0
   · refine spec_ifLtN_true (by rw [h11, h14]; exact c2) (spec_instr (Exec.constN hw _ _
       (Nat.zero_le _)) fun _ => ⟨by omega, ?_, fun r hr _ => by simp [hr], rfl, rfl, rfl, rfl⟩)
-    simp only [upd_same]; rw [if_neg]; omega
+    simp only [upd_same]; rw [ite_eq_right]; omega
   refine spec_ifLtN_false (by rw [h11, h14]; exact c2) ?_
   by_cases c3 : x1 < y1
   · refine spec_ifLtN_true (by rw [h12, h15]; exact c3) (spec_instr (Exec.constN hw _ _ hW)
       fun _ => ⟨by omega, ?_, fun r hr _ => by simp [hr], rfl, rfl, rfl, rfl⟩)
-    simp only [upd_same]; rw [if_pos]; omega
+    simp only [upd_same]; rw [ite_eq_left]; omega
   refine spec_ifLtN_false (by rw [h12, h15]; exact c3) ?_
   by_cases c4 : y1 < x1
   · refine spec_ifLtN_true (by rw [h12, h15]; exact c4) (spec_instr (Exec.constN hw _ _
       (Nat.zero_le _)) fun _ => ⟨by omega, ?_, fun r hr _ => by simp [hr], rfl, rfl, rfl, rfl⟩)
-    simp only [upd_same]; rw [if_neg]; omega
+    simp only [upd_same]; rw [ite_eq_right]; omega
   refine spec_ifLtN_false (by rw [h12, h15]; exact c4) ?_
   obtain ⟨c₁, k₁, e₁, hk₁, v14, v13, r₁, m₁, rr₁, rm₁, o₁⟩ : ∃ c₁ k₁, Exec P W
       (block [.addN 70210 30001 30001, .addN 70210 70210 30001, .addN 70210 70210 70216,
@@ -147,10 +147,10 @@ theorem cmpT_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
       c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output := by
     exec_block
     all_goals try omega
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hT, hb]; omega)
     refine ⟨rfl, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    all_goals simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hT, hb, h13]
     congr 1; ring
   have w₁ := e₁.wb_right
@@ -159,12 +159,12 @@ theorem cmpT_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
   · refine spec_ifLtN_true (by rw [v14, v13]; exact c5) (spec_instr (Exec.constN w₁ _ _
       (Nat.zero_le _)) fun _ => ⟨by omega, ?_, fun r hr hr' => ?_, by rw [m₁], by rw [rr₁],
         by rw [rm₁], by rw [o₁]⟩)
-    · simp only [upd_same]; rw [if_neg]; omega
+    · simp only [upd_same]; rw [ite_eq_right]; omega
     · simp only [upd_other _ _ _ hr]; exact r₁ r hr'
   · refine spec_ifLtN_false (by rw [v14, v13]; exact c5) (spec_instr (Exec.constN w₁ _ _ hW)
       fun _ => ⟨by omega, ?_, fun r hr hr' => ?_, by rw [m₁], by rw [rr₁], by rw [rm₁],
         by rw [o₁]⟩)
-    · simp only [upd_same]; rw [if_pos]; omega
+    · simp only [upd_same]; rw [ite_eq_left]; omega
     · simp only [upd_other _ _ _ hr]; exact r₁ r hr'
 
 set_option maxHeartbeats 4000000 in

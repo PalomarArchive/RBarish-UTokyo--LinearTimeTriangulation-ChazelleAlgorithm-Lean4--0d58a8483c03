@@ -55,12 +55,11 @@ theorem emit1_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
         c'.nmem = upd (upd c.nmem (R1 + c₀) z.1) (R2 + c₀) z.2 ∧ c'.rreg = c.rreg ∧
         c'.rmem = c.rmem ∧ c'.output = c.output := by
       exec_block
-      · config_simp; rw [hR1, hc]; omega
+      · rw [hR1, hc]; omega
       · config_simp; rw [hR2, hc]; omega
       · config_simp; rw [hc, h1]; omega
       · refine ⟨rfl, ?_, ?_, rfl, rfl, rfl⟩
         · config_simp; rw [hR2, hc, h1]
-          try (funext r; simp only [upd]; split_ifs <;> first | omega | rfl)
         · config_simp; rw [hR1, hc, hv1, hR2, hv2]
     refine ⟨c', _, .ifLtN_false ht e, by omega, fun r a b => ?_, rr', rm', o', ?_, fun t ht' => ?_,
       fun a ha => ?_⟩
@@ -113,14 +112,14 @@ theorem emitG_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
         rw [R₁ _ (by omega) (by omega), R₁ _ (by omega) (by omega), h0, hg, hg0]
         exact Nat.lt_irrefl 0
       refine ⟨_, _, .ifLtN_false ht (Exec.constN w₁ 110290 0 (Nat.zero_le _)), by omega,
-        (fun _ => by config_simp), (fun z hz => by rw [if_pos hg0] at hz; cases hz),
+        (fun _ => by config_simp), (fun z hz => by rw [ite_eq_left hg0] at hz; cases hz),
         (fun r hr => by config_simp; rw [upd_other _ _ _ hr]), rfl, rfl, rfl, rfl⟩
     · have ht : c₁.nreg 120012 < c₁.nreg 110245 := by
         rw [R₁ _ (by omega) (by omega), R₁ _ (by omega) (by omega), h0, hg]; omega
       refine ⟨_, _, .ifLtN_true ht (.skip w₁), by omega, fun hn => ?_, fun z hz => ?_,
         fun _ _ => rfl, rfl, rfl, rfl, rfl⟩
-      · rw [if_neg hg0] at hn; exact n₁ hn
-      · rw [if_neg hg0] at hz; exact s₁ z hz
+      · rw [ite_eq_right hg0] at hn; exact n₁ hn
+      · rw [ite_eq_right hg0] at hz; exact s₁ z hz
   rw [hg]
   have g1 : c₂.nreg 120011 = 1 := by rw [R₂.1 _ (by decide), R₁ _ (by omega) (by omega), h1]
   have g93 : c₂.nreg 110293 = R1 := by rw [R₂.1 _ (by decide), R₁ _ (by omega) (by omega), hR1]
@@ -150,7 +149,7 @@ def KInfo (C : Chain) (Q : Polygon) (N : NF) (X : ℝ) (bef aft j s : ℕ) : Pro
         q = j)
 
 /-- The five options emitted. -/
-def spRam (R bef6 aft6 j6 s6 befT aftT jT sT bef2 aft2 j2 s2 : ℕ) : List (Option (ℕ × ℕ)) :=
+def spRam (R _bef6 aft6 j6 s6 befT aftT jT sT bef2 _aft2 j2 s2 : ℕ) : List (Option (ℕ × ℕ)) :=
   [gOpt (if 0 < R then 1 else 0) aft6 befT, gOpt 1 aftT bef2,
     gOpt (if 0 < R ∧ s6 + sT = 0 then 1 else 0) j6 jT,
     gOpt (if sT + s2 = 0 then 1 else 0) jT j2, gOpt (if s6 + s2 = 0 then 1 else 0) j6 j2]
@@ -199,35 +198,35 @@ theorem spRam_eq {C : Chain} {Q : Polygon} {N : NF} (hN : IsNF (chainModel C) Q 
     have e1 : gOpt (if 0 < rT C then 1 else 0) aft6 befT = sp1 C Q N := by
       unfold sp1 gOpt
       by_cases hr : 0 < rT C
-      · rw [if_pos hr, if_neg one_ne_zero, if_pos ⟨hr, ⟨aft6, a6, A6⟩, ⟨befT, bT, BT⟩⟩, eA6, eBT]
-      · rw [if_neg hr, if_pos rfl, if_neg (fun h => hr h.1)]
+      · rw [ite_eq_left hr, ite_eq_right one_ne_zero, ite_eq_left ⟨hr, ⟨aft6, a6, A6⟩, ⟨befT, bT, BT⟩⟩, eA6, eBT]
+      · rw [ite_eq_right hr, ite_eq_left rfl, ite_eq_right (fun h => hr h.1)]
     have e2 : gOpt 1 aftT bef2 = sp2 C Q N := by
       unfold sp2 gOpt
-      rw [if_neg one_ne_zero, if_pos ⟨⟨aftT, aT, AT⟩, ⟨bef2, b2, B2⟩⟩, eAT, eB2]
+      rw [ite_eq_right one_ne_zero, ite_eq_left ⟨⟨aftT, aT, AT⟩, ⟨bef2, b2, B2⟩⟩, eAT, eB2]
     have e3 : gOpt (if 0 < rT C ∧ s6 + sT = 0 then 1 else 0) j6 jT = sp3 C Q N := by
       unfold sp3 gOpt
       by_cases hc : 0 < rT C ∧ s6 + sT = 0
       · have c6 : s6 = 0 := by omega
         have cT : sT = 0 := by omega
-        rw [if_pos hc, if_neg one_ne_zero, if_pos ⟨hc.1, i6.1 c6, iT.1 cT⟩, x6 (i6.1 c6), xT (iT.1 cT)]
-      · rw [if_neg hc, if_pos rfl,
-          if_neg (fun h => hc ⟨h.1, by rw [i6.2 h.2.1, iT.2 h.2.2]⟩)]
+        rw [ite_eq_left hc, ite_eq_right one_ne_zero, ite_eq_left ⟨hc.1, i6.1 c6, iT.1 cT⟩, x6 (i6.1 c6), xT (iT.1 cT)]
+      · rw [ite_eq_right hc, ite_eq_left rfl,
+          ite_eq_right (fun h => hc ⟨h.1, by rw [i6.2 h.2.1, iT.2 h.2.2]⟩)]
     have e4 : gOpt (if sT + s2 = 0 then 1 else 0) jT j2 = sp4 C Q N := by
       unfold sp4 gOpt
       by_cases hc : sT + s2 = 0
       · have cT : sT = 0 := by omega
         have c2 : s2 = 0 := by omega
-        rw [if_pos hc, if_neg one_ne_zero, if_pos ⟨iT.1 cT, i2.1 c2⟩, xT (iT.1 cT), x2 (i2.1 c2)]
-      · rw [if_neg hc, if_pos rfl,
-          if_neg (fun h => hc (by rw [iT.2 h.1, i2.2 h.2]))]
+        rw [ite_eq_left hc, ite_eq_right one_ne_zero, ite_eq_left ⟨iT.1 cT, i2.1 c2⟩, xT (iT.1 cT), x2 (i2.1 c2)]
+      · rw [ite_eq_right hc, ite_eq_left rfl,
+          ite_eq_right (fun h => hc (by rw [iT.2 h.1, i2.2 h.2]))]
     have e5 : gOpt (if s6 + s2 = 0 then 1 else 0) j6 j2 = sp5 C Q N := by
       unfold sp5 gOpt
       by_cases hc : s6 + s2 = 0
       · have c6 : s6 = 0 := by omega
         have c2 : s2 = 0 := by omega
-        rw [if_pos hc, if_neg one_ne_zero, if_pos ⟨i6.1 c6, i2.1 c2⟩, x6 (i6.1 c6), x2 (i2.1 c2)]
-      · rw [if_neg hc, if_pos rfl,
-          if_neg (fun h => hc (by rw [i6.2 h.1, i2.2 h.2]))]
+        rw [ite_eq_left hc, ite_eq_right one_ne_zero, ite_eq_left ⟨i6.1 c6, i2.1 c2⟩, x6 (i6.1 c6), x2 (i2.1 c2)]
+      · rw [ite_eq_right hc, ite_eq_left rfl,
+          ite_eq_right (fun h => hc (by rw [i6.2 h.1, i2.2 h.2]))]
     rw [e1, e2, e3, e4, e5]
   · have hA := arcs_le_one_of_empty hN hGM (Set.not_nonempty_iff_eq_empty.1 hne)
     obtain ⟨b6, a6, j6l, -⟩ := h6

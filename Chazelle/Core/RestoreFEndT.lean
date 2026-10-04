@@ -51,8 +51,8 @@ def endVal (s : ℕ) : Stmt :=
       (.ifLtN (s + 3) 81021 .skip (Stmt.block [.constN (s + 5) 1]))) .skip) .skip)
 
 theorem endVal_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FInv E.W c₀ c)
-    {s : ℕ} (hs : SReg s) (hs5 : SReg (s + 5)) (h5 : c.nreg (s + 5) = 0)
-    (hd : ∀ q, FFix q → q ≠ s + 5) (h8 : s + 8 ≠ s + 5) (h3 : s + 3 ≠ s + 5) (h4 : s + 4 ≠ s + 5) :
+    {s : ℕ} (_hs : SReg s) (hs5 : SReg (s + 5)) (h5 : c.nreg (s + 5) = 0)
+    (_hd : ∀ q, FFix q → q ≠ s + 5) (_h8 : s + 8 ≠ s + 5) (_h3 : s + 3 ≠ s + 5) (_h4 : s + 4 ≠ s + 5) :
     FRS B E.P E.W c₀ (endVal s) c 11 (fun c' => c'.nreg (s + 5) ≤ 1 ∧
       (c'.nreg (s + 5) = 1 ↔ (c.nreg (s + 8) = 0 ∧ 0 < c.nreg 83010 ∧ 0 < c.nreg 83011 ∧
         (0 < c.nreg (s + 4) ∨ c.nreg 81021 ≤ c.nreg (s + 3)))) ∧
@@ -151,12 +151,11 @@ theorem endRun_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
     rw [e₁]; simp [endCandL, regB, regI, upd, show s + 8 ≠ 81060 by omega,
       show s + 8 ≠ 81061 by omega, show s + 8 ≠ 81062 by omega, show s + 8 ≠ 81063 by omega]
   have u60 : c₁.nreg 81060 = c.nreg (s + 1) := by
-    rw [e₁]; simp [endCandL, regB, regI, upd, show (s + 1) ≠ s + 8 by omega]
+    rw [e₁]; simp [endCandL, regB, regI, upd]
   have u61 : c₁.nreg 81061 = c.nreg (s + 2) := by
-    rw [e₁]; simp [endCandL, regB, regI, upd, show (s + 2) ≠ s + 8 by omega,
-      show s + 2 ≠ 81060 by omega]
+    rw [e₁]; simp [endCandL, regB, regI, upd, show s + 2 ≠ 81060 by omega]
   have u62 : c₁.nreg 81062 = c.nreg 81152 := by
-    rw [e₁]; simp [endCandL, regB, regI, upd, Ne.symm h52, show s ≠ 81144 by omega]
+    rw [e₁]; simp [endCandL, regB, regI, upd, show s ≠ 81144 by omega]
   have u63 : c₁.nreg 81063 = σ := by rw [e₁]; simp [endCandL, regB, regI, upd]
   have f₁ : ∀ q, q ≠ s + 8 → ¬ VertW q → c₁.nreg q = c.nreg q := fun q h1 h2 => by
     unfold VertW at h2
@@ -178,7 +177,7 @@ theorem endRun_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
   have e₃ : ∀ q, c₃.nreg q = regB c₂.nmem [.copyN (s + 3) 83012, .copyN (s + 4) 83013]
       c₂.nreg q := fun q => by rw [h₃]
   have u3 : c₃.nreg (s + 3) = c₂.nreg 83012 := by
-    rw [e₃]; simp [regB, regI, upd, show s + 3 ≠ s + 4 by omega]
+    rw [e₃]; simp [regB, regI, upd]
   have u4 : c₃.nreg (s + 4) = c₂.nreg 83013 := by
     rw [e₃]; simp [regB, regI, upd, show (83013 : ℕ) ≠ s + 3 by omega]
   have f₃ : ∀ q, q ≠ s + 3 → q ≠ s + 4 → c₃.nreg q = c₂.nreg q := fun q h1 h2 => by

@@ -53,7 +53,7 @@ theorem idxOf_map_of_inj {α β : Type*} [BEq α] [LawfulBEq α] [BEq β] [Lawfu
     by_cases hx : x = a
     · subst hx; simp
     · have hfx : f x ≠ f a := fun e => hx (h x (mem_cons_self ..) e)
-      rw [if_neg (by simpa using hfx), if_neg (by simpa using hx),
+      rw [ite_eq_right (by simpa using hfx), ite_eq_right (by simpa using hx),
         ih (fun y hy => h y (mem_cons_of_mem _ hy))]
 
 theorem wposOf_even (L : List (ℕ × ℕ × ℕ)) (i : ℕ) : wposOf L (2 * i) = (crec L i).lpos := by
@@ -61,7 +61,7 @@ theorem wposOf_even (L : List (ℕ × ℕ × ℕ)) (i : ℕ) : wposOf L (2 * i) 
 
 theorem wposOf_odd (L : List (ℕ × ℕ × ℕ)) (i : ℕ) : wposOf L (2 * i + 1) = (crec L i).rpos := by
   simp only [wposOf]
-  rw [if_neg (by omega), show (2 * i + 1) / 2 = i by omega]
+  rw [ite_eq_right (by omega), show (2 * i + 1) / 2 = i by omega]
 
 theorem kl_eq (M : Model) (Q : Polygon) (L : List (ℕ × ℕ × ℕ)) (i : ℕ) :
     kl M Q L i = M.key Q (wposOf L (2 * i)) := by
@@ -107,7 +107,7 @@ theorem gmap_key {c : ℕ} (hc : c < 2 * L.length) :
     gmap M M' Q L (M.key Q (wposOf L c)) = M'.key Q (wposOf L c) := by
   have h : InS M Q L (M.key Q (wposOf L c)) := ⟨c, hc, rfl⟩
   unfold gmap
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (hK.eq_iff h.choose_spec.1 hc).2 h.choose_spec.2
 
 theorem gmap_lt {x y : ℝ} (hx : InS M Q L x) (hy : InS M Q L y) :

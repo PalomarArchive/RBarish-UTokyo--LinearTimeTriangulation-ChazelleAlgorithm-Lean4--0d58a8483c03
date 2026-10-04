@@ -76,7 +76,7 @@ theorem eventually_lt_of_back {a : Point} {σ τ : ℝ} {U : Set Point}
   have hu' : (0 : ℝ) < u := hu
   filter_upwards [Ioo_mem_nhdsLT (show τ - u < τ by linarith)] with s hs
   have := hsub (show τ - s ∈ Ioo (0 : ℝ) u from ⟨by linarith [hs.2], by linarith [hs.1]⟩)
-  rw [Set.mem_setOf_eq, rayPt_back, show τ - (τ - s) = s by ring] at this
+  rw [mem_ofPred_eq, rayPt_back, show τ - (τ - s) = s by ring] at this
   exact this
 
 section ChainModel
@@ -218,7 +218,7 @@ theorem mem_chord_of_genuine {e : Set Point} (he : e ∈ Merge.augChords C) {a :
   have hlr := hH.lt
   -- the points of the ray just before `w`
   have hpt : ∀ s, rayPt (rayPt a σ τ) (-σ) s = ((a.1 + σ * (τ - s), a.2) : Point) := by
-    intro s; apply point_ext <;> simp [rayPt] <;> ring
+    intro s; apply point_ext <;> simp [rayPt]; ring
   obtain ⟨s₁, hs₁, hs₁0⟩ := (hev.and self_mem_nhdsWithin).exists
   have hs₁0' : (0 : ℝ) < s₁ := hs₁0
   rw [hpt] at hs₁
@@ -249,7 +249,7 @@ theorem mem_chord_of_genuine {e : Set Point} (he : e ∈ Merge.augChords C) {a :
     have hq := hin (τ - (r - l)) (by linarith) (by linarith)
     apply hH.left_not
     have : rayPt a 1 (τ - (r - l)) = ((l, y) : Point) := by
-      apply point_ext <;> simp [rayPt, hy] <;> linarith
+      apply point_ext <;> simp [rayPt, hy]; linarith
     rw [← this]; exact hq
   · obtain ⟨s, hs0, hsε, hsl, -⟩ := hwend τ hτ
     nlinarith
@@ -270,7 +270,7 @@ theorem mem_chord_of_genuine {e : Set Point} (he : e ∈ Merge.augChords C) {a :
     have hq := hin (τ - (r - l)) (by linarith) (by linarith)
     apply hH.right_not
     have : rayPt a (-1) (τ - (r - l)) = ((r, y) : Point) := by
-      apply point_ext <;> simp [rayPt, hy] <;> linarith
+      apply point_ext <;> simp [rayPt, hy]; linarith
     rw [← this]; exact hq
 
 /-- **A genuine hit has an arrival position.** -/
@@ -315,7 +315,7 @@ theorem arrival_exists (hP : C.P.Simple) {a : Point} (ha : a.2 ≤ C.top.2) {σ 
   have hopen : ∀ s ∈ Ioo (0 : ℝ) 1, lerp w (rayPt w (-σ) (T / 2)) s ∈ C.dom := by
     intro s hs
     have e : lerp w (rayPt w (-σ) (T / 2)) s = rayPt a σ (T - s * (T / 2)) := by
-      apply point_ext <;> simp [lerp, rayPt, hw] <;> ring
+      apply point_ext <;> simp [lerp, rayPt, hw]; ring
     rw [e]
     exact hdom _ (by nlinarith [hs.2]) (by nlinarith [hs.1])
   obtain ⟨p, t, hp, ht, ht1, hpt, hl⟩ :=
@@ -417,7 +417,7 @@ theorem not_cut_of_edge (hP : C.P.Simple) {Q : Polygon} {F : Set (Set Point)}
   have hdist : ∀ α, |α| = δ → dist ((w.1 + α, w.2) : Point) w < r₀ := by
     intro α hα
     rw [Prod.dist_eq]
-    simp only [sub_self, dist_self, Real.dist_eq, add_sub_cancel_left]
+    simp only [dist_self, Real.dist_eq, add_sub_cancel_left]
     rw [hα, max_eq_left hδ0.le]; exact hδr
   have hno' := fun e he => hno e he
   -- `w` is an end of the chord

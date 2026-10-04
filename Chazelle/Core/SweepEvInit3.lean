@@ -73,7 +73,7 @@ theorem tabHead_val (m f : ℕ → ℕ) :
     Nat.reduceAdd, upd_same, ne_eq, upd_other, Nat.reduceEqDiff, not_false_eq_true]
   · simp only [K1, sw, Nat.reduceAdd] at h1; rw [h1]
   · simp only [TBR, TLR, iX, iA, iN, iV, sw, Nat.reduceAdd] at a b d e g i
-    simp only [upd_apply, if_neg a, if_neg b, if_neg d, if_neg e, if_neg g, if_neg i]
+    simp only [upd_apply, ite_eq_right a, ite_eq_right b, ite_eq_right d, ite_eq_right e, ite_eq_right g, ite_eq_right i]
 
 set_option maxRecDepth 20000 in
 /-- **The table of powers**: base `A₀` (the allocator), length `L = ⌈log₂ (a₁ + a₂ + 1)⌉`. -/
@@ -138,29 +138,29 @@ theorem tabS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
         have e₁ := Exec.addN (P := P) hwd iP TBR TLR (by rw [dB, hj]; omega)
         have e₂ := Exec.storeN (P := P) e₁.wb_right iP iX
         have e₃ := Exec.addN (P := P) e₂.wb_right iX iX iX (by
-          simp only [Config.nreg_mk]
+          simp only
           rw [upd_other _ _ _ (by swoInit3), hx]; omega)
         have e₄ := Exec.addN (P := P) e₃.wb_right TLR TLR K1 (by
-          simp only [Config.nreg_mk]
+          simp only
           rw [upd_other _ _ _ (by swoInit3), upd_other _ _ _ (by swoInit3), upd_other _ _ _ (by swoInit3),
             upd_other _ _ _ (by swoInit3), hj, d11]; omega)
         refine ⟨_, Exec.block_cons e₁ (Exec.block_cons e₂ (Exec.block_cons e₃
           (Exec.block_cons e₄ (Exec.block_nil e₄.wb_right)))), e₄.wb_right, ?_, ?_,
           fun t ht' => ?_, fun r a b c' => ?_, fun a ha => ?_, rr, rm, o⟩
-        · simp only [Config.nreg_mk, upd_same]
+        · simp only [upd_same]
           rw [upd_other _ _ _ (by swoInit3), upd_other _ _ _ (by swoInit3), upd_other _ _ _ (by swoInit3),
             upd_other _ _ _ (by swoInit3), hj, d11]
-        · simp only [Config.nreg_mk]
+        · simp only
           rw [upd_other _ _ _ (by swoInit3), upd_same, upd_other _ _ _ (by swoInit3), hx, pow_succ]; ring
-        · simp only [Config.nreg_mk, Config.nmem_mk, upd_same]
+        · simp only [upd_same]
           rw [upd_other _ _ _ (show iX ≠ iP by swoInit3), dB, hj]
           rcases Nat.lt_or_ge t j with h | h
           · rw [upd_other _ _ _ (by omega)]; exact htab t h
           · rw [show t = j by omega, upd_same, hx]
-        · simp only [Config.nreg_mk]
+        · simp only
           rw [upd_other _ _ _ c', upd_other _ _ _ a, upd_other _ _ _ b]; exact hr r a b c'
-        · simp only [Config.nmem_mk]
-          rw [upd_other _ _ _ (by simp only [Config.nreg_mk, upd_same]; rw [dB, hj]; omega)]
+        · simp only
+          rw [upd_other _ _ _ (by simp only [upd_same]; rw [dB, hj]; omega)]
           exact hm a ha)
       0 c₁ I₁ (Nat.zero_le _)
   -- the end of the loop
@@ -170,15 +170,15 @@ theorem tabS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     fun r h0 h1 h2 h3 h4 h5 h6 h7 => ?_, by simp only; rw [rr₂], by simp only; rw [rm₂],
     by simp only; rw [o₂]⟩
   · simp only [tabHead, List.length_cons, List.length_nil]; omega
-  · simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by swoInit3), hr₂ _ (by swoInit3) (by swoInit3) (by swoInit3), gB]
-  · simp only [Config.nreg_mk]; rw [upd_other _ _ _ (by swoInit3), hj]
-  · simp only [Config.nreg_mk, upd_same]; rw [upd_other _ _ _ (by swoInit3), hj, g9]
-  · simp only [Config.nmem_mk]
-    simp only [Config.nreg_mk] at ht
+  · simp only; rw [upd_other _ _ _ (by swoInit3), hr₂ _ (by swoInit3) (by swoInit3) (by swoInit3), gB]
+  · simp only; rw [upd_other _ _ _ (by swoInit3), hj]
+  · simp only [upd_same]; rw [upd_other _ _ _ (by swoInit3), hj, g9]
+  · simp only
+    simp only at ht
     rw [upd_other _ _ _ (by swoInit3), hj] at ht
     exact htab t ht
-  · simp only [Config.nmem_mk]; rw [hm₂ a ha]
-  · simp only [Config.nreg_mk]
+  · simp only; rw [hm₂ a ha]
+  · simp only
     rw [upd_other _ _ _ h0, hr₂ r h3 h7 h2]
     exact n₁ r h1 h2 h3 h4 h5 h6
 

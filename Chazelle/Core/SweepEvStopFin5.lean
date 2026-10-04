@@ -33,7 +33,7 @@ theorem slf_labSet2 (J : Merge.Junction) (Q : Polygon) (N : NF) (l₀ l₁ l₂ 
     labSet J Q N 2 l₀ l₁ l₂ l₃ =
       {regOf (chainModel J.right) Q N l₀, regOf (chainModel J.right) Q N l₁} := by
   ext V
-  simp only [labSet, Set.mem_image, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [labSet, Set.mem_image, mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨l, hl, rfl⟩
     rcases hl with ⟨-, rfl⟩ | ⟨-, rfl⟩ | ⟨h, -⟩ | ⟨h, -⟩

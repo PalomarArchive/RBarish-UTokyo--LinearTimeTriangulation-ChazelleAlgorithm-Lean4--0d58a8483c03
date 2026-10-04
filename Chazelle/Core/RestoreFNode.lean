@@ -331,7 +331,7 @@ theorem node_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B)
     have f' : ∀ q, q ≠ 81150 → c'.nreg q = c₆.nreg q := fun q hq => by
       rw [e']; simp [regB, regI, upd, hq]
     have v' : c'.nreg 81150 = (Nα.dnode k).lo := by
-      rw [e']; simp only [regB, regI, upd, if_true]; exact z18
+      rw [e']; simp only [regB, regI, upd, ite_true]; exact z18
     exact fin c' (fun q _ _ hq => f' q (fun e => hq (by unfold ScW; omega))) (Or.inl v')
       (fun h => absurd h h0)
 

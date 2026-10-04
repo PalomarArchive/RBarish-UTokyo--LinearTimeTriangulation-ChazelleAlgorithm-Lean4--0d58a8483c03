@@ -38,7 +38,7 @@ def modSub (r nr : ℕ) : Stmt := .ifLtN r nr .skip (.instr (.subN r r nr))
 /-- Run `S` if registers `a` and `b` are equal, `T` otherwise. -/
 def ifEq (a b : ℕ) (S T : Stmt) : Stmt := .ifLtN a b T (.ifLtN b a T S)
 
-theorem modSub_exec {P : Polygon} {W : ℕ} {r nr : ℕ} (hr : r ≠ nr) (c : Config)
+theorem modSub_exec {P : Polygon} {W : ℕ} {r nr : ℕ} (_hr : r ≠ nr) (c : Config)
     (hw : WordsBounded W c) (hv : c.nreg r < 2 * c.nreg nr) :
     ∃ c' k, Exec P W (modSub r nr) c c' k ∧ k ≤ 3 ∧ c'.nreg r = c.nreg r % c.nreg nr ∧
       (∀ r', r' ≠ r → c'.nreg r' = c.nreg r') ∧ c'.nmem = c.nmem ∧ c'.rreg = c.rreg ∧

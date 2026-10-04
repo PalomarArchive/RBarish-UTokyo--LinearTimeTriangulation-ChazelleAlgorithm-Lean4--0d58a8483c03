@@ -60,7 +60,7 @@ theorem kind0_cover (M : Model) {ks ke : ℝ} {e₀ v : ℕ} (he₀ : e₀ < M.W
       split_ifs with h
       · refine ⟨by linarith, ?_⟩
         rcases hin with hin | hin | hin
-        · unfold sideInArc at hin; rw [if_pos h] at hin; linarith [hin.2]
+        · unfold sideInArc at hin; rw [ite_eq_left h] at hin; linarith [hin.2]
         · linarith
         · linarith
       · left; linarith
@@ -91,10 +91,10 @@ theorem kind0_cover (M : Model) {ks ke : ℝ} {e₀ v : ℕ} (he₀ : e₀ < M.W
       rcases hp with hp | hp
       · have hp1 : (e₀ : ℝ) + 1 ≤ p := by exact_mod_cast hp.1
         refine ⟨hp.2, ?_⟩
-        unfold sideInArc; rw [if_neg hwrap.2]; exact Or.inl (by linarith)
+        unfold sideInArc; rw [ite_eq_right hwrap.2]; exact Or.inl (by linarith)
       · have hp2 : (p : ℝ) + 1 ≤ v := by exact_mod_cast hp
         refine ⟨by omega, ?_⟩
-        unfold sideInArc; rw [if_neg hwrap.2]; exact Or.inr (by linarith [hwrap.1])
+        unfold sideInArc; rw [ite_eq_right hwrap.2]; exact Or.inr (by linarith [hwrap.1])
     have := ncard_le_ncard hT (hfinI.subset fun p hp => hp.1)
     rw [ncard_coe_finset, Finset.card_union_of_disjoint, Nat.card_Ioo, Finset.card_range]
       at this
@@ -125,7 +125,7 @@ theorem chain_unc (C : Chain) :
 theorem interior_unc (Q : Polygon) :
     {p | p < (interiorModel Q).W.n ∧ ¬ (interiorModel Q).counted p}.ncard ≤ 7 := by
   have : {p | p < (interiorModel Q).W.n ∧ ¬ (interiorModel Q).counted p} = ∅ := by
-    ext p; simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_and, not_not]
+    ext p; simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and, not_not]
     intro _; trivial
   rw [this, ncard_empty]; omega
 

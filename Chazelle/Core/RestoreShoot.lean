@@ -60,7 +60,7 @@ theorem before_eventually {n p : ℕ} (hp : p < n) {l : ℝ} (hl0 : 0 ≤ l) (hl
     have hs0 : (0 : ℝ) < s := hs
     unfold sideInArc
     simp only [Nat.cast_zero, add_zero]
-    rw [if_neg (by linarith), hcast]
+    rw [ite_eq_right (by linarith), hcast]
     left; linarith [hs'.2]
   · have hq := prev_mod hp (show 1 ≤ p by omega)
     rw [hq]
@@ -103,10 +103,10 @@ theorem arc_after_key (hGM : GoodModel M) {Q : Polygon} {F : Set (Set Point)}
     refine ⟨U, hU, 0, 0, harc, ?_, ?_⟩
     · rcases Nat.eq_zero_or_pos p with rfl | hp0
       · right; simp
-      · left; unfold sideInArc; rw [if_neg (lt_irrefl _)]; left; exact_mod_cast hp0
+      · left; unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; left; exact_mod_cast hp0
     · filter_upwards [self_mem_nhdsWithin] with s hs
       have hs0 : (0 : ℝ) < s := hs
-      unfold sideInArc; rw [if_neg (lt_irrefl _)]; left; positivity
+      unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]; left; positivity
   · obtain ⟨X, hX, l, r, harc, hin⟩ :=
       (walkAx_of_goodModel hGM).arc_around hFam.2.1 hFam.1 hne hcut
     exact ⟨X, hX, l, r, harc, Or.inl hin, sideInArc_eventually_add hin⟩
@@ -539,7 +539,7 @@ noncomputable def chordOf (z : Point) (σ T : ℝ) : Set Point :=
 theorem mem_chordOf {z : Point} {σ T : ℝ} (hσ : σ = 1 ∨ σ = -1) (hT : 0 ≤ T) {x : Point} :
     x ∈ chordOf z σ T ↔ ∃ s, 0 ≤ s ∧ s ≤ T ∧ x = rayPt z σ s := by
   unfold chordOf Visibility.hseg
-  simp only [mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   rcases hσ with rfl | rfl
   · rw [min_eq_left (by linarith), max_eq_right (by linarith)]
     constructor

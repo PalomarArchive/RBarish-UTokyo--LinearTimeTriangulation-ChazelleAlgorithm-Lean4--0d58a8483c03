@@ -46,7 +46,7 @@ theorem end_not_mem_domL {S₁ : Set (Set Point)} (hS₁ : S₁ ⊆ Merge.augCho
   exact ⟨fun hd => hH.left_not (dom_left J hd hy), fun hd => hH.right_not (dom_left J hd hy)⟩
 
 /-- **A non-stop chord has an attachment on the open right stretch.** -/
-theorem stretch_endL (hP : J.P.Simple) (hT2 : TopStrict J.right) (hT1 : TopStrict J.left)
+theorem stretch_endL (hP : J.P.Simple) (_hT2 : TopStrict J.right) (hT1 : TopStrict J.left)
     {S₁ : Set (Set Point)} (hS₁ : S₁ ⊆ Merge.augChords J.left)
     (hS₁f : S₁.Finite) {e : Set Point} (he : e ∈ F₁plus J S₁) (hns : ¬ StopChordL J S₁ e) :
     ∃ (pB : ℕ) (tB : ℝ), SideAttach (chainModel J.whole).W e pB tB ∧

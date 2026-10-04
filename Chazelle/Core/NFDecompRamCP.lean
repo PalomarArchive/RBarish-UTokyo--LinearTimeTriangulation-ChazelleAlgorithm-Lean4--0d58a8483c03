@@ -59,7 +59,7 @@ theorem codeS_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB 
     have hw1 := e1.wb_right
     clear hw
     exec_block
-    · config_simp; rw [hxr1]; omega
+    · rw [hxr1]; omega
     · config_simp; rw [Machine.upd_other _ _ _ (Ne.symm hd.2.2.2), hxr1, hR1.one]; omega
     · refine ⟨by omega, by rw [m1], ?_, ?_⟩
       · refine (s1.mono (by simp)).trans ?_
@@ -162,12 +162,12 @@ theorem fillS_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB 
     · refine ifEqN_eq (by rw [r56, hR4.one]; exact hd) ?_
       exec_block
       refine ⟨by omega, ?_⟩
-      config_simp; rw [hlo, hhi, ite_eq_left hd, ite_eq_left hd, r53', r55']
+      rw [hlo, hhi, ite_eq_left hd, ite_eq_left hd, r53', r55']
     · refine ifEqN_ne (by rw [r56, hR4.one]; exact hd) ?_
       exec_block
       intro k' hk'
       refine ⟨by omega, ?_⟩
-      config_simp; rw [hlo, hhi, ite_eq_right hd, ite_eq_right hd, r53', r55']
+      rw [hlo, hhi, ite_eq_right hd, ite_eq_right hd, r53', r55']
   subst hc5
   have hw5 := e5.wb_right
   set c5 := { c4 with nreg := upd (upd c4.nreg 60057 lo) 60058 hi } with hc5def
@@ -245,7 +245,7 @@ theorem fillS_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB 
       rcases (show f = 12 ∨ f = 17 ∨ f = 18 ∨ (f ≠ 12 ∧ f ≠ 17 ∧ f ≠ 18) by omega) with
         h | h | h | ⟨h1, h2, h3⟩
       · subst h; simp
-      · subst h; simp [r59']
+      · subst h; simp
       · subst h; simp
       · simp [h1, h2, h3]
     · simp [hue]
@@ -440,8 +440,7 @@ theorem cpBody_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB
     have ht := tv_lt (m := c.nmem) (A := A) (f := 8) hc1
     have hc := tv_lt (m := c.nmem) (A := A) (f := 6) heR
     rcases hf with rfl | rfl | rfl | rfl | rfl <;>
-      simp only [cpv, nxt, next, nPend, rsOf, Chosen, ite_eq_left he, hc, ht, tv_lt heR, tv_lt htR,
-        tv_lt hc1] <;> norm_num <;> split_ifs <;> simp_all
+      simp only [cpv, nxt, next, nPend, rsOf, Chosen, ite_eq_left he, hc, ht, tv_lt heR, tv_lt htR] <;> norm_num
   unfold cpBody
   obtain ⟨c1, k1, e1, rfl, m1, s1, r66⟩ := ldF_rel (P := P) hw 60066 12 60020
     (by rw [show fb 12 = 60112 from rfl, hR.b 12 (by norm_num), h20]; omega)
@@ -510,7 +509,7 @@ theorem cpBody_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB
             by_cases hch : fv c.nmem A R 13 (fv c.nmem A R 8 (fv c.nmem A R 6 u)) = 1 ∧
                 fv c.nmem A R 9 (fv c.nmem A R 8 (fv c.nmem A R 6 u)) = fv c.nmem A R 6 u
             · rcases hcf with rfl | rfl | rfl | rfl | rfl <;> simp [hch, hr]
-            · rcases hcf with rfl | rfl | rfl | rfl | rfl <;> simp only [hr] <;> simp_all
+            · rcases hcf with rfl | rfl | rfl | rfl | rfl <;> simp only <;> simp_all
           · have : ¬ (f = 11 ∨ f = 12 ∨ f = 16) := fun hh => hcf (by unfold CPF; omega)
             rw [ite_eq_right (fun hh => this hh.2.2.2), ite_eq_right (fun hh => hcf hh.2)]
         · rw [ite_eq_right (fun hh => hue hh.2.2.1), ite_eq_right (fun hh => hue hh.1)]

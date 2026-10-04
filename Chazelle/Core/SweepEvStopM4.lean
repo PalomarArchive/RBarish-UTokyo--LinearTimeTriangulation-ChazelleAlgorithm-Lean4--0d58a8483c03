@@ -137,8 +137,8 @@ theorem endPos_pt {P : Polygon} {N : NF} (hN : IsNF (chainModel J.right) (Qof P)
   unfold endOrigin
   rw [show (2 * i + (1 - b)) / 2 = i by omega]
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hb with rfl | rfl
-  · rw [if_neg (by omega), if_neg (by omega)]
-  · rw [if_pos (by omega), if_pos rfl]
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+  · rw [ite_eq_left (by omega), ite_eq_left rfl]
 
 /-- The attachment of a chord record at its end. -/
 theorem endPos_attach {P : Polygon} {N : NF} (hN : IsNF (chainModel J.right) (Qof P) N) {i : ℕ}
@@ -178,8 +178,8 @@ theorem parent_key_iff (hP : J.P.Simple) {P : Polygon} {N : NF}
     rw [hpt] at hpa
     refine hiff.2 ?_
     rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hb with rfl | rfl
-    · rw [if_neg (by norm_num)] at hpa; exact Or.inr ⟨rfl, hpa⟩
-    · rw [if_pos rfl] at hpa; exact Or.inl ⟨rfl, hpa⟩
+    · rw [ite_eq_right (by norm_num)] at hpa; exact Or.inr ⟨rfl, hpa⟩
+    · rw [ite_eq_left rfl] at hpa; exact Or.inl ⟨rfl, hpa⟩
   · intro hsub
     have hend := hiff.1 hsub
     -- the chord is the chord of `C₂` seen from `a`
@@ -199,8 +199,8 @@ theorem parent_key_iff (hP : J.P.Simple) {P : Polygon} {N : NF}
       show (chainModel J.right).pos (Qof P) (endPos N i (1 - b)) = a
       rw [hpt]
       rcases hend with ⟨rfl, h⟩ | ⟨rfl, h⟩
-      · rw [if_pos rfl]; exact h
-      · rw [if_neg (by norm_num)]; exact h
+      · rw [ite_eq_left rfl]; exact h
+      · rw [ite_eq_right (by norm_num)]; exact h
     obtain ⟨e1, e2⟩ := hM.attach_unique (hS₂ hc) hAt hA' (by rw [hpa, hA.2.2.2.1])
     rw [e1, e2]
 

@@ -24,8 +24,8 @@ open Machine Machine.Stmt Programs SignK WalkKey
 
 /-! ## Geometry of the tests -/
 
-theorem vtxQ {P : Polygon} {C : Chain} (hC : C.P = Qof P) (hsn : C.s + C.m + 1 ≤ P.n) {j : ℕ}
-    (hj : j ≤ C.m + 1) (hjn : C.s + j < P.n) : (Qof P).vtx (C.s + j) = C.vertex j := by
+theorem vtxQ {P : Polygon} {C : Chain} (hC : C.P = Qof P) (_hsn : C.s + C.m + 1 ≤ P.n) {j : ℕ}
+    (_hj : j ≤ C.m + 1) (hjn : C.s + j < P.n) : (Qof P).vtx (C.s + j) = C.vertex j := by
   have hn : C.P.n = P.n := by rw [hC]; exact shear_n _ _
   rw [vertex_eq (by rw [hn]; exact hjn), hC]
 
@@ -192,7 +192,7 @@ theorem scan_succ_cand {C : Chain} {k : ℕ} {σ : ℝ} {j : ℕ} (h : Cand C k 
     scan C k σ (j + 1) = upd1 C k σ j (scan C k σ j) := by
   classical
   show (if Cand C k σ j then _ else _) = _
-  rw [if_pos h]
+  rw [ite_eq_left h]
   unfold upd1
   rcases scan C k σ j with _ | b <;> rfl
 
@@ -200,7 +200,7 @@ theorem scan_succ_not {C : Chain} {k : ℕ} {σ : ℝ} {j : ℕ} (h : ¬ Cand C 
     scan C k σ (j + 1) = scan C k σ j := by
   classical
   show (if Cand C k σ j then _ else _) = _
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 theorem candS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 3 ≤ W) {C : Chain}
     (hC : C.P = Qof P) (hsn : C.s + C.m + 1 ≤ P.n) {d j k : ℕ} (hj : j < C.m) (hk : k ≤ C.m)
@@ -258,13 +258,13 @@ theorem candS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : P.n + 3 ≤ W)
           unfold Bsc at hr; simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr; omega
         simp [this]
       · simp [k50]
-      · simp only [upd1, Enc, if_pos hn]
+      · simp only [upd1, Enc, ite_eq_left hn]
         simp [k51, k50]
     · have h0' : c₂.nreg 180078 = 0 := by have := mt t₂.1 hn; omega
       refine ⟨_, _, .ifLtN_false (by rw [hf, h11]; omega) (.seq e₁ (.seq e₂
         (.ifLtN_true (by rw [h0', k11]; omega) (.skip w₂)))), by omega,
         F₁.trans (sc_of_bt (by omega) F₂), k50, ?_⟩
-      simp only [upd1, Enc, if_neg hn]
+      simp only [upd1, Enc, ite_eq_right hn]
       exact ⟨k51, k52⟩
 
 /-! ## One step of the scan -/

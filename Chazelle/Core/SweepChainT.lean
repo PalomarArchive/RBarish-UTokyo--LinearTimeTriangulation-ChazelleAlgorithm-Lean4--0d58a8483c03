@@ -109,7 +109,7 @@ theorem super_region {M : Model} {F F' : Set (Set Point)} (hFF : F ⊆ F') {U : 
     (hU : U ∈ M.regions F') : ∃ V ∈ M.regions F, U ⊆ V := by
   obtain ⟨z, hz, rfl⟩ := hU
   have hsub : freeIn M.D F' ⊆ freeIn M.D F :=
-    Set.diff_subset_diff_right (Set.sUnion_mono hFF)
+    sdiff_subset_sdiff_right (Set.sUnion_mono hFF)
   refine ⟨connectedComponentIn (freeIn M.D F) z, ⟨z, hsub hz, rfl⟩, ?_⟩
   exact (isPreconnected_connectedComponentIn).subset_connectedComponentIn
     (mem_connectedComponentIn hz) ((connectedComponentIn_subset _ _).trans hsub)
@@ -125,7 +125,7 @@ theorem sub_region_side {M : Model} (hM : WalkAx M) {F F' : Set (Set Point)} (hF
   obtain ⟨z, hz, hzD⟩ := adm_mem_dom hM (hF' hc)
   obtain ⟨δ, h1, h2⟩ := ((hUs z hz hzD).and (hVs z hz hzD)).exists
   have hsub : freeIn M.D F' ⊆ freeIn M.D F :=
-    Set.diff_subset_diff_right (Set.sUnion_mono hFF)
+    sdiff_subset_sdiff_right (Set.sUnion_mono hFF)
   obtain ⟨w, -, rfl⟩ := hU
   exact subset_region hV isPreconnected_connectedComponentIn
     ((connectedComponentIn_subset _ _).trans hsub) h1 h2
@@ -435,7 +435,7 @@ theorem pt_mem_right_set2 (hP : J.P.Simple) {S₂ : Set (Set Point)}
   have hm2 : J.right.m = J.m₂ := rfl
   have hG : rL1 J = 2 * J.right.m - tpos J.right 0 ∧ rδ J = 7 ∧
       rL2 J = 2 * J.m₂ - (2 * J.right.m - tpos J.right 0) := by
-    unfold rL1 rδ rL2 at *; split_ifs at * <;> first | omega | exact ⟨rfl, rfl, rfl⟩
+    unfold rL1 rδ rL2 at *; split_ifs at * <;> first | omega
   obtain ⟨h1, h2, h3⟩ := hG
   obtain ⟨i, hi, hq⟩ : ∃ i, i < 2 * J.right.m ∧
       (6 + tpos J.right 0 + dq (rL1 J) (rδ J) d) % (chainModel J.right).W.n = i + 6 := by
@@ -542,7 +542,7 @@ theorem no_tie_at_top2 (hP : J.P.Simple) {S₂ : Set (Set Point)}
   have hprev : W.vtx ((P + W.n - 1) % W.n) = W₂.vtx ((P₂ + W₂.n - 1) % W₂.n) := by
     have := hC.sidePrev_eq hd (t := 0) hsec'
     unfold sidePrev at this
-    rwa [if_pos rfl, if_pos rfl] at this
+    rwa [ite_eq_left rfl, ite_eq_left rfl] at this
   -- the position of the walk of `C₂` at its top is a tour vertex
   have hP₂n : P₂ < W₂.n := Nat.mod_lt _ hC.n₂_pos
   obtain ⟨-, i, hi, hP₂i, -⟩ := pos_eq_vertex J.right hP J.right.sideBeta hP₂n le_rfl
@@ -1294,7 +1294,7 @@ theorem split_step (hP : J.P.Simple) {Q : Polygon} {S₂ : Set (Set Point)}
     refine rlabel_after2 J hP hS₂.2.1 hS₂.1 hd le_rfl zero_lt_one h1 ?_
     have e : 6 + tpos J.right 0 + dq (rL1 J) (rδ J) (rL1 J) =
         6 + tpos J.right 0 + rL1 J + rδ J := by
-      unfold dq; rw [if_neg (lt_irrefl _)]; ring
+      unfold dq; rw [ite_eq_right (lt_irrefl _)]; ring
     rw [e]; exact h2
   have hRLb : ∀ X, BeforeFaces (chainModel J.whole) Pu 0 G →
       BeforeFaces (chainModel J.right) k₁ 0 X → RLabel J S₂ G X := by
@@ -1302,7 +1302,7 @@ theorem split_step (hP : J.P.Simple) {Q : Polygon} {S₂ : Set (Set Point)}
     refine rlabel_before0_2 J hP hS₂.2.1 hS₂.1 hL1pos hd.le h1 ?_
     have e : 6 + tpos J.right 0 + (dq (rL1 J) (rδ J) (rL1 J - 1) + 1) =
         6 + tpos J.right 0 + rL1 J := by
-      unfold dq; rw [if_pos (by omega)]; omega
+      unfold dq; rw [ite_eq_left (by omega)]; omega
     rw [e]; exact h2
   -- the leaving edge at the split vertex is not above it
   have hwa : (chainModel J.whole).wa Pu = u := by
@@ -1310,7 +1310,7 @@ theorem split_step (hP : J.P.Simple) {Q : Polygon} {S₂ : Set (Set Point)}
   have hwb : ((chainModel J.whole).wb Pu).2 ≤ u.2 := by
     have e := hC.sideNext_eq hd
     have edq : dq (rL1 J) (rδ J) (rL1 J) = rL1 J + rδ J := by
-      unfold dq; rw [if_neg (lt_irrefl _)]
+      unfold dq; rw [ite_eq_right (lt_irrefl _)]
     obtain ⟨-, g2, -, -, -, -, -, v7⟩ := gap_walk J hδ
     rw [edq, g2] at e
     have e7 : sideNext W₂ 6 = J.right.sideTour J.right.sideBeta 1 := by

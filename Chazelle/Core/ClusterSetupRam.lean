@@ -142,9 +142,8 @@ theorem setupA_exec {c : Config} (hw : WordsBounded W c) (hB2 : c.nreg 130000 + 
     rfl⟩
   all_goals try (config_simp; done)
   all_goals try (config_simp; omega)
-  all_goals try (config_simp; congr 1; omega)
   unfold SetRG at hr
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 theorem kminS_exec {c : Config} (hw : WordsBounded W c) :
@@ -157,13 +156,13 @@ theorem kminS_exec {c : Config} (hw : WordsBounded W c) :
   · have e := Exec.copyN (P := P) hw 130015 130013
     refine ⟨_, 1 + 1, .ifLtN_true h e, by omega, e.wb_right, rfl, ?_, fun r hr => ?_, rfl, rfl,
       rfl⟩
-    · simp only [Config.nreg_mk, Machine.upd_same]; omega
-    · simp only [Config.nreg_mk, Machine.upd_other _ _ _ hr]
+    · simp only [Machine.upd_same]; omega
+    · simp only [Machine.upd_other _ _ _ hr]
   · have e := Exec.copyN (P := P) hw 130015 130011
     refine ⟨_, 1 + 2, .ifLtN_false h e, by omega, e.wb_right, rfl, ?_, fun r hr => ?_, rfl, rfl,
       rfl⟩
-    · simp only [Config.nreg_mk, Machine.upd_same]; omega
-    · simp only [Config.nreg_mk, Machine.upd_other _ _ _ hr]
+    · simp only [Machine.upd_same]; omega
+    · simp only [Machine.upd_other _ _ _ hr]
 
 /-- One clamped addition. -/
 theorem sBody_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1)
@@ -181,12 +180,12 @@ theorem sBody_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 
   · have e2 := Exec.copyN (P := P) e1.wb_right 130016 130011
     set c2 := { c1 with nreg := upd c1.nreg 130016 (c1.nreg 130011) }
     have e3 := Exec.addN (P := P) e2.wb_right 130091 130091 130001 (by
-      simp only [c2, c1, Config.nreg_mk, Machine.upd_other _ _ _ (show (130091 : ℕ) ≠ 130016 by omega),
+      simp only [c2, c1, Machine.upd_other _ _ _ (show (130091 : ℕ) ≠ 130016 by omega),
         Machine.upd_other _ _ _ (show (130001 : ℕ) ≠ 130016 by omega), hj, hone]; exact hjW)
     refine ⟨_, 1 + ((1 + 1) + 1), .seq e1 (.seq (.ifLtN_true h e2) e3), by omega, e3.wb_right,
       rfl, ?_, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
     · simp [c2, c1, hj, hone]
-    · simp only [c1, c2, Config.nreg_mk, Machine.upd_same, Machine.upd_other _ _ _
+    · simp only [c1, c2, Machine.upd_same, Machine.upd_other _ _ _
         (show (130016 : ℕ) ≠ 130091 by omega), Machine.upd_other _ _ _
         (show (130011 : ℕ) ≠ 130016 by omega)] at h ⊢
       rw [hmu] at h ⊢; rw [hacc, ha] at h
@@ -195,14 +194,14 @@ theorem sBody_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 
       rcases le_total (j * a) mu with h' | h'
       · rw [min_eq_left h'] at h; omega
       · rw [min_eq_right h'] at h; omega
-    · simp only [c1, c2, Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+    · simp only [c1, c2, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
   · have e3 := Exec.addN (P := P) e1.wb_right 130091 130091 130001 (by
-      simp only [c1, Config.nreg_mk, Machine.upd_other _ _ _ (show (130091 : ℕ) ≠ 130016 by omega),
+      simp only [c1, Machine.upd_other _ _ _ (show (130091 : ℕ) ≠ 130016 by omega),
         Machine.upd_other _ _ _ (show (130001 : ℕ) ≠ 130016 by omega), hj, hone]; exact hjW)
     refine ⟨_, 1 + ((0 + 2) + 1), .seq e1 (.seq (.ifLtN_false h (.skip e1.wb_right)) e3),
       by omega, e3.wb_right, rfl, ?_, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
     · simp [c1, hj, hone]
-    · simp only [c1, Config.nreg_mk, Machine.upd_same, Machine.upd_other _ _ _
+    · simp only [c1, Machine.upd_same, Machine.upd_other _ _ _
         (show (130016 : ℕ) ≠ 130091 by omega), Machine.upd_other _ _ _
         (show (130011 : ℕ) ≠ 130016 by omega)] at h ⊢
       rw [hmu, hacc, ha] at h
@@ -210,7 +209,7 @@ theorem sBody_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 
       rcases le_total (j * a) mu with h' | h'
       · rw [min_eq_left h'] at h ⊢; rw [min_eq_left (by omega)]
       · rw [min_eq_right h'] at h ⊢; omega
-    · simp only [c1, Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+    · simp only [c1, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
 
 /-- `s := min (a a) μ`. -/
 theorem sS_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1) {a mu : ℕ}
@@ -228,7 +227,7 @@ theorem sS_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1) 
     exec_block
     all_goals try omega
     refine ⟨rfl, ‹_›, rfl, by config_simp, by config_simp, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+    simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
   obtain ⟨c', k, e, hk, hw', hi', hn', h16', hfr', hm', hrr', hrm', ho'⟩ := forN (P := P) (W := W)
     (ri := 130091) (rn := 130015) (body := sBody)
     (fun j c' => WordsBounded W c' ∧ c'.nreg 130091 = j ∧ c'.nreg 130015 = a ∧
@@ -266,7 +265,7 @@ theorem LS_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1) 
     all_goals try (config_simp; omega)
     refine ⟨rfl, ‹_›, rfl, by config_simp, by config_simp, by config_simp; omega,
       fun r h1 h2 h3 => ?_, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2,
+    simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2,
       Machine.upd_other _ _ _ h3]
   have h2 : (1 : ℕ) < 2 := by omega
   obtain ⟨c', k, e, ⟨hw', j, hj, hp', hjx, hfr', hm', hrr', hrm', ho'⟩, htest, hk⟩ :=
@@ -289,7 +288,7 @@ theorem LS_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1) 
       · config_simp; rw [hj2, hone2]; omega
       · refine ⟨⟨‹_›, j + 1, by config_simp; rw [hj2, hone2], by config_simp; rw [hp2]; ring,
           by omega, fun r h1 h2 => ?_, hm2, hrr2, hrm2, ho2⟩, ?_⟩
-        · simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+        · simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
           exact hfr2 r h1 h2
         · config_simp; rw [hj2, hone2]; omega)
     ⟨hw1, 0, h17, by rw [h18]; rfl, Nat.zero_le _, fun _ _ _ => rfl, hm1, hrr1, hrm1, ho1⟩
@@ -313,7 +312,7 @@ theorem UB_exec {c : Config} (hw : WordsBounded W c)
   exec_block
   all_goals try (config_simp; omega)
   refine ⟨rfl, ‹_›, rfl, by config_simp; try omega, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+  simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
 
 /-- `L U`. -/
 theorem LUS_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1) {L U : ℕ}
@@ -331,7 +330,7 @@ theorem LUS_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1)
     exec_block
     all_goals try omega
     refine ⟨rfl, ‹_›, rfl, by config_simp, by config_simp, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
-    simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+    simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
   obtain ⟨c', k, e, hk, hw', hi', hn', h26', hfr', hm', hrr', hrm', ho'⟩ := forN (P := P) (W := W)
     (ri := 130094) (rn := 130017) (body := LUBody)
     (fun j c' => WordsBounded W c' ∧ c'.nreg 130094 = j ∧ c'.nreg 130017 = L ∧
@@ -349,7 +348,7 @@ theorem LUS_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1)
       · config_simp; rw [hi2, hone2]; omega
       · refine ⟨le_refl _, ‹_›, by config_simp; rw [hi2, hone2], by config_simp; exact hL2,
           by config_simp; rw [hacc2, hU2]; ring, fun r h1 h2 => ?_, hm2, hrr2, hrm2, ho2⟩
-        simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+        simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
         exact hfr2 r h1 h2)
     (j₀ := 0) ⟨hw1, h94, by rw [hr1 _ (by omega) (by omega)]; exact hL, by rw [h26]; simp,
       hr1, hm1, hrr1, hrm1, ho1⟩ (Nat.zero_le _)
@@ -367,7 +366,7 @@ theorem endB_exec {c : Config} (hw : WordsBounded W c)
   exec_block
   all_goals try (config_simp; omega)
   refine ⟨rfl, ‹_›, rfl, by config_simp, by config_simp, fun r h1 h2 => ?_, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk, Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
+  simp only [Machine.upd_other _ _ _ h1, Machine.upd_other _ _ _ h2]
 
 set_option maxHeartbeats 8000000 in
 /-- The slot bases. -/
@@ -382,7 +381,7 @@ theorem basesB_exec {c : Config} (hw : WordsBounded W c) {A0 U : ℕ} (hA : c.nr
   all_goals try (config_simp; omega)
   refine ⟨rfl, ‹_›, rfl, fun j hj => ?_, fun r hr => ?_, rfl, rfl, rfl⟩
   · interval_cases j <;> (config_simp; omega)
-  · simp only [Config.nreg_mk]
+  · simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 /-- The global values read from the entry configuration. -/

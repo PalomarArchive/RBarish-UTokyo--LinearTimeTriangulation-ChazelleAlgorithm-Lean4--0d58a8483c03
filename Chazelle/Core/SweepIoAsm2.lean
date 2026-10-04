@@ -60,8 +60,8 @@ theorem ksL_exec (c : Config) (hw : WordsBounded W c) (hW : 6 ≤ W) :
   all_goals try omega
   refine ⟨rfl, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, fun r hr => ?_, rfl, rfl, rfl, rfl⟩ <;> config_simp
   simp only [upd]
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-    if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+    ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem tHead_exec (c : Config) (hw : WordsBounded W c) (hk1 : c.nreg K1 = 1) {n : ℕ}
     (hn : c.nmem (c.nreg (sw 3)) + c.nmem (c.nreg (sw 4)) + 1 = n) (hW : 64 * n ≤ W) :

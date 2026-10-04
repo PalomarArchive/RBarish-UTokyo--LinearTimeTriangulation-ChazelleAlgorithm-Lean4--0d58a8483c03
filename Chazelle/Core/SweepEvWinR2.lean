@@ -284,7 +284,7 @@ theorem win_put1_irs (hI : IInv W c₀ c) (hK : Consts c) (hroom : c.nreg ALLOC 
     exec_block
     all_goals try (config_simp; omega)
     refine ⟨rfl, ?_, fun r hr => ?_, ?_, rfl, rfl, rfl⟩
-    · config_simp <;> omega
+    · config_simp; omega
     · config_simp
       simp only [upd, ite_eq_right hr]
     · config_simp

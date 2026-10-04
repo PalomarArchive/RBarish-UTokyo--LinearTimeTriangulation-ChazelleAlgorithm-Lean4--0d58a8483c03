@@ -84,7 +84,7 @@ theorem corr_left0 (hP : J.P.Simple) {S₁ : Set (Set Point)}
   · -- case Sh
     have hss : s = s' := (left_box_eq J hsl).symm
     have hA := agree_Sh hT hR.symm hℓ.le hℓ' hss hsl
-    rw [if_pos hsl, if_pos hsl, if_pos hsl]
+    rw [ite_eq_left hsl, ite_eq_left hsl, ite_eq_left hsl]
     refine ⟨hM, hM₁, hFs, hFf, hS₁, hS₁f, hg, hg', by rw [hn]; omega,
       by rw [hn₁]; omega, fun _ => rfl, fun h => absurd h (lt_irrefl 0), hA, ?_,
       hnoV _ (fun h0 => absurd h0 (by omega)), htrans, hnest⟩
@@ -95,8 +95,8 @@ theorem corr_left0 (hP : J.P.Simple) {S₁ : Set (Set Point)}
   by_cases hsl' : ℓ ≤ s'
   · -- case N
     have hA := agree_N hT hsl hsl'
-    rw [if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ s < ℓ by omega),
-      if_neg (show ¬ s < ℓ by omega), if_pos hsl', if_pos hsl', if_pos hsl']
+    rw [ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ s < ℓ by omega),
+      ite_eq_right (show ¬ s < ℓ by omega), ite_eq_left hsl', ite_eq_left hsl', ite_eq_left hsl']
     refine ⟨hM, hM₁, hFs, hFf, hS₁, hS₁f, hg, hg', by rw [hn]; omega,
       by rw [hn₁]; omega, fun _ => rfl, fun h => absurd h (lt_irrefl 0), hA, ?_,
       hnoV _ (fun _ => by push_cast; linarith), htrans, hnest⟩
@@ -108,9 +108,9 @@ theorem corr_left0 (hP : J.P.Simple) {S₁ : Set (Set Point)}
   have hA1 := agree_G1 hT hsl hsl'
   have hA2 := agree_G2 hT hℓ' hsl hsl'
   have hs'1 : 1 ≤ s' := by omega
-  rw [if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ s < ℓ by omega),
-    if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ ℓ ≤ s' by omega),
-    if_neg (show ¬ ℓ ≤ s' by omega), if_neg (show ¬ ℓ ≤ s' by omega)]
+  rw [ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ s < ℓ by omega),
+    ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ ℓ ≤ s' by omega),
+    ite_eq_right (show ¬ ℓ ≤ s' by omega), ite_eq_right (show ¬ ℓ ≤ s' by omega)]
   refine ⟨hM, hM₁, hFs, hFf, hS₁, hS₁f, hg, hg', by rw [hn]; omega,
     by rw [hn₁]; omega, fun h => absurd h (by norm_num), fun _ => by rw [hn₁]; omega, hA1, ?_,
     hnoV _ (fun h0 => absurd h0 (by omega)), htrans, hnest⟩

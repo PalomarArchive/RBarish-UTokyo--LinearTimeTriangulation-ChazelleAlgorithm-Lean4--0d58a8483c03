@@ -31,9 +31,9 @@ theorem dyadicCover_eq (lam b : ℕ) : ∀ x, dyadicCover lam b x = cover lam b 
   induction x using cover_ind (b := b) with
   | h x ih =>
     by_cases hx : x < b
-    · rw [dyadicCover, if_pos hx, cover_of_lt hx, greedyGrade_eq,
+    · rw [dyadicCover, ite_eq_left hx, cover_of_lt hx, greedyGrade_eq,
         ih _ (step_lt hx)]
-    · rw [dyadicCover, if_neg hx, cover_of_ge (by omega)]
+    · rw [dyadicCover, ite_eq_right hx, cover_of_ge (by omega)]
 
 /-! ## Nodes and shapes -/
 

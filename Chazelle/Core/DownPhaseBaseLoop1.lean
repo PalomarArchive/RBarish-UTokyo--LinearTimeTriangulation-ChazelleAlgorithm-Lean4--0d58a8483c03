@@ -56,7 +56,7 @@ theorem dBody1_exec {m₀ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
   have hle := rankF_le (keepX li n) L i
   obtain ⟨l1, l2, l3⟩ := hL i ht
   have hmL : ∀ q, q < 3 → d.nmem (B + 3 * i + q) = m₀ (B + 3 * i + q) := fun q hq => by
-    rw [hI.mem]; unfold mem1; rw [if_neg (by omega), if_neg (by omega)]
+    rw [hI.mem]; unfold mem1; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   have hW1 : 1 ≤ W := by omega
   -- load
   obtain ⟨d₁, k₁, e₁, hk₁, v12, v13, v14, v11, v15, r₁, m₁, rr₁, rm₁, o₁⟩ :=
@@ -122,12 +122,12 @@ theorem dBody1_exec {m₀ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
     cases hk : keepX li n x
     · -- dropped
       rw [hk] at hflag
-      simp only [Bool.false_eq_true, if_false] at hflag
+      simp only [Bool.false_eq_true, ite_false] at hflag
       have hn : ¬ d₃.nreg 200101 < d₃.nreg 200115 := by rw [h101, hflag]; omega
       obtain ⟨d₄, k₄, e₄, hk₄, w117, r₄, mm₄, rr₄, rm₄, o₄⟩ :=
         dDrop_exec (P := P) d₃ e₃.wb_right h117 h100 h101 (by omega)
       rw [← hx, hk] at hr
-      simp only [Bool.false_eq_true, if_false, Nat.add_zero] at hr
+      simp only [Bool.false_eq_true, ite_false, Nat.add_zero] at hr
       refine ⟨d₄, _, .ifLtN_false hn e₄, by omega, by omega, fun r a1 a2 a3 a4 => r₄ r a1,
         fun a => ?_, by rw [w117]; ring, ?_, ?_, rr₄, rm₄, o₄⟩
       · rw [mm₄, hm3]
@@ -138,7 +138,7 @@ theorem dBody1_exec {m₀ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
           (by norm_num) (by norm_num), hI.r119, hr]
     · -- kept
       rw [hk] at hflag
-      simp only [if_true] at hflag
+      simp only [ite_true] at hflag
       have hp : d₃.nreg 200101 < d₃.nreg 200115 := by rw [h101, hflag]; omega
       have h119 : d₃.nreg 200119 = B' + 3 * j := by
         rw [g3 _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -149,7 +149,7 @@ theorem dBody1_exec {m₀ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ ×
       obtain ⟨d₄, k₄, e₄, hk₄, w119, w117, w118, r₄, mm₄, rr₄, rm₄, o₄⟩ :=
         dKeep_exec (P := P) d₃ e₃.wb_right h119 h117 h118 h100 (by omega) (by omega) (by omega)
       rw [← hx, hk] at hr
-      simp only [if_true] at hr
+      simp only [ite_true] at hr
       refine ⟨d₄, _, .ifLtN_true hp e₄, by omega, by omega, r₄, fun a => ?_,
         by rw [w117]; ring, by rw [w118, hr], by rw [w119, hr]; ring, rr₄, rm₄, o₄⟩
       rw [mm₄, e12, e13, e14, hm3]

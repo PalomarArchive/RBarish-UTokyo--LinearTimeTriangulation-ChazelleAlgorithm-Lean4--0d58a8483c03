@@ -68,14 +68,14 @@ theorem item_pts_length (n : ℕ) : ∀ it : HostItem,
 theorem hostLeaves_take_succ (n C : ℕ) (H : Host) {i : ℕ} (hi : i < H.length) :
     hostLeaves n C 0 (H.take (i + 1)) = hostLeaves n C 0 (H.take i) ++
       itemLeaves n C (Host.pts n (H.take i)).length (H.getD i (.run 0 0)) := by
-  rw [List.take_succ, List.getElem?_eq_getElem hi, Option.toList_some, hostLeaves_append,
+  rw [List.take_add_one, List.getElem?_eq_getElem hi, Option.toList_some, hostLeaves_append,
     hostLeaves_single, Nat.zero_add, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
     Option.getD_some]
 
 theorem pts_take_succ (n : ℕ) (H : Host) {i : ℕ} (hi : i < H.length) :
     (Host.pts n (H.take (i + 1))).length = (Host.pts n (H.take i)).length +
       ((H.getD i (.run 0 0)).pts n).length := by
-  rw [List.take_succ, List.getElem?_eq_getElem hi, Option.toList_some, DownMath.pts_append,
+  rw [List.take_add_one, List.getElem?_eq_getElem hi, Option.toList_some, DownMath.pts_append,
     List.length_append, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
     Option.getD_some]
   simp [Host.pts]
@@ -112,7 +112,6 @@ theorem plItem_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw :
     exec_block
     all_goals try (config_simp; (try simp only [h08, q18]); omega)
     refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> config_simp <;> (try simp only [h08, q18])
-    all_goals rw [show addr + 1 + 1 = addr + 2 by omega]
   have fr₁ := exec_frameM e₁ (by decide : wrM (fun r => decide (219009 ≤ r ∧ r ≤ 219011) ||
     decide (r = 219021)) (block [.loadN 219009 219008, .addN 219021 219008 219018,
       .loadN 219010 219021, .addN 219021 219021 219018, .loadN 219011 219021]) = true)
@@ -146,7 +145,7 @@ theorem plItem_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw :
       all_goals try (config_simp; (try simp only [a05, a08, a18, a20]); omega)
       refine ⟨rfl, ?_, ?_, fun r h1 h2 => ?_, rfl⟩ <;> config_simp <;>
         (try simp only [a05, a08, a18, a20])
-      first | rfl | (simp only [Config.nreg_mk, Machine.upd_apply]; split_ifs <;> first | rfl | omega)
+      first | rfl | (simp only [Machine.upd_apply]; split_ifs <;> first | rfl | omega)
     subst hj₃
     exact ⟨d₃, e₃, b05, b08, gb, mb, exec_frameM e₃ (by decide)⟩
   cases it with
@@ -173,7 +172,7 @@ theorem plItem_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw :
       all_goals try (config_simp; (try simp only [t07, t11, q18]); omega)
       refine ⟨rfl, ?_, fun r h1 => ?_, rfl⟩ <;> config_simp <;> (try simp only [t07, t11, q18])
       · omega
-      · first | rfl | (simp only [Config.nreg_mk, Machine.upd_apply]; split_ifs <;> first | rfl | omega)
+      · first | rfl | (simp only [Machine.upd_apply]; split_ifs <;> first | rfl | omega)
     have ex₂ : Exec P W (.ifLtN 219009 219018
         (.seq plRun (block [.addN 219007 219007 219011, .addN 219007 219007 219018]))
         (block [.addN 219007 219007 219018])) d₁ d₃ (j₂ + j₃ + 1) :=
@@ -210,7 +209,7 @@ theorem plItem_exec {n C : ℕ} (hC : 1 ≤ C) (hn : 2 ≤ n) (d : Config) (hw :
       exec_block
       all_goals try (config_simp; (try simp only [k07, q18]); omega)
       refine ⟨rfl, ?_, fun r h1 => ?_, rfl⟩ <;> config_simp <;> (try simp only [k07, q18])
-      first | rfl | (simp only [Config.nreg_mk, Machine.upd_apply]; split_ifs <;> first | rfl | omega)
+      first | rfl | (simp only [Machine.upd_apply]; split_ifs <;> first | rfl | omega)
     have ex₂ : Exec P W (.ifLtN 219009 219018
         (.seq plRun (block [.addN 219007 219007 219011, .addN 219007 219007 219018]))
         (block [.addN 219007 219007 219018])) d₁ d₂ (j₂ + 2) := .ifLtN_false hk1 e₂

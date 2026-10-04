@@ -149,8 +149,8 @@ theorem setupS_exec (d : Config) (hw : WordsBounded W d)
     by rw [o _ (by decide), a99], by rw [n2.2.2.1, m1]⟩
   rw [n2.same, a24, a27, a22, a23]
   by_cases h1 : b5 = 1
-  · rw [if_pos h1, if_neg (by omega), if_neg (by omega)]
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1, ite_eq_right (by omega), ite_eq_right (by omega)]
+  · rw [ite_eq_right h1]
     split_ifs <;> omega
 
 end setup

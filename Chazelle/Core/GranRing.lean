@@ -100,8 +100,8 @@ theorem sideInArc_mono_iff {f : ℕ → ℝ} {A : ℕ}
   have e5 := key b i hb hi
   simp only [Nat.cast_lt]
   by_cases hab : a < b
-  · rw [if_pos (e1.2 hab), if_pos hab, e2, e3]
-  · rw [if_neg (mt e1.1 hab), if_neg hab, e2, e3]
+  · rw [ite_eq_left (e1.2 hab), ite_eq_left hab, e2, e3]
+  · rw [ite_eq_right (mt e1.1 hab), ite_eq_right hab, e2, e3]
 
 /-! ## The ring -/
 
@@ -173,7 +173,7 @@ theorem gap_of_pred_succ {Lv : ℕ → Prop} {A n p s : ℕ} (hn : n < A) (hnL :
 
 /-- If a non-live position has equal predecessor and successor, that is the only live
 position. -/
-theorem only_of_pred_eq_succ {Lv : ℕ → Prop} {A n p : ℕ} (hn : n < A) (hnL : ¬ Lv n)
+theorem only_of_pred_eq_succ {Lv : ℕ → Prop} {A n p : ℕ} (_hn : n < A) (hnL : ¬ Lv n)
     (hp : IsPredIn Lv A n p) (hs : IsSuccIn Lv A n p) {i : ℕ} (hi : i < A) (hiL : Lv i) :
     i = p := by
   by_contra hip
@@ -290,7 +290,7 @@ theorem pred_skip {Lv : ℕ → Prop} {A : ℕ} {nxt prv : ℕ → ℕ} (h : Rin
   have hp := h.pred hn hnL
   set p := prv n
   by_cases hDp : Dd p
-  · rw [if_pos hDp]
+  · rw [ite_eq_left hDp]
     have hpm : p = m := (hD p hDp).resolve_left hp.2.2.1
     have hpp := h.pred hp.1 hp.2.1
     set pp := prv p
@@ -319,7 +319,7 @@ theorem pred_skip {Lv : ℕ → Prop} {A : ℕ} {nxt prv : ℕ → ℕ} (h : Rin
     · have : j = p := by exact_mod_cast h2
       exact hjL.2 (this ▸ hDp)
     · exact hp.2.2.2 j hj hjL.1 h2
-  · rw [if_neg hDp]
+  · rw [ite_eq_right hDp]
     exact ⟨hp.1, ⟨hp.2.1, hDp⟩, hp.2.2.1, fun j hj hjL => hp.2.2.2 j hj hjL.1⟩
 
 /-- **The live successor after deleting at most two positions.** -/
@@ -330,7 +330,7 @@ theorem succ_skip {Lv : ℕ → Prop} {A : ℕ} {nxt prv : ℕ → ℕ} (h : Rin
   have hs := h.succ hn hnL
   set s := nxt n
   by_cases hDs : Dd s
-  · rw [if_pos hDs]
+  · rw [ite_eq_left hDs]
     have hsm : s = m := (hD s hDs).resolve_left hs.2.2.1
     have hss := h.succ hs.1 hs.2.1
     set ss := nxt s
@@ -360,7 +360,7 @@ theorem succ_skip {Lv : ℕ → Prop} {A : ℕ} {nxt prv : ℕ → ℕ} (h : Rin
     · have : j = s := by exact_mod_cast h2
       exact hjL.2 (this ▸ hDs)
     · exact hss.2.2.2 j hj hjL.1 h2
-  · rw [if_neg hDs]
+  · rw [ite_eq_right hDs]
     exact ⟨hs.1, ⟨hs.2.1, hDs⟩, hs.2.2.1, fun j hj hjL => hs.2.2.2 j hj hjL.1⟩
 
 end

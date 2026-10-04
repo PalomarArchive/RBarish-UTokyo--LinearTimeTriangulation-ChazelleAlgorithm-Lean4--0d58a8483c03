@@ -124,7 +124,7 @@ theorem ray_avoids (hM : WalkAx M) {S : Set (Set Point)} (hS : S ⊆ M.Adm) {p :
   have hnot : ∀ x, x.2 = w.2 → x ∉ M.D → f x ≤ 0 ∨ T ≤ f x := by
     intro x hx hxD
     by_contra hh
-    push_neg at hh
+    push Not at hh
     exact hxD (by rw [eq_rayPt hσ hx]; exact hdom _ hh.1 hh.2)
   have hfz : f (rayPt w σ s₀) = s₀ := by
     simp only [hf, rayPt_fst]
@@ -305,10 +305,10 @@ theorem arrive_other {D : Set Point} {Cα : Chain} (hsetD : ∀ x ∈ Cα.set, x
     have hfb := Cα.set_subset_box hfar
     rw [Chazelle.Chain.mem_box_iff] at hab hfb
     rw [Chazelle.Chain.mem_box_iff, hoy] at hob
-    push_neg at hob
+    push Not at hob
     have ho1 : Cα.radius ≤ |o.1| := by
       by_contra hh
-      push_neg at hh
+      push Not at hh
       exact absurd (hob hh) (not_le.2 hab.2)
     have e1 : o.1 = a.1 + σ * L₀ := by rw [ho, rayPt_fst]
     rw [rayPt_fst] at hfb
@@ -328,13 +328,13 @@ theorem side_out {d α v L : ℝ} (hd : 0 < d) (hdL : d < L) (hα : α = 0 ∨ L
     (hvL : v < L) : sideInArc d α v ↔ d < v := by
   unfold sideInArc
   rcases hα with rfl | hα
-  · rw [if_neg (by linarith)]
+  · rw [ite_eq_right (by linarith)]
     constructor
     · rintro (h | h)
       · exact h
       · linarith
     · exact Or.inl
-  · rw [if_pos (by linarith)]
+  · rw [ite_eq_left (by linarith)]
     exact ⟨fun h => h.1, fun h => ⟨h, by linarith⟩⟩
 
 /-- **All the candidate offsets left by the tests are on one side of the node chord.**  Offsets
@@ -432,11 +432,11 @@ theorem arc_after (hGM : GoodModel M) {Q : Polygon} {F : Set (Set Point)}
     · refine ⟨?_, ?_⟩
       · by_cases h0 : (p : ℝ) = 0
         · exact Or.inr (Or.inl h0)
-        · left; unfold sideInArc; rw [if_neg (lt_irrefl _)]
+        · left; unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]
           left; exact lt_of_le_of_ne (Nat.cast_nonneg p) (Ne.symm h0)
       · filter_upwards [self_mem_nhdsWithin] with ε hε
         have : (0 : ℝ) < ε := hε
-        unfold sideInArc; rw [if_neg (lt_irrefl _)]
+        unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]
         left; have := Nat.cast_nonneg (α := ℝ) p; linarith
   · obtain ⟨hca, hcb, -⟩ := WalkAx.arc_cuts hne harc
     have hpx : (p : ℝ) < p + t' := by linarith [ht'.1]

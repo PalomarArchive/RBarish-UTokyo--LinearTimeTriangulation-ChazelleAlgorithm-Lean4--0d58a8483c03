@@ -129,7 +129,7 @@ theorem setupB_exec (d : Config) (hw : WordsBounded W d) {K H SE : ℕ}
     ?_⟩ <;> config_simp
   all_goals first
     | (simp (config := { failIfUnchanged := false }) only [hK, hN, h1, hH, hSE, sizeB]; omega)
-    | (simp (config := { failIfUnchanged := false }) only [hK, hN, h1, hH, hSE]; done)
+    | (· simp (config := { failIfUnchanged := false }) only [hK, h1, hH, hSE])
 
 end exec
 

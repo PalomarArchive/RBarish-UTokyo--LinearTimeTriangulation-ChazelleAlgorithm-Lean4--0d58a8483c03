@@ -116,22 +116,22 @@ theorem slfPar_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
   unfold slfParS
   by_cases h0 : c.nreg oKd < c.nreg K1
   · have hk : c.nreg oKd ≠ 1 := by omega
-    rw [if_neg hk]
+    rw [ite_eq_right hk]
     exact (IRS.ifT h0 (scan hk)).mono (by omega) (fun _ h => h)
   · refine (IRS.ifF (K := if c.nreg oKd = 1 then 3 else κp * (N₂.nChords + 1) + 2) h0 ?_).mono
       (by split_ifs <;> omega) (fun _ h => h)
     by_cases h2 : c.nreg K1 < c.nreg oKd
     · have hk : c.nreg oKd ≠ 1 := by omega
-      rw [if_neg hk]
+      rw [ite_eq_right hk]
       exact IRS.ifT h2 (scan hk)
     · have hk : c.nreg oKd = 1 := by omega
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
       have hD1 : OrgD P J N₂ 1 (c.nreg oKk) (c.nreg oB) := hk ▸ hD
       have hkK : c.nreg oKk < N₂.nChords := (hD1.ok.2.2.1 rfl).1
       have hTW := E.hTW
       have hpar : IScr oPar := iscr_sw' (by norm_num) (by norm_num)
       refine IRS.ifF h2 ((IRS.block [.addN oPar oKk K1] hI
-        ⟨⟨hpar, by first | (rw [k1]; omega) | (simp only [regI]; rw [k1]; omega)⟩, trivial⟩).mono (by simp) ?_)
+        ⟨⟨hpar, by first | (rw [k1]; omega)⟩, trivial⟩).mono (by simp) ?_)
       rintro c' rfl
       have hv : regB c.nmem [.addN oPar oKk K1] c.nreg oPar = c.nreg oKk + 1 := by
         simp only [regB, regI, upd_same]; rw [k1]

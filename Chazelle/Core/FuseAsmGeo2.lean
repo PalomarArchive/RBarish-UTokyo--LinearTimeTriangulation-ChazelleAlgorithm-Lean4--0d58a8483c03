@@ -32,7 +32,7 @@ theorem walk_vtx_tpos (C : Chain) {k : ℕ} (hk : k ≤ C.m) :
   rw [this]
   unfold tourV
   rw [Nat.add_zero, Nat.mod_eq_of_lt (by omega)]
-  unfold sideE; rw [if_pos hk]
+  unfold sideE; rw [ite_eq_left hk]
 
 /-- **A chain vertex as a walk position.** -/
 theorem vpos (C : Chain) (Q : Polygon) {k : ℕ} (hk : k ≤ C.m) :
@@ -73,13 +73,13 @@ theorem ratio_mem {a b : ℝ} (hab : 0 < a * b) (hle : |b| ≤ |a|) (hne : a ≠
     0 ≤ b / a ∧ b / a < 1 := by
   rcases lt_or_gt_of_ne (show a ≠ 0 by rintro rfl; simp at hab) with ha | ha
   · have hb : b < 0 := by
-      by_contra h; push_neg at h; nlinarith
+      by_contra h; push Not at h; nlinarith
     rw [abs_of_neg ha, abs_of_neg hb] at hle
     refine ⟨le_of_lt (div_pos_of_neg_of_neg hb ha), ?_⟩
     rw [div_lt_one_of_neg ha]
     rcases lt_or_gt_of_ne hne with h' | h' <;> linarith
   · have hb : 0 < b := by
-      by_contra h; push_neg at h; nlinarith
+      by_contra h; push Not at h; nlinarith
     rw [abs_of_pos ha, abs_of_pos hb] at hle
     refine ⟨le_of_lt (div_pos hb ha), ?_⟩
     rw [div_lt_one ha]
@@ -93,8 +93,8 @@ theorem capPos₀ (Q : Polygon) (hgen : SharedGeneric J) (hx : SharedExtremum J)
       (chainModel J.left).param Q ⟨6 + tpos J.left J.m₁, h + 1⟩ < 1 ∧
       capOrigin J ∈ J.left.set := by
   obtain ⟨g1, g2, g3⟩ := hgen
-  have hnear : capNear J = sharedW J := by unfold capNear; exact if_neg hu
-  have hfar : capFar J = sharedU J := by unfold capFar; exact if_neg hu
+  have hnear : capNear J = sharedW J := by unfold capNear; exact ite_eq_right hu
+  have hfar : capFar J = sharedU J := by unfold capFar; exact ite_eq_right hu
   have hm := J.one_le_m₁
   set M := chainModel J.left
   have ha : M.W.vtx (6 + tpos J.left J.m₁) = sharedV J := walk_vtx_tpos J.left (by show J.m₁ ≤ J.m₁; exact le_rfl)
@@ -108,7 +108,7 @@ theorem capPos₀ (Q : Polygon) (hgen : SharedGeneric J) (hx : SharedExtremum J)
   have hpar : M.param Q ⟨6 + tpos J.left J.m₁, h + 1⟩ =
       ((sharedW J).2 - (sharedV J).2) / ((sharedU J).2 - (sharedV J).2) := by
     unfold Model.param Model.wa Model.wb; simp only
-    rw [ha, hb, if_neg (Ne.symm g1), hh, hnear]
+    rw [ha, hb, ite_eq_right (Ne.symm g1), hh, hnear]
   have hr := ratio_mem (a := (sharedU J).2 - (sharedV J).2) (b := (sharedW J).2 - (sharedV J).2)
     hx (not_lt.1 hu) (fun h => g3 (by linarith))
   have hco : capOrigin J = Geometry.lerp (sharedV J) (sharedU J)
@@ -117,7 +117,7 @@ theorem capPos₀ (Q : Polygon) (hgen : SharedGeneric J) (hx : SharedExtremum J)
   refine ⟨by rw [hpos, hh, hnear, hco], by rw [hpar]; exact hr.1, by rw [hpar]; exact hr.2, ?_⟩
   rw [hco, sharedV_left, sharedU_left]
   have := lerp_mem_set' J.left (k := J.m₁ - 1) (by show J.m₁ - 1 < J.m₁; omega) hr.1 hr.2.le
-  rwa [show J.m₁ - 1 + 1 = J.m₁ by omega] at this ⊢
+  rw [show J.m₁ - 1 + 1 = J.m₁ by omega] at this ⊢; assumption
 
 /-- **The cap query on `C₂`** (the nearer arm is `u`, the far arm `[v, w]` is on `C₂`). -/
 theorem capPos₁ (Q : Polygon) (hgen : SharedGeneric J) (hx : SharedExtremum J) (hu : NearU J)
@@ -127,8 +127,8 @@ theorem capPos₁ (Q : Polygon) (hgen : SharedGeneric J) (hx : SharedExtremum J)
       (chainModel J.right).param Q ⟨6 + tpos J.right 0, h + 1⟩ < 1 ∧
       capOrigin J ∈ J.right.set := by
   obtain ⟨g1, g2, g3⟩ := hgen
-  have hnear : capNear J = sharedU J := by unfold capNear; exact if_pos hu
-  have hfar : capFar J = sharedW J := by unfold capFar; exact if_pos hu
+  have hnear : capNear J = sharedU J := by unfold capNear; exact ite_eq_left hu
+  have hfar : capFar J = sharedW J := by unfold capFar; exact ite_eq_left hu
   have hm := J.one_le_m₂
   set M := chainModel J.right
   have ha : M.W.vtx (6 + tpos J.right 0) = sharedV J := by
@@ -143,7 +143,7 @@ theorem capPos₁ (Q : Polygon) (hgen : SharedGeneric J) (hx : SharedExtremum J)
   have hpar : M.param Q ⟨6 + tpos J.right 0, h + 1⟩ =
       ((sharedU J).2 - (sharedV J).2) / ((sharedW J).2 - (sharedV J).2) := by
     unfold Model.param Model.wa Model.wb; simp only
-    rw [ha, hb, if_neg (Ne.symm g2), hh, hnear]
+    rw [ha, hb, ite_eq_right (Ne.symm g2), hh, hnear]
   have hx' : 0 < ((sharedW J).2 - (sharedV J).2) * ((sharedU J).2 - (sharedV J).2) := by
     have := hx; unfold SharedExtremum at this; linarith [mul_comm ((sharedU J).2 - (sharedV J).2)
       ((sharedW J).2 - (sharedV J).2)]
@@ -161,8 +161,8 @@ theorem capDir_eq {ρ : ℕ} (h : ρ ≤ 1 ∧ (ρ = 1 ↔ ¬ (capNear J).1 < (c
     dirOf ρ = capDir J := by
   unfold dirOf capDir
   by_cases hc : (capNear J).1 < (capOrigin J).1
-  · rw [if_pos hc, if_neg (fun h1 => (h.2.1 h1) hc)]
-  · rw [if_neg hc, if_pos (h.2.2 hc)]
+  · rw [ite_eq_left hc, ite_eq_right (fun h1 => (h.2.1 h1) hc)]
+  · rw [ite_eq_right hc, ite_eq_left (h.2.2 hc)]
 
 end
 

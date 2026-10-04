@@ -30,29 +30,29 @@ theorem mem1_zero (m₀ : ℕ → ℕ) (li : Bool) (n : ℕ) (L : List (ℕ × �
     mem1 m₀ li n L B' X 0 a = m₀ a := by
   unfold mem1
   have h0 : rankF (keepX li n) L 0 = 0 := by simp [rankF]
-  rw [h0, if_neg (by omega), if_neg (by omega)]
+  rw [h0, ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem mem1_low {m₀ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ × ℕ × ℕ)} {B' X i a : ℕ}
     (h1 : a < B') (h2 : a < X) : mem1 m₀ li n L B' X i a = m₀ a := by
   unfold mem1
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem mem1_list {m₀ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ × ℕ × ℕ)} {B' X i a : ℕ}
     (h1 : B' ≤ a) (h2 : a < B' + 3 * rankF (keepX li n) L i) :
     mem1 m₀ li n L B' X i a = tw (keepL li n L) (a - B') := by
   unfold mem1
-  rw [if_pos ⟨h1, h2⟩]
+  rw [ite_eq_left ⟨h1, h2⟩]
 
 theorem mem2_low {m₁ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
     {SE' t a : ℕ} (h : a < SE') : mem2 m₁ li n L E SE' t a = m₁ a := by
   unfold mem2
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem mem2_in {m₁ : ℕ → ℕ} {li : Bool} {n : ℕ} {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
     {SE' t a : ℕ} (h1 : SE' ≤ a) (h2 : a < SE' + (dropE li n L (E.take t)).length) :
     mem2 m₁ li n L E SE' t a = (dropE li n L (E.take t)).getD (a - SE') 0 := by
   unfold mem2
-  rw [if_pos ⟨h1, h2⟩]
+  rw [ite_eq_left ⟨h1, h2⟩]
 
 set_option maxHeartbeats 16000000 in
 /-- **A1: `DropAugSpec`.** -/
@@ -82,7 +82,7 @@ theorem dropAug : DropAugSpec := by
   -- setup
   obtain ⟨c₁, k₁, e₁, hk₁, s100, s101, s105, s104, s106, s103, s136, s004, s121, s122, s9999,
       s006, s110, s111, s117, s118, s119, sfr, sin, sm, srr, srm, so⟩ :=
-    dSetup_exec (P := P) (SE := 0) c hw rfl rfl hlen hA (by omega) (by omega) hnW
+    dSetup_exec (P := P) c hw rfl rfl hlen hA (by omega) (by omega) hnW
   -- the bit
   obtain ⟨c₂, k₂, e₂, hk₂, b103, bfr, bm, brr, brm, bo⟩ :=
     dBit_exec (P := P) c₁ e₁.wb_right (by omega) s106 s105 s101 s103
@@ -143,17 +143,17 @@ theorem dropAug : DropAugSpec := by
         unfold mem2
         simp only [dropE, List.take_zero, List.filter_nil, List.map_nil, List.length_nil,
           Nat.add_zero]
-        rw [if_neg (by omega)] }
+        rw [ite_eq_right (by omega)] }
   have hrk : rankF (keepX li P.n) L K ≤ K := rankF_le _ _ _
   obtain ⟨c₅, k₅, e₅, hw₅, hI₅, h5t, hk₅, hk₅'⟩ := dLoop2_exec (P := P) (m₁ := m₁)
     (fun t ht => by
       rw [hm₁]; unfold mem1
-      rw [if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       exact BuildRam.seg_getD rfl (by omega))
     (by omega)
     (fun c' hc' => by
       rw [hm₁]; unfold mem1
-      rw [if_neg (by omega), if_pos (by omega), Nat.add_sub_cancel_left])
+      rw [ite_eq_right (by omega), ite_eq_left (by omega), Nat.add_sub_cancel_left])
     (by omega) hEl hperm (by omega) e₄.wb_right hI₂ m130
   -- the final configuration
   have g5 : ∀ r, (r < 200130 ∨ 200135 < r) → c₅.nreg r = c₄.nreg r := hI₅.fr
@@ -224,7 +224,7 @@ theorem dropAug : DropAugSpec := by
     · rw [f006]; show _ ≤ c₅.nreg 9999; rw [f9999]; omega
   · refine ⟨fun r hr hra => ?_, fun r hr => ?_, fun a ha => ?_, fun a ha => ?_, ?_, ?_, ?_⟩
     · have hr' : r < 200000 ∨ 210000 ≤ r := by
-        simp only [Finset.mem_singleton, bandOf, bDown] at hr
+        simp only [Finset.mem_singleton, bandOf] at hr
         omega
       rw [g51 r (by omega) (by omega) (by omega), sfr r hr' hra]
     · rw [hI₅.rr, mrr, hI₃.rr, brr, srr]

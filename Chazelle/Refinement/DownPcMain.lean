@@ -165,7 +165,7 @@ theorem granS_exec' {sG : Stmt} {κG : ℕ → ℕ} (hGm : GranMR sG κG) (c : C
   have hA₃ : c₃.nreg ALLOC = c₂.nreg ALLOC := by rw [r₃]; simp [upd, ALLOC]
   refine ⟨c₃, _, .seq e₁ (.seq e₂ e₃), by omega,
     (G₁.trans (G₂.trans G₃)).mono (by simp) (by omega), fun r hr h11 => ?_, N', ?_, ?_, hsub, hN3, hcon⟩
-  · rw [r₃]; simp only [upd, if_neg h11]
+  · rw [r₃]; simp only [upd, ite_eq_right h11]
     rw [F₂.1 r (by rw [hr]; exact band21_not_gran) (by unfold ALLOC bandOf at *; omega),
       r₁ r (by unfold bandOf at hr; omega)]
   · rw [v11, ← hA₁]; exact hN1
@@ -368,7 +368,7 @@ theorem pieceS_meetsH {O : OracleIface} {R : Polygon → ℕ → Config → Conf
       obtain ⟨hL0, hLg⟩ := hlc (by rw [i₁ _ (by norm_num) (by norm_num)]; exact hk0)
       refine ⟨[], N₂.F (chainModel CH) (Qof P), ?_, ?_, hout⟩
       · rw [hlog, hLg]; exact List.Forall₂.nil
-      · rw [pieceOf, if_pos hk0]
+      · rw [pieceOf, ite_eq_left hk0]
         show ([] : List Alg.MergeEv) = [] ∧ N₂.F (chainModel CH) (Qof P) = ∅
         refine ⟨rfl, Set.eq_empty_of_subset_empty ?_⟩
         rw [hL0] at hsubL
@@ -389,7 +389,7 @@ theorem pieceS_meetsH {O : OracleIface} {R : Polygon → ℕ → Config → Conf
         (by rw [i₁ _ (by norm_num) (by norm_num)]; exact hCs)
         (by rw [i₁ _ (by norm_num) (by norm_num)]; exact hCm)
       refine ⟨evs, N₂.F (chainModel CH) (Qof P), by rw [hlog]; exact hdec, ?_, hout⟩
-      rw [pieceOf, if_neg (by omega)]
+      rw [pieceOf, ite_eq_right (by omega)]
       simp only [Alg.PieceRun]
       refine ⟨N₀.F (chainModel CQ) (Qof P), hleafsrc, CQ, CH, hCQ, hCs, hCm, hCHP, hCHs, hCHm,
         ?_, hcan.1.1, hcan.2.1, hcan.2.2.1⟩

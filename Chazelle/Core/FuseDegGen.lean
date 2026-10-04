@@ -61,7 +61,7 @@ theorem sep_false (hM : WalkAx M) {F : Set (Set Point)} {c : Set Point} (hc : c 
   exact hne ((connectedComponentIn_eq (hU1 hu)).trans (connectedComponentIn_eq (hU2 hu)).symm)
 
 /-- The keys just before the end of an interval are inside it. -/
-theorem eventually_before_end {l r : ℝ} (hlr : l ≠ r) :
+theorem eventually_before_end {l r : ℝ} (_hlr : l ≠ r) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), sideInArc l r (r - ε) := by
   unfold sideInArc
   split_ifs with h
@@ -339,7 +339,7 @@ theorem offsets_side {d Up Dn : Set Point}
 
 /-- The sign case at a vertex whose left sector contains both horizontal directions. -/
 theorem sign_case {b c E W : Point} (hE2 : E.2 = 0) (hE1 : 0 < E.1) (hW2 : W.2 = 0) (hW1 : W.1 < 0)
-    (hbE : sideCcw b E c) (hbW : sideCcw b W c) (hb : b ≠ 0) (hc : c ≠ 0) :
+    (hbE : sideCcw b E c) (hbW : sideCcw b W c) (hb : b ≠ 0) (_hc : c ≠ 0) :
     (b.2 < 0 ∧ c.2 < 0) ∨ (0 < b.2 ∧ 0 < c.2) := by
   have hbb := Chazelle.Chain.sideDot_self_pos hb
   unfold sideCcw sideCross sideDot at *
@@ -422,7 +422,7 @@ theorem wedge_core (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Adm) (hfi
   set nx := sideNext M.W p with hnx
   set pv := sidePrev M.W p 0 with hpv
   have hpv' : pv = M.W.vtx ((p + M.W.n - 1) % M.W.n) := by
-    rw [hpv]; unfold sidePrev; rw [if_pos rfl]
+    rw [hpv]; unfold sidePrev; rw [ite_eq_left rfl]
   have hmodp : ((p + M.W.n - 1) % M.W.n + 1) % M.W.n = p := by
     rw [Nat.mod_add_mod, show p + M.W.n - 1 + 1 = p + M.W.n by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt hp]
@@ -457,7 +457,7 @@ theorem wedge_core (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Adm) (hfi
     unfold sideLeft sideLeftOf at hs1
     rw [hpt] at hs1
     have e : lerp a q s - a = s • (q - a) := by
-      apply Geometry.point_ext <;> simp [lerp] <;> ring
+      apply Geometry.point_ext <;> simp [lerp]
     rw [e, Chazelle.Chain.sideCcw_smul hs0] at hs1
     exact hs1
   have hBE : sideCcw B E Av := hdir hdE hAE hcE hqEa
@@ -485,7 +485,7 @@ theorem wedge_core (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.Adm) (hfi
       have hc : ((M.W.n - 1 : ℕ) : ℝ) = M.W.n - 1 := by rw [Nat.cast_sub (by omega)]; simp
       rw [hc, h0]
       unfold sideInArc
-      rw [if_neg (by push_cast; linarith)]
+      rw [ite_eq_right (by push_cast; linarith)]
       left; linarith
     · filter_upwards [eventually_before_end hVne, Ioo_mem_nhdsGT one_pos] with s h1 h2
       have e : (p + M.W.n - 1) % M.W.n = p - 1 := by
@@ -773,10 +773,10 @@ theorem key_sides {p pb : ℕ} (hpb : pb ≠ p) {tb t : ℝ} (htb : 0 ≤ tb) (h
   rcases lt_or_gt_of_ne hpb with h | h
   · have h' : (pb : ℝ) + 1 ≤ p := by exact_mod_cast h
     refine ⟨fun htu => ?_, fun htu => ?_⟩ <;> unfold sideInArc <;> split_ifs <;>
-      first | (constructor <;> linarith) | (left; linarith) | (right; linarith) | linarith
+      first | (constructor! <;> linarith)
   · have h' : (p : ℝ) + 1 ≤ pb := by exact_mod_cast h
     refine ⟨fun htu => ?_, fun htu => ?_⟩ <;> unfold sideInArc <;> split_ifs <;>
-      first | (constructor <;> linarith) | (left; linarith) | (right; linarith) | linarith
+      first | (constructor! <;> linarith) | (right; linarith)
 
 /-- A set of reals without three increasing elements has at most two elements. -/
 theorem ncard_le_two_of_no_three {S : Set ℝ}
@@ -893,7 +893,7 @@ theorem isPreconnected_half (z : Point) (r τ : ℝ) :
     IsPreconnected {y | y ∈ ball z r ∧ 0 < τ * (y.2 - z.2)} := by
   have hc : Convex ℝ {y : Point | 0 < τ * (y.2 - z.2)} := by
     intro y hy w hw a b ha hb hab
-    simp only [Set.mem_setOf_eq, Prod.snd_add, Prod.smul_snd, smul_eq_mul] at hy hw ⊢
+    simp only [mem_ofPred_eq, Prod.snd_add, Prod.smul_snd, smul_eq_mul] at hy hw ⊢
     have e : τ * (a * y.2 + b * w.2 - z.2) = a * (τ * (y.2 - z.2)) + b * (τ * (w.2 - z.2)) := by
       linear_combination (τ * z.2) * hab
     rw [e]

@@ -31,7 +31,7 @@ variable {P : Polygon} {W : ℕ}
 /-- **Map loop.**  If from every configuration of the frame with counter `j < n` the body stores
 `F j` at `bOut + j`, advances the counter and changes only registers in `Rg`, the loop stores
 `F j` for all `j ∈ [j₀, n)`. -/
-theorem mapLoop {ri rn : ℕ} {body : Stmt} {Rg : ℕ → Prop} (hri : Rg ri) (hrn : ¬ Rg rn)
+theorem mapLoop {ri rn : ℕ} {body : Stmt} {Rg : ℕ → Prop} (_hri : Rg ri) (hrn : ¬ Rg rn)
     {bOut n j₀ B : ℕ} (F : ℕ → ℕ) {c0 : Config} (hw0 : WordsBounded W c0)
     (hi0 : c0.nreg ri = j₀) (hn0 : c0.nreg rn = n) (hj₀ : j₀ ≤ n)
     (hbody : ∀ j c, j₀ ≤ j → j < n → WordsBounded W c → c.nreg ri = j →
@@ -104,7 +104,7 @@ theorem parStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
     exec_block
     refine ⟨rfl, ‹_›, by config_simp; rw [hOut, hzero], fun r hr => ?_, by config_simp; exact hone,
       rfl, rfl, rfl⟩
-    simp only [Machine.upd_apply, hr, if_false]
+    simp only [Machine.upd_apply, hr, ite_false]
   have hmem1 : ∀ a, a ≠ bOut → c1.nmem a = c.nmem a := by
     intro a ha; rw [h1m, Machine.upd_other _ _ _ ha]
   obtain ⟨c', k, e, hk, hw', -, hf', hI⟩ := mapLoop (P := P) (W := W) (ri := 130504)
@@ -198,7 +198,7 @@ theorem rowBody_exec {c0 c4 : Config} (hw4 : WordsBounded W c4) {bT n L j : ℕ}
   set c5 := { c4 with nreg := upd c4.nreg 130517 0 }
   have hf5 : PFr CellRG (fun a => bT + j * n + 0 ≤ a ∧ a < bT + j * n + n) c4 c5 :=
     PFr.nreg (PFr.refl c4) (fun r hr => by
-      simp only [c5, Machine.upd_apply]; unfold CellRG at hr; split_ifs <;> omega)
+      simp only [Machine.upd_apply]; unfold CellRG at hr; split_ifs <;> omega)
   obtain ⟨c6, k6, e6, hk6, hw6, hi6, hf6, hI6⟩ := mapLoop (P := P) (W := W) (ri := 130517)
     (rn := 130512) (body := cellBody) (Rg := CellRG) (by unfold CellRG; omega)
     (by unfold CellRG; omega) (bOut := bT + j * n) (n := n) (j₀ := 0) (B := 7)
@@ -250,7 +250,7 @@ theorem rowBody_exec {c0 c4 : Config} (hw4 : WordsBounded W c4) {bT n L j : ℕ}
       | skip
     · refine ⟨rfl, ‹_›, by config_simp; exact rb6, by config_simp; rw [rb6, rn6, Nat.succ_mul]; omega,
         by config_simp; rw [rj6, r16], fun r h1 h2 h3 => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Machine.upd_apply, h1, h2, h3, if_false]
+      simp only [Machine.upd_apply, h1, h2, h3, ite_false]
   subst hk7
   refine ⟨c7, 1 + (k6 + 3), .seq e0 (.seq e6 e7), by omega, hw7, h7j,
     by rw [h7a]; simp, h7b, ⟨fun r hr => ?_, ?_, ?_, ?_, fun a ha => ?_⟩, fun i hi x hx => ?_⟩
@@ -293,7 +293,7 @@ theorem upStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 =
   set c1 := { c with nreg := upd c.nreg 130517 0 }
   have hf1 : PFr UpRG (fun a => bT ≤ a ∧ a < bT + L * n) c c1 :=
     PFr.nreg (PFr.refl c) (fun r hr => by
-      simp only [c1, Machine.upd_apply]; unfold UpRG at hr; split_ifs <;> omega)
+      simp only [Machine.upd_apply]; unfold UpRG at hr; split_ifs <;> omega)
   obtain ⟨c2, k2, e2, hk2, hw2, -, hf2, hI2⟩ := mapLoop (P := P) (W := W) (ri := 130517)
     (rn := 130512) (body := row0Body) (Rg := UpRG) (by unfold UpRG; omega)
     (by unfold UpRG; omega) (bOut := bT) (n := n) (j₀ := 0) (B := 5) up e0.wb_right
@@ -334,7 +334,7 @@ theorem upStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 =
       | skip
     · refine ⟨rfl, ‹_›, by config_simp; exact rT2, by config_simp; rw [rT2, rn2], by
         config_simp; exact r12, fun r h1 h2 h3 => ?_, rfl, rfl, rfl, rfl⟩
-      simp only [Machine.upd_apply, h1, h2, h3, if_false]
+      simp only [Machine.upd_apply, h1, h2, h3, ite_false]
   have hf3 : PFr UpRG (fun a => bT ≤ a ∧ a < bT + L * n) c c3 :=
     ⟨fun r hr => (h3r r (by unfold UpRG at hr; omega) (by unfold UpRG at hr; omega)
       (by unfold UpRG at hr; omega)).trans (hf12.1 r hr), hrr3.trans hf12.2.1,

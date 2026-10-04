@@ -47,7 +47,7 @@ theorem sg_sep {M : Model} (hM : WalkAx M) {F : Set (Set Point)} (hF : F ⊆ M.A
   obtain ⟨R₂, hR₂, hS2⟩ := side_region_exists' hM hF1 hfin1 (mem_singleton e) (Or.inl rfl)
   have hne := side_regions_ne hM hF1 hfin1 (mem_singleton e) heA hR₂ hR₁ hS2 hS1
   have hsub : freeIn M.D F ⊆ freeIn M.D {e} :=
-    diff_subset_diff_right (sUnion_mono (singleton_subset_iff.2 he))
+    sdiff_subset_sdiff_right (sUnion_mono (singleton_subset_iff.2 he))
   -- a region of `F` on a side of `e` lies in the region of `{e}` on that side
   have into : ∀ {X R : Set Point} {ρ : ℝ}, X ∈ M.regions F → R ∈ M.regions {e} →
       SideOf M ρ e X → SideOf M ρ e R → X ⊆ R := by
@@ -277,7 +277,7 @@ theorem splitGapTask : SplitGapTask := by
     have hwb : ((chainModel J.whole).wb Pu).2 ≤ J.right.top.2 := by
       have e0 := hC.sideNext_eq hd
       have edq : dq (rL1 J) (rδ J) (rL1 J) = rL1 J + rδ J := by
-        unfold dq; rw [if_neg (lt_irrefl _)]
+        unfold dq; rw [ite_eq_right (lt_irrefl _)]
       obtain ⟨-, g2, -, -, -, -, -, v7⟩ := gap_walk J hδ
       rw [edq, g2] at e0
       have e7 : Chazelle.Chain.sideNext W₂ 6 = J.right.sideTour J.right.sideBeta 1 := by

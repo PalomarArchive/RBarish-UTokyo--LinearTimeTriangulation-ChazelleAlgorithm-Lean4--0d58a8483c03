@@ -154,7 +154,7 @@ theorem sidePt_one (W : Polygon) (p : ℕ) : sidePt W p 1 = W.vtx ((p + 1) % W.n
 span a piece of one walk edge, all of whose points are walk points with keys in the closed
 interval from `a` to `b`. -/
 theorem arcEdge_of_noVertex (W : Polygon) {a b : ℝ} (ha0 : 0 ≤ a) (han : a < W.n) (hb0 : 0 ≤ b)
-    (hbn : b < W.n) (hab : a ≠ b) (hnv : ∀ k : ℕ, k < W.n → ¬ sideInArc a b k) :
+    (hbn : b < W.n) (_hab : a ≠ b) (hnv : ∀ k : ℕ, k < W.n → ¬ sideInArc a b k) :
     ∀ z ∈ Chazelle.segment (hostPt W a) (hostPt W b), ∃ p, p < W.n ∧ ∃ t : ℝ, 0 ≤ t ∧ t < 1 ∧
       z = sidePt W p t ∧ (if a < b then a ≤ p + t ∧ p + t ≤ b else a ≤ p + t ∨ p + t ≤ b) := by
   set p := ⌊a⌋₊ with hpdef
@@ -171,13 +171,13 @@ theorem arcEdge_of_noVertex (W : Polygon) {a b : ℝ} (ha0 : 0 ≤ a) (han : a <
     by_cases hlt : a < b
     · have hbp : b ≤ p + 1 := by
         by_contra h
-        push_neg at h
+        push Not at h
         have hk : p + 1 < W.n := by
           have : ((p + 1 : ℕ) : ℝ) < W.n := by push_cast; linarith
           exact_mod_cast this
         apply hnv (p + 1) hk
-        unfold sideInArc; rw [if_pos hlt]; push_cast; exact ⟨hp1, h⟩
-      refine ⟨b - p, by linarith, by linarith, ?_, by rw [if_pos hlt]; ring⟩
+        unfold sideInArc; rw [ite_eq_left hlt]; push_cast; exact ⟨hp1, h⟩
+      refine ⟨b - p, by linarith, by linarith, ?_, by rw [ite_eq_left hlt]; ring⟩
       rcases hbp.lt_or_eq with hbp | hbp
       · have := hostPt_eq W (p := p) (t := b - p) (by linarith) (by linarith)
         rwa [show (p : ℝ) + (b - p) = b by ring] at this
@@ -192,13 +192,13 @@ theorem arcEdge_of_noVertex (W : Polygon) {a b : ℝ} (ha0 : 0 ≤ a) (han : a <
         by_contra h
         have hbpos : 0 < b := lt_of_le_of_ne hb0 (Ne.symm h)
         apply hnv 0 (by omega)
-        unfold sideInArc; rw [if_neg hlt]; right; simpa using hbpos
+        unfold sideInArc; rw [ite_eq_right hlt]; right; simpa using hbpos
       have hpn1 : p + 1 = W.n := by
         by_contra h
         have hk : p + 1 < W.n := by omega
         apply hnv (p + 1) hk
-        unfold sideInArc; rw [if_neg hlt]; left; push_cast; exact hp1
-      refine ⟨1, by linarith, le_rfl, ?_, by rw [if_neg hlt]; exact ⟨hb0', hpn1, rfl⟩⟩
+        unfold sideInArc; rw [ite_eq_right hlt]; left; push_cast; exact hp1
+      refine ⟨1, by linarith, le_rfl, ?_, by rw [ite_eq_right hlt]; exact ⟨hb0', hpn1, rfl⟩⟩
       rw [hb0', show (0 : ℝ) = ((0 : ℕ) : ℝ) + 0 by simp, hostPt_eq W le_rfl one_pos,
         Chazelle.Chain.sidePt_zero, sidePt_one, hpn1, Nat.mod_self]
   -- the points of the segment
@@ -241,7 +241,7 @@ noncomputable def hostPts (M : Model) (F : Set (Set Point)) (U : Set Point) : Li
 theorem hostKeyList_eq {F : Set (Set Point)} {U : Set Point} (h : (hostKeys M F U).Finite) :
     hostKeyList M F U = h.toFinset.sort (· ≤ ·) := by
   classical
-  unfold hostKeyList; rw [dif_pos h]
+  unfold hostKeyList; rw [dite_eq_left h]
 
 /-- A strictly sorted list: no element lies strictly (cyclically) between two consecutive
 entries. -/
@@ -259,13 +259,13 @@ theorem sorted_gap {L : List ℝ} (hmono : ∀ i j, i < j → j < L.length → L
     · exact lt_irrefl _ h
   unfold sideInArc
   by_cases hi1 : i + 1 < L.length
-  · rw [Nat.mod_eq_of_lt hi1, if_pos (hmono i (i + 1) (by omega) hi1)]
+  · rw [Nat.mod_eq_of_lt hi1, ite_eq_left (hmono i (i + 1) (by omega) hi1)]
     rintro ⟨h1, h2'⟩
     have := hle i j hi hj h1
     have := hle j (i + 1) hj hi1 h2'
     omega
   · have e : (i + 1) % L.length = 0 := by rw [show i + 1 = L.length by omega, Nat.mod_self]
-    rw [e, if_neg (not_lt.2 (hmono 0 i (by omega) hi).le)]
+    rw [e, ite_eq_right (not_lt.2 (hmono 0 i (by omega) hi).le)]
     rintro (h1 | h1)
     · have := hle i j hi hj h1; omega
     · have := hle j 0 hj (by omega) h1; omega
@@ -325,7 +325,7 @@ theorem three_le (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily Q F) (hne
   · obtain ⟨x, hx, hxin⟩ := hmid
     exact ⟨l, hl, r, hrk, x, hx, hlr, fun h => not_sideInArc_left l r (h ▸ hxin),
       fun h => not_sideInArc_right l r (h ▸ hxin)⟩
-  push_neg at hmid
+  push Not at hmid
   obtain ⟨pb, tb, hB, hBne⟩ := hM.other_attach (hF hc) hA₂
   have hf : (pb : ℝ) + tb ∈ hostKeys M F X := Or.inl ⟨c, hc, htc, pb, tb, hB, rfl⟩
   have hfr : (pb : ℝ) + tb ≠ r := by
@@ -442,12 +442,12 @@ theorem hostPts_simple (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFamily Q F
       refine ⟨p, hp, t, ht0, ht1, hzp, ?_⟩
       unfold InKeyIv
       by_cases h1 : i + 1 < N
-      · rw [if_pos h1]
+      · rw [ite_eq_left h1]
         rw [Nat.mod_eq_of_lt h1] at hkey
-        rwa [if_pos (hmono i (i + 1) (by omega) h1)] at hkey
-      · rw [if_neg h1]
+        rwa [ite_eq_left (hmono i (i + 1) (by omega) h1)] at hkey
+      · rw [ite_eq_right h1]
         rw [show i + 1 = N by omega, Nat.mod_self] at hkey
-        rwa [if_neg (not_lt.2 (hmono 0 i (by omega) hi).le)] at hkey
+        rwa [ite_eq_right (not_lt.2 (hmono 0 i (by omega) hi).le)] at hkey
     · right
       have hPa : hostPt M.W (κ i) = sidePt M.W p t := by rw [ha, hostPt_eq M.W hA.2.1 hA.2.2.1]
       have hPb : hostPt M.W (κ ((i + 1) % N)) = sidePt M.W p' t' := by

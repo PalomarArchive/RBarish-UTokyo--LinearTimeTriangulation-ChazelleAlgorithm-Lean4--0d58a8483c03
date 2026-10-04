@@ -28,12 +28,12 @@ variable {Q : Polygon}
 /-- The interior of the mirrored polygon. -/
 theorem mir_interior (Q : Polygon) :
     Q.mir.filled \ Q.mir.boundary = mir '' (Q.filled \ Q.boundary) := by
-  rw [mir_filled, mir_boundary, image_diff mir_injective]
+  rw [mir_filled, mir_boundary, image_sdiff mir_injective]
 
 theorem hitSet_mir (Q : Polygon) (p : Point) (σ : ℝ) :
     Visibility.hitSet Q.mir (mir p) (-σ) = Visibility.hitSet Q p σ := by
   ext t
-  simp only [Visibility.hitSet, mem_setOf_eq, ← mir_rayPt, mir_boundary, mem_image_mir, mir_mir]
+  simp only [Visibility.hitSet, mem_ofPred_eq, ← mir_rayPt, mir_boundary, mem_image_mir, mir_mir]
 
 theorem chordSet_mir (Q : Polygon) (i : ℕ) (σ : ℝ) :
     Visibility.chordSet Q.mir i (-σ) = mir '' Visibility.chordSet Q i σ := by
@@ -94,10 +94,10 @@ theorem walkMir_interior (hQ : Q.Simple) :
   unfold interiorWalk
   by_cases hQL : Mountain.LeftInside Q
   · have hM : ¬ Mountain.LeftInside Q.mir := fun h => hL.1 h hQL
-    rw [if_neg hM, if_pos hQL, FactsInterior.rev_vtx _ j (by rw [mir_n]; exact hj), mir_n,
+    rw [ite_eq_right hM, ite_eq_left hQL, FactsInterior.rev_vtx _ j (by rw [mir_n]; exact hj), mir_n,
       mir_vtx]
   · have hM : Mountain.LeftInside Q.mir := hL.2 hQL
-    rw [if_pos hM, if_neg hQL, FactsInterior.rev_vtx _ _ (by omega), mir_vtx,
+    rw [ite_eq_left hM, ite_eq_right hQL, FactsInterior.rev_vtx _ _ (by omega), mir_vtx,
       show Q.n - 1 - (Q.n - 1 - j) = j by omega]
 
 /-- **The interior model of the mirrored polygon is the mirrored interior model.** -/

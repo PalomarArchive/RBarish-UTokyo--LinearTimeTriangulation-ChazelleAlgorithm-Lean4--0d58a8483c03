@@ -30,6 +30,7 @@ variable {μ N : ℕ} {F : Type} [Fintype F] [DecidableEq F] {M : CombMap (Fin �
   {C : CoTree (starTree T a ha)} {R : BTree} {first : Fin μ → Fin N} {preE slot : ℕ → ℕ}
   {upT : ℕ → ℕ} {k c : ℕ} {P : Polygon} {W : ℕ}
 
+omit [Fintype F] [DecidableEq F] in
 /-- The number of splits is at most `2 μ / s`. -/
 theorem DInv.nsp_le {S : SS} {m : ℕ → ℕ} {stk : List (ℕ × ℕ)} {fin : Finset (ℕ × ℕ)}
     {D : Finset ℕ} {nsp : ℕ} (hD : DInv M T k c S m stk fin D nsp) (hs : 0 < S.s) :
@@ -38,6 +39,7 @@ theorem DInv.nsp_le {S : SS} {m : ℕ → ℕ} {stk : List (ℕ × ℕ)} {fin : 
   have := hD.sinv.pot2
   omega
 
+omit [Fintype F] [DecidableEq F] in
 /-- The stack in memory is the list of the invariant. -/
 theorem DInv.stk_eq {S : SS} {m : ℕ → ℕ} {stk : List (ℕ × ℕ)} {fin : Finset (ℕ × ℕ)}
     {D : Finset ℕ} {nsp : ℕ} (hD : DInv M T k c S m stk fin D nsp) :

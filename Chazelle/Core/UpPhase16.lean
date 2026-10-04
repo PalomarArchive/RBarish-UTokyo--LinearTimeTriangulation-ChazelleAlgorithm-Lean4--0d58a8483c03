@@ -91,20 +91,20 @@ theorem recA_exec {c : Config} (hw : WordsBounded W c) {A h g : ℕ}
   · config_simp; simp only [h07, h20]
   · config_simp; simp only [hA, h25]
   · config_simp; simp only [h05, h21, hA, h20, h22, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp
   · config_simp; simp only [hA, h05, h07, h20, h21, h22, h25, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h05, h07, h20, h21, h22, h25, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h05, h07, h20, h21, h22, h25, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h05, h07, h20, h21, h22, h25, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [hA, h05, h07, h20, h21, h22, h25, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · unfold RecRG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in
@@ -126,11 +126,11 @@ theorem copyBody_exec {c : Config} (hw : WordsBounded W c) {j T T' Al : ℕ}
   · config_simp; simp only [h50, h20]
   · config_simp; simp only [hA, h20]
   · config_simp; simp only [h50, h56, h57, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · config_simp; simp only [h50, h56, h57, Machine.upd_apply]
-    split_ifs <;> first | omega | rfl
+    split_ifs <;> first | omega
   · unfold CopyRG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in

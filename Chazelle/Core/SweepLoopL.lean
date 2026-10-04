@@ -63,7 +63,7 @@ theorem valid_of_vlabelL (hP : J.P.Simple) (hT1 : TopStrict J.left) {Q : Polygon
     (hF : (chainModel J.whole).ChordFamily Q (F₁plus J S₁)) {G L : Set Point}
     (hG : G ∈ (chainModel J.whole).regions (F₁plus J S₁))
     (hL : L ∈ (chainModel J.left).regions S₁) (hVL : VLabelL J S₁ G L) : ValidL J S₁ G L :=
-  ⟨fun V hV hR => label_of_vlabelL J hP hT1 hS₁ hF hG hL hV hVL hR, fun _ => Or.inl hVL⟩
+  ⟨fun _V hV hR => label_of_vlabelL J hP hT1 hS₁ hF hG hL hV hVL hR, fun _ => Or.inl hVL⟩
 
 /-- **Rule for faced sides** (top chords, shared chords, the start; λ := the region located in
 `N₂`): a label is valid. -/
@@ -71,7 +71,7 @@ theorem valid_of_rlabelL (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set 
     (hS₁ : S₁ ⊆ Merge.augChords J.left) (hS₁f : S₁.Finite) {G L : Set Point}
     (hG : G ∈ (chainModel J.whole).regions (F₁plus J S₁))
     (hL : L ∈ (chainModel J.left).regions S₁) (hR : LLabel J S₁ G L) : ValidL J S₁ G L :=
-  ⟨fun V hV hR' => label_left J hP hT1 hS₁ hS₁f hG hV hL hR' hR,
+  ⟨fun _V hV hR' => label_left J hP hT1 hS₁ hS₁f hG hV hL hR' hR,
     fun hU => absurd hR (hU L)⟩
 
 /-- **The middle region of a tie leaving the stretch** is valid for every `λ`. -/

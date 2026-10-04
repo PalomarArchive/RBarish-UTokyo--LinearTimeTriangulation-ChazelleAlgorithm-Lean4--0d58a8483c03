@@ -41,7 +41,7 @@ theorem getD_map_snd {newL : List (ℕ × (ℕ × ℕ × ℕ))} (i : ℕ) :
   cases newL[i]? <;> rfl
 
 /-- The positions of the new event codes. -/
-theorem wposOf_new {L₂ : List (ℕ × ℕ × ℕ)} {q : ℕ} (hq : q < 2 * L₂.length) :
+theorem wposOf_new {L₂ : List (ℕ × ℕ × ℕ)} {q : ℕ} (_hq : q < 2 * L₂.length) :
     wposOf (L ++ L₂) (2 * L.length + q) = endPos (L₂.getD (q / 2) (0, 0, 0)) (q % 2) := by
   have e2 : (2 * L.length + q) / 2 = L.length + q / 2 := by omega
   have e3 : (2 * L.length + q) % 2 = q % 2 := by omega

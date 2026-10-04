@@ -49,11 +49,11 @@ theorem setL_val (m f : ℕ → ℕ) {md nf nr e t : ℕ} (hmd : OutL md) (hnf :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun q hq => ?_⟩ <;>
     simp [setL, regB, regI, upd, lMD, lCD, lNF, lE, lH, lD, lN, lT, sw, K1, qH, qD, *]
 
-theorem setL_ok (m f : ℕ → ℕ) {md nf nr e t : ℕ} (hmd : OutL md) (hW : f md + 1 ≤ W)
+theorem setL_ok (m f : ℕ → ℕ) {md nf nr e t : ℕ} (_hmd : OutL md) (hW : f md + 1 ≤ W)
     (hk : f K1 = 1) (ht : t ≤ W) : okB W m (setL md nf nr e t) f := by
   have s : ∀ j, 1100 ≤ j → j ≤ 1107 → IScr (sw j) := fun j h1 h2 =>
     iscr_sw (by unfold sw; omega) (by unfold sw; omega)
-  unfold OutL at hmd
+  unfold OutL at _hmd
   simp only [setL, okB, okI, regI]
   refine ⟨s 1100 le_rfl (by norm_num), ⟨s 1101 (by norm_num) (by norm_num), ?_⟩,
     s 1102 (by norm_num) (by norm_num), s 1103 (by norm_num) (by norm_num),
@@ -124,7 +124,7 @@ theorem lhs_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} (hsh : ShooterOK
       (by have := hI.hw.1 ALLOC; omega))).mono (by simp [setL]) (fun _ h => h)) ?_
   rintro c₁ hI₁ hA₁ hA₁' hc₁
   subst hc₁
-  simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk] at *
+  simp only at *
   set c₁ : Config := { c with nreg := regB c.nmem (setL md nf nr e t) c.nreg } with hc₁d
   have r1 : ∀ r, OutL r → c₁.nreg r = c.nreg r := fun r hr => vo r hr
   have hL : LCtx P W C N E c₁ := hctx c₁ hI₁

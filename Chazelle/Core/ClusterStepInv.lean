@@ -132,15 +132,15 @@ theorem m2_facts {S : SS} {A0 U : ℕ} {m : ℕ → ℕ} {lo hi : ℕ} {rest : L
     intro x h1 h2
     show copyF _ S lo hi x = m x
     unfold copyF
-    rw [if_neg h2, hmo x h1]
+    rw [ite_eq_right h2, hmo x h1]
   refine ⟨hm2, fun i h1 h2 => ?_, fun y hy => ?_, ?_⟩
   · show copyF _ S lo hi _ = _
     unfold copyF
-    rw [if_pos ⟨by omega, by omega⟩, hmo _ (by omega)]
+    rw [ite_eq_left ⟨by omega, by omega⟩, hmo _ (by omega)]
     congr 2; omega
   · show copyF _ S lo hi _ = _
     unfold copyF
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact hmk y hy
   · have hf : (f : ℕ) < N := f.2
     rw [hm2 _ (by omega) (by omega)]; exact hSF.fp f

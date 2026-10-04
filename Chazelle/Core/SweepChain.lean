@@ -170,13 +170,13 @@ theorem faced_or_middle {M : Model} {Q : Polygon} {F : Set (Set Point)} (hGM : G
     have hpt : Geometry.lerp (M.wa p) (M.wb p) t = sidePt M.W p t := rfl
     rw [hpt] at hleft hright
     have hafter : AfterFaces M p t U' := ⟨δ, hδ, fun s h0 h1 h2 =>
-      (hfac p (t + s) hA.1 (by linarith [hA.2.1]) h2).1 (Or.inl ⟨by push_cast; linarith,
-        by push_cast; linarith⟩)⟩
+      (hfac p (t + s) hA.1 (by linarith [hA.2.1]) h2).1 (Or.inl ⟨by linarith,
+        by linarith⟩)⟩
     have hbefore : BeforeFaces M p t V' := by
       refine ⟨min δ 1, lt_min hδ one_pos, fun ht s h0 h1 h2 => ?_, fun ht s h0 h1 => ?_⟩
       · have h1' : s < δ := lt_of_lt_of_le h1 (min_le_left _ _)
         exact (hfac p (t - s) hA.1 (by linarith) (by linarith [hA.2.2.1])).2
-          (Or.inl ⟨by push_cast; linarith, by push_cast; linarith⟩)
+          (Or.inl ⟨by linarith, by linarith⟩)
       subst ht
       have h1' : s < δ := lt_of_lt_of_le h1 (min_le_left _ _)
       have h1'' : s < 1 := lt_of_lt_of_le h1 (min_le_right _ _)
@@ -460,7 +460,7 @@ theorem pt_mem_right_set (hP : J.P.Simple) {S₂ : Set (Set Point)}
   have hm2 : J.right.m = J.m₂ := rfl
   have hG : rL1 J = 2 * J.right.m - tpos J.right 0 ∧ rδ J = 7 ∧
       rL2 J = 2 * J.m₂ - (2 * J.right.m - tpos J.right 0) := by
-    unfold rL1 rδ rL2 at *; split_ifs at * <;> first | omega | exact ⟨rfl, rfl, rfl⟩
+    unfold rL1 rδ rL2 at *; split_ifs at * <;> first | omega
   obtain ⟨h1, h2, h3⟩ := hG
   obtain ⟨i, hi, hq⟩ : ∃ i, i < 2 * J.right.m ∧
       (6 + tpos J.right 0 + dq (rL1 J) (rδ J) d) % (chainModel J.right).W.n = i + 6 := by
@@ -567,7 +567,7 @@ theorem no_tie_at_top (hP : J.P.Simple) {S₂ : Set (Set Point)}
   have hprev : W.vtx ((P + W.n - 1) % W.n) = W₂.vtx ((P₂ + W₂.n - 1) % W₂.n) := by
     have := hC.sidePrev_eq hd (t := 0) hsec'
     unfold sidePrev at this
-    rwa [if_pos rfl, if_pos rfl] at this
+    rwa [ite_eq_left rfl, ite_eq_left rfl] at this
   -- the position of the walk of `C₂` at its top is a tour vertex
   have hP₂n : P₂ < W₂.n := Nat.mod_lt _ hC.n₂_pos
   obtain ⟨-, i, hi, hP₂i, -⟩ := pos_eq_vertex J.right hP J.right.sideBeta hP₂n le_rfl

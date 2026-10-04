@@ -74,7 +74,8 @@ namespace BGood
 variable {E : BEnv} (hE : BGood E)
 include hE
 
-theorem getD_mem {l : List ℕ} {t : ℕ} (ht : t < l.length) : l.getD t 0 ∈ l := by
+omit hE in
+theorem getD_mem (_hE : BGood E) {l : List ℕ} {t : ℕ} (ht : t < l.length) : l.getD t 0 ∈ l := by
   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem ht, Option.getD_some]
   exact List.getElem_mem ht
 
@@ -90,9 +91,9 @@ theorem far_ok {r : ℕ} (hr : r < E.K + 1) {k d : ℕ} (hkd : (k, d) ∈ emIdx 
   have hQn := hE.hQn
   refine ⟨i, hi, by rw [← hQn]; exact hin, hd, hdir, ?_⟩
   rcases Nat.eq_zero_or_pos E.K with hK | hK
-  · refine Or.inl ⟨0, by unfold BEnv.nRg; rw [if_pos hK]; omega, farW E.li E.Q i d, ?_, ?_⟩
-    · unfold BEnv.cntF; rw [if_pos hK, ← hQn]; exact hfw
-    · unfold BEnv.stF; rw [if_pos hK, Nat.zero_add, Nat.mod_eq_of_lt (by rw [← hQn]; exact hfw)]
+  · refine Or.inl ⟨0, by unfold BEnv.nRg; rw [ite_eq_left hK]; omega, farW E.li E.Q i d, ?_, ?_⟩
+    · unfold BEnv.cntF; rw [ite_eq_left hK, ← hQn]; exact hfw
+    · unfold BEnv.stF; rw [ite_eq_left hK, Nat.zero_add, Nat.mod_eq_of_lt (by rw [← hQn]; exact hfw)]
   · have B := hE.ctx hK
     have hr' : r < E.N.nRegions := by rw [hE.nRegions]; exact hr
     -- the record
@@ -117,9 +118,9 @@ theorem far_ok {r : ℕ} (hr : r < E.K + 1) {k d : ℕ} (hkd : (k, d) ∈ emIdx 
     obtain ⟨t, ht, htj⟩ := List.mem_iff_getElem.1 hjm
     have hg : (E.N.region r).arcs.getD t 0 = j := by
       rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem ht, Option.getD_some, htj]
-    refine Or.inl ⟨t, by unfold BEnv.nRg; rw [if_neg (by omega)]; exact ht, u, ?_, ?_⟩
-    · unfold BEnv.cntF BEnv.arcR; rw [if_neg (by omega), hg, ← hQn]; exact hu
-    · unfold BEnv.stF BEnv.arcR; rw [if_neg (by omega), hg, ← hQn]; exact hsu.symm
+    refine Or.inl ⟨t, by unfold BEnv.nRg; rw [ite_eq_right (by omega)]; exact ht, u, ?_, ?_⟩
+    · unfold BEnv.cntF BEnv.arcR; rw [ite_eq_right (by omega), hg, ← hQn]; exact hu
+    · unfold BEnv.stF BEnv.arcR; rw [ite_eq_right (by omega), hg, ← hQn]; exact hsu.symm
 
 /-- The words of the descriptor agree. -/
 theorem desc_m {m : ℕ → ℕ} (hm : ∀ a, a < E.B₂ → m a = E.m₀ a) :
@@ -140,7 +141,7 @@ theorem areas {r : ℕ} (hr : r < E.K + 1) :
 
 /-- **The arc scans of the ends of a record are well posed** (`K > 0`). -/
 theorem scan_ok (hK : 0 < E.K) {r : ℕ} (hr : r < E.K + 1) {x : ℕ × ℕ × ℕ} (hx : x ∈ E.recs r)
-    {m : ℕ → ℕ} (hm : ∀ a, a < E.B₂ → m a = E.m₀ a) (hmW : ∀ a, m a ≤ E.W) {s : ℕ}
+    {m : ℕ → ℕ} (hm : ∀ a, a < E.B₂ → m a = E.m₀ a) (_hmW : ∀ a, m a ≤ E.W) {s : ℕ}
     (hs : s < 2) :
     DrvD.ScanGood E.P E.W E.I E.N r (DrvD.endPos x s) m E.MD (E.m₀ (E.H + 4)) (E.LP r) := by
   have B := hE.ctx hK
@@ -246,14 +247,14 @@ theorem ld_ok {r : ℕ} (hr : r < E.K + 1) (c : Config)
       (0 < c.nreg 212012 → c.nreg 216014 + 5 * c.nmem (c.nreg 212033 + t) + 3 ≤ E.W) ∧
       (0 < c.nreg 212012 → c.nreg 212033 + E.nRg r ≤ E.W) := by
   rcases Nat.eq_zero_or_pos E.K with hK | hK
-  · refine ⟨Or.inl ⟨h12.trans hK, by unfold BEnv.stF; rw [if_pos hK],
-      by unfold BEnv.cntF; rw [if_pos hK]⟩, fun h => by omega, fun h => by omega⟩
+  · refine ⟨Or.inl ⟨h12.trans hK, by unfold BEnv.stF; rw [ite_eq_left hK],
+      by unfold BEnv.cntF; rw [ite_eq_left hK]⟩, fun h => by omega, fun h => by omega⟩
   · have B := hE.ctx hK
     have hr' : r < E.N.nRegions := by rw [hE.nRegions]; exact hr
     have hR : r < E.N.regions.length := by
       have := hE.nRegions; unfold NF.nRegions at this; omega
     have htn : t < (E.N.region r).arcs.length := by
-      unfold BEnv.nRg at ht; rwa [if_neg (by omega)] at ht
+      unfold BEnv.nRg at ht; rwa [ite_eq_right (by omega)] at ht
     have hNAt := hE.hNF.nfAt
     have hBW : E.B₂ ≤ E.W := by have := hE.hBW; omega
     set j := (E.N.region r).arcs.getD t 0 with hjd
@@ -270,13 +271,13 @@ theorem ld_ok {r : ℕ} (hr : r < E.K + 1) (c : Config)
     rw [h33 hK, h14, hlpj]
     have hlast : E.LP r + E.nRg r ≤ E.B₂ := by
       have := DrvD.arcList_lt hE.hNF hr' (t := (E.N.region r).arcs.length - 1) (by omega)
-      unfold BEnv.nRg; rw [if_neg (by omega)]; unfold BEnv.LP; omega
+      unfold BEnv.nRg; rw [ite_eq_right (by omega)]; unfold BEnv.LP; omega
     refine ⟨Or.inr ⟨by omega, ?_, ?_, ?_, ?_⟩, fun _ => by omega, fun _ => by omega⟩
-    · unfold BEnv.stF BEnv.arcR; rw [if_neg (by omega), hm _ (by omega), a1]
-    · unfold BEnv.stF BEnv.arcR; rw [if_neg (by omega), ← hQn]; exact sn
+    · unfold BEnv.stF BEnv.arcR; rw [ite_eq_right (by omega), hm _ (by omega), a1]
+    · unfold BEnv.stF BEnv.arcR; rw [ite_eq_right (by omega), ← hQn]; exact sn
     · rw [hm _ (by omega), a3, ← hQn]; exact en
     · unfold BEnv.cntF BEnv.stF BEnv.arcR arcCnt
-      rw [if_neg (by omega), if_neg (by omega), hm _ (by omega), a3]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), hm _ (by omega), a3]
 
 end BGood
 

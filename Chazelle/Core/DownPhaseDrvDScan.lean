@@ -84,7 +84,7 @@ theorem ldArc_exec (d : Config) (hw : WordsBounded W d) {lp t AB j xe xh : ℕ}
     exec_block
     all_goals try (config_simp; simp only [h43, h44, h14, h02, h40, h41, hj]; omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp <;>
-      simp only [h43, h44, h14, h02, h40, h41, hj] <;> (try rfl) <;> (congr 1; ring)
+      simp only [h43, h44, h14, h02, h40, h41, hj] <;> (congr 1; ring)
   exact ⟨d', k, ex, hk, q.1, q.2.1, q.2.2.1, q.2.2.2.1, q.2.2.2.2.1, q.2.2.2.2.2.1,
     q.2.2.2.2.2.2.1, q.2.2.2.2.2.2.2, exec_frameB ex wr_ldArc⟩
 
@@ -101,7 +101,7 @@ theorem decS_exec (d : Config) (hw : WordsBounded W d) {A j : ℕ} {t₁ t₂ : 
     have hA : A ≤ W := h17 ▸ hw.1 216017
     by_cases hjA : j + 1 < A
     · refine spec_ifLtN_true (by rw [h54, h17]; exact hjA) ?_
-      rw [if_pos hjA, if_pos hjA]
+      rw [ite_eq_left hjA, ite_eq_left hjA]
       cases t₁
       · refine spec_ifLtN_false (by rw [h03, h07]; simp) (spec_skip hw ⟨by omega, by simp⟩)
       · refine spec_ifLtN_true (by rw [h03, h07]; simp) ?_
@@ -111,7 +111,7 @@ theorem decS_exec (d : Config) (hw : WordsBounded W d) {A j : ℕ} {t₁ t₂ : 
             (spec_instr (Exec.copyN hw _ _) fun _ => ⟨by omega, ?_⟩)
           config_simp; simp [h54]
     · refine spec_ifLtN_false (by rw [h54, h17]; exact hjA) ?_
-      rw [if_neg hjA, if_neg hjA]
+      rw [ite_eq_right hjA, ite_eq_right hjA]
       cases t₂
       · refine spec_ifLtN_false (by rw [h03, h09]; simp) ?_
         cases t₁
@@ -131,10 +131,10 @@ theorem keyBit {M : Model} {x s : WPos} (hx : ProperPos M (Qof P) P.n x)
       (if decide (M.key (Qof P) s ≤ M.key (Qof P) x) = true then 1 else 0) := by
   have h := keyDec_iff hx hs
   unfold KeyPred at h
-  rw [if_neg (by omega)] at h
+  rw [ite_eq_right (by omega)] at h
   by_cases hk : M.key (Qof P) s ≤ M.key (Qof P) x
-  · rw [if_pos (h.2 hk), if_pos (by simpa using hk)]
-  · rw [if_neg (fun h' => hk (h.1 h')), if_neg (by simpa using hk)]
+  · rw [ite_eq_left (h.2 hk), ite_eq_left (by simpa using hk)]
+  · rw [ite_eq_right (fun h' => hk (h.1 h')), ite_eq_right (by simpa using hk)]
 
 set_option maxHeartbeats 4000000 in
 /-- **One arc of the scan.** -/
@@ -217,7 +217,7 @@ theorem scanBody_exec {M : Model} {N : NF} {r : ℕ} {x : WPos} {m : ℕ → ℕ
   have f₅ : FrameB Bscan d₄ d₅ := by
     rw [v44]
     exact ⟨fun q hq => by
-      simp only [Config.nreg_mk]
+      simp only
       rw [Machine.upd_other _ _ _ (by rintro rfl; simp [Bscan] at hq)], fun _ _ => rfl, rfl, rfl,
       rfl⟩
   have F₁ : FrameB Bscan d d₁ := fbMono f₁ bldArc_scan
@@ -229,7 +229,7 @@ theorem scanBody_exec {M : Model} {N : NF} {r : ℕ} {x : WPos} {m : ℕ → ℕ
   · unfold scanK; omega
   · rw [v44]; simp
   · rw [v44]
-    simp only [Config.nreg_mk]
+    simp only
     rw [Machine.upd_other _ _ _ (by decide), v53, g₃ _ (by decide), g₂ _ (by decide),
       g₁ _ (by decide)]
 
@@ -280,9 +280,9 @@ theorem scanS_exec {M : Model} {N : NF} {r : ℕ} {x : WPos} {m : ℕ → ℕ} {
       rw [h53]
       by_cases hmt' : matchB N.arcs.length (lst t) (tA M (Qof P) N x (lst t))
           (tB M (Qof P) N x (lst t)) = true
-      · rw [if_pos hmt']
+      · rw [ite_eq_left hmt']
         exact found_of_match hjm (hS.arcs _ hjm).1 hmt'
-      · rw [if_neg hmt']
+      · rw [ite_eq_right hmt']
         refine hI ⟨t', ?_, hmt⟩
         rcases Nat.lt_succ_iff_lt_or_eq.1 ht' with h | h
         · exact h

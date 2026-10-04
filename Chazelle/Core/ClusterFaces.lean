@@ -101,7 +101,7 @@ theorem fpStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 =
   set c1 := { c with nreg := upd c.nreg 130524 0 }
   have hf1 : PFr FpRG (fun a => bF + 0 ≤ a ∧ a < bF + N) c c1 :=
     PFr.nreg (PFr.refl c) (fun r hr => by
-      simp only [c1, Machine.upd_apply]; unfold FpRG at hr; split_ifs <;> omega)
+      simp only [Machine.upd_apply]; unfold FpRG at hr; split_ifs <;> omega)
   obtain ⟨c', k, e, hk, hw', -, hf', hI⟩ := mapLoop (P := P) (W := W) (ri := 130524)
     (rn := 130523) (body := fpBody) (Rg := FpRG) (by unfold FpRG; omega)
     (by unfold FpRG; omega) (bOut := bF) (n := N) (j₀ := 0) (B := 7)
@@ -192,7 +192,7 @@ theorem teStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 =
   set c3 := { c2 with nreg := upd c2.nreg 130545 (c2.nreg 130001) }
   have hr3 : PFr TeRG (fun a => bT ≤ a ∧ a < bT + N) c c3 :=
     PFr.nreg hr2 (fun r hr => by
-      simp only [c3, Machine.upd_apply]; unfold TeRG at hr; split_ifs <;> omega)
+      simp only [Machine.upd_apply]; unfold TeRG at hr; split_ifs <;> omega)
   have hone3 : c3.nreg 130001 = 1 := (hr3.1 _ (by unfold TeRG; omega)).trans hone
   obtain ⟨c', k, e, hk, hw', hi', hn', hf', hI⟩ := forN (P := P) (W := W) (ri := 130545)
     (rn := 130543) (body := teBody)
@@ -241,13 +241,13 @@ theorem teStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 =
             · exact ⟨j, hj1, by omega, Or.inr h⟩
         rw [h5m, Machine.upd_apply, Machine.upd_apply]
         by_cases h1 : bT + d = bT + o
-        · rw [if_pos h1]
+        · rw [ite_eq_left h1]
           exact Or.inl ⟨rfl, hnew.mpr (Or.inr (Or.inr (by omega)))⟩
-        · rw [if_neg h1]
+        · rw [ite_eq_right h1]
           by_cases h2 : bT + d = bT + p
-          · rw [if_pos h2]
+          · rw [ite_eq_left h2]
             exact Or.inl ⟨rfl, hnew.mpr (Or.inr (Or.inl (by omega)))⟩
-          · rw [if_neg h2]
+          · rw [ite_eq_right h2]
             rcases hI4 d hd with ⟨a, b⟩ | ⟨a, b⟩
             · exact Or.inl ⟨a, hnew.mpr (Or.inl b)⟩
             · refine Or.inr ⟨a, fun h => ?_⟩
@@ -370,7 +370,7 @@ theorem unv_upd {m : ℕ → ℕ} {bA N x d : ℕ} (hx : x < N) (hmx : m (bA + x
     · rintro ⟨hy, hmy⟩
       by_cases hyx : y = x
       · left; exact hyx
-      · right; refine ⟨hy, ?_⟩; rw [if_neg (by omega)]; exact hmy
+      · right; refine ⟨hy, ?_⟩; rw [ite_eq_right (by omega)]; exact hmy
     · rintro (rfl | ⟨hy, hmy⟩)
       · exact ⟨hx, hmx⟩
       · refine ⟨hy, ?_⟩
@@ -418,7 +418,7 @@ theorem walkS_exec {c : Config} (hw : WordsBounded W c) {bF bA N d : ℕ}
     exec_block
     refine ⟨rfl, ‹_›, by config_simp; exact hd, by config_simp; exact hC.one,
       fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-    simp only [Machine.upd_apply, h1, h2, if_false]
+    simp only [Machine.upd_apply, h1, h2, ite_false]
   -- the loop
   obtain ⟨c', k, e, ⟨hw', j, hj, hej, hcj, hdj, hf', hmj⟩, htest, hk⟩ := whileLtN_pot (P := P)
     (W := W) (a := 130009) (b := 130535) (body := walkBody)
@@ -432,11 +432,11 @@ theorem walkS_exec {c : Config} (hw : WordsBounded W c) {bF bA N d : ℕ}
       have hC2 := hC.of_frame hf2.1
       rw [hC2.zero, hcj] at htest
       have hjp : j < per f N d := by
-        by_contra h; rw [if_neg h] at htest; omega
+        by_contra h; rw [ite_eq_right h] at htest; omega
       set e := f^[j] d
       have heN : e < N := hf.iterate_lt j hdN
       have hme : c2.nmem (bA + e) = N := by
-        rw [hm2 e heN, if_neg]
+        rw [hm2 e heN, ite_eq_right]
         · exact hfresh j hjp
         · rintro ⟨i, hi, hie⟩
           exact absurd (iterate_inj_of_lt_per hf hdN (by omega) hjp hie) (by omega)
@@ -483,23 +483,23 @@ theorem walkS_exec {c : Config} (hw : WordsBounded W c) {bF bA N d : ℕ}
         · have ec := Exec.copyN (P := P) hw3 130535 130001
           refine ⟨_, _, .ifLtN_true h1 ec, by omega, ?_, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl,
             rfl⟩
-          · simp only [Machine.upd_apply]; rw [if_neg (by omega)]; exact h3e
+          · simp only [Machine.upd_apply]; rw [ite_eq_right (by omega)]; exact h3e
           · simp only [Machine.upd_same, hone3]
-            rw [if_pos (hnext.mpr (by rw [← h3e, ← h3d]; omega))]
-          · simp only [Machine.upd_apply]; rw [if_neg (by omega)]; exact h3d
+            rw [ite_eq_left (hnext.mpr (by rw [← h3e, ← h3d]; omega))]
+          · simp only [Machine.upd_apply]; rw [ite_eq_right (by omega)]; exact h3d
           · simp only [Machine.upd_apply]; unfold AttRG at hr; split_ifs <;> omega
         · by_cases h2 : c3.nreg 130533 < c3.nreg 130534
           · have ec := Exec.copyN (P := P) hw3 130535 130001
             refine ⟨_, _, .ifLtN_false h1 (.ifLtN_true h2 ec), by omega, ?_, ?_, ?_,
               fun r hr => ?_, rfl, rfl, rfl, rfl⟩
-            · simp only [Machine.upd_apply]; rw [if_neg (by omega)]; exact h3e
+            · simp only [Machine.upd_apply]; rw [ite_eq_right (by omega)]; exact h3e
             · simp only [Machine.upd_same, hone3]
-              rw [if_pos (hnext.mpr (by rw [← h3e, ← h3d]; omega))]
-            · simp only [Machine.upd_apply]; rw [if_neg (by omega)]; exact h3d
+              rw [ite_eq_left (hnext.mpr (by rw [← h3e, ← h3d]; omega))]
+            · simp only [Machine.upd_apply]; rw [ite_eq_right (by omega)]; exact h3d
             · simp only [Machine.upd_apply]; unfold AttRG at hr; split_ifs <;> omega
           · refine ⟨c3, _, .ifLtN_false h1 (.ifLtN_false h2 (.skip hw3)), by omega, h3e, ?_, h3d,
               fun r _ => rfl, rfl, rfl, rfl, rfl⟩
-            rw [h3c, if_neg]
+            rw [h3c, ite_eq_right]
             intro h
             exact (hnext.mp h) (by rw [← h3e, ← h3d]; omega)
       subst hk3
@@ -510,12 +510,12 @@ theorem walkS_exec {c : Config} (hw : WordsBounded W c) {bF bA N d : ℕ}
       · rw [hm4, hm3, Machine.upd_other _ _ _ (by omega)]; exact hf2.2.2.2.2 a ha
       · rw [hm4, hm3, Machine.upd_apply]
         by_cases hxe : bA + x = bA + e
-        · rw [if_pos hxe, if_pos ⟨j, by omega, by omega⟩]
-        · rw [if_neg hxe, hm2 x hx]
+        · rw [ite_eq_left hxe, ite_eq_left ⟨j, by omega, by omega⟩]
+        · rw [ite_eq_right hxe, hm2 x hx]
           by_cases hex : ∃ i, i < j ∧ f^[i] d = x
           · obtain ⟨i, hi, hix⟩ := hex
-            rw [if_pos ⟨i, hi, hix⟩, if_pos ⟨i, by omega, hix⟩]
-          · rw [if_neg hex, if_neg]
+            rw [ite_eq_left ⟨i, hi, hix⟩, ite_eq_left ⟨i, by omega, hix⟩]
+          · rw [ite_eq_right hex, ite_eq_right]
             rintro ⟨i, hi, hix⟩
             rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hi | rfl
             · exact hex ⟨i, hi, hix⟩
@@ -523,16 +523,16 @@ theorem walkS_exec {c : Config} (hw : WordsBounded W c) {bF bA N d : ℕ}
       · rw [hm4, hm3]
         have := unv_upd (m := c2.nmem) (bA := bA) heN hme hdN
         omega)
-    ⟨hw1, 0, Nat.zero_le _, by rw [h1e]; rfl, by rw [h1c, if_pos hper], by
+    ⟨hw1, 0, Nat.zero_le _, by rw [h1e]; rfl, by rw [h1c, ite_eq_left hper], by
       rw [h1r _ (by omega) (by omega)]; exact hd,
       ⟨fun r hr => h1r r (by unfold AttRG at hr; omega) (by unfold AttRG at hr; omega), hrr1,
         hrm1, ho1, fun a _ => by rw [hm1]⟩,
-      fun x hx => by rw [hm1, if_neg (by rintro ⟨i, hi, _⟩; omega)]⟩
+      fun x hx => by rw [hm1, ite_eq_right (by rintro ⟨i, hi, _⟩; omega)]⟩
   have hC' := hC.of_frame hf'.1
   rw [hC'.zero, hcj] at htest
   have hjp : j = per f N d := by
     by_contra h
-    rw [if_pos (by omega)] at htest
+    rw [ite_eq_left (by omega)] at htest
     omega
   subst hjp
   refine ⟨c', k1 + k, .seq e1 e, ?_, hw', hdj, hf', fun x hx => ?_⟩
@@ -579,7 +579,7 @@ theorem attStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
   set c3 := { c2 with nreg := upd c2.nreg 130533 0 }
   have hr3 : PFr AttRG (fun a => bA ≤ a ∧ a < bA + N) c c3 :=
     PFr.nreg hr2 (fun r hr => by
-      simp only [c3, Machine.upd_apply]; unfold AttRG at hr; split_ifs <;> omega)
+      simp only [Machine.upd_apply]; unfold AttRG at hr; split_ifs <;> omega)
   have hC : WalkCtx c bF bA N := ⟨hone, hzero, hF, hA, hN⟩
   -- the outer loop
   obtain ⟨c', k, e, ⟨hw', d, hd, hdN, hf', hI⟩, htest, hk⟩ := whileLtN_pot (P := P) (W := W)
@@ -610,7 +610,7 @@ theorem attStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
       · -- visited: skip
         have hlt : minOrb f d < d := by
           rw [h5v, hC5.rN, hI4 d htest] at hvis
-          by_contra h; rw [if_neg h] at hvis; omega
+          by_contra h; rw [ite_eq_right h] at hvis; omega
         have e6 := Exec.addN (P := P) hw5 130533 130533 130001 (by
           rw [h5d, hC5.one]; omega)
         refine ⟨_, k5 + (0 + 1 + 1), .seq e5 (.seq (.ifLtN_true hvis (.skip hw5)) e6),
@@ -620,13 +620,13 @@ theorem attStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
         · show c5.nmem (bA + x) = _
           rw [hm5, hI4 x hx]
           by_cases hx1 : minOrb f x < d
-          · rw [if_pos hx1, if_pos (by omega)]
+          · rw [ite_eq_left hx1, ite_eq_left (by omega)]
           · have hne : minOrb f x ≠ d := by
               intro h
               have horb : Orb f d x := h ▸ minOrb_orb x
               have := minOrb_eq hf htest horb
               omega
-            rw [if_neg hx1, if_neg (by omega)]
+            rw [ite_eq_right hx1, ite_eq_right (by omega)]
         · simp only [Machine.upd_same, h5d, hC5.one, hm5]
           subst hk5
           omega
@@ -634,13 +634,13 @@ theorem attStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
         have hmdd : minOrb f d = d := by
           rw [h5v, hC5.rN, hI4 d htest] at hvis
           by_contra h
-          rw [if_pos (by omega)] at hvis
+          rw [ite_eq_left (by omega)] at hvis
           have := lt_of_le_of_lt (minOrb_le (f := f) d) htest
           omega
         have hfresh : ∀ i, i < per f N d → c5.nmem (bA + f^[i] d) = N := by
           intro i hi
           have hxN := hf.iterate_lt i htest
-          rw [hm5, hI4 _ hxN, minOrb_eq hf htest ⟨i, rfl⟩, hmdd, if_neg (by omega)]
+          rw [hm5, hI4 _ hxN, minOrb_eq hf htest ⟨i, rfl⟩, hmdd, ite_eq_right (by omega)]
         obtain ⟨c6, k6, e6, hk6, hw6, h6d, hf6, hm6⟩ := walkS_exec (P := P) hw5 hC5 h5d htest hf
           (fun x hx => by rw [hm5, hf4.2.2.2.2 _ (by omega)]; exact hfm x hx) hwA hwF hdisj
           hfresh
@@ -655,12 +655,12 @@ theorem attStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
         · show c6.nmem (bA + x) = _
           rw [hm6 x hx]
           by_cases horb : Orb f d x
-          · rw [if_pos horb, minOrb_eq hf htest horb, hmdd, if_pos (by omega)]
-          · rw [if_neg horb, hm5, hI4 x hx]
+          · rw [ite_eq_left horb, minOrb_eq hf htest horb, hmdd, ite_eq_left (by omega)]
+          · rw [ite_eq_right horb, hm5, hI4 x hx]
             have hne : minOrb f x ≠ d := fun h => horb (h ▸ minOrb_orb x)
             by_cases hx1 : minOrb f x < d
-            · rw [if_pos hx1, if_pos (by omega)]
-            · rw [if_neg hx1, if_neg (by omega)]
+            · rw [ite_eq_left hx1, ite_eq_left (by omega)]
+            · rw [ite_eq_right hx1, ite_eq_right (by omega)]
         · simp only [Machine.upd_same, h6d, hC6.one]
           subst hk5
           have := unv_le c6.nmem bA N
@@ -668,7 +668,7 @@ theorem attStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
           omega)
     ⟨e3.wb_right, 0, by simp [c3], Nat.zero_le _, hr3, fun x hx => by
       show c2.nmem (bA + x) = _
-      rw [hfill x hx, if_neg (by omega)]⟩
+      rw [hfill x hx, ite_eq_right (by omega)]⟩
   have hC' := hC.of_frame hf'.1
   rw [hd, hC'.rN] at htest
   have hdN' : d = N := by omega
@@ -679,7 +679,7 @@ theorem attStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 
     have h3 : c3.nreg 130533 = 0 := by simp [c3]
     rw [h3] at hk
     omega
-  · rw [hI x hx, if_pos (lt_of_le_of_lt (minOrb_le x) hx)]
+  · rw [hI x hx, ite_eq_left (lt_of_le_of_lt (minOrb_le x) hx)]
 
 end att
 

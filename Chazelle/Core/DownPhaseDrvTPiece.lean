@@ -87,7 +87,7 @@ theorem param_of_lerp (M : Model) (Q : Polygon) {q h : ℕ} {s : ℝ}
   show (if (M.W.vtx q).2 = (M.W.vtx ((q + 1) % M.W.n)).2 then 0
       else ((Q.vtx h).2 - (M.W.vtx q).2) /
         ((M.W.vtx ((q + 1) % M.W.n)).2 - (M.W.vtx q).2)) = s
-  rw [if_neg hne, ← hy, Chazelle.Geometry.lerp_snd]
+  rw [ite_eq_right hne, ← hy, Chazelle.Geometry.lerp_snd]
   have hd : (M.W.vtx ((q + 1) % M.W.n)).2 - (M.W.vtx q).2 ≠ 0 := sub_ne_zero.2 (Ne.symm hne)
   rw [show (M.W.vtx q).2 + s * ((M.W.vtx ((q + 1) % M.W.n)).2 - (M.W.vtx q).2) -
       (M.W.vtx q).2 = s * ((M.W.vtx ((q + 1) % M.W.n)).2 - (M.W.vtx q).2) by ring,
@@ -148,16 +148,18 @@ variable (hQ : Q.Simple) (T : Trans.Top Q C) (hD : Trans.DistinctH Q) {li : Bool
   (hli : li = true ↔ Mountain.LeftInside Q)
 include hQ T hD hli
 
+omit hQ T hD hli in
 /-- The interior walk vertices `0` and `m` are the ends of the last edge. -/
-theorem iw_ends :
+theorem iw_ends (_hQ : Q.Simple) (T : Trans.Top Q C) (_hD : Trans.DistinctH Q)
+    (hli : li = true ↔ Mountain.LeftInside Q) :
     ((interiorWalk Q).vtx 0 = Q.vtx 0 ∨ (interiorWalk Q).vtx 0 = Q.vtx C.m) ∧
       ((interiorWalk Q).vtx C.m = Q.vtx 0 ∨ (interiorWalk Q).vtx C.m = Q.vtx C.m) := by
   have hmn := T.hm
   rw [iw_vtx_idx hli (by omega), iw_vtx_idx hli (by omega)]
   unfold idxI
   by_cases h : li = true
-  · rw [if_pos h, if_pos h]; exact ⟨Or.inl rfl, Or.inr rfl⟩
-  · rw [if_neg h, if_neg h, show Q.n - 1 - 0 = C.m by omega, show Q.n - 1 - C.m = 0 by omega]
+  · rw [ite_eq_left h, ite_eq_left h]; exact ⟨Or.inl rfl, Or.inr rfl⟩
+  · rw [ite_eq_right h, ite_eq_right h, show Q.n - 1 - 0 = C.m by omega, show Q.n - 1 - C.m = 0 by omega]
     exact ⟨Or.inr rfl, Or.inl rfl⟩
 
 /-- **(E1) On the inner run** the interior parameter and point are the chain ones. -/
@@ -203,7 +205,7 @@ theorem paramC_c0_zero_iff {h : ℕ} (hh : h < Q.n) :
   have hm1 := C.one_le
   have hIn : (interiorWalk Q).n = Q.n := Trans.iw_n
   obtain ⟨e1, -⟩ := inner_param hQ T hD hli (h := h) (p := c0 C li) le_rfl (by omega)
-  rw [← e1, Nat.sub_self, paramI_succ, if_neg (iw_edge_ne hQ T hD hli (by omega))]
+  rw [← e1, Nat.sub_self, paramI_succ, ite_eq_right (iw_edge_ne hQ T hD hli (by omega))]
   have hd : ((interiorWalk Q).vtx ((0 + 1) % (interiorWalk Q).n)).2 -
       ((interiorWalk Q).vtx 0).2 ≠ 0 :=
     sub_ne_zero.2 (Ne.symm (iw_edge_ne hQ T hD hli (by omega)))
@@ -232,7 +234,9 @@ theorem innerE_iff {h p : ℕ} (hh : h < Q.n) :
     rw [h4]
     exact (paramC_c0_zero_iff hQ T hD hli hh).2 h5
 
-theorem mapE_eq (p : ℕ) :
+omit hQ T hD hli in
+theorem mapE_eq (_hQ : Q.Simple) (T : Trans.Top Q C) (_hD : Trans.DistinctH Q)
+    (_hli : li = true ↔ Mountain.LeftInside Q) (p : ℕ) :
     mapE Q.n (c0 C li) p = if c0 C li ≤ p ∧ p < c0 C li + C.m then p - c0 C li else C.m := by
   have hmn := T.hm
   unfold mapE
@@ -314,7 +318,7 @@ theorem last_edge_pt {h : ℕ} {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
   have hvm := iw_vtx_idx hli (Q := Q) (j := C.m) (by omega)
   unfold idxI at hv0 hvm
   by_cases hl : li = true
-  · rw [if_pos hl] at hv0 hvm
+  · rw [ite_eq_left hl] at hv0 hvm
     have hpar : (interiorModel Q).param Q ⟨C.m, h + 1⟩ = s := by
       refine param_of_lerp (interiorModel Q) Q hne ?_
       show (lerp ((interiorWalk Q).vtx C.m) ((interiorWalk Q).vtx ((C.m + 1) %
@@ -323,8 +327,8 @@ theorem last_edge_pt {h : ℕ} {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
     rw [hpar]
     refine ⟨hs.1.le, hs.2, ?_⟩
     unfold sidePt; rw [hwrap, hvm, hv0]
-  · rw [if_neg hl, show Q.n - 1 - 0 = C.m by omega] at hv0
-    rw [if_neg hl, show Q.n - 1 - C.m = 0 by omega] at hvm
+  · rw [ite_eq_right hl, show Q.n - 1 - 0 = C.m by omega] at hv0
+    rw [ite_eq_right hl, show Q.n - 1 - C.m = 0 by omega] at hvm
     have hrev : lerp (Q.vtx C.m) (Q.vtx 0) s = lerp (Q.vtx 0) (Q.vtx C.m) (1 - s) := by
       apply Prod.ext <;> simp [Chazelle.Geometry.lerp] <;> ring
     have hpar : (interiorModel Q).param Q ⟨C.m, h + 1⟩ = 1 - s := by
@@ -339,7 +343,7 @@ theorem last_edge_pt {h : ℕ} {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
 /-- **The mapped position of an end that is not inner** has the point of the corresponding
 end of the piece: the end of the chord itself (if the chord sees the interior there) or the
 crossing with the open last edge. -/
-theorem other_end {y a b : ℝ} (hc : hseg y a b ∈ (chainModel C).Adm) {h : ℕ} (hh : h < Q.n)
+theorem other_end {y a b : ℝ} (hc : hseg y a b ∈ (chainModel C).Adm) {h : ℕ} (_hh : h < Q.n)
     (hy : (Q.vtx h).2 = y) {p : ℕ}
     (hA : SideAttach (C.sideWalk C.sideBeta) (hseg y a b) p ((chainModel C).param Q ⟨p, h + 1⟩))
     (hnI : ¬ (c0 C li ≤ p ∧ p < c0 C li + C.m ∧
@@ -361,11 +365,11 @@ theorem other_end {y a b : ℝ} (hc : hseg y a b ∈ (chainModel C).Adm) {h : �
   obtain ⟨hp, ht0, ht1, hmem, -⟩ := hA'
   rcases hcase with ⟨rfl, hnear⟩ | ⟨hzD, hzb⟩
   · rcases special_end hQ T hD hli hc hA hnear hnI with ⟨rfl, -, hpt⟩ | ⟨rfl, ht0', hpt⟩
-    · rw [if_pos ⟨le_rfl, by omega⟩]
+    · rw [ite_eq_left ⟨le_rfl, by omega⟩]
       obtain ⟨e1, e2⟩ := inner_param hQ T hD hli (h := h) (p := c0 C li) le_rfl (by omega)
       rw [e1]
       exact ⟨ht0, ht1, e2⟩
-    · rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega)]
       have hwrap : (C.m + 1) % (interiorWalk Q).n = 0 := by rw [hIn, ← hmn, Nat.mod_self]
       have hpar : (interiorModel Q).param Q ⟨C.m, h + 1⟩ = 0 := by
         refine param_of_lerp (interiorModel Q) Q (iw_edge_ne hQ T hD hli (by omega)) ?_
@@ -391,17 +395,22 @@ theorem other_end {y a b : ℝ} (hc : hseg y a b ∈ (chainModel C).Adm) {h : �
       rcases (iw_ends hQ T hD hli).1 with e | e <;> rw [e] at hy0
       · exact hne2 (by rw [hzy, hy0])
       · exact hne1 (by rw [hzy, hy0])
-    rw [if_neg hJ]
+    rw [ite_eq_right hJ]
     exact last_edge_pt hQ T hD hli hs (by rw [hzy, hy])
 
+omit hQ T hD hli in
 /-- The piece of a chord of the chain model, as a horizontal segment. -/
-theorem piece_bounds {y a b y' a' b' : ℝ} (hch' : IsHChordIn (Q.filled \ Q.boundary) y' a' b')
+theorem piece_bounds (_hQ : Q.Simple) (_T : Trans.Top Q C) (_hD : Trans.DistinctH Q)
+    (_hli : li = true ↔ Mountain.LeftInside Q) {y a b y' a' b' : ℝ}
+    (hch' : IsHChordIn (Q.filled \ Q.boundary) y' a' b')
     (hsub : hseg y' a' b' ⊆ hseg y a b) : y' = y ∧ a ≤ a' ∧ b' ≤ b :=
   hseg_sub hch'.lt.le hsub
 
+omit hQ T hD in
 omit hli in
 /-- The end of a piece is a boundary point of `Q`. -/
-theorem piece_ends_bd {y a b : ℝ} (hch : IsHChordIn (Q.filled \ Q.boundary) y a b) :
+theorem piece_ends_bd (_hQ : Q.Simple) (_T : Trans.Top Q C) (_hD : Trans.DistinctH Q) {y a b : ℝ}
+    (hch : IsHChordIn (Q.filled \ Q.boundary) y a b) :
     ((a, y) : Point) ∈ Q.boundary ∧ ((b, y) : Point) ∈ Q.boundary :=
   FactsInterior.hchord_end_mem_boundary hch
 
@@ -438,7 +447,7 @@ theorem mapped_end {y a b : ℝ} (hc : hseg y a b ∈ (chainModel C).Adm)
     have heq := Trans.one_piece hQ T hh' hch ⟨y'', a'', b'', hch'', rfl⟩ ⟨y, a', b', hch', rfl⟩
       hsub'' hsub
     obtain ⟨rfl, rfl, rfl⟩ := Merge.hseg_inj hch''.lt.le heq
-    rw [mapE_eq hQ T hD hli, if_pos ⟨h1, h2⟩]
+    rw [mapE_eq hQ T hD hli, ite_eq_left ⟨h1, h2⟩]
     obtain ⟨e1, e2⟩ := inner_param hQ T hD hli (h := h) h1 h2
     rw [e1, e2]
     refine ⟨ht0, ht1, ?_⟩

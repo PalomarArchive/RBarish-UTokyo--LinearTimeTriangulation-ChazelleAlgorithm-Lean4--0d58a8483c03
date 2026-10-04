@@ -65,21 +65,20 @@ theorem descF_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
   have hA' : c.nreg 9999 = A := hA
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hA', hbw, ALLOC]; omega)
   refine ⟨rfl, ?_, ?_, ?_, fun j hj => ?_, fun a ha => ?_, fun r h1 h2 => ?_, rfl, rfl,
     rfl⟩
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hA', ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hA', ALLOC]
-  · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA', ALLOC]
+  · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA', ALLOC]
+  · simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, hA', hbw, ALLOC]
   · interval_cases j <;>
-      simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+      simp (disch := omega) only [Machine.upd_same,
         Machine.upd_other, hA', hbw, ALLOC, add_zero]
-  · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-      Machine.upd_other, hA', hbw, ALLOC]
+  · simp (disch := omega) only [Machine.upd_other, hA', hbw, ALLOC]
   · have h2' : r ≠ 9999 := h2
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-- The arguments of `BuildNF`. -/
 def bldSet : Stmt := block [.copyN 40000 70160, .copyN 40001 70242, .copyN 40002 70219]
@@ -125,7 +124,7 @@ theorem bldStage_exec {sB : Stmt} {κB : ℕ}
     unfold bldSet
     exec_block
     refine ⟨rfl, ?_, ?_, ?_, fun r h => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
       v60, r42, r19]
   have w₂ := e₂.wb_right
   have a₂ : c₂.nreg ALLOC = A + 6 := by rw [qr _ (Or.inl (by decide)), a₁]
@@ -157,7 +156,7 @@ theorem bldStage_exec {sB : Stmt} {κB : ℕ}
     unfold bldOut
     exec_block
     refine ⟨rfl, ?_, fun r h => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
   have ex : Exec P W (bldStage sB) c c₄ (k₁ + (k₂ + (k₃ + k₄))) := .seq e₁ (.seq e₂ (.seq e₃ e₄))
   have F₁ : Frame FB c c₁ k₁ := ⟨fun r hr ha => r₁ r (by
       have : bandOf r ≠ bFuse := fun h => hr (h ▸ band7)

@@ -133,7 +133,7 @@ theorem slit_start_pos (C : Chain) (Q : Polygon) {h : ℕ}
         rw [hvt, hwb] at h0
         have hne : C.slitTop.2 - C.top.2 ≠ 0 := by
           simp only [Chain.slitTop]; linarith
-        rw [if_neg (by simp only [Chain.slitTop]; linarith)] at h0
+        rw [ite_eq_right (by simp only [Chain.slitTop]; linarith)] at h0
         rcases div_eq_zero_iff.1 h0 with h3 | h3
         · linarith
         · exact absurd h3 hne
@@ -202,15 +202,15 @@ theorem conv_pos {M M' : Model} {C' : Chain} {g g' L1 L2 δ : ℕ}
   unfold convVal
   rcases hv with he | ⟨he6, he⟩ | ⟨rfl, h0⟩
   · have he6 : e < 6 := by omega
-    rw [if_pos he6]
+    rw [ite_eq_left he6]
     obtain ⟨ha, hb⟩ := hbox e he
     obtain ⟨hp, hq⟩ := param_pos_of_wab ha hb Q h
     exact ⟨by omega, hp, hq⟩
-  · rw [if_neg (show ¬ e < 6 by omega),
-      if_neg (show ¬ (e + 1 = (chainModel C').W.n) by rw [hn']; omega)]
+  · rw [ite_eq_right (show ¬ e < 6 by omega),
+      ite_eq_right (show ¬ (e + 1 = (chainModel C').W.n) by rw [hn']; omega)]
     exact tour e he6 he
-  · rw [if_neg (show ¬ 2 * C'.m + 6 < 6 by omega),
-      if_pos (show 2 * C'.m + 6 + 1 = (chainModel C').W.n by rw [hn'])]
+  · rw [ite_eq_right (show ¬ 2 * C'.m + 6 < 6 by omega),
+      ite_eq_left (show 2 * C'.m + 6 + 1 = (chainModel C').W.n by rw [hn'])]
     obtain ⟨h6, hpos⟩ := slit_start_pos C' Q h0
     obtain ⟨t1, t2, t3⟩ := tour 6 le_rfl (by have := C'.one_le; omega)
     exact ⟨t1, by rw [t2, h6, h0], by rw [t3, hpos]⟩
@@ -272,7 +272,7 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
     rintro c' rfl
     refine ⟨?_, fun r hr => ?_, rfl⟩
     · show upd c.nreg po (c.nreg pe) po = _
-      rw [upd_same]; unfold convVal; rw [if_pos (show c.nreg pe < 6 by rw [k6] at hbox; exact hbox)]
+      rw [upd_same]; unfold convVal; rw [ite_eq_left (show c.nreg pe < 6 by rw [k6] at hbox; exact hbox)]
     · show upd c.nreg po (c.nreg pe) r = _
       exact upd_other _ _ _ (fun h => hr (Or.inl h))
   refine IRS.mono (K := 21) (IRS.ifF hbox ?_) (by norm_num) (fun _ h => h)
@@ -283,7 +283,7 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
   have ok1 : okB W c.nmem [.copyN cX pe, .addN cT pe K1] c.nreg :=
     ⟨scX, ⟨scT, by
       simp only [regI, upd]
-      rw [if_neg hpe.1, if_neg (show ¬ K1 = cX by unfold K1 cX sw; norm_num), k1]; omega⟩, trivial⟩
+      rw [ite_eq_right hpe.1, ite_eq_right (show ¬ K1 = cX by unfold K1 cX sw; norm_num), k1]; omega⟩, trivial⟩
   refine (IRS.seq (K₂ := 17) (IRS.block _ hI ok1) ?_).mono (by simp) (fun _ h => h)
   rintro c₁ hI₁ - - hc1
   have v1X : c₁.nreg cX = e := by
@@ -308,18 +308,18 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
     by_cases h1 : c₁.nreg cT < c₁.nreg nr
     · refine (IRS.ifT h1 (IRS.skip (K := 0) hI₁ ?_)).mono (by norm_num) (fun _ h => h)
       rw [v1T, hnr1] at h1
-      exact ⟨by rw [v1X, if_neg (show ¬ (e + 1 = c.nreg nr) by omega)], fun _ _ => rfl, rfl⟩
+      exact ⟨by rw [v1X, ite_eq_right (show ¬ (e + 1 = c.nreg nr) by omega)], fun _ _ => rfl, rfl⟩
     refine IRS.mono (K := 6) (IRS.ifF h1 ?_) (by norm_num) (fun _ h => h)
     by_cases h2 : c₁.nreg nr < c₁.nreg cT
     · refine (IRS.ifT h2 (IRS.skip (K := 0) hI₁ ?_)).mono (by norm_num) (fun _ h => h)
       rw [v1T, hnr1] at h2
-      exact ⟨by rw [v1X, if_neg (show ¬ (e + 1 = c.nreg nr) by omega)], fun _ _ => rfl, rfl⟩
+      exact ⟨by rw [v1X, ite_eq_right (show ¬ (e + 1 = c.nreg nr) by omega)], fun _ _ => rfl, rfl⟩
     refine (IRS.ifF h2 (IRS.instr1 (i := .copyN cX K6) hI₁ scX)).mono (by norm_num) ?_
     rintro c' rfl
     refine ⟨?_, fun r hr => ?_, rfl⟩
     · show upd c₁.nreg cX (c₁.nreg K6) cX = _
       rw [v1T, hnr1] at h1 h2
-      rw [upd_same, k6', if_pos (show e + 1 = c.nreg nr by omega)]
+      rw [upd_same, k6', ite_eq_left (show e + 1 = c.nreg nr by omega)]
     · show upd c₁.nreg cX (c₁.nreg K6) r = _
       exact upd_other _ _ _ hr
   refine (IRS.seq (K₂ := 11) st2 ?_).mono (by norm_num) (fun _ h => h)
@@ -349,14 +349,14 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
       · show regB c₂.nmem [.subN cT nr (b + 1), .addN cT cX cT] c₂.nreg cT = _
         simp only [regB, regI]
         rw [upd_same, upd_other _ _ _ (by rw [eX, eT]; norm_num), upd_same, n2, g2, v2X]
-        rw [v2X, g2] at h1; rw [if_pos h1]
+        rw [v2X, g2] at h1; rw [ite_eq_left h1]
       · show regB c₂.nmem [.subN cT nr (b + 1), .addN cT cX cT] c₂.nreg r = _
         simp only [regB, regI]; rw [upd_other _ _ _ hr, upd_other _ _ _ hr]
     · refine (IRS.ifF h1 (IRS.instr1 (i := .subN cT cX (b + 1)) hI₂ scT)).mono (by norm_num) ?_
       rintro c' rfl
       refine ⟨?_, fun r hr => ?_, rfl⟩
       · show upd c₂.nreg cT (c₂.nreg cX - c₂.nreg (b + 1)) cT = _
-        rw [upd_same, v2X, g2]; rw [v2X, g2] at h1; rw [if_neg h1]
+        rw [upd_same, v2X, g2]; rw [v2X, g2] at h1; rw [ite_eq_right h1]
       · show upd c₂.nreg cT _ r = _
         exact upd_other _ _ _ hr
   refine (IRS.seq (K₂ := 7) st3 ?_).mono (by norm_num) (fun _ h => h)
@@ -378,14 +378,14 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
       rintro c' rfl
       refine ⟨?_, fun r hr => ?_, rfl⟩
       · show upd c₃.nreg cDd (c₃.nreg cT) cDd = _
-        rw [upd_same, v3T]; rw [v3T, l3] at h1; unfold convD; rw [← hd₂, if_pos h1]
+        rw [upd_same, v3T]; rw [v3T, l3] at h1; unfold convD; rw [← hd₂, ite_eq_left h1]
       · show upd c₃.nreg cDd _ r = _
         exact upd_other _ _ _ hr
     · refine (IRS.ifF h1 (IRS.instr1 (i := .subN cDd cT (b + 4)) hI₃ scD)).mono (by norm_num) ?_
       rintro c' rfl
       refine ⟨?_, fun r hr => ?_, rfl⟩
       · show upd c₃.nreg cDd (c₃.nreg cT - c₃.nreg (b + 4)) cDd = _
-        rw [upd_same, v3T, δ3]; rw [v3T, l3] at h1; unfold convD; rw [← hd₂, if_neg h1]
+        rw [upd_same, v3T, δ3]; rw [v3T, l3] at h1; unfold convD; rw [← hd₂, ite_eq_right h1]
       · show upd c₃.nreg cDd _ r = _
         exact upd_other _ _ _ hr
   refine (IRS.seq (K₂ := 4) st4 ?_).mono (by norm_num) (fun _ h => h)
@@ -424,7 +424,7 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
       k1r r (fun h => hr (Or.inr (Or.inl h))) (fun h => hr (Or.inr (Or.inr (Or.inl h))))]
   have hval : convVal (c.nreg b) (c.nreg (b + 1)) (c.nreg (b + 2)) (c.nreg (b + 4)) (c.nreg nr)
       (c.nreg (sw 35)) e = convM (c.nreg b) (c.nreg (sw 35)) d := by
-    unfold convVal; rw [if_neg (show ¬ e < 6 by omega)]
+    unfold convVal; rw [ite_eq_right (show ¬ e < 6 by omega)]
   by_cases h6 : c₅.nreg cDd < c₅.nreg cT
   · have ok6 : okI W c₅.nreg (.addN po b cDd) := ⟨hpo.1, by
       show (upd c₄.nreg cT (c₄.nreg (sw 35) - c₄.nreg b)) b +
@@ -436,7 +436,7 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
     · show upd c₅.nreg po (c₅.nreg b + c₅.nreg cDd) po = _
       rw [upd_same, hval]
       have h6' := h6; simp only [hc5] at h6'; rw [v5D, v5T] at h6'
-      simp only [hc5]; rw [v5b, v5D]; unfold convM; rw [if_pos h6']
+      simp only [hc5]; rw [v5b, v5D]; unfold convM; rw [ite_eq_left h6']
     · show upd c₅.nreg po _ r = _
       exact upd_other _ _ _ hr
   · refine (IRS.ifF h6 (IRS.instr1 (i := .subN po cDd cT) hI₅ hpo.1)).mono (by norm_num) ?_
@@ -445,7 +445,7 @@ theorem convS_irs {b nr pe po : ℕ} (hbr : b = sw 40 ∨ b = sw 45) (hnr : nr =
     · show upd c₅.nreg po (c₅.nreg cDd - c₅.nreg cT) po = _
       rw [upd_same, hval]
       have h6' := h6; simp only [hc5] at h6'; rw [v5D, v5T] at h6'
-      simp only [hc5]; rw [v5D, v5T]; unfold convM; rw [if_neg h6']
+      simp only [hc5]; rw [v5D, v5T]; unfold convM; rw [ite_eq_right h6']
     · show upd c₅.nreg po _ r = _
       exact upd_other _ _ _ hr
 

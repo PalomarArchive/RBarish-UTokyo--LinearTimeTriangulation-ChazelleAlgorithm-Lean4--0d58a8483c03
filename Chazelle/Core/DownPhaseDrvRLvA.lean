@@ -103,7 +103,7 @@ theorem lvParA_exec (c : Config) (hw : WordsBounded W c) {S n lam MD : ℕ}
   exec_block
   all_goals try (config_simp; (try simp only [h0, hl, h1, hS1, t1, hμ', t2, t3, t4', t5']); omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    config_simp <;> (try simp only [h0, hl, h1, hS1, t1, hμ', t2, t3, t4', t5']) <;> (try omega)
+    config_simp <;> (try simp only [h0, hl, h1, hS1, t1, hμ', t2, t3, t4', t5']); (try omega)
 
 /-- The `LeftInside` bit, normalized: `1` iff the word is `1`. -/
 def lvParB : Stmt :=
@@ -151,7 +151,7 @@ theorem lvParC_exec (c : Config) (hw : WordsBounded W c) {K : ℕ} (h03 : c.nreg
   unfold lvParC
   exec_block
   all_goals try (config_simp; (try simp only [h03, h14]); omega)
-  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp <;> (try simp only [h03, h14]) <;>
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> config_simp <;> (try simp only [h03, h14]);
     (try omega)
 
 /-- **The parameters of the level** and the region table. -/

@@ -176,7 +176,7 @@ theorem lvBody_log {O : OracleIface} {h sH sRT sX : Stmt} {κH κR κX : ℕ}
       List.flatMap_congr (fun r hr => by
         simp only [show r ≠ j by have := List.mem_range.1 hr; omega, ↓reduceIte])
     rw [List.range_succ, List.flatMap_append, e1, List.flatMap_singleton]
-    simp only [↓reduceIte, List.map_append, List.nil_append, List.map_nil, List.append_nil,
+    simp only [↓reduceIte, List.nil_append, List.map_nil, List.append_nil,
       Call.io_map_shift]
     exact hdec.append hdecR
   · by_cases hrj : r = j

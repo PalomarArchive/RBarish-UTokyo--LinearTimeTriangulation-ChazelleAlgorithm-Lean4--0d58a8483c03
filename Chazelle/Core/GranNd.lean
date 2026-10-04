@@ -31,7 +31,7 @@ theorem pos_pick {M : Model} {Q : Polygon} {N : NF} (hNF : IsNF M Q N) (hne : (N
     0 < t ∧ t - 1 < N.arcs.length ∧ pk M Q N (t - 1) = M.key Q x := by
   obtain ⟨j, hj, hjk⟩ := cut_pk hNF hGM hcut
   have kp : ∀ i, KeyPred M Q x (N.arc (N.seq.getD i 0)).s ↔ pk M Q N i ≤ M.key Q x := by
-    intro i; unfold KeyPred pk; rw [if_neg hx1]
+    intro i; unfold KeyPred pk; rw [ite_eq_right hx1]
   have htj : t = j + 1 := by
     by_contra hne'
     rcases Nat.lt_or_gt_of_ne hne' with h | h

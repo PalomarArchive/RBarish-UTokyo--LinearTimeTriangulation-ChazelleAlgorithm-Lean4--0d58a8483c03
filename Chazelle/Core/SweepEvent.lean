@@ -381,10 +381,10 @@ theorem label_side (hP : J.P.Simple) {Q : Polygon}
           (Or.inl ⟨by rw [hc2]; linarith [hs.1], by rw [hc2]; linarith⟩)
   have hafterW : ∀ s, 0 < s → s < δ → t + s < 1 → (chainModel J.whole).Faces P (t + s) U :=
     fun s h0 h1 h2 => hafter P (t + s) hPn (by linarith) h2
-      (Or.inl ⟨by push_cast; linarith, by push_cast; linarith⟩)
+      (Or.inl ⟨by linarith, by linarith⟩)
   have hafterW₂ : ∀ s, 0 < s → s < δ₂ → t + s < 1 → (chainModel J.right).Faces P₂ (t + s) U₂ :=
     fun s h0 h1 h2 => hafter₂ P₂ (t + s) hP₂n (by linarith) h2
-      (Or.inl ⟨by push_cast; linarith, by push_cast; linarith⟩)
+      (Or.inl ⟨by linarith, by linarith⟩)
   -- orientation
   rcases hwend with hwa | hwb
   · -- `w` is the left endpoint: after = below, before = above

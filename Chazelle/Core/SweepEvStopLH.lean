@@ -56,14 +56,14 @@ def LHR (r : ℕ) : Prop := (sw 700 ≤ r ∧ r < sw 2200) ∨ (sw 3000 ≤ r �
 /-- The cost of the local-hit run. -/
 def lhRunK (T Fg D : ℕ) : ℕ := 6 + (42030 + localK T Fg (D + 1) D)
 
-theorem lhSet_val (m f : ℕ → ℕ) {md cd nf nr : ℕ} (hd : DR md) (hc : DR cd) (hn : DR nf)
+theorem lhSet_val (m f : ℕ → ℕ) {md cd nf nr : ℕ} (_hd : DR md) (hc : DR cd) (hn : DR nf)
     (hr : DR nr) :
     regB m (lhSetL md cd nf nr) f lMD = f md ∧ regB m (lhSetL md cd nf nr) f lCD = f cd ∧
     regB m (lhSetL md cd nf nr) f lNF = f nf ∧ regB m (lhSetL md cd nf nr) f lN = f nr ∧
     regB m (lhSetL md cd nf nr) f lT = 0 ∧ regB m (lhSetL md cd nf nr) f accA = 0 ∧
     (∀ q, q ≠ lMD → q ≠ lCD → q ≠ lNF → q ≠ lN → q ≠ lT → q ≠ accA →
       regB m (lhSetL md cd nf nr) f q = f q) := by
-  unfold DR at hd hc hn hr
+  unfold DR at _hd hc hn hr
   have e1 : lMD = 241100 := rfl
   have e2 : lCD = 241101 := rfl
   have e3 : lNF = 241102 := rfl
@@ -72,8 +72,7 @@ theorem lhSet_val (m f : ℕ → ℕ) {md cd nf nr : ℕ} (hd : DR md) (hc : DR 
   have e6 : accA = 242000 := rfl
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, fun q h1 h2 h3 h4 h5 h6 => ?_⟩ <;>
     simp only [lhSetL, regB, regI, upd, e1, e2, e3, e4, e5, e6] at * <;>
-    simp (disch := omega) only [if_true, if_false, if_neg, if_pos, ite_true, ite_false, *]
-  all_goals simp_all
+    simp (disch := omega) only [ite_false, ite_eq_right, ite_eq_left, *]
 
 /-- **The local-hit run.** -/
 theorem lhRun_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
@@ -88,7 +87,7 @@ theorem lhRun_irs {sh : Stmt} {Bs : Finset ℕ} {F : ℕ → ℕ} {X : MemCtx}
     (hsg : (chainModel C).Semigranular (N.F (chainModel C) (Qof P)) (c₀.nreg (sw 5)))
     (hdeg : (chainModel C).DegLe (N.F (chainModel C) (Qof P)) (c₀.nreg (sw 6)))
     (hnr : c.nreg nr = 2 * C.m + 7) {x : WPos} (hxE : c.nreg lE = x.edge)
-    (hxH : c.nreg lH = x.hgt) (hxD : c.nreg lD ≤ 1) (he : x.edge < (chainModel C).W.n)
+    (hxH : c.nreg lH = x.hgt) (_hxD : c.nreg lD ≤ 1) (he : x.edge < (chainModel C).W.n)
     (hpp : ProperPos (chainModel C) (Qof P) P.n x) (hcl : PosClass C (Qof P) x)
     (hy : |((chainModel C).pos (Qof P) x).2| < C.radius)
     (hon : (chainModel C).pos (Qof P) x ∈ C.set ∨

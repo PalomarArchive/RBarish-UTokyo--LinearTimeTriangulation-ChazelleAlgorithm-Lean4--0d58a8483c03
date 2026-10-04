@@ -142,8 +142,7 @@ theorem hostAt_unique {m : ℕ → ℕ} {B : ℕ} {H H' : Host} (h : HostAt m B 
   rw [List.getD_eq_getElem _ _ h2] at b
   revert a b
   rcases H[i] with ⟨x, y⟩ | ⟨⟨x⟩ | ⟨x, y⟩⟩ <;> rcases H'[i] with ⟨x', y'⟩ | ⟨⟨x'⟩ | ⟨x', y'⟩⟩ <;>
-    simp only <;> intro a b <;> first | omega | (congr 1 <;> omega) | (congr 2 <;> omega) |
-      (congr 1; congr 1 <;> omega)
+    simp only <;> intro a b <;> first | omega | (congr 1 <;> omega) | (congr 2 <;> omega)
 
 /-- **The precondition of a merge** from two consecutive nodes and the union's descriptor. -/
 theorem mergePre_of {P : Polygon} {W : ℕ} {c : Config} {X : MemCtx}

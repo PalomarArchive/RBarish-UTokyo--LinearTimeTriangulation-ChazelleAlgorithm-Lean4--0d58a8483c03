@@ -69,7 +69,7 @@ theorem fBody_exec {m₀ : ℕ → ℕ} {li : Bool} {n c₀ : ℕ} {L₀ : List 
   have hle := DownBase.rankF_le (keepT li n c₀) L₀ i
   obtain ⟨l1, l2, l3⟩ := hR i ht
   have hmL : ∀ q, q < 3 → d.nmem (CB + 5 * i + q) = m₀ (CB + 5 * i + q) := fun q hq => by
-    rw [hI.mem]; unfold memT; rw [if_neg (by omega)]
+    rw [hI.mem]; unfold memT; rw [ite_eq_right (by omega)]
   have hW1 : 1 ≤ W := by omega
   clear hCB
   -- load
@@ -149,16 +149,16 @@ theorem fBody_exec {m₀ : ℕ → ℕ} {li : Bool} {n c₀ : ℕ} {L₀ : List 
     have hr := DownBase.rankF_succ (keepT li n c₀) (0, 0, 0) (L := L₀) ht
     cases hk : keepT li n c₀ x
     · rw [hk] at f5
-      simp only [Bool.false_eq_true, if_false] at f5
+      simp only [Bool.false_eq_true, ite_false] at f5
       have hn : ¬ d₅.nreg 190018 < d₅.nreg 190037 := by rw [h18, f5]; omega
       rw [← hx, hk] at hr
-      simp only [Bool.false_eq_true, if_false, Nat.add_zero] at hr
+      simp only [Bool.false_eq_true, ite_false, Nat.add_zero] at hr
       refine ⟨d₅, _, .ifLtN_false hn (.skip e₅.wb_right), by omega, by omega,
         fun _ _ _ => rfl, fun a => ?_, by rw [h35, hr], by rw [h36, hr], rfl, rfl, rfl⟩
       rw [hm5, hI.mem a, ← hi]
       exact memT_drop ht (by rw [← hx]; exact hk) a
     · rw [hk] at f5
-      simp only [if_true] at f5
+      simp only [ite_true] at f5
       have hp : d₅.nreg 190018 < d₅.nreg 190037 := by rw [h18, f5]; omega
       have hjK : j + 1 ≤ L₀.length := by
         have := DownBase.rankF_lt_length (keepT li n c₀) (0, 0, 0) ht (by rw [← hx]; exact hk)
@@ -167,7 +167,7 @@ theorem fBody_exec {m₀ : ℕ → ℕ} {li : Bool} {n c₀ : ℕ} {L₀ : List 
       obtain ⟨d₆, k₆, e₆', hk₆, w35, w36, r₆, mm₆, rr₆, rm₆, o₆⟩ :=
         fKeep_exec (P := P) d₅ e₅.wb_right h35 h36 h17 (by omega) (by omega)
       rw [← hx, hk] at hr
-      simp only [if_true] at hr
+      simp only [ite_true] at hr
       refine ⟨d₆, _, .ifLtN_true hp e₆', by omega, by omega, r₆, fun a => ?_,
         by rw [w35, hr]; ring, by rw [w36, hr], rr₆, rm₆, o₆⟩
       rw [mm₆, e32, e38, e39, hm5]

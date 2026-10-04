@@ -152,7 +152,7 @@ attachments off the stretch, and let `G` be on the same side `ρ` of both.  Then
 label. -/
 theorem tie_unlabelled (hP : J.P.Simple) {Q : Polygon}
     {S₂ : Set (Set Point)} (hS₂ : (chainModel J.right).ChordFamily Q S₂)
-    (hF : (chainModel J.whole).ChordFamily Q (F₂plus J S₂)) {e e' : Set Point}
+    (_hF : (chainModel J.whole).ChordFamily Q (F₂plus J S₂)) {e e' : Set Point}
     (he : e ∈ F₂plus J S₂) (he' : e' ∈ F₂plus J S₂) (hne : e' ≠ e) {d : ℕ}
     (hd0 : d ≠ 0) (hd : d < rL1 J + rL2 J)
     (heA : SideAttach (chainModel J.whole).W e
@@ -280,7 +280,7 @@ theorem faces_across {M : Model} (hM : WalkAx M) {F : Set (Set Point)} (hF : F �
   have hε1 := hε0.2
   -- the offsets of the two positions
   have hoA : off n p ((p : ℝ) + s) = s := by
-    unfold off; rw [if_pos (by linarith)]; ring
+    unfold off; rw [ite_eq_left (by linarith)]; ring
   have hkB : ((((p + n - 1) % n : ℕ) : ℝ) + (1 - s')) =
       if 1 ≤ p then (p : ℝ) - s' else (n : ℝ) - s' := by
     split_ifs with h1
@@ -293,10 +293,10 @@ theorem faces_across {M : Model} (hM : WalkAx M) {F : Set (Set Point)} (hF : F �
   have hoB : off n p ((((p + n - 1) % n : ℕ) : ℝ) + (1 - s')) = n - s' := by
     rw [hkB]
     split_ifs with h1
-    · unfold off; rw [if_neg (by linarith)]; ring
+    · unfold off; rw [ite_eq_right (by linarith)]; ring
     · have : p = 0 := by omega
       subst this
-      unfold off; rw [if_pos (by push_cast; linarith)]; push_cast; ring
+      unfold off; rw [ite_eq_left (by push_cast; linarith)]; push_cast; ring
   have hkA0 : (0 : ℝ) ≤ (p : ℝ) + s := by linarith
   have hkA1 : (p : ℝ) + s < n := by linarith
   have hkB0 : (0 : ℝ) ≤ ((((p + n - 1) % n : ℕ) : ℝ) + (1 - s')) := by

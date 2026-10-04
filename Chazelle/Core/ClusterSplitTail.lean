@@ -80,7 +80,7 @@ def nspI : Stmt := .instr (.addN 130704 130704 130001)
 def splitTail : Stmt := .seq marksS (.seq copyS (.seq passesS (.seq sepStmt (.seq pushS nspI))))
 
 /-- A pass does not touch `TMP`. -/
-theorem passMem_tmp {W : ℕ} {S : SS} {A0 U : ℕ} (hL : S.Lay A0 U W) {m0 : ℕ → ℕ}
+theorem passMem_tmp {W : ℕ} {S : SS} {A0 U : ℕ} (_hL : S.Lay A0 U W) {m0 : ℕ → ℕ}
     {sel : ℕ → Prop} {lo hi e : ℕ} (hhi : hi ≤ S.μ) (he : e ≤ hi)
     (hit : ∀ i, lo ≤ i → i < hi → m0 (S.bTMP + i) < S.μ) {x : ℕ}
     (hx : ¬ (S.bACT ≤ x ∧ x < S.bACT + 2 * S.μ) ∧ ¬ (S.bPOS ≤ x ∧ x < S.bPOS + S.μ)) :
@@ -175,11 +175,11 @@ theorem splitTail_exec {S : SS} {A0 U : ℕ} {c : Config} (hw : WordsBounded W c
   have hk2out : ∀ a, ¬ (S.bDF ≤ a ∧ a < S.bDF + S.μ) → ¬ (S.bTMP ≤ a ∧ a < S.bTMP + S.μ) →
       c2.nmem a = c.nmem a := by
     intro a h1 h2
-    rw [hm2 a, if_neg (by omega)]; exact hk1out a h1
+    rw [hm2 a, ite_eq_right (by omega)]; exact hk1out a h1
   have hst2 : StaticEq A0 U c.nmem c2.nmem := fun a ha => hk2out a (by omega) (by omega)
   have htmp2 : ∀ i, lo ≤ i → i < hi → c2.nmem (S.bTMP + i) = c.nmem (S.bACT + i) := by
     intro i h1 h2
-    rw [hm2, if_pos (by omega), show S.bTMP + i - S.bTMP = i by omega]
+    rw [hm2, ite_eq_left (by omega), show S.bTMP + i - S.bTMP = i by omega]
     exact hk1out _ (by omega)
   have hR2 := hR1.of_frame hr2
   -- the passes
@@ -237,7 +237,7 @@ theorem splitTail_exec {S : SS} {A0 U : ℕ} {c : Config} (hw : WordsBounded W c
   · show (c5.nmem, upd c5.nreg 130704 (c5.nreg 130704 + c5.nreg 130001) 130701) = _
     rw [Machine.upd_other _ _ _ (by omega), hq5, hm4']
   · simp only [Machine.upd_apply]
-    rw [if_neg h2, hr5 r h1 (by unfold SplitRG at hr; omega) (by unfold SplitRG at hr; omega),
+    rw [ite_eq_right h2, hr5 r h1 (by unfold SplitRG at hr; omega) (by unfold SplitRG at hr; omega),
       hr4 r (by unfold SepRG; unfold SplitRG at hr; omega), hr3 r hr, hr2 r hr, hr1 r hr]
   · show c5.rreg = c.rreg; rw [hrr5, hrr4, hrr3, hrr2, hrr1]
   · show c5.rmem = c.rmem; rw [hrm5, hrm4, hrm3, hrm2, hrm1]

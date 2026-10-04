@@ -104,7 +104,7 @@ theorem mem_addL_of_mem {l : List ℕ} {v x : ℕ} (h : x ∈ l) : x ∈ addL l 
   · exact List.mem_append_left _ h
 
 theorem addL_len4 {l : List ℕ} (h : l.length = 4) (v : ℕ) : (addL l v).length = 4 := by
-  unfold addL; rw [if_pos (Or.inr h.ge)]; exact h
+  unfold addL; rw [ite_eq_left (Or.inr h.ge)]; exact h
 
 theorem addL_self {l : List ℕ} (h : l.length ≤ 4) (v : ℕ) :
     v ∈ addL l v ∨ (addL l v).length = 4 := by

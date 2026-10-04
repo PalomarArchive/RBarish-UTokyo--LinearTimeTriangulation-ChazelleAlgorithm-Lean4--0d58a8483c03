@@ -196,7 +196,7 @@ theorem TGood.end_ok (hE : TGood P W M N c₀) {x : WPos}
   rw [hpos]
   have hp' : 0 < M.param (Qof P) x := by
     unfold normOf at hp; split_ifs at hp with hz
-    · simp [param_vtx] at hp
+    · simp at hp
     · exact hp
   rcases hE.kind with ⟨-, C, hM⟩ | ⟨-, hM, -⟩
   · subst hM

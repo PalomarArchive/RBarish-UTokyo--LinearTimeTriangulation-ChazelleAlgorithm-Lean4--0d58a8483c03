@@ -109,7 +109,7 @@ theorem fill_exec {P : Polygon} {W : ℕ} {rb rv0 : ℕ} (hrb : rb = 130004 ∨ 
         unfold fillBody
         rcases hrb with rfl | rfl <;> rcases hrv with rfl | rfl <;>
         · exec_block
-          · config_simp; rw [hJ.1, hri]; omega
+          · rw [hJ.1, hri]; omega
           · exact ⟨rfl, by config_simp; rw [hJ.1, hri],
               by config_simp; exact hJ.2⟩
       have hwr : wr (fun r => decide (r = 60094 ∨ r = 60095)) (fillBody rb rv0) = true := by
@@ -144,7 +144,7 @@ theorem trivS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
       | skip
     · refine ⟨rfl, by config_simp; exact hAl, by config_simp; rw [hAl, hμ],
         by config_simp; rw [hAl, hμ]; ring, by config_simp, fun r a b d e => ?_, rfl, rfl, rfl, rfl⟩
-      config_simp; simp only [upd_apply, a, b, d, e, if_false]
+      config_simp; simp only [upd_apply, a, b, d, e, ite_false]
   obtain ⟨c₂, k₂, e₂, hk₂, R₂, rr₂, m₂, rm₂, o₂⟩ := fill_exec (P := P) (rb := 130004) (rv0 := 120011)
     (Or.inl rfl) (Or.inl rfl) e₁.wb_right (by rw [R₁ _ (by decide) (by decide) (by decide)
       (by decide), hμ]) (by rw [R₁ _ (by decide) (by decide) (by decide) (by decide), h1]) a4

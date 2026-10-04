@@ -101,8 +101,8 @@ theorem Inv.init {s L : ℕ} {lab0 lab lev par q : ℕ → ℕ} (hp : G.Pre s L 
     ?_, ?_⟩
   · intro i hi; rw [show i = 0 by omega, hq]; exact hp.s_lt
   · intro i hi j hj _; omega
-  · intro i hi; rw [show i = 0 by omega, hq, hlab s hp.s_lt, if_pos rfl]
-  · intro v hv hne; rw [hlab v hv, if_neg (fun h => hne 0 (by omega) (by rw [hq, h]))]
+  · intro i hi; rw [show i = 0 by omega, hq, hlab s hp.s_lt, ite_eq_left rfl]
+  · intro v hv hne; rw [hlab v hv, ite_eq_right (fun h => hne 0 (by omega) (by rw [hq, h]))]
   · intro i j hij hj; rw [show i = 0 by omega, show j = 0 by omega]
   · intro i hi _; rw [show i = 0 by omega]; omega
   · intro i hi; rw [show i = 0 by omega, hq]; exact ⟨Relation.ReflTransGen.refl, hp.s_vb⟩

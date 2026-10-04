@@ -76,14 +76,13 @@ theorem clCopy_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
   unfold clCopy
   have hA' : c.nreg 9999 = a := hA
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h13, hA', h05, ALLOC]; omega)
   refine ⟨rfl, ?_, fun x hx => ?_, ?_, ?_, ?_, fun r a1 a2 a3 => ?_, rfl, rfl, rfl⟩
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h13, hA', h05, ALLOC])
-  all_goals try omega
   · have a3' : r ≠ 9999 := a3
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-- The invariant of the collection loop. -/
 structure CLI (W : ℕ) (R : List (ℕ × ℕ × ℕ × ℕ)) (RB LB : ℕ) (c₀ c : Config) : Prop where
@@ -150,7 +149,7 @@ theorem clBody_step {P : Polygon} {W : ℕ} {R : List (ℕ × ℕ × ℕ × ℕ)
     have hc0 : collect (R.take (j + 1)) = collect (R.take j) ++
         (if r.1 = 1 then [r.2] else []) := by rw [htake, collect_append]
     by_cases hf : r.1 = 1
-    · rw [if_pos hf] at hc0
+    · rw [ite_eq_left hf] at hc0
       have hlt1 : c₁.nreg 70108 < c₁.nreg 70114 := by
         rw [v14, q₁ _ (by decide), r08, hf]; omega
       have hlt2 : c₁.nreg 70114 < c₁.nreg 70118 := by
@@ -179,16 +178,16 @@ theorem clBody_step {P : Polygon} {W : ℕ} {R : List (ℕ × ℕ × ℕ × ℕ)
         · rw [m2, hmem 3 (by omega)]; exact q3
       · rw [R₂ x a1 a2 a3]
         exact q₁ x a1
-    · rw [if_neg hf, List.append_nil] at hc0
+    · rw [ite_eq_right hf, List.append_nil] at hc0
       have hsk : Exec P W (.ifLtN 70108 70114 (.ifLtN 70114 70118 clCopy .skip) .skip) c₁ c₁
           (if c₁.nreg 70108 < c₁.nreg 70114 then 0 + 2 + 1 else 0 + 2) := by
         by_cases hlt1 : c₁.nreg 70108 < c₁.nreg 70114
-        · rw [if_pos hlt1]
+        · rw [ite_eq_left hlt1]
           have hlt2 : ¬ c₁.nreg 70114 < c₁.nreg 70118 := by
             rw [v14, q₁ _ (by decide), r18]
             rw [v14, q₁ _ (by decide), r08] at hlt1; omega
           exact .ifLtN_true hlt1 (.ifLtN_false hlt2 (.skip hw₁))
-        · rw [if_neg hlt1]; exact .ifLtN_false hlt1 (.skip hw₁)
+        · rw [ite_eq_right hlt1]; exact .ifLtN_false hlt1 (.skip hw₁)
       refine ⟨c₁, _, hsk, by split_ifs <;> omega, ?_, fun x _ => rfl, ?_,
         fun x a1 _ _ => q₁ x a1, rfl, rfl, rfl⟩
       · rw [q₁ _ (by decide), hI.alloc, hj, hc0]
@@ -214,11 +213,11 @@ theorem clBody_step {P : Polygon} {W : ℕ} {R : List (ℕ × ℕ × ℕ × ℕ)
     rw [r12, c205]
   refine ⟨_, _, ex, ⟨e₄.wb_right, ?_, ?_, ?_, fun x a1 a2 a3 a4 a5 => ?_, fun a ha => ?_, ?_,
     by rw [rr₂, hI.rr], by rw [rm₂, hI.rm], by rw [o₂, hI.out]⟩, by omega, ?_⟩
-  · simp only [Config.nreg_mk]; rw [v12]; omega
-  · simp only [Config.nreg_mk]; rw [v12]
+  · simp only; rw [v12]; omega
+  · simp only; rw [v12]
     simp only [upd_other _ _ _ (show (70113 : ℕ) ≠ 70112 by decide), upd_same]
     rw [r13, c217]; ring
-  · simp only [Config.nreg_mk]; rw [v12]
+  · simp only; rw [v12]
     simp only [upd_other _ _ _ (show ALLOC ≠ 70112 by decide),
       upd_other _ _ _ (show ALLOC ≠ 70113 by decide)]
     exact a₂
@@ -226,8 +225,8 @@ theorem clBody_step {P : Polygon} {W : ℕ} {R : List (ℕ × ℕ × ℕ × ℕ)
     rw [q₂ x a3 a4 a5, hreg x a1 a2 a3 a4 a5]
   · show c₂.nmem a = c₀.nmem a
     rw [m₂ a (by omega), hI.low a ha]
-  · simp only [Config.nreg_mk, Config.nmem_mk]; rw [v12]; exact l₂
-  · simp only [Config.nreg_mk]; rw [v12, hj]
+  · simp only; rw [v12]; exact l₂
+  · simp only; rw [v12, hj]
 
 /-- **The collection loop.** -/
 theorem clLoop_exec {P : Polygon} {W : ℕ} {R : List (ℕ × ℕ × ℕ × ℕ)} {RB LB : ℕ} {c₀ : Config}

@@ -102,9 +102,9 @@ theorem kqTake_irs (hI : IInv W c₀ c) (hW : 1 ≤ W) :
     · simp [kqTake, regB, regI, upd, kqF, kqE, kqH, kqSE, kqSH, sw]
     · simp [kqTake, regB, regI, upd, kqF, kqE, kqH, kqSE, kqSH, sw]
     · unfold OffR at hr
-      simp only [kqTake, regB, regI, Config.nreg_mk]
+      simp only [kqTake, regB, regI]
       rw [upd_other _ _ _ (by tauto), upd_other _ _ _ (by tauto), upd_other _ _ _ (by tauto)]
-    · simp only [kqTake, regB, regI, Config.nreg_mk]
+    · simp only [kqTake, regB, regI]
       rw [upd_other _ _ _ (by unfold ALLOC kqH sw; omega),
         upd_other _ _ _ (by unfold ALLOC kqE sw; omega),
         upd_other _ _ _ (by unfold ALLOC kqF sw; omega)]
@@ -206,12 +206,12 @@ theorem storeL_irs {x : ℕ} (hx : IScr x) (hx1 : x ≠ K1) :
     rintro c₂ hI₂ - - rfl
     have hx2 : (upd c.nreg x (c.nreg x + c.nreg K1)) x = c.nreg x + 1 := by
       rw [upd_same, hK1]
-    refine (storeL_irs hx hx1 vs hI₂ (by simp only [regI, Config.nreg_mk]; rw [upd_other _ _ _ (Ne.symm hx1)]; exact hK1)
+    refine (storeL_irs hx hx1 vs hI₂ (by simp only [regI]; rw [upd_other _ _ _ (Ne.symm hx1)]; exact hK1)
       (fun w hw => hv w (List.mem_cons_of_mem _ hw))
-      (by simp only [regI, Config.nreg_mk]; rw [hx2]; omega)
-      (by simp only [regI, Config.nreg_mk]; rw [hx2]; omega)).mono le_rfl ?_
+      (by simp only [regI]; rw [hx2]; omega)
+      (by simp only [regI]; rw [hx2]; omega)).mono le_rfl ?_
     rintro c' ⟨s1, s2, s3⟩
-    simp only [regI, Config.nreg_mk, hx2] at s1 s2 s3
+    simp only [regI, hx2] at s1 s2 s3
     refine ⟨fun i hi => ?_, fun y hy => ?_, fun r hr => ?_⟩
     · rcases i with _ | i
       · rw [s2 _ (Or.inl (by omega))]
@@ -222,7 +222,7 @@ theorem storeL_irs {x : ℕ} (hx : IScr x) (hx1 : x ≠ K1) :
         rw [upd_other _ _ _ (hv _ (List.mem_cons_of_mem _ (List.getElem_mem _)))]
     · rw [s2 _ (by omega)]
       simp only [upd]
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
     · rw [s3 r hr, upd_other _ _ _ hr]
 
 /-! ## Loads -/
@@ -276,7 +276,7 @@ theorem ldNext_irs {r : ℕ} (hr : r = kqV ∨ r = kqY) (hI : IInv W c₀ c) (hK
   simp only [sw, K1, kqX, Nat.reduceAdd] at hK1 hW
   refine (IRS.block _ hI ?_).mono le_rfl ?_
   · rcases hr with rfl | rfl <;>
-    simp [okB, okI, regI, upd, kqX, kqV, kqY, K1, sw, IScr, hK1] <;> omega
+    simp [okB, okI, kqX, kqV, kqY, K1, sw, IScr, hK1] <;> omega
   · rintro c' rfl
     rcases hr with rfl | rfl <;>
     · simp [regB, regI, upd, kqX, kqV, kqY, K1, sw, hK1]

@@ -74,10 +74,10 @@ theorem dstarBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 3
         c₁.nmem = c.nmem ∧ c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output) := by
     have hw := h.wb
     exec_block
-    · config_simp; rw [h.q.DL]; omega
+    · rw [h.q.DL]; omega
     · refine ⟨rfl, ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
       · config_simp; rw [h.q.DL, hmem]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨x90, r₁, m₁, rr₁, rm₁, o₁⟩ := v₁
   have hq₁ : QConst P V c₁ := h.q.congr fun r h1 h2 => r₁ r (by omega) (by omega)
   have hb₁ : BestOK P.n V.s V.m c₁ := by
@@ -113,7 +113,7 @@ theorem dstarBody_inv {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 3
     have e : dstarPts c₀.nmem V C (i + 1) =
         dstarPts c₀.nmem V C i ∪ nodePts c₀.nmem V C (c₀.nmem (V.DL + i)) := by
       ext x
-      simp only [dstarPts, Set.mem_setOf_eq, Set.mem_union]
+      simp only [dstarPts, Set.mem_ofPred_eq, Set.mem_union]
       constructor
       · rintro ⟨t, ht, hx⟩
         rcases Nat.lt_succ_iff_lt_or_eq.1 ht with h' | rfl

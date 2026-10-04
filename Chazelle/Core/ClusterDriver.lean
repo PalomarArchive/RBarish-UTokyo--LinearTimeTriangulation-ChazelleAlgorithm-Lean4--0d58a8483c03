@@ -67,7 +67,7 @@ theorem centroid_typed (hR : R.OK) (hRn : R.n = N) (hup : ∀ g : Fin N, R.up g 
   have hpar' : R.par g = f := by
     have := hup g
     unfold BTree.up at this
-    rw [if_neg hgr, hpar] at this
+    rw [ite_eq_right hgr, hpar] at this
     exact this
   exact hch g (by rw [hRn]; exact g.2) hgr hpar' ((hgood g).mp hgg)
 
@@ -91,7 +91,7 @@ theorem markStep_df {m : ℕ → ℕ} {S : SS} {lo hi lbot ltop : ℕ} {upT : �
   by_cases hin : (x : ℕ) ∈ items act (lo, hi)
   · have hw := anc_window T hup x u (hwin x hin)
     by_cases hbt : lbot ≤ min (T.level u) ltop
-    · rw [if_pos hbt]
+    · rw [ite_eq_left hbt]
       unfold markMem
       have e : (∃ x', S.bDF + (x : ℕ) = S.bDF + x' ∧ lo ≤ m (S.bPOS + x') ∧
           m (S.bPOS + x') < hi ∧ ∃ i', i' < min (T.level u) ltop + 1 - lbot ∧
@@ -106,16 +106,16 @@ theorem markStep_df {m : ℕ → ℕ} {S : SS} {lo hi lbot ltop : ℕ} {upT : �
           refine ⟨x, rfl, (hpos x x.2).mpr hin |>.1, (hpos x x.2).mpr hin |>.2, i', hi', ?_⟩
           rw [h, ← Function.iterate_add_apply, Nat.add_comm]
       by_cases ha : T.IsAnc x u
-      · rw [if_pos (e.mpr ha), if_pos ⟨hin, ha⟩]
-      · rw [if_neg (fun h => ha (e.mp h)), if_neg (fun h => ha h.2)]
-    · rw [if_neg hbt, if_neg]
+      · rw [ite_eq_left (e.mpr ha), ite_eq_left ⟨hin, ha⟩]
+      · rw [ite_eq_right (fun h => ha (e.mp h)), ite_eq_right (fun h => ha h.2)]
+    · rw [ite_eq_right hbt, ite_eq_right]
       rintro ⟨-, ha⟩
       exact hbt (hw.mpr ha).1
   · have hno : ¬ ((x : ℕ) ∈ items act (lo, hi) ∧ T.IsAnc x u) := fun h => hin h.1
-    rw [if_neg hno]
+    rw [ite_eq_right hno]
     split_ifs
     · unfold markMem
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨x', hx', h1, h2, -⟩
       have : x' = x := by omega
       subst this
@@ -166,14 +166,14 @@ theorem marksF_df {a : F → Fin N} {m0 : ℕ → ℕ} {S : SS} {lo hi lbot ltop
     unfold markN
     exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨x.2, h⟩⟩
   by_cases h1 : (x : ℕ) ∈ items act (lo, hi) ∧ T.IsAnc x (M.vert (a (M.face f)))
-  · rw [if_pos h1, if_pos ⟨h1.1, hmk.mpr (Or.inr (Or.inr h1.2))⟩]
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1, ite_eq_left ⟨h1.1, hmk.mpr (Or.inr (Or.inr h1.2))⟩]
+  · rw [ite_eq_right h1]
     by_cases h2 : (x : ℕ) ∈ items act (lo, hi) ∧ T.IsAnc x (M.head f)
-    · rw [if_pos h2, if_pos ⟨h2.1, hmk.mpr (Or.inr (Or.inl h2.2))⟩]
-    · rw [if_neg h2]
+    · rw [ite_eq_left h2, ite_eq_left ⟨h2.1, hmk.mpr (Or.inr (Or.inl h2.2))⟩]
+    · rw [ite_eq_right h2]
       by_cases h3 : (x : ℕ) ∈ items act (lo, hi) ∧ T.IsAnc x (M.vert f)
-      · rw [if_pos h3, if_pos ⟨h3.1, hmk.mpr (Or.inl h3.2)⟩]
-      · rw [if_neg h3, if_neg]
+      · rw [ite_eq_left h3, ite_eq_left ⟨h3.1, hmk.mpr (Or.inl h3.2)⟩]
+      · rw [ite_eq_right h3, ite_eq_right]
         rintro ⟨hin, hm⟩
         rcases hmk.mp hm with h | h | h
         · exact h3 ⟨hin, h⟩
@@ -344,6 +344,7 @@ structure DInv (S : SS) (m : ℕ → ℕ) (stk : List (ℕ × ℕ)) (fin : Finse
 
 variable {M T k c}
 
+omit [Fintype F] [DecidableEq F] in
 /-- **The position test**: a vertex has its position in the live segment `p` iff it is an item
 of `p`. -/
 theorem DInv.pos_iff {S : SS} {m : ℕ → ℕ} {stk : List (ℕ × ℕ)} {fin : Finset (ℕ × ℕ)}

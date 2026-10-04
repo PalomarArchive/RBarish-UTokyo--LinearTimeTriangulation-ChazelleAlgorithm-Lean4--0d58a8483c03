@@ -52,7 +52,7 @@ theorem dinv_init {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     {preE slot : ℕ → ℕ} {upT : ℕ → ℕ} {cs : ℕ} {m : ℕ → ℕ}
     (hSF : SFacts M T a ha C R first preE slot upT g.k' cs (ssOf g) g.A0 g.U W m)
     (hhead : ∀ d : Fin g.N, T.level (M.head d) ≤ T.level (M.vert d) + 1)
-    (hk : 0 < g.k') (hcs : cs < g.k') (hkμ : g.k' ≤ g.μ)
+    (hk : 0 < g.k') (hcs : cs < g.k') (_hkμ : g.k' ≤ g.μ)
     (hlv : ∀ l, l < g.μ → LvOK g m cs l)
     (hpos : ∀ v, v < g.μ → m (g.base 44 + v) =
       if blkOf g.μ (fun v => m (g.base 3 + v)) (fun l => m (g.base 36 + l))
@@ -122,9 +122,9 @@ theorem dinv_init {g : GV} {F : Type} [Fintype F] [DecidableEq F]
       slabN T cs g.k' v = slabN T cs g.k' w := fun v w hv hw hb he => by
     have hb' := hb; rw [he] at hb'
     have e1 := hbo_eq v hv; have e2 := hbo_eq w hw
-    rw [if_pos ((hbo_lt v hv).mp hb)] at e1
-    rw [if_pos ((hbo_lt w hw).mp hb')] at e2
-    simp only [slabN, dif_pos hv, dif_pos hw]
+    rw [ite_eq_left ((hbo_lt v hv).mp hb)] at e1
+    rw [ite_eq_left ((hbo_lt w hw).mp hb')] at e2
+    simp only [slabN, dite_eq_left hv, dite_eq_left hw]
     rw [← e1, ← e2, he]
   have hedge : ∀ x y, AdjN M x y → x ∉ Hset T cs g.k' → y ∉ Hset T cs g.k' →
       x < g.μ ∧ y < g.μ ∧ bo x = bo y := fun x y hxy hx hy => by
@@ -134,7 +134,7 @@ theorem dinv_init {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     have hx' := (hH _ hxμ).not.mp hx; have hy' := (hH _ hyμ).not.mp hy
     simp only [not_not] at hx' hy'
     rw [hbo_lt _ hxμ] at hx'; rw [hbo_lt _ hyμ] at hy'
-    rw [hbo_eq _ hxμ, hbo_eq _ hyμ, if_pos hx', if_pos hy']
+    rw [hbo_eq _ hxμ, hbo_eq _ hyμ, ite_eq_left hx', ite_eq_left hy']
     have h1 := hhead d
     have h2 := hhead (M.opp d)
     have e1 : M.head (M.opp d) = M.vert d := by simp [CombMap.head, M.opp_opp]
@@ -151,15 +151,15 @@ theorem dinv_init {g : GV} {F : Type} [Fintype F] [DecidableEq F]
   · obtain ⟨b, hb, rfl⟩ := lv_iff.mp hp
     obtain ⟨v, hv, hbv, rfl⟩ := exists_plPos (key := key) hinj h1 h2
     show m (g.base 44 + m (g.base 43 + plPos g.μ bo key v)) = plPos g.μ bo key v
-    rw [hact v hv (by omega), hpos v hv, if_pos (by omega)]
+    rw [hact v hv (by omega), hpos v hv, ite_eq_left (by omega)]
   · show m (g.base 44 + w) = g.μ ∨ _
     by_cases hb : bo w < g.μ
     · right
-      have e := hpos w hw; rw [if_pos hb] at e
+      have e := hpos w hw; rw [ite_eq_left hb] at e
       rw [show (ssOf g).bPOS = g.base 44 from rfl, show (ssOf g).bACT = g.base 43 from rfl, e]
       exact ⟨seg g.μ bo (bo w), lv_iff.mpr ⟨bo w, hb, rfl⟩, plPos_ge w, plPos_lt hw,
         hact w hw hb⟩
-    · left; rw [hpos w hw, if_neg hb]
+    · left; rw [hpos w hw, ite_eq_right hb]
   · obtain ⟨b, hb, -, rfl⟩ := mem_segL.mp hp
     intro i i' h1 h2 h3
     simp only [seg] at h1 h3

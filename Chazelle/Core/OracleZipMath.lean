@@ -72,7 +72,7 @@ theorem same_point_of_opp {i i' : ℕ} (hi : i < 2 * C.m) (hi' : i' < 2 * C.m) {
         have : ((a + b + 1 : ℕ) : ℝ) = ((2 * C.m : ℕ) : ℝ) := by push_cast; linarith
         exact_mod_cast this
       unfold tk
-      rw [← hadef, ← hbdef, if_neg htp.ne', if_neg htp'.ne']
+      rw [← hadef, ← hbdef, ite_eq_right htp.ne', ite_eq_right htp'.ne']
       split_ifs with h1' h2'
       · exfalso; omega
       · show cp C a t = cp C (2 * C.m - b - 1) (1 - t')
@@ -144,7 +144,7 @@ theorem same_point_of_sum {p p' : ℕ} (hp : p < 2 * C.m + 7) (hp' : p' < 2 * C.
   have hAz : ∃ w : ℤ, A = 2 * C.m * w := by
     have ee : (e : ℝ) + e' = 2 * C.m * ((if e = 0 then 0 else 1) + (if e' = 0 then 0 else 1) : ℤ) := by
       rcases he with rfl | rfl <;> rcases he' with rfl | rfl <;>
-        simp [show 2 * C.m ≠ 0 by omega] <;> ring
+        simp [show 2 * C.m ≠ 0 by omega]; ring
     refine ⟨z - qa - qb - ((if e = 0 then 0 else 1) + (if e' = 0 then 0 else 1)), ?_⟩
     rw [hAdef]; push_cast at ee ⊢
     have := hk; have := hk'
@@ -479,10 +479,10 @@ theorem zip_cases (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
   · exact top κ κ' (Or.inl e1) (Or.inr (Or.inr (by rw [e2]))) hkk i1 i2
   swap
   · exact top κ κ' (Or.inr (Or.inr (by rw [e1]))) (Or.inl e2) hkk i1 i2
-  have hmk6 : mk C 6 = κT C := by unfold mk; rw [if_pos hT6]; ring
-  have hmkT : mk C (κT C) = 6 := by unfold mk; rw [if_pos le_rfl]; ring
+  have hmk6 : mk C 6 = κT C := by unfold mk; rw [ite_eq_left hT6]; ring
+  have hmkT : mk C (κT C) = 6 := by unfold mk; rw [ite_eq_left le_rfl]; ring
   have hmkl : mk C (2 * C.m + 6) = κT C := by
-    unfold mk; rw [if_neg (by linarith)]; ring
+    unfold mk; rw [ite_eq_right (by linarith)]; ring
   rcases eq_mk_of_sum C (by linarith) (by linarith) (by linarith) (by linarith) hz with e | e | e
   swap
   · -- `κ' + 2 m = mk κ`: impossible
@@ -509,7 +509,7 @@ theorem zip_cases (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
   · -- the first half
     have h6' : 6 < κ := lt_of_le_of_ne (by linarith) (Ne.symm h6k)
     have hmk : ∀ x, 6 < x → x < κT C → mk C x = 6 + κT C - x := fun x a b => by
-      unfold mk; rw [if_pos b.le]
+      unfold mk; rw [ite_eq_left b.le]
     have hq' : sideInArc (sk (chainModel C) Q N q) (ek (chainModel C) Q N q) (6 + κT C - κ) := by
       rw [← hmk κ h6' hlt, ← e]; exact i2
     rcases zip_core hN hP hne hp hq h6' hlt hmk i1 hq' with ⟨a1, a2⟩ | ⟨a1, a2, a3⟩ | ⟨a1, a2, a3⟩
@@ -519,7 +519,7 @@ theorem zip_cases (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
   · -- the second half
     have hl' : κ < 2 * C.m + 6 := lt_of_le_of_ne (by linarith) hlk
     have hmk : ∀ x, κT C < x → x < 2 * C.m + 6 → mk C x = κT C + (2 * C.m + 6) - x :=
-      fun x a b => by unfold mk; rw [if_neg (not_le.2 a)]; ring
+      fun x a b => by unfold mk; rw [ite_eq_right (not_le.2 a)]; ring
     have hq' : sideInArc (sk (chainModel C) Q N q) (ek (chainModel C) Q N q)
         (κT C + (2 * C.m + 6) - κ) := by
       rw [← hmk κ hgt hl', ← e]; exact i2
@@ -577,7 +577,7 @@ theorem top_keys_same {x y : ℝ} (hx : TopKey C x) (hy : TopKey C y) :
     · refine ⟨6 + rT C, by omega, by unfold κT; push_cast; ring, ?_⟩
       have hsum := mk_facts C (κT_ge C) (le_of_lt (κT_lt C))
       obtain ⟨-, -, z, hz⟩ := hsum
-      have hmkT : mk C (κT C) = 6 := by unfold mk; rw [if_pos le_rfl]; ring
+      have hmkT : mk C (κT C) = 6 := by unfold mk; rw [ite_eq_left le_rfl]; ring
       rw [hmkT] at hz
       refine same_point_of_sum C (by omega) (by omega) le_rfl one_pos le_rfl one_pos
         (by push_cast; linarith [(Nat.cast_nonneg (rT C) : (0:ℝ) ≤ _)])
@@ -585,7 +585,7 @@ theorem top_keys_same {x y : ℝ} (hx : TopKey C x) (hy : TopKey C y) :
           have hrR : ((rT C : ℕ) : ℝ) + 1 ≤ 2 * C.m := by exact_mod_cast hr
           push_cast; linarith [hrR])
         (by norm_num) (by push_cast; linarith) (z := z) ?_
-      push_cast; unfold κT at hz; push_cast at hz; linarith
+      push_cast; unfold κT at hz; linarith
     · refine ⟨2 * C.m + 6, by omega, by push_cast; ring, ?_⟩
       have := sidePt_last C; simpa using this
   obtain ⟨p₁, a1, b1, c1⟩ := key x hx
@@ -593,7 +593,7 @@ theorem top_keys_same {x y : ℝ} (hx : TopKey C x) (hy : TopKey C y) :
   exact ⟨p₁, p₂, a1, a2, b1, b2, c1.trans c2.symm⟩
 
 /-- **Every generated pair is a zipper pair.** -/
-theorem zipRel_of_gen (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
+theorem zipRel_of_gen (hN : IsNF (chainModel C) Q N) (_hP : C.P.Simple)
     (hne : (N.F (chainModel C) Q).Nonempty) {p q : ℕ} (hp : p < N.arcs.length)
     (hq : q < N.arcs.length) (hG : ZipGen C Q N p q) : ZipRel C Q N p q := by
   have hT6 := κT_ge C
@@ -607,21 +607,21 @@ theorem zipRel_of_gen (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
     obtain ⟨-, -, hne', -⟩ := arc_facts hN hne hr
     by_cases h : sk (chainModel C) Q N r < ek (chainModel C) Q N r
     · refine ⟨ek (chainModel C) Q N r - sk (chainModel C) Q N r, by linarith, fun ε e1 e2 => ?_⟩
-      unfold sideInArc; rw [if_pos h]; constructor <;> linarith
+      unfold sideInArc; rw [ite_eq_left h]; constructor <;> linarith
     · refine ⟨1, one_pos, fun ε e1 e2 => ?_⟩
-      unfold sideInArc; rw [if_neg h]; left; linarith
+      unfold sideInArc; rw [ite_eq_right h]; left; linarith
   have before_end : ∀ r, r < N.arcs.length → Before C Q N r (ek (chainModel C) Q N r) := by
     intro r hr
     obtain ⟨-, -, hne', -⟩ := arc_facts hN hne hr
     by_cases h : sk (chainModel C) Q N r < ek (chainModel C) Q N r
     · refine ⟨ek (chainModel C) Q N r - sk (chainModel C) Q N r, by linarith, fun ε e1 e2 => ?_⟩
-      unfold sideInArc; rw [if_pos h]; constructor <;> linarith
+      unfold sideInArc; rw [ite_eq_left h]; constructor <;> linarith
     · refine ⟨1, one_pos, fun ε e1 e2 => ?_⟩
-      unfold sideInArc; rw [if_neg h]; right; linarith
+      unfold sideInArc; rw [ite_eq_right h]; right; linarith
   have mk1 : ∀ x, 6 < x → x < κT C → mk C x = 6 + κT C - x := fun x a b => by
-    unfold mk; rw [if_pos b.le]
+    unfold mk; rw [ite_eq_left b.le]
   have mk2 : ∀ x, κT C < x → x < 2 * C.m + 6 → mk C x = κT C + (2 * C.m + 6) - x :=
-    fun x a b => by unfold mk; rw [if_neg (not_le.2 a)]; ring
+    fun x a b => by unfold mk; rw [ite_eq_right (not_le.2 a)]; ring
   rcases hG with ⟨x, y, hx, hy, -, i1, i2⟩ | ⟨hI, δ, hδ, hB⟩ | ⟨hI, δ, hδ, hA⟩ |
       ⟨h6T, ⟨δ, hδ, hA⟩, ⟨δ', hδ', hB⟩⟩ | ⟨⟨δ, hδ, hA⟩, ⟨δ', hδ', hB⟩⟩
   · -- the top
@@ -673,7 +673,7 @@ theorem zipRel_of_gen (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
     rw [hmk _ (by rw [hme]; linarith) (by rw [hme]; linarith), hme]
     convert hBe ε hε0 hε2 using 1; ring
   · -- the first half from its ends
-    have hmk6 : mk C 6 = κT C := by unfold mk; rw [if_pos hT6]; ring
+    have hmk6 : mk C 6 = κT C := by unfold mk; rw [ite_eq_left hT6]; ring
     set ε := min (min δ δ') (κT C - 6) / 2 with hε
     have hε0 : 0 < ε := by
       have := lt_min (lt_min hδ hδ') (show 0 < κT C - 6 by linarith); linarith
@@ -723,9 +723,9 @@ theorem after_start (hN : IsNF (chainModel C) Q N) (hne : (N.F (chainModel C) Q)
   obtain ⟨-, -, hne', -⟩ := arc_facts hN hne hr
   by_cases h : sk (chainModel C) Q N r < ek (chainModel C) Q N r
   · refine ⟨ek (chainModel C) Q N r - sk (chainModel C) Q N r, by linarith, fun ε e1 e2 => ?_⟩
-    unfold sideInArc; rw [if_pos h]; constructor <;> linarith
+    unfold sideInArc; rw [ite_eq_left h]; constructor <;> linarith
   · refine ⟨1, one_pos, fun ε e1 e2 => ?_⟩
-    unfold sideInArc; rw [if_neg h]; left; linarith
+    unfold sideInArc; rw [ite_eq_right h]; left; linarith
 
 /-- Points just before the end of an arc are inside it. -/
 theorem before_end (hN : IsNF (chainModel C) Q N) (hne : (N.F (chainModel C) Q).Nonempty)
@@ -733,9 +733,9 @@ theorem before_end (hN : IsNF (chainModel C) Q N) (hne : (N.F (chainModel C) Q).
   obtain ⟨-, -, hne', -⟩ := arc_facts hN hne hr
   by_cases h : sk (chainModel C) Q N r < ek (chainModel C) Q N r
   · refine ⟨ek (chainModel C) Q N r - sk (chainModel C) Q N r, by linarith, fun ε e1 e2 => ?_⟩
-    unfold sideInArc; rw [if_pos h]; constructor <;> linarith
+    unfold sideInArc; rw [ite_eq_left h]; constructor <;> linarith
   · refine ⟨1, one_pos, fun ε e1 e2 => ?_⟩
-    unfold sideInArc; rw [if_neg h]; right; linarith
+    unfold sideInArc; rw [ite_eq_right h]; right; linarith
 
 /-- Interior points have their neighbours inside. -/
 theorem int_nhd {s e x : ℝ} (h : sideInArc s e x) : ∃ δ > (0 : ℝ), ∀ ε, 0 < ε → ε < δ →
@@ -771,7 +771,7 @@ theorem before_of_loc (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
     have hs : ¬ sk (chainModel C) Q N j = y := by
       intro h; rw [← h] at hin; unfold sideInArc at hin; split_ifs at hin <;> simp at hin
       linarith
-    rw [if_neg hs]
+    rw [ite_eq_right hs]
     obtain ⟨δ, hδ, h⟩ := int_nhd hin
     exact ⟨δ, hδ, fun ε e1 e2 => (h ε e1 e2).1⟩
 
@@ -796,7 +796,7 @@ theorem after_of_loc (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple)
     have he : ¬ ek (chainModel C) Q N j = y := by
       intro h; rw [← h] at hin; unfold sideInArc at hin; split_ifs at hin <;> simp at hin
       linarith
-    rw [if_neg he]
+    rw [ite_eq_right he]
     obtain ⟨δ, hδ, h⟩ := int_nhd hin
     exact ⟨δ, hδ, fun ε e1 e2 => (h ε e1 e2).2⟩
 

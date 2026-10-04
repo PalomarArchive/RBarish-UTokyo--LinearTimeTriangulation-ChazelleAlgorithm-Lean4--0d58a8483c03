@@ -68,10 +68,10 @@ theorem copies_exec {c : Config} (hw : WordsBounded W c) (l : List (ℕ × ℕ))
       · rw [h2 _ (fun q' hq' h => hnd.1 ⟨q', hq', h⟩)]
         simp [c1]
       · have := hsep q (List.mem_cons_of_mem _ hq)
-        rw [h1 q hq]; simp only [c1, Config.nreg_mk]
+        rw [h1 q hq]; simp only [c1]
         rw [Machine.upd_other _ _ _ (by omega)]
     · rw [h2 r (fun q hq => hr' q (List.mem_cons_of_mem _ hq))]
-      simp only [c1, Config.nreg_mk]
+      simp only [c1]
       rw [Machine.upd_other _ _ _ (fun h => hr' p List.mem_cons_self h.symm)]
 
 set_option maxHeartbeats 4000000 in
@@ -94,10 +94,10 @@ theorem regsS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
   have e2 := Exec.addN (P := P) hw1 130681 130014 130014 (by rw [hG1.rN]; omega)
   set c2 := { c1 with nreg := upd c1.nreg 130681 (c1.nreg 130014 + c1.nreg 130014) } with hc2
   have k12 : ∀ r, r ≠ 130681 → c2.nreg r = c1.nreg r := fun r h => by
-    simp only [c2, Config.nreg_mk]; rw [Machine.upd_other _ _ _ h]
+    simp only [c2]; rw [Machine.upd_other _ _ _ h]
   have hG2 : GR g c2 := hG1.frame (fun r hr => k12 r (by unfold GRReg at hr; omega))
   have h681 : c2.nreg 130681 = 2 * g.N := by
-    simp only [c2, Config.nreg_mk, Machine.upd_same]; rw [hG1.rN]; ring
+    simp only [c2, Machine.upd_same]; rw [hG1.rN]; ring
   obtain ⟨c3, k3, e3, hk3, ⟨hw3, h880, hL3, h327, h620, hk23, hm3, hr3, hrm3, ho3⟩⟩ := forN (P := P) (W := W)
     (ri := 130880) (rn := 130017) (body := mulBody)
     (fun j c' => WordsBounded W c' ∧ c'.nreg 130880 = j ∧ c'.nreg 130017 = g.L ∧
@@ -122,7 +122,7 @@ theorem regsS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
           by config_simp; rw [h4a, hN4, Nat.succ_mul]; ring,
           by config_simp; rw [h4b, hμ4, Nat.succ_mul]; ring, fun r a1 a2 a3 => ?_, h4m, h4rr,
           h4rm, h4o⟩
-        simp only [Config.nreg_mk]
+        simp only
         rw [Machine.upd_other _ _ _ a3, Machine.upd_other _ _ _ a2, Machine.upd_other _ _ _ a1]
         exact h4r r a1 a2 a3)
     (j₀ := 0) ⟨e2.wb_right, by rw [k12 _ (by omega), cp 130880 130009 (by decide)]; exact hG.zero,

@@ -96,12 +96,12 @@ theorem regHost_pts (li : Bool) (n : ℕ) (N : NF) (r : ℕ) :
       else ((walkItems li n N r).flatMap (wpts li n)).reverse := by
   unfold regHost Host.pts
   cases li
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [List.reverse_flatMap]
     congr 1
     funext it
     simp [wpts]
-  · simp only [if_true]
+  · simp only [ite_true]
     congr 1
 
 theorem wpts_pt (li : Bool) (n : ℕ) (x : SymPt) : wpts li n (.pt x) = [x] := by
@@ -121,7 +121,7 @@ theorem runCnt_arith {n x c y : ℕ} (hx : x < n) (hc : 1 ≤ c) (hcn : c ≤ n)
     rw [e, show x + c - n + n - 1 - x = c - 1 by omega, Nat.mod_eq_of_lt (by omega)]
 
 /-- The points of a run of `c` walk vertices from `x + 1` on, in walk order. -/
-theorem run_wpts {li : Bool} {n x c : ℕ} (hn : 0 < n) (hx : x < n) (hc : c < n) (hc0 : 0 < c) :
+theorem run_wpts {li : Bool} {n x c : ℕ} (_hn : 0 < n) (hx : x < n) (hc : c < n) (hc0 : 0 < c) :
     let items : List HostItem := if li then [.run ((x + 1) % n) (c - 1)]
       else [.run (n - 1 - (x + c) % n) (c - 1)]
     (items.flatMap (wpts li n)).length = c ∧
@@ -130,13 +130,13 @@ theorem run_wpts {li : Bool} {n x c : ℕ} (hn : 0 < n) (hx : x < n) (hc : c < n
   intro items
   cases li
   · -- clockwise: the run is reversed
-    simp only [items, Bool.false_eq_true, if_false, List.flatMap_singleton, wpts, HostItem.pts]
+    simp only [items, Bool.false_eq_true, ite_false, List.flatMap_singleton, wpts, HostItem.pts]
     refine ⟨by simp; omega, fun m hm => ?_⟩
     rw [List.getD_eq_getElem _ _ (by simp; omega), List.getElem_reverse]
     simp only [List.getElem_map, List.getElem_range, List.length_map, List.length_range]
     congr 1
     unfold ivB
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     rw [show c - 1 + 1 - 1 - m = c - 1 - m by omega]
     -- `(n - 1 - (x + c) % n + (c - 1 - m)) % n = n - 1 - (x + (m + 1)) % n`
     by_cases h1 : x + c < n
@@ -154,13 +154,13 @@ theorem run_wpts {li : Bool} {n x c : ℕ} (hn : 0 < n) (hx : x < n) (hc : c < n
           rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
         rw [e2, Nat.mod_eq_of_lt (by omega)]
         omega
-  · simp only [items, if_true, List.flatMap_singleton, wpts, HostItem.pts]
+  · simp only [items, ite_true, List.flatMap_singleton, wpts, HostItem.pts]
     refine ⟨by simp; omega, fun m hm => ?_⟩
     rw [List.getD_eq_getElem _ _ (by simp; omega)]
     simp only [List.getElem_map, List.getElem_range]
     congr 1
     unfold ivB
-    simp only [if_true]
+    simp only [ite_true]
     rw [Nat.mod_add_mod, show x + 1 + m = x + (m + 1) by ring]
 
 end

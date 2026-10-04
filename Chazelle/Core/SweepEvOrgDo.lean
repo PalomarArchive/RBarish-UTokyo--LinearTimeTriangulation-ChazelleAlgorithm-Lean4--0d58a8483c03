@@ -45,7 +45,7 @@ theorem loSet_congr {M : Model} {Q : Polygon} {m m' : ℕ → ℕ} {A K : ℕ}
       h _ (by omega) (by omega)]
   ext x
   unfold ShotList.loSet
-  simp only [mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   constructor
   · rintro ⟨p, t, h1, h2, h3, ⟨j, hj, hc⟩, h4, h5⟩
     exact ⟨p, t, h1, h2, h3, ⟨j, hj, by rwa [ha j hj] at hc⟩, h4, h5⟩

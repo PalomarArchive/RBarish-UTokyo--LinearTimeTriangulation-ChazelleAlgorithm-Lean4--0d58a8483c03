@@ -38,7 +38,7 @@ theorem chordL_eff (m f : ℕ → ℕ) (h3 : f 81014 = 3) (h1 : f 81012 = 1) :
       ∀ q, q ≠ 81152 → q ≠ 81153 → q ≠ 81154 → q ≠ 81155 → q ≠ 81156 → q ≠ 81157 →
         q ≠ 81158 → regB m chordL f q = f q := by
   intro a
-  refine ⟨by simp [chordL, regB, regI, upd, h3, h1, a], by simp [chordL, regB, regI, upd, h3, h1, a],
+  refine ⟨by simp [chordL, regB, regI, upd, h3, a], by simp [chordL, regB, regI, upd, h3, h1, a],
     by simp [chordL, regB, regI, upd, h3, h1, a], by simp [chordL, regB, regI, upd, h3, h1, a],
     by simp [chordL, regB, regI, upd, h3, h1, a], fun q q1 q2 q3 q4 q5 q6 q7 =>
       regB_other m _ f (fun i hi => ?_)⟩

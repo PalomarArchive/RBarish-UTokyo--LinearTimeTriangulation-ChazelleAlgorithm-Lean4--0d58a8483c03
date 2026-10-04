@@ -77,14 +77,14 @@ theorem bruteCall_exec {sB : Stmt} {κB : ℕ} (hBm : BruteM sB κB) (c : Config
           k₁ = 1 ∧ c₁.nreg 180002 = 2 ∧ (∀ r, r ≠ 180002 → c₁.nreg r = c.nreg r) := by
         exec_block
         · omega
-        exact ⟨rfl, by config_simp, fun r hr => by simp only [Config.nreg_mk, upd, if_neg hr]⟩
+        exact ⟨rfl, by config_simp, fun r hr => by simp only [Config.nreg_mk, upd, ite_eq_right hr]⟩
       have ex := Exec.ifLtN_true (e := block [.constN 180002 1]) h e₁
       exact ⟨c₁, _, ex, by omega, Or.inr ⟨by omega, v⟩, r, exec_frameB ex (by decide)⟩
     · obtain ⟨c₁, k₁, e₁, hk₁, v, r⟩ : ∃ c₁ k₁, Exec P W (block [.constN 180002 1]) c c₁ k₁ ∧
           k₁ = 1 ∧ c₁.nreg 180002 = 1 ∧ (∀ r, r ≠ 180002 → c₁.nreg r = c.nreg r) := by
         exec_block
         · omega
-        exact ⟨rfl, by config_simp, fun r hr => by simp only [Config.nreg_mk, upd, if_neg hr]⟩
+        exact ⟨rfl, by config_simp, fun r hr => by simp only [Config.nreg_mk, upd, ite_eq_right hr]⟩
       have ex := Exec.ifLtN_false (t := block [.constN 180002 2]) h e₁
       exact ⟨c₁, _, ex, by omega, Or.inl ⟨by omega, v⟩, r, exec_frameB ex (by decide)⟩
   have w₁ := e₁.wb_right
@@ -135,7 +135,7 @@ theorem bruteCall_exec {sB : Stmt} {κB : ℕ} (hBm : BruteM sB κB) (c : Config
   refine ⟨c₄, _, ex, by omega, (G₁.trans (G₂.trans G₃)).mono (by simp) (by omega), ?_,
     CQ, N₀, c₂.nreg 180002, hCQ, by rw [hCs, rdB0, v00], by rw [hCm, rdB1, v01], ?_, ?_, ?_⟩
   · intro r hr h15
-    rw [r₄]; simp only [upd, if_neg h15]
+    rw [r₄]; simp only [upd, ite_eq_right h15]
     rw [F₃.1 r (by rw [hr]; exact band21_not_brute) (by unfold ALLOC bandOf at *; omega),
       F₁₂.1 r (by simp only [decide_eq_false_iff_not]; unfold bandOf at hr; omega)]
   · rw [r₄]; simp only [upd_same]
@@ -243,7 +243,7 @@ theorem l41Call_exec {O : OracleIface} {sL : Stmt} {κL : ℕ} (hLm : L41M O sL 
   refine ⟨c₄, _, ex, by omega, (G₁.trans (G₂.trans G₃)).mono (by simp) (by omega), ?_,
     CQ, N₀, g, hCQ, hCs, hCm, ?_, hcan, by omega, hgμ, hmg⟩
   · intro r hr h15 h19 h23
-    rw [r₄]; simp only [upd, if_neg h15]
+    rw [r₄]; simp only [upd, ite_eq_right h15]
     rw [F₃.1 r (by rw [hr]; exact band21_not_l41) (by unfold ALLOC bandOf at *; omega),
       r₂ r (by unfold bandOf at hr; omega), r₁ r h19 h23]
   · rw [r₄]; simp only [upd_same]
@@ -424,7 +424,7 @@ theorem listS_exec {O : OracleIface} {sL sB : Stmt} {κL κB : ℕ} (hLm : L41M 
       exec_block
       all_goals first | omega | skip
       refine ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => ?_⟩
-      simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2]
+      simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2]
     have ex := Exec.ifLtN_true (e := leafS sL sB) hk e₁
     obtain ⟨hok, hdeg, hwt⟩ := conn_list (P := P) hCHs (γ := c.nreg 218007) (by rw [hCm]; exact h2m)
     have G₁ : Frame DrvR.drvBands c c₁ k₁ := frame_of_wr e₁

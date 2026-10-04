@@ -141,7 +141,7 @@ theorem end_class (hT : TopOK P C V) {w h : ℕ} (hw : w < 2 * C.m + 7) (hh : h 
       rw [← tour_seg C i]; exact ⟨t, ht0, ht1.le, rfl⟩
     have hcls : xpClass (i + 6) = 1 := by unfold xpClass; split_ifs <;> omega
     have hsym : xpSym C V P.n (i + 6) h = .onEdge (eIdx P.n V.s (tci C i)) h := by
-      unfold xpSym; rw [if_pos (by rw [hv.m]; omega), show i + 6 - 6 = i by omega]
+      unfold xpSym; rw [ite_eq_left (by rw [hv.m]; omega), show i + 6 - 6 = i by omega]
     have hci := tci_lt C i
     set e := eIdx P.n V.s (tci C i) with he
     have hen : e < P.n := Nat.mod_lt _ (by omega)
@@ -156,7 +156,7 @@ theorem end_class (hT : TopOK P C V) {w h : ℕ} (hw : w < 2 * C.m + 7) (hh : h 
       fun h' => absurd hcls h'⟩
     ext
     · show p.1 = xv P C V (i + 6) h
-      rw [hx]; unfold xv xpX; rw [if_neg (by omega), if_neg (by omega), hsym]; rfl
+      rw [hx]; unfold xv xpX; rw [ite_eq_right (by omega), ite_eq_right (by omega), hsym]; rfl
     · exact hy
   · -- up the slit: the top vertex
     rw [show (2 * C.m + 6 + 1) % (2 * C.m + 7) = 0 by
@@ -168,12 +168,12 @@ theorem end_class (hT : TopOK P C V) {w h : ℕ} (hw : w < 2 * C.m + 7) (hh : h 
     subst ht
     have hcls : xpClass (2 * C.m + 6) = 1 := by unfold xpClass; split_ifs <;> omega
     have hsym : xpSym C V P.n (2 * C.m + 6) h = .vtx V.tv := by
-      unfold xpSym; rw [if_neg (by rw [hv.m]; omega)]
+      unfold xpSym; rw [ite_eq_right (by rw [hv.m]; omega)]
     rw [Geometry.lerp_zero]
     refine ⟨?_, fun _ => ⟨C.top_mem_set, by rw [hsym]; exact hT.tv_lt, ?_⟩,
       fun h' => absurd hcls h'⟩
     · ext
-      · unfold xv xpX; rw [if_neg (by omega), if_neg (by omega), hsym]
+      · unfold xv xpX; rw [ite_eq_right (by omega), ite_eq_right (by omega), hsym]
         show C.top.1 = ((Qof P).vtx V.tv).1; rw [hT.top]
       · simp at hy; linarith
     · rw [hsym]; show C.top ∈ Polygon.edge _ V.tv
@@ -268,16 +268,16 @@ theorem endGtZ_iff {z : Point} (hσ : V.σb = 1) (hz : ZoOK C (sgnOf V.σb) z V.
     (hnp : NotPast C V z) {w h : ℕ} (he : EndGood P C V w h) :
     EndGtZ P C V w h ↔ ζOf C V z < xv P C V w h := by
   have hR := C.radius_pos
-  have hs : sgnOf V.σb = 1 := by unfold sgnOf; rw [if_pos hσ]
+  have hs : sgnOf V.σb = 1 := by unfold sgnOf; rw [ite_eq_left hσ]
   have hzR := hnp.1 hσ
-  unfold EndGtZ ζOf xv; rw [if_pos hσ]
+  unfold EndGtZ ζOf xv; rw [ite_eq_left hσ]
   rcases xpClass_cases w with h0 | h1 | h2
-  · rw [h0]; simp only [if_true]
+  · rw [h0]; simp only [ite_true]
     constructor
     · rintro (h | ⟨h, -⟩) <;> omega
     · intro h; exact absurd h (not_lt.2 (le_max_right _ _))
   · have hx := abs_lt.1 (he h1)
-    rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, if_false,
+    rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, ite_false,
       true_and, false_or]
     rcases hz with e | ⟨e, hz1⟩
     · rw [e]; simp only [max_lt_iff]
@@ -285,7 +285,7 @@ theorem endGtZ_iff {z : Point} (hσ : V.σb = 1) (hz : ZoOK C (sgnOf V.σb) z V.
     · rw [e]; rw [hs] at hz1
       simp only [hσ, true_iff, max_lt_iff]
       exact ⟨by rw [hz1]; linarith [hx.1], hx.1⟩
-  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, if_false, if_true, true_or, true_iff,
+  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, ite_false, ite_true, true_or, true_iff,
       max_lt_iff]
     exact ⟨hzR, by linarith⟩
 
@@ -293,14 +293,14 @@ theorem endLtZ_iff {z : Point} (hσ : V.σb ≠ 1) (hz : ZoOK C (sgnOf V.σb) z 
     (hnp : NotPast C V z) {w h : ℕ} (he : EndGood P C V w h) :
     EndLtZ P C V w h ↔ xv P C V w h < ζOf C V z := by
   have hR := C.radius_pos
-  have hs : sgnOf V.σb = -1 := by unfold sgnOf; rw [if_neg hσ]
+  have hs : sgnOf V.σb = -1 := by unfold sgnOf; rw [ite_eq_right hσ]
   have hzR := hnp.2 hσ
-  unfold EndLtZ ζOf xv; rw [if_neg hσ]
+  unfold EndLtZ ζOf xv; rw [ite_eq_right hσ]
   rcases xpClass_cases w with h0 | h1 | h2
-  · rw [h0]; simp only [if_true, true_or, true_iff, lt_min_iff]
+  · rw [h0]; simp only [ite_true, true_or, true_iff, lt_min_iff]
     exact ⟨hzR, by linarith⟩
   · have hx := abs_lt.1 (he h1)
-    rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, if_false,
+    rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, ite_false,
       true_and, false_or]
     rcases hz with e | ⟨e, hz1⟩
     · rw [e]; simp only [lt_min_iff]
@@ -309,33 +309,33 @@ theorem endLtZ_iff {z : Point} (hσ : V.σb ≠ 1) (hz : ZoOK C (sgnOf V.σb) z 
       refine ⟨fun _ => ?_, fun _ => hσ⟩
       rw [lt_min_iff]
       exact ⟨by rw [hz1]; linarith [hx.2], hx.2⟩
-  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, show ¬ (2 : ℕ) = 1 by omega, if_false,
-      if_true, false_and, or_false, false_iff, not_lt]
+  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, show ¬ (2 : ℕ) = 1 by omega, ite_false,
+      ite_true, false_and, or_false, false_iff, not_lt]
     exact min_le_right _ _
 
-theorem endLtD_iff {eD w h : ℕ} (he : EndGood P C V w h)
+theorem endLtD_iff {eD w h : ℕ} (_he : EndGood P C V w h)
     (hD : |xe (Qof P) eD V.hz| < C.radius) :
     EndLtD P C V eD w h ↔ xv P C V w h < xe (Qof P) eD V.hz := by
   have hx := abs_lt.1 hD
   unfold EndLtD xv
   rcases xpClass_cases w with h0 | h1 | h2
-  · rw [h0]; simp only [if_true, true_or, true_iff]; exact hx.1
-  · rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, if_false,
+  · rw [h0]; simp only [ite_true, true_or, true_iff]; exact hx.1
+  · rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, ite_false,
       true_and, false_or]
-  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, show ¬ (2 : ℕ) = 1 by omega, if_false,
-      if_true, false_and, or_false, false_iff, not_lt]; exact hx.2.le
+  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, show ¬ (2 : ℕ) = 1 by omega, ite_false,
+      ite_true, false_and, or_false, false_iff, not_lt]; exact hx.2.le
 
-theorem endGtD_iff {eD w h : ℕ} (he : EndGood P C V w h)
+theorem endGtD_iff {eD w h : ℕ} (_he : EndGood P C V w h)
     (hD : |xe (Qof P) eD V.hz| < C.radius) :
     EndGtD P C V eD w h ↔ xe (Qof P) eD V.hz < xv P C V w h := by
   have hx := abs_lt.1 hD
   unfold EndGtD xv
   rcases xpClass_cases w with h0 | h1 | h2
-  · rw [h0]; simp only [show ¬ (0 : ℕ) = 2 by omega, show ¬ (0 : ℕ) = 1 by omega, if_true,
+  · rw [h0]; simp only [show ¬ (0 : ℕ) = 2 by omega, show ¬ (0 : ℕ) = 1 by omega, ite_true,
       false_and, or_false, false_iff, not_lt]; exact hx.1.le
-  · rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, if_false,
+  · rw [h1]; simp only [show ¬ (1 : ℕ) = 0 by omega, show ¬ (1 : ℕ) = 2 by omega, ite_false,
       true_and, false_or]
-  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, if_false, if_true, true_or, true_iff]
+  · rw [h2]; simp only [show ¬ (2 : ℕ) = 0 by omega, ite_false, ite_true, true_or, true_iff]
     exact hx.2
 
 /-- The ends of a chord are good. -/
@@ -345,7 +345,7 @@ theorem EndFacts.good {w h : ℕ} (hE : EndFacts P C V w h) : EndGood P C V w h 
   have hm := (hc h1).1
   rw [hpos] at hm
   have := abs_fst_lt_radius_of_mem hm
-  unfold xv at this; rwa [if_neg (by omega), if_neg (by omega)] at this
+  unfold xv at this; rwa [ite_eq_right (by omega), ite_eq_right (by omega)] at this
 
 end
 

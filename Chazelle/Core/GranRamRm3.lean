@@ -34,7 +34,7 @@ theorem optUnl_eq (S : St) (b : Bool) (j : ℕ) : S.optUnl b j =
 
 theorem rm_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {A₀ : ℕ} {m₀ : ℕ → ℕ} {c : Config}
     {st : St} (hE : E.Good) (hM : MS W E d A₀ m₀ c st) (hI : Inv E st) (hD : DimOK E d W)
-    (hA : A₀ ≤ d.b0) {cc μ : ℕ} (hc : cc ∈ st.L E) (htop : 0 < st.top)
+    (hA : A₀ ≤ d.b0) {cc μ : ℕ} (hc : cc ∈ st.L E) (_htop : 0 < st.top)
     (hlow : st.deg (st.s0 cc) < 3 ∨ st.deg (st.s1 cc) < 3) (hI' : Inv E (st.remove cc μ))
     (h62 : c.nreg 90062 = cc) (h64 : c.nreg 90064 = st.s0 cc) (h65 : c.nreg 90065 = st.s1 cc)
     (h66 : c.nreg 90066 = st.deg (st.s0 cc)) (h67 : c.nreg 90067 = st.deg (st.s1 cc))

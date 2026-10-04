@@ -108,7 +108,7 @@ theorem posA_exec (c : Config) (hw : WordsBounded W c) {j Cb : ℕ} (h70 : c.nre
       (∀ q, q ≠ 90072 → q ≠ 90073 → q ≠ 90085 → c'.nreg q = c.nreg q) := by
   unfold posA
   exec_block
-  · config_simp; rw [h38, h70]; omega
+  · rw [h38, h70]; omega
   · omega
   · config_simp; rw [h70, h19]; omega
   · refine ⟨rfl, ?_, ?_, fun q a1 a2 a3 => by simp [upd, a1, a2, a3]⟩ <;> config_simp
@@ -130,15 +130,15 @@ theorem posB_exec (c : Config) (hw : WordsBounded W c) {j A Nb : ℕ} (h70 : c.n
         (∀ q, q ≠ 90072 → q ≠ 90085 → c'.nreg q = c.nreg q) := by
     intro c₁ k₁ hw₁ v85 v70 v39 vm vr hk₁
     exec_block
-    · config_simp; rw [v39, v70]; omega
+    · rw [v39, v70]; omega
     · refine ⟨by omega, ?_, fun q a1 a2 => by simp [upd, a1, vr q a2]⟩
       config_simp; rw [v39, v70, v85, vm]
   by_cases hlt : j + 1 < A
-  · obtain ⟨c', k, e, hk, hm, hr⟩ := fin c 1 hw (by rw [h85, if_pos hlt]) h70 h39 rfl
+  · obtain ⟨c', k, e, hk, hm, hr⟩ := fin c 1 hw (by rw [h85, ite_eq_left hlt]) h70 h39 rfl
       (fun _ _ => rfl) (by omega)
     exact ⟨c', _, .seq (.ifLtN_true (by rw [h85, h11]; exact hlt) (.skip hw)) e, by omega, hm, hr⟩
   · have e₁ := Exec.constN (P := P) hw 90085 0 (by omega)
-    obtain ⟨c', k, e, hk, hm, hr⟩ := fin _ 3 e₁.wb_right (by simp [upd, if_neg hlt])
+    obtain ⟨c', k, e, hk, hm, hr⟩ := fin _ 3 e₁.wb_right (by simp [upd, ite_eq_right hlt])
       (by simp [upd, h70]) (by simp [upd, h39]) rfl (fun q hq => by simp [upd, hq]) le_rfl
     exact ⟨c', _, .seq (.ifLtN_false (by rw [h85, h11]; exact hlt) e₁) e, by omega, hm, hr⟩
 
@@ -157,7 +157,7 @@ theorem posC_exec (c : Config) (hw : WordsBounded W c) {j A Pb : ℕ} (h70 : c.n
         (∀ q, q ≠ 90072 → q ≠ 90085 → c'.nreg q = c.nreg q) := by
     intro c₁ k₁ hw₁ v85 v70 v40 vm vr hk₁
     exec_block
-    · config_simp; rw [v40, v70]; omega
+    · rw [v40, v70]; omega
     · refine ⟨by omega, ?_, fun q a1 a2 => by simp [upd, a1, vr q a2]⟩
       config_simp; rw [v40, v70, v85, vm]
   by_cases hj : j < 1
@@ -203,7 +203,7 @@ theorem posE_exec (c : Config) (hw : WordsBounded W c) {j kind e Gb : ℕ}
         (∀ q, q ≠ 90072 → q ≠ 90088 → c'.nreg q = c.nreg q) := by
     intro c₁ k₁ hw₁ v88 v70 v41 vm vr hk₁
     exec_block
-    · config_simp; rw [v41, v70]; omega
+    · rw [v41, v70]; omega
     · refine ⟨by omega, ?_, fun q a1 a2 => by simp [upd, a1, vr q a2]⟩
       config_simp; rw [v41, v70, v88, vm]
   by_cases hk : kind < 1
@@ -224,7 +224,7 @@ theorem posF_exec (c : Config) (hw : WordsBounded W c) {j Zb : ℕ} (h70 : c.nre
       c'.nreg 90070 = j + 1 ∧ (∀ q, q ≠ 90072 → q ≠ 90070 → c'.nreg q = c.nreg q) := by
   unfold posF
   exec_block
-  · config_simp; rw [h42, h70]; omega
+  · rw [h42, h70]; omega
   · config_simp; rw [h70, h19]; omega
   · refine ⟨rfl, ?_, ?_, fun q a1 a2 => by simp [upd, a1, a2]⟩ <;> config_simp
     · rw [h42, h70]

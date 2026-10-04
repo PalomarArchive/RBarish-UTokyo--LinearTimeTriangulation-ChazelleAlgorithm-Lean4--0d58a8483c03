@@ -123,8 +123,8 @@ theorem sOf_sideS {C : Chain} {b : ℕ} (hb : b = 1 ↔ C.sideBeta = true) :
     sOf C.m C.topIdx b = C.sideS C.sideBeta := by
   unfold sOf Chain.sideS
   by_cases h : b = 1
-  · rw [if_pos h, if_pos (hb.1 h)]
-  · rw [if_neg h, if_neg (fun h' => h (hb.2 h'))]
+  · rw [ite_eq_left h, ite_eq_left (hb.1 h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hb.2 h'))]
 
 set_option maxHeartbeats 1600000 in
 /-- **The holes of a position in a chain model** (`chainH`): pairs of distinct walk vertices
@@ -223,7 +223,7 @@ theorem chainH_exec {c : Config} (hw : WordsBounded W c) {H : Host} {C : Chain}
         rw [hn, w12, w13]
         exact ⟨by omega, Nat.mod_lt _ (by omega), vtx_hole_ne hb⟩
       · have ht : k = C.topIdx := by
-          by_contra hne; rw [w9, if_neg hne] at hq; omega
+          by_contra hne; rw [w9, ite_eq_right hne] at hq; omega
         obtain ⟨t14, t15⟩ := wtop ht
         show c₄.nreg 241314 < _ ∧ c₄.nreg 241315 < _ ∧ c₄.nreg 241314 ≠ c₄.nreg 241315
         rw [hn, t14, t15]
@@ -235,7 +235,7 @@ theorem chainH_exec {c : Config} (hw : WordsBounded W c) {H : Host} {C : Chain}
       refine cover_chain_vertex hsimp hk (by rw [va]; exact m0) (by rw [vb]; exact m1)
         (fun ht => ?_) (Qof P)
       obtain ⟨t14, t15⟩ := wtop ht
-      have h93 : c₄.nreg 241309 = 3 := by rw [w9, if_pos ht]
+      have h93 : c₄.nreg 241309 = 3 := by rw [w9, ite_eq_left ht]
       have m2 : (⟨c₄.nreg 241314, 0⟩, ⟨c₄.nreg 241315, 0⟩) ∈ ShotList.holeList c₄ 241300 :=
         hole_mem (c := c₄) (j := 2) (by omega) (by omega)
       rw [hn, show 2 * C.m + 6 = 2 * C.m + 6 from rfl, vHole_six (by omega), t14, t15,
@@ -267,7 +267,7 @@ theorem chainH_exec {c : Config} (hw : WordsBounded W c) {H : Host} {C : Chain}
         rw [e] at hkk
         exact near_vHole _ _ hn3 (by rw [hn]; omega) zb hp' h0 h1 hkk
       · have ht : k = C.topIdx := by
-          by_contra hne; rw [w9, if_neg hne] at hq'; omega
+          by_contra hne; rw [w9, ite_eq_right hne] at hq'; omega
         obtain ⟨t14, t15⟩ := wtop ht
         have e : ShotList.holeAt c₄ 241300 2 = vHole (chainModel C).W.n (2 * C.m + 6) := by
           rw [hn, vHole_six (by omega), Nat.mod_self]

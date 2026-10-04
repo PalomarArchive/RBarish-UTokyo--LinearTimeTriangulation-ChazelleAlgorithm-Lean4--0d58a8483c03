@@ -253,7 +253,7 @@ theorem labels :
             hfree
           rw [hte] at hlab
           have hB : Bst := ⟨hbF, hbo⟩
-          have hL0e : L0 = lblOf co bN bL := by rw [hL0, if_pos hB]
+          have hL0e : L0 = lblOf co bN bL := by rw [hL0, ite_eq_left hB]
           have hinL : ∀ x, (x = upOf N₂ t.1 ∨ x = dnOf N₂ t.1) → x ∈ L0 := by
             intro x hx
             have hxU : x ∈ U := inU _ he heK x (Or.inl ⟨t, ht, hto, hte, hx⟩)

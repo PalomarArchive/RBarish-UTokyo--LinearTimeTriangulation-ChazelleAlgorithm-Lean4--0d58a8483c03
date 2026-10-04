@@ -269,17 +269,17 @@ theorem pairL_exec (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (hWn : P.n + 3 �
       · rw [hA'', Finset.sum_range_succ]; omega
       · rcases Nat.lt_or_ge q p with hqp | hqp
         · obtain ⟨a1, a2, a3, C', b1, b2, b3⟩ := hee q hqp
-          simp only [show q ≠ p by omega, if_false]
+          simp only [show q ≠ p by omega, ite_false]
           refine ⟨a1, by omega, fun hq1 => ?_, C', b1, b2, ?_⟩
-          · simp only [show q - 1 ≠ p by omega, if_false]
+          · simp only [show q - 1 ≠ p by omega, ite_false]
             rw [mem'' _ (by omega)]; exact a3 hq1
           · rw [mem'' _ (by omega), mem'' _ (by omega), hA'']
             exact (b3.agree mem'').mono (by omega)
         · have hqe : q = p := by omega
           subst hqe
-          simp only [if_true]
+          simp only [ite_true]
           refine ⟨by omega, by omega, fun hq1 => ?_, C, ?_, ?_, ?_⟩
-          · simp only [show q - 1 ≠ q by omega, if_false]
+          · simp only [show q - 1 ≠ q by omega, ite_false]
             rw [w2, hprev hq1]
           · rw [hCs, s1]
           · rw [hCm, m1', m2']

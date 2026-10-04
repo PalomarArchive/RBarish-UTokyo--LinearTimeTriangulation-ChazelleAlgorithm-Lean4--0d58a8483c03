@@ -94,10 +94,10 @@ theorem g1S_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {R
   · by_cases h : 0 < R
     · refine spec_ifLtN_true (by config_simp; rw [h6, hR]; omega) ?_
       refine spec_instr (Exec.constN ‹_› _ _ hW) fun _ => ⟨by omega, ?_, ?_, ?_⟩ <;> config_simp
-      rw [if_pos h]
+      rw [ite_eq_left h]
     · refine spec_ifLtN_false (by config_simp; rw [h6, hR]; omega) ?_
       refine spec_skip ‹_› ⟨by omega, ?_, ?_, ?_⟩ <;> config_simp
-      rw [if_neg h]
+      rw [ite_eq_right h]
 
 theorem g2S_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) (hW : 1 ≤ W) :
     ∃ c' k, Exec P W g2S c c' k ∧ k ≤ 6 ∧ GRes c c' (c.nreg 110235) (c.nreg 110238) 1 := by
@@ -124,10 +124,10 @@ theorem gSum_exec {P : Polygon} {W : ℕ} {c₁ : Config} {s : Stmt} (hw₁ : Wo
   · have ht : ¬ c₁.nreg 120012 < c₁.nreg 110246 := by rw [h0, h]; exact Nat.lt_irrefl 0
     exact ⟨_, _, .ifLtN_false ht (Exec.constN hw₁ 110245 1 hW), by omega,
       fun r hr => by config_simp; rw [upd_other _ _ _ hr], rfl, rfl, rfl, rfl,
-      by rw [if_pos h]; config_simp⟩
+      by rw [ite_eq_left h]; config_simp⟩
   · have ht : c₁.nreg 120012 < c₁.nreg 110246 := by rw [h0]; omega
     exact ⟨_, _, .ifLtN_true ht (.skip hw₁), by omega, fun _ _ => rfl, rfl, rfl, rfl, rfl,
-      by rw [if_neg h]; exact hg⟩
+      by rw [ite_eq_right h]; exact hg⟩
 
 theorem g4S_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     (h0 : c.nreg 120012 = 0) (hb : c.nreg 110237 + c.nreg 110241 ≤ W) (hW : 1 ≤ W) :
@@ -201,13 +201,13 @@ theorem g3S_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {R
     · rw [r₂ _ (by decide), g214]
     · rw [v₂, g246]
       by_cases hs : c.nreg 110233 + c.nreg 110237 = 0
-      · rw [if_pos hs, if_pos ⟨hr, hs⟩]
-      · rw [if_neg hs, if_neg (fun h => hs h.2)]
+      · rw [ite_eq_left hs, ite_eq_left ⟨hr, hs⟩]
+      · rw [ite_eq_right hs, ite_eq_right (fun h => hs h.2)]
   · have ht : ¬ c₁.nreg 120028 < c₁.nreg 110050 := by rw [x28, x50]; omega
     have ex : Exec P W g3S c c₁ _ := .seq e₁ (.ifLtN_false (t := .ifLtN 120012 110246 .skip
       (.instr (.constN 110245 1))) ht (.skip w₁))
     refine ⟨c₁, _, ex, by omega, exec_frameB ex hwr, g299, g214, ?_⟩
-    rw [if_neg (fun h => hr h.1), n₁]; config_simp
+    rw [ite_eq_right (fun h => hr h.1), n₁]; config_simp
 
 /-! ## The analyses of the three top keys -/
 
@@ -264,17 +264,17 @@ theorem kiCp_exec {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c : 
     rcases hb with rfl | rfl | rfl <;> exact exec_frameB e₂ (by decide)
   have ex := Exec.seq e₁ e₂
   have e0 : c₂.nreg b = c₁.nreg 110223 := by
-    rw [n₂]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₂]; simp only [upd]; split_ifs <;> first | omega
   have e1 : c₂.nreg (b + 1) = c₁.nreg 110224 := by
-    rw [n₂]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₂]; simp only [upd]; split_ifs <;> first | omega
   have e2' : c₂.nreg (b + 2) = c₁.nreg 110227 := by
-    rw [n₂]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₂]; simp only [upd]; split_ifs <;> first | omega
   have e3 : c₂.nreg (b + 3) = c₁.nreg 110228 := by
-    rw [n₂]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₂]; simp only [upd]; split_ifs <;> first | omega
   refine ⟨c₂, _, ex, by omega, (FrameB.mono f₁ fun r hr => by simp [BSA, hr]).trans fr₂,
     fun r a1 a2 a3 a4 a5 a6 => ?_, by rw [e3]; exact s₁, by rw [e0, e1, e2', e3]; exact KI⟩
   rw [n₂]; simp only [upd]
-  rw [if_neg a4, if_neg a3, if_neg a2, if_neg a1]
+  rw [ite_eq_right a4, ite_eq_right a3, ite_eq_right a2, ite_eq_right a1]
   exact f₁.1 r a6
 
 theorem ZEnv.of_BSA {P : Polygon} {W lo : ℕ} {C : Chain} {N : NF} {V : QV} {c c' : Config}
@@ -420,7 +420,7 @@ theorem spB_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {R
   -- 1
   obtain ⟨c₁, k₁, e₁, hk₁, G₁⟩ := g1S_exec (P := P) hw hv.six hv.k0 (by omega)
   obtain ⟨c₂, k₂, e₂, hk₂, R₂, rr₂, rm₂, o₂, S₂⟩ := emitStep_exec (P := P) hs e₁.wb_right G₁
-    (by simp only [List.length_append, List.length_nil]; omega) (by simp only [List.length_append, List.length_nil]; omega) (by rw [(show c.nreg 110231 = v 1 from hv.val 1)]; exact hvW 1) (by rw [(show c.nreg 110234 = v 4 from hv.val 4)]; exact hvW 4)
+    (by simp only [List.length_nil]; omega) (by simp only [List.length_nil]; omega) (by rw [(show c.nreg 110231 = v 1 from hv.val 1)]; exact hvW 1) (by rw [(show c.nreg 110234 = v 4 from hv.val 4)]; exact hvW 4)
   have hv₂ := hv.congr R₂
   rw [(show c.nreg 110231 = v 1 from hv.val 1), (show c.nreg 110234 = v 4 from hv.val 4)] at S₂
   -- 2

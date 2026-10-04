@@ -74,7 +74,7 @@ theorem lab_set_irs {bN bL r i : ℕ} (hI : IInv W c₀ c) (hsN : IScr bN) (hsL 
   refine (IRS.block [.copyN (bL + i) r, .constN bN (i + 1)] hI ⟨hsL, ⟨hsN, hW⟩, trivial⟩).mono
     le_rfl ?_
   rintro c' rfl
-  refine ⟨?_, ?_, fun q h1 h2 => ?_, rfl⟩ <;> simp only [Config.nreg_mk, regB, regI]
+  refine ⟨?_, ?_, fun q h1 h2 => ?_, rfl⟩ <;> simp only [regB, regI]
   · rw [upd_other _ _ _ (Ne.symm hne), upd_same]
   · exact upd_same _ _ _
   · rw [upd_other _ _ _ h2, upd_other _ _ _ h1]
@@ -84,7 +84,7 @@ set_option maxRecDepth 100000 in
 /-- **Appending a label.** -/
 theorem addLab_irs {bN bL r : ℕ} (hI : IInv W c₀ c) (hK : Consts c) (hsN : IScr bN)
     (hsL : ∀ i, i < 4 → IScr (bL + i)) (hNL : ∀ i, i < 4 → bN ≠ bL + i)
-    (hrN : r ≠ bN) (hrL : ∀ i, i < 4 → r ≠ bL + i)
+    (_hrN : r ≠ bN) (_hrL : ∀ i, i < 4 → r ≠ bL + i)
     (hKN : ∀ k, k = K1 ∨ k = K2 ∨ k = K3 ∨ k = K4 → ¬ LblR bN bL k)
     (hN : c.nreg bN ≤ 4) (hW : 4 ≤ W) :
     IRS P W c₀ (addLab bN bL r) c 30 (fun c' => c'.nreg bN ≤ 4 ∧
@@ -171,7 +171,7 @@ theorem addLab_irs {bN bL r : ℕ} (hI : IInv W c₀ c) (hK : Consts c) (hsN : I
   · -- full
     have hl4 : (lblOf c bN bL).length = 4 := hlen
     have hfull : ∀ v, addL (lblOf c bN bL) v = lblOf c bN bL := fun v => by
-      unfold addL; rw [if_pos (Or.inr (by omega))]
+      unfold addL; rw [ite_eq_left (Or.inr (by omega))]
     have hun : ∀ (K : ℕ), IRS P W c₀ .skip c K (fun c' => c'.nreg bN ≤ 4 ∧
         lblOf c' bN bL = addL (lblOf c bN bL) (c.nreg r) ∧
         (∀ q, ¬ LblR bN bL q → c'.nreg q = c.nreg q) ∧ c'.nmem = c.nmem) := fun K =>

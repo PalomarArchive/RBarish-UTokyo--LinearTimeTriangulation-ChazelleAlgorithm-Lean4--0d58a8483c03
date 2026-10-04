@@ -91,21 +91,21 @@ theorem inClass_iff (hM : M.Planar) {sopp sface fparN pre sz : ℕ → ℕ} {r0 
   unfold inClass
   rw [hg]
   by_cases hd : (gF : ℕ) ≠ r0 ∧ fparN gF = enc N x
-  · rw [if_pos hd]
+  · rw [ite_eq_left hd]
     have hg0 : gF ≠ C.r0 := (hne gF).mp hd.1
     have hfx : C.fpar gF = x := enc_inj (by rw [← hfpar gF hg0]; exact hd.2)
     rw [← hfx, C.cross_fpar hSM hg0, hint]
     exact ⟨fun h => ⟨C.mem gF hg0, h⟩, fun h => h.2⟩
-  · rw [if_neg hd]
+  · rw [ite_eq_right hd]
     by_cases hu : (f : ℕ) ≠ r0 ∧ sopp (fparN f) = enc N x
-    · rw [if_pos hu]
+    · rw [ite_eq_left hu]
       have hf0 : f ≠ C.r0 := (hne f).mp hu.1
       have hfx : (star M).opp (C.fpar f) = x := by
         apply enc_inj
         rw [← hsopp, ← hfpar f hf0]; exact hu.2
       rw [← hfx, C.cross_opp_fpar hSM hf0, hint]
       exact ⟨fun h => ⟨(starTree T a ha).opp_mem_coDarts (C.mem f hf0), h⟩, fun h => h.2⟩
-    · rw [if_neg hu]
+    · rw [ite_eq_right hu]
       simp only [false_iff, not_and]
       intro hco _
       obtain ⟨g', hg', rfl | rfl⟩ := (C.mem_coDarts_iff hSM).mp hco
@@ -126,6 +126,7 @@ def delta (first : Fin μ → Fin N) (a : F → Fin N) : Fin μ ⊕ F → Fin N 
   | .inl v => .inl (first v)
   | .inr g => .inr (.inl (a g))
 
+omit [Fintype F] [DecidableEq F] in
 theorem delta_vert {first : Fin μ → Fin N} (hfirst : ∀ v, M.vert (first v) = v)
     (ha' : ∀ g, M.face (a g) = g) (x : Fin μ ⊕ F) :
     (star M).vert (delta first a x) = x := by
@@ -138,6 +139,7 @@ noncomputable def liftP (P : Finset ℕ) : Finset (Fin μ ⊕ F) :=
   haveI := Classical.decPred (fun v : Fin μ => (v : ℕ) ∈ P)
   (Finset.univ.filter (fun v : Fin μ => (v : ℕ) ∈ P)).map Function.Embedding.inl
 
+omit [Fintype F] [DecidableEq F] in
 theorem mem_liftP {P : Finset ℕ} {x : Fin μ ⊕ F} :
     x ∈ liftP (μ := μ) (F := F) P ↔ ∃ v : Fin μ, x = .inl v ∧ (v : ℕ) ∈ P := by
   unfold liftP
@@ -148,7 +150,9 @@ theorem mem_liftP {P : Finset ℕ} {x : Fin μ ⊕ F} :
   · rintro ⟨v, rfl, hv⟩
     exact ⟨v, (@Finset.mem_filter _ _ (Classical.decPred _) _ _).mpr ⟨Finset.mem_univ _, hv⟩, rfl⟩
 
-theorem card_liftP {P : Finset ℕ} (hP : ∀ v ∈ P, v < μ) : (liftP (μ := μ) (F := F) P).card = P.card := by
+omit [Fintype F] [DecidableEq F] in
+theorem card_liftP {P : Finset ℕ} (hP : ∀ v ∈ P, v < μ) : (liftP (μ := μ)
+    (F := F) P).card = P.card := by
   classical
   unfold liftP
   rw [Finset.card_map]
@@ -165,6 +169,7 @@ theorem card_liftP {P : Finset ℕ} (hP : ∀ v ∈ P, v < μ) : (liftP (μ := �
   conv_rhs => rw [this]
   rw [Finset.card_map]
 
+omit [Fintype F] [DecidableEq F] in
 /-- Counting a predicate of lifted vertices. -/
 theorem card_filter_liftP {P : Finset ℕ} (hP : ∀ v ∈ P, v < μ) (Q : Fin μ ⊕ F → Prop)
     [DecidablePred Q] (Q' : ℕ → Prop) [DecidablePred Q']

@@ -173,19 +173,19 @@ theorem eqStmt_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 =
         refine ⟨_, k3 + (k4 + 1), .seq e3 (.seq e4 e5), by omega, by simp [hr4, h3i, hone3],
           fun r hr => ?_, hrr4.trans hrr3, hrm4.trans hrm3, ho4.trans ho3, by simp [hm4]⟩
         simp only [Machine.upd_apply]
-        rw [if_neg (by unfold ArrRG at hr; omega), hr4, h3r r hr]
+        rw [ite_eq_right (by unfold ArrRG at hr; omega), hr4, h3r r hr]
       by_cases h1 : c3.nreg 130555 < c3.nreg 130554
       · refine hfin c3 (0 + 1) (.ifLtN_true h1 (.skip hw3)) rfl rfl rfl rfl ?_ (by omega)
-        rw [hm3, if_neg (by rw [h3v, h3i] at h1; omega)]
+        rw [hm3, ite_eq_right (by rw [h3v, h3i] at h1; omega)]
       · by_cases h2 : c3.nreg 130554 < c3.nreg 130555
         · refine hfin c3 (0 + 1 + 2) (.ifLtN_false h1 (.ifLtN_true h2 (.skip hw3))) rfl rfl rfl
             rfl ?_ (by omega)
-          rw [hm3, if_neg (by rw [h3v, h3i] at h2; omega)]
+          rw [hm3, ite_eq_right (by rw [h3v, h3i] at h2; omega)]
         · have e4 := Exec.storeN (P := P) hw3 130556 130001
           refine hfin _ (1 + 2 + 2) (.ifLtN_false h1 (.ifLtN_false h2 e4)) rfl rfl rfl rfl ?_
             (by omega)
           show upd c3.nmem (c3.nreg 130556) (c3.nreg 130001) = _
-          rw [hm3, h3a, hone3, if_pos (by rw [h3v, h3i] at h1 h2; omega)]
+          rw [hm3, h3a, hone3, ite_eq_left (by rw [h3v, h3i] at h1 h2; omega)]
           funext x
           simp only [Machine.upd_apply]
           split_ifs <;> rfl)

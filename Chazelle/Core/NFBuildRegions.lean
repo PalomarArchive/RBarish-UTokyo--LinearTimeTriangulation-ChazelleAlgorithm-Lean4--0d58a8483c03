@@ -120,7 +120,8 @@ include h
 
 theorem mem_iff (e : Ev) : e ∈ S ↔ e ∈ events M Q L := h.perm.mem_iff
 
-theorem fam_eq : {c | ∃ x ∈ L, c = (recOf x).toSet M Q} = famOf M Q L := rfl
+omit h in
+theorem fam_eq (_h : Ctx M Q L S) : {c | ∃ x ∈ L, c = (recOf x).toSet M Q} = famOf M Q L := rfl
 
 theorem finite : (famOf M Q L).Finite := h.valid.1.1
 
@@ -138,9 +139,13 @@ theorem attR {i : ℕ} (hi : i < L.length) :
   have := h.valid.2.2.1 (L.getD i (0, 0, 0)) (getD_mem hi)
   exact this.2
 
-theorem kl_eq (i : ℕ) : kl M Q L i = (crec L i).lp + M.param Q (crec L i).lpos := rfl
+omit h in
+theorem kl_eq (_h : Ctx M Q L S)
+    (i : ℕ) : kl M Q L i = (crec L i).lp + M.param Q (crec L i).lpos := rfl
 
-theorem kr_eq (i : ℕ) : kr M Q L i = (crec L i).rp + M.param Q (crec L i).rpos := rfl
+omit h in
+theorem kr_eq (_h : Ctx M Q L S)
+    (i : ℕ) : kr M Q L i = (crec L i).rp + M.param Q (crec L i).rpos := rfl
 
 /-- The left endpoint is left of the right endpoint. -/
 theorem pos_lt {i : ℕ} (hi : i < L.length) :
@@ -206,7 +211,7 @@ theorem events_nodup : (events M Q L).Nodup := by
     rw [evPair_eq] at ha hb
     have hfst : ∀ k, ∀ x ∈ [eL M Q L k, eR M Q L k], x.1 = k := by
       intro k x hx
-      simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
       rcases hx with rfl | rfl <;> rfl
     have h1 : a.1 = i := hfst i a ha
     have h2 : b.1 = j := hfst j b hb
@@ -230,8 +235,9 @@ theorem hi_bounds {i : ℕ} (hi' : i < L.length) : 0 ≤ hi M Q L i ∧ hi M Q L
   exact ⟨(h.kl_bounds hi').1.trans (le_max_left _ _),
     max_lt (h.kl_bounds hi').2 (h.kr_bounds hi').2⟩
 
+omit h in
 /-- The first and second events are the left and right events, in key order. -/
-theorem e1_e2_cases (i : ℕ) :
+theorem e1_e2_cases (_h : Ctx M Q L S) (i : ℕ) :
     (kl M Q L i < kr M Q L i ∧ e1 M Q L i = eL M Q L i ∧ e2 M Q L i = eR M Q L i) ∨
       (kr M Q L i ≤ kl M Q L i ∧ e1 M Q L i = eR M Q L i ∧ e2 M Q L i = eL M Q L i) := by
   unfold e1 e2 eL eR lo hi
@@ -289,7 +295,7 @@ theorem no_cross_keys {i j : ℕ} (hi' : i < L.length) (hj : j < L.length) (hij 
   rw [ka, kb, kc, kd]
   have hlh := h.lo_lt_hi hi'
   unfold sideInArc
-  rw [if_pos hlh, if_neg (not_lt.2 hlh.le)]
+  rw [ite_eq_left hlh, ite_eq_right (not_lt.2 hlh.le)]
   exact ⟨⟨h1, h2⟩, Or.inl h3⟩
 
 /-- **Distinct chords have distinct key pairs.** -/
@@ -313,8 +319,9 @@ theorem key_ne_of_not_cut {y : ℝ} (hy : ¬ M.IsCut (famOf M Q L) y) : ∀ e �
   · exact ⟨_, chordSet_mem hi', _, _, h.attL hi', hey.symm⟩
   · exact ⟨_, chordSet_mem hi', _, _, h.attR hi', hey.symm⟩
 
+omit h in
 /-- Every chord of the family is a chord of the list. -/
-theorem fam_cases {c : Set Point} (hc : c ∈ famOf M Q L) :
+theorem fam_cases (_h : Ctx M Q L S) {c : Set Point} (hc : c ∈ famOf M Q L) :
     ∃ j < L.length, c = chordSet M Q L j := by
   obtain ⟨x, hx, rfl⟩ := hc
   obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.1 hx
@@ -343,13 +350,13 @@ theorem open_iff {y : ℝ} (hy : ∀ e ∈ S, e.2.1 ≠ y) {j : ℕ} (hj : j < L
   · intro hc
     by_cases hlo : lo M Q L j < y
     · refine ⟨hlo, lt_of_le_of_ne (not_lt.1 fun hh => ?_) (Ne.symm h2)⟩
-      rw [if_pos hlo, if_pos hh] at hc; omega
-    · rw [if_neg hlo] at hc
+      rw [ite_eq_left hlo, ite_eq_left hh] at hc; omega
+    · rw [ite_eq_right hlo] at hc
       by_cases hh : hi M Q L j < y
       · exfalso; linarith [not_lt.1 hlo]
-      · rw [if_neg hh] at hc; omega
+      · rw [ite_eq_right hh] at hc; omega
   · rintro ⟨h3, h4⟩
-    rw [if_pos h3, if_neg (not_lt.2 h4.le)]
+    rw [ite_eq_left h3, ite_eq_right (not_lt.2 h4.le)]
 
 /-- A chord index beyond the list is never open. -/
 theorem count_ge {y : ℝ} {j : ℕ} (hj : L.length ≤ j) :
@@ -386,12 +393,12 @@ theorem gapLabel_eq_iff {y y' : ℝ} (hy : ∀ e ∈ S, e.2.1 ≠ y) (hy' : ∀ 
 /-- A key strictly inside a chord's arc from its smaller to its larger key. -/
 theorem sideInArc_lo_hi {j : ℕ} (hj : j < L.length) (y : ℝ) :
     sideInArc (lo M Q L j) (hi M Q L j) y ↔ lo M Q L j < y ∧ y < hi M Q L j := by
-  unfold sideInArc; rw [if_pos (h.lo_lt_hi hj)]
+  unfold sideInArc; rw [ite_eq_left (h.lo_lt_hi hj)]
 
 /-- A key outside a chord's closed key interval is in its arc from the larger to the smaller key. -/
 theorem sideInArc_hi_lo {j : ℕ} (hj : j < L.length) {y : ℝ} (h1 : y < lo M Q L j ∨ hi M Q L j < y) :
     sideInArc (hi M Q L j) (lo M Q L j) y := by
-  unfold sideInArc; rw [if_neg (not_lt.2 (h.lo_lt_hi hj).le)]; tauto
+  unfold sideInArc; rw [ite_eq_right (not_lt.2 (h.lo_lt_hi hj).le)]; tauto
 
 /-- **Two non-cut positions face the same region iff their keys have the same gap label.** -/
 theorem faces_same_iff {p p' : ℕ} {t t' : ℝ} {U U' : Set Point}
@@ -455,15 +462,15 @@ theorem prefix_open {u v : List Ev} {i j : ℕ} (hsplit : S = u ++ e1 M Q L i ::
   have haj := (h.lo_bounds hj).1
   have hcyc1 : ∀ x : ℕ, x < L.length → cycDist M.W.n (lo M Q L x) (hi M Q L x) =
       hi M Q L x - lo M Q L x := fun x hx => by
-    unfold cycDist; rw [if_pos (h.lo_lt_hi hx)]
+    unfold cycDist; rw [ite_eq_left (h.lo_lt_hi hx)]
   have hcyc2 : ∀ x : ℕ, x < L.length → cycDist M.W.n (hi M Q L x) (lo M Q L x) =
       lo M Q L x - hi M Q L x + M.W.n := fun x hx => by
-    unfold cycDist; rw [if_neg (not_lt.2 (h.lo_lt_hi hx).le)]
+    unfold cycDist; rw [ite_eq_right (not_lt.2 (h.lo_lt_hi hx).le)]
   constructor
   · intro hc
     by_cases h1 : e1 M Q L j ∈ u
     · have h2 : e2 M Q L j ∉ u := by
-        intro h2; rw [if_pos h1, if_pos h2] at hc; omega
+        intro h2; rw [ite_eq_left h1, ite_eq_left h2] at hc; omega
       have h2v := hsp2.resolve_left h2
       have le1 := BuildSort.evLe_of_mem_left hs h1
       have le2 := BuildSort.evLe_of_mem_right hs h2v
@@ -479,7 +486,7 @@ theorem prefix_open {u v : List Ev} {i j : ℕ} (hsplit : S = u ++ e1 M Q L i ::
         · exfalso; rw [← h5] at h6; linarith
       · linarith
     · have h2 : e2 M Q L j ∈ u := by
-        by_contra h2; rw [if_neg h1, if_neg h2] at hc; omega
+        by_contra h2; rw [ite_eq_right h1, ite_eq_right h2] at hc; omega
       have h1v := hsp1.resolve_left h1
       have le1 := BuildSort.key_le_of_evLe (BuildSort.evLe_of_mem_left hs h2)
       have le2 := BuildSort.key_le_of_evLe (BuildSort.evLe_of_mem_right hs h1v)
@@ -496,12 +503,12 @@ theorem prefix_open {u v : List Ev} {i j : ℕ} (hsplit : S = u ++ e1 M Q L i ::
       have h1v := hsp1.resolve_left h1
       have le := BuildSort.evLe_of_mem_right hs h1v
       unfold EvLe at le
-      simp only [e1, e2] at le
+      simp only [e1] at le
       rw [hcyc1 i hi', hcyc1 j hj] at le
       rcases le with h3 | ⟨h3, h4⟩
       · linarith
       · exact h.keys_ne hi' hj (Ne.symm hij) ⟨h3, by linarith⟩
-    rw [if_pos h1, if_neg h2]
+    rw [ite_eq_left h1, ite_eq_right h2]
 
 /-- **A region touching chord `i`, faced at a non-cut key `y`**: for every other chord `j`, `y` is
 strictly inside `j` iff `i` lies within `j`. -/
@@ -565,7 +572,7 @@ theorem faces_reg {p : ℕ} {t : ℝ} (hp : p < M.W.n) (ht : t ∈ Ioo (0 : ℝ)
       ¬ M.IsCut (famOf M Q L) (p' + t') ∧ gapLabel S (p' + t') = gapLabel S (p + t) ∧
         M.Faces p' t' U := ⟨U, hU, p, t, hp, ht.1, ht.2, hcut, rfl, hf⟩
   have hreg : reg M Q L S (gapLabel S (p + t)) = hh.choose := by
-    unfold reg; rw [dif_pos hh]
+    unfold reg; rw [dite_eq_left hh]
   obtain ⟨hU', p', t', hp', ht0', ht1', hcut', hlab, hf'⟩ := hh.choose_spec
   have heq : hh.choose = U :=
     (h.faces_same_iff hU' hU hp' hp ⟨ht0', ht1'⟩ ht hcut' hcut hf' hf).2 hlab
@@ -579,12 +586,14 @@ theorem reg_eq_of_faces {p : ℕ} {t : ℝ} (hp : p < M.W.n) (ht : t ∈ Ioo (0 
   obtain ⟨hR, hfR⟩ := h.faces_reg hp ht hcut
   exact WalkAx.faces_unique hR hU hfR hf
 
+omit h in
 /-- The prefix of the chord word before the event at the end of `u`. -/
-theorem take_word {u v : List Ev} {e : Ev} (hsplit : S = u ++ e :: v) :
+theorem take_word (_h : Ctx M Q L S) {u v : List Ev} {e : Ev} (hsplit : S = u ++ e :: v) :
     (S.map Prod.fst).take u.length = u.map Prod.fst := by
   rw [← map_take, hsplit, take_left' rfl]
 
-theorem take_word_succ {u v : List Ev} {e : Ev} (hsplit : S = u ++ e :: v) :
+omit h in
+theorem take_word_succ (_h : Ctx M Q L S) {u v : List Ev} {e : Ev} (hsplit : S = u ++ e :: v) :
     (S.map Prod.fst).take (u.length + 1) = u.map Prod.fst ++ [e.1] := by
   rw [← map_take, hsplit, show u ++ e :: v = (u ++ [e]) ++ v by simp,
     take_left' (by simp), map_append, map_singleton]
@@ -606,7 +615,7 @@ theorem count_prefix_self {u v : List Ev} {i : ℕ} (hsplit : S = u ++ e1 M Q L 
     have := BuildSort.key_le_of_evLe (BuildSort.evLe_of_mem_left hs h2)
     simp only [e1, e2] at this
     linarith [h.lo_lt_hi hi']
-  rw [if_neg h1, if_neg h2]
+  rw [ite_eq_right h1, ite_eq_right h2]
 
 /-- The chord indices of the prefix are chords of the list. -/
 theorem count_prefix_ge {u v : List Ev} {e : Ev} (hsplit : S = u ++ e :: v) {j : ℕ}
@@ -667,10 +676,10 @@ theorem label_inside {u v : List Ev} {i : ℕ} (hsplit : S = u ++ e1 M Q L i :: 
     · subst hji
       rw [h.count_prefix_self hsplit hi']
       simp [hin]
-    · rw [if_neg (Ne.symm hji), add_zero, h.prefix_open hsplit hi' hj hji]
+    · rw [ite_eq_right (Ne.symm hji), add_zero, h.prefix_open hsplit hi' hj hji]
       exact h.touch_within hU hp ht hcut hf hi' hj hji htouch
   · have hji : i ≠ j := by omega
-    rw [h.count_ge hj, h.count_prefix_ge hsplit hj, if_neg hji]
+    rw [h.count_ge hj, h.count_prefix_ge hsplit hj, ite_eq_right hji]
 
 
 /-! ## The two sides of a chord -/
@@ -739,10 +748,10 @@ theorem sides {u v : List Ev} {i : ℕ} (hsplit : S = u ++ e1 M Q L i :: v)
     have hhi : hi M Q L i = kr M Q L i := max_eq_right hk.le
     -- `Up` outside, `Dn` inside
     have hUout : ¬ (lo M Q L i < pu + tu ∧ pu + tu < hi M Q L i) := by
-      rw [hlo, hhi]; intro h'; apply hnU; unfold sideInArc; rw [if_pos hk]; exact h'
+      rw [hlo, hhi]; intro h'; apply hnU; unfold sideInArc; rw [ite_eq_left hk]; exact h'
     have hDin : lo M Q L i < pd + td ∧ pd + td < hi M Q L i := by
       rw [hlo, hhi]
-      unfold sideInArc at hnD; rw [if_neg (not_lt.2 hk.le)] at hnD
+      unfold sideInArc at hnD; rw [ite_eq_right (not_lt.2 hk.le)] at hnD
       push Not at hnD
       exact ⟨lt_of_le_of_ne hnD.2 nD1, lt_of_le_of_ne hnD.1 (Ne.symm nD2)⟩
     have e1' := h.label_outside hsplit hi' hUp hpu ⟨htu0, htu1⟩ hcu hfu htU hUout
@@ -756,11 +765,11 @@ theorem sides {u v : List Ev} {i : ℕ} (hsplit : S = u ++ e1 M Q L i :: v)
     -- `Up` inside, `Dn` outside
     have hUin : lo M Q L i < pu + tu ∧ pu + tu < hi M Q L i := by
       rw [hlo, hhi]
-      unfold sideInArc at hnU; rw [if_neg (not_lt.2 hk.le)] at hnU
+      unfold sideInArc at hnU; rw [ite_eq_right (not_lt.2 hk.le)] at hnU
       push Not at hnU
       exact ⟨lt_of_le_of_ne hnU.2 nU2, lt_of_le_of_ne hnU.1 (Ne.symm nU1)⟩
     have hDout : ¬ (lo M Q L i < pd + td ∧ pd + td < hi M Q L i) := by
-      rw [hlo, hhi]; intro h'; apply hnD; unfold sideInArc; rw [if_pos hk]; exact h'
+      rw [hlo, hhi]; intro h'; apply hnD; unfold sideInArc; rw [ite_eq_left hk]; exact h'
     have e1' := h.label_inside hsplit hi' hUp hpu ⟨htu0, htu1⟩ hcu hfu htU hUin
     have e2' := h.label_outside hsplit hi' hDn hpd ⟨htd0, htd1⟩ hcd hfd htD hDout
     rw [e1'] at hregU
@@ -790,10 +799,10 @@ theorem reg_realized {ℓ : Option ℕ} (hr : reg M Q L S ℓ ∈ M.regions (fam
   classical
   by_cases hh : ∃ U ∈ M.regions (famOf M Q L), ∃ (p : ℕ) (t : ℝ), p < M.W.n ∧ 0 < t ∧ t < 1 ∧
       ¬ M.IsCut (famOf M Q L) (p + t) ∧ gapLabel S (p + t) = ℓ ∧ M.Faces p t U
-  · have hreg : reg M Q L S ℓ = hh.choose := by unfold reg; rw [dif_pos hh]
+  · have hreg : reg M Q L S ℓ = hh.choose := by unfold reg; rw [dite_eq_left hh]
     obtain ⟨-, p, t, hp, ht0, ht1, hcut, hlab, hf⟩ := hh.choose_spec
     exact ⟨p, t, hp, ht0, ht1, hcut, hlab, hreg ▸ hf⟩
-  · have hreg : reg M Q L S ℓ = ∅ := by unfold reg; rw [dif_neg hh]
+  · have hreg : reg M Q L S ℓ = ∅ := by unfold reg; rw [dite_eq_right hh]
     rw [hreg] at hr
     obtain ⟨x, hx⟩ := Chazelle.Chain.regionsIn_nonempty hr
     exact absurd hx (Set.notMem_empty x)

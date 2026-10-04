@@ -66,14 +66,14 @@ theorem count_doubles (n i : ℕ) :
     by_cases h : i = n
     · subst h; simp
     · have h' : ¬ n = i := Ne.symm h
-      simp only [h', if_false, add_zero]
+      simp only [h', ite_false, add_zero]
       by_cases h2 : i < n
-      · rw [if_pos h2, if_pos (by omega)]
-      · rw [if_neg h2, if_neg (by omega)]
+      · rw [ite_eq_left h2, ite_eq_left (by omega)]
+      · rw [ite_eq_right h2, ite_eq_right (by omega)]
 
 theorem count_events (M : Model) (Q : Polygon) (L : List (ℕ × ℕ × ℕ)) {i : ℕ}
     (hi : i < L.length) : ((events M Q L).map Prod.fst).count i = 2 := by
-  rw [events_map_fst, count_doubles, if_pos hi]
+  rw [events_map_fst, count_doubles, ite_eq_left hi]
 
 theorem mem_events {M : Model} {Q : Polygon} {L : List (ℕ × ℕ × ℕ)} {e : Ev} :
     e ∈ events M Q L ↔ ∃ i < L.length, e ∈ evPair M Q L i := by

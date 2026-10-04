@@ -149,7 +149,7 @@ theorem pt_mem_left_set (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (
   have hm2 : J.left.m = J.m₁ := rfl
   have hG : lL1 J = 2 * J.left.m - tpos J.left J.m₁ ∧ lδ J = 7 ∧
       lL2 J = 2 * J.m₁ - (2 * J.left.m - tpos J.left J.m₁) := by
-    unfold lL1 lδ lL2 at *; split_ifs at * <;> first | omega | exact ⟨rfl, rfl, rfl⟩
+    unfold lL1 lδ lL2 at *; split_ifs at * <;> first | omega
   obtain ⟨h1, h2, h3⟩ := hG
   obtain ⟨i, hi, hq⟩ : ∃ i, i < 2 * J.left.m ∧
       (6 + tpos J.left J.m₁ + dq (lL1 J) (lδ J) d) % (chainModel J.left).W.n = i + 6 := by
@@ -256,7 +256,7 @@ theorem no_tie_at_topL (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (S
   have hprev : W.vtx ((P + W.n - 1) % W.n) = W₂.vtx ((P₂ + W₂.n - 1) % W₂.n) := by
     have := hC.sidePrev_eq hd (t := 0) hsec'
     unfold sidePrev at this
-    rwa [if_pos rfl, if_pos rfl] at this
+    rwa [ite_eq_left rfl, ite_eq_left rfl] at this
   -- the position of the walk of `C₁` at its top is a tour vertex
   have hP₂n : P₂ < W₂.n := Nat.mod_lt _ hC.n₂_pos
   obtain ⟨-, i, hi, hP₂i, -⟩ := pos_eq_vertex J.left hP J.left.sideBeta hP₂n le_rfl

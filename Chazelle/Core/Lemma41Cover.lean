@@ -54,10 +54,10 @@ decreasing_by have := Nat.one_le_two_pow (n := nextG lam b x); omega
 
 theorem cover_of_lt {lam b x : ℕ} (h : x < b) :
     cover lam b x = (nextG lam b x, x) :: cover lam b (x + 2 ^ nextG lam b x) := by
-  rw [cover, dif_pos h]
+  rw [cover, dite_eq_left h]
 
 theorem cover_of_ge {lam b x : ℕ} (h : b ≤ x) : cover lam b x = [] := by
-  rw [cover, dif_neg (by omega)]
+  rw [cover, dite_eq_right (by omega)]
 
 /-- Induction along the cover (on `b - x`). -/
 theorem cover_ind {b : ℕ} {Pr : ℕ → Prop}
@@ -144,7 +144,7 @@ theorem cover_length_asc {lam b : ℕ} (hl : 1 ≤ lam) (x : ℕ) : ∀ h, h < l
       · have hr : b - (x + 2 ^ g) < 2 ^ g := by rw [pow_succ] at hA; omega
         have := cover_length_desc (lam := lam) (b := b) g (x + 2 ^ g) (by omega) hd' hr
         omega
-      · push_neg at hA
+      · push Not at hA
         by_cases hB : g + 1 ≤ lam - 1
         · have hnd : ¬ 2 ^ (g + 1) ∣ x := fun hc => not_gradeOK_succ (lam := lam) (b := b)
             (x := x) hB ⟨hc, hA⟩

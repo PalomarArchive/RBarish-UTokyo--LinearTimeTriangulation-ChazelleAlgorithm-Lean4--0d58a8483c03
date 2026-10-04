@@ -52,7 +52,7 @@ theorem tciS_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} {
     · config_simp; rw [hq.six, hq.sS, hwdef]; rw [hv.m] at hE; omega
     · refine ⟨rfl, ?_, fun r hr => ?_⟩
       · config_simp; rw [hq.six, hq.sS, hwdef]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
   obtain ⟨c₂, k₂, e₂, hk₂, v₂, r₂, -⟩ := modSub_exec (P := P) (r := 120182) (nr := 120019)
     (by decide) c₁ e₁.wb_right (by rw [v₁, r₁ _ (by decide), hq.twoM, hv.m]; rw [hv.m] at hE; omega)
   rw [v₁, r₁ _ (by decide), hq.twoM, hv.m] at v₂
@@ -75,7 +75,7 @@ theorem tciS_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} {
       refine ⟨rfl, ?_, fun r hr => ?_⟩
       · config_simp
         rw [R₂ _ (by decide), R₂ _ (by decide), hq.twoM, hq.one, htj, hv.m]
-      · config_simp <;> upd_solve
+      · config_simp; upd_solve
     refine ⟨c₃, _, .seq e₁ (.seq e₂ (.ifLtN_false (by rw [htj, hm2]; exact hlt) e₃)), by omega,
       ?_, fun r h1 h2 => by rw [r₃ r h1]; exact R₂ r h2⟩
     rw [v₃]; unfold tci; rw [ite_eq_right hlt]
@@ -148,7 +148,7 @@ theorem useD_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (
   exec_block
   · omega
   · exact ⟨rfl, ⟨by config_simp, fun _ => by config_simp, fun h => absurd h (by norm_num)⟩,
-      fun r h1 h2 => by config_simp <;> upd_solve⟩
+      fun r h1 h2 => by config_simp; upd_solve⟩
 
 theorem useCh_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} {V : QV}
     (hv : QVOK P C V) (c : Config) (hw : WordsBounded W c) (hq : QConst P V c)
@@ -167,7 +167,7 @@ theorem useCh_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} 
       exact absurd h (by norm_num)
     · intro _; config_simp; rw [hwdef]; unfold chordSel
       rw [ite_eq_right (by omega), ite_eq_right (by omega)]
-    · config_simp <;> upd_solve
+    · config_simp; upd_solve
   have mid : ∀ (w' : ℕ), 6 ≤ w' → w' < 2 * V.m + 6 → ∀ (d : Config), WordsBounded W d →
       QConst P V d → d.nreg 120180 = w' →
       ∃ d' k, Exec P W (.seq tciS (block [.constN 120150 0, .copyN 120151 120181])) d d' k ∧
@@ -183,7 +183,7 @@ theorem useCh_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} 
           ∀ r, r ≠ 120150 → r ≠ 120151 → d₂.nreg r = d₁.nreg r) := by
       exec_block
       · omega
-      · exact ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => by config_simp <;> upd_solve⟩
+      · exact ⟨rfl, by config_simp, by config_simp, fun r h1 h2 => by config_simp; upd_solve⟩
     obtain ⟨a1, a2, a3⟩ := v₂
     exact ⟨d₂, _, .seq e₁ e₂, by omega, a1, by rw [a2, v₁], fun r h1 h2 h3 h4 => by
       rw [a3 r h1 h2, r₁ r h3 h4]⟩
@@ -204,7 +204,7 @@ theorem useCh_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} 
     obtain ⟨c₁, e₁, v₁⟩ : ∃ c₁, Exec P W (.instr (.subN 120180 120029 120011)) c c₁ 1 ∧
         c₁.nreg 120180 = 2 * V.m + 5 ∧ ∀ r, r ≠ 120180 → c₁.nreg r = c.nreg r :=
       ⟨_, Exec.subN hw _ _ _, by config_simp; rw [hq.tEnd, hq.one]; omega, fun r hr => by
-        config_simp <;> upd_solve⟩
+        config_simp; upd_solve⟩
     obtain ⟨d', k, ex, hk, a1, a2, a3⟩ := mid (2 * V.m + 5) (by rw [hv.m]; omega) (by omega) c₁
       e₁.wb_right
       (hq.congr fun r h1 h2 => v₁.2 r (by omega)) v₁.1
@@ -234,7 +234,7 @@ theorem useCh_exec {P : Polygon} {W : ℕ} (hW : 4 * P.n + 8 ≤ W) {C : Chain} 
       exact absurd h (by norm_num)
     · intro _; config_simp; rw [hwdef]; unfold chordSel
       rw [ite_eq_right (by omega), ite_eq_right (by rw [hv.m] at hT ⊢; exact hT)]
-    · config_simp <;> upd_solve
+    · config_simp; upd_solve
 
 open Classical in
 /-- **The choice of the stopping point.** -/
@@ -288,7 +288,7 @@ theorem tchS_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 32 �
             c₃.nreg 120121 = V.hz ∧ ∀ r, r ≠ 120120 → r ≠ 120121 → c₃.nreg r = c₂.nreg r) := by
         exec_block
         exact ⟨rfl, by config_simp; exact x141, by config_simp; exact hq₂.hz,
-          fun r h1 h2 => by config_simp <;> upd_solve⟩
+          fun r h1 h2 => by config_simp; upd_solve⟩
       obtain ⟨x120, x121, r₃⟩ := v₃
       have hq₃ : QConst P V c₃ := hq₂.congr fun r h1 h2 => r₃ r (by omega) (by omega)
       have heD : c₃.nreg 120051 < P.n := by
@@ -431,21 +431,21 @@ theorem endS_exec {P : Polygon} {W : ℕ} (hW : 8 * P.n + 32 ≤ W) {C : Chain} 
     have q1 := hq₁.one
     have hrd' := hr1
     cases δ
-    · simp only [List.append_nil, Bool.false_eq_true, if_false]
+    · simp only [List.append_nil, Bool.false_eq_true, ite_false]
       exec_block
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
+      · omega
+      · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
       · refine ⟨by omega, ?_, ?_, fun r h1 h2 => ?_⟩ <;>
-          (config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
-            first | omega | simp_all))
+          (config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
+            first | omega))
     · simp only [List.cons_append, List.nil_append, ite_true]
       exec_block
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
+      · omega
+      · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
+      · config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
       · refine ⟨by omega, ?_, ?_, fun r h1 h2 => ?_⟩ <;>
-          (config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
-            first | omega | simp_all))
+          (config_simp; ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;>
+            first | omega))
   have hq₂ : QConst P V c₂ := hq₁.congr fun r h1 h2 => r₂ r (by omega) (by omega)
   obtain ⟨c₃, k₃, e₃, hk₃, v₃, r₃, -⟩ := modSub_exec (P := P) (r := 120185) (nr := 120010)
     (by decide) c₂ e₂.wb_right (by rw [v₂', hq₂.n]; cases δ <;> simp <;> omega)
@@ -494,8 +494,8 @@ theorem posS_exec {P : Polygon} {W : ℕ} (hW : 8 * P.n + 32 ≤ W) {C : Chain} 
         .subN 120184 120184 120021]) c c₁ k₁ ∧ k₁ = 2 ∧ c₁.nreg 120184 = cc + 2 * V.m - V.sS ∧
         (∀ r, r ≠ 120184 → c₁.nreg r = c.nreg r) := by
       exec_block
-      · config_simp; rw [x151, hq.twoM]; omega
-      · refine ⟨rfl, ?_, fun r hr => by config_simp <;> upd_solve⟩
+      · rw [x151, hq.twoM]; omega
+      · refine ⟨rfl, ?_, fun r hr => by config_simp; upd_solve⟩
         config_simp; rw [x151, hq.twoM, hq.sS]
     have hq₁ : QConst P V c₁ := hq.congr fun r h1 h2 => r₁ r (by omega)
     obtain ⟨c₂, k₂, e₂, hk₂, v₂, r₂⟩ := endS_exec (P := P) hW hv c₁ e₁.wb_right hq₁ (Or.inl rfl) true
@@ -514,9 +514,9 @@ theorem posS_exec {P : Polygon} {W : ℕ} (hW : 8 * P.n + 32 ≤ W) {C : Chain} 
       have w₂ := e₂.wb_right
       clear hw
       exec_block
-      · config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
-      · refine ⟨rfl, ?_, fun r hr => by config_simp <;> upd_solve⟩
-        config_simp <;> ((try simp only [Machine.upd_apply]); (repeat' split_ifs) <;> omega)
+      · config_simp; omega
+      · refine ⟨rfl, ?_, fun r hr => by config_simp; upd_solve⟩
+        config_simp; omega
     have hq₃ : QConst P V c₃ := hq₂.congr fun r h1 h2 => r₃ r (by omega)
     obtain ⟨c₄, k₄, e₄, hk₄, v₄, r₄⟩ := endS_exec (P := P) hW hv c₃ e₃.wb_right hq₃ (Or.inr rfl) false
       v₃ (by omega) (by rw [r₃ _ (by decide), r₂ _ (by decide) (by decide) (by decide),

@@ -58,15 +58,15 @@ theorem dBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
       c₁.nreg = upd (upd (upd (upd c.nreg 60015 (s t)) 60016 (Z2 + s t)) 60012 (P1 (s t))) 60013
         (P2 (s t)) := by
     exec_block
-    · config_simp; rw [h7, ht]; omega
+    · rw [h7, ht]; omega
     · config_simp; rw [h7, ht, h4, hM.s_eq t htn]; omega
     · config_simp; rw [h7, ht, h5, hM.s_eq t htn]; omega
     · refine ⟨rfl, ?_⟩
       config_simp; rw [h7, ht, h4, h5, hM.s_eq t htn, hM.p1 _ hs, hM.p2 _ hs]
-      funext r; simp only [upd]; split_ifs <;> first | omega | rfl
+      funext r; simp only [upd]; split_ifs <;> first | omega
   have w₁ := e₁.wb_right
   have R₁ : ∀ r, r ≠ 60015 → r ≠ 60016 → r ≠ 60012 → r ≠ 60013 → c₁.nreg r = c.nreg r :=
-    fun r a b c' d => by rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    fun r a b c' d => by rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have x12 : c₁.nreg 60012 = P1 (s t) := by rw [n₁]; config_simp
   have x13 : c₁.nreg 60013 = P2 (s t) := by rw [n₁]; config_simp
   suffices H : ∃ c₂ k₂, Exec P W (.ifLtN 120012 60010
@@ -84,17 +84,17 @@ theorem dBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
     refine ⟨c₂, _, ex, by omega, exec_frameB ex hwr, fun hn => ?_, fun x hx => ?_⟩
     · unfold dedupF at hn
       split_ifs at hn with hc
-      rw [f, if_neg (fun h' => hc ⟨htn, h'⟩)]
+      rw [f, ite_eq_right (fun h' => hc ⟨htn, h'⟩)]
     · unfold dedupF at hx
       split_ifs at hx with hc
       cases hx
-      exact ⟨by rw [f, if_pos hc.2], a, b⟩
+      exact ⟨by rw [f, ite_eq_left hc.2], a, b⟩
   by_cases hz : t = 0
   · have ht' : ¬ c₁.nreg 120012 < c₁.nreg 60010 := by
       rw [R₁ _ (by decide) (by decide) (by decide) (by decide), R₁ _ (by decide) (by decide)
         (by decide) (by decide), h0, ht, hz]; exact Nat.lt_irrefl 0
     exact ⟨_, _, .ifLtN_false ht' (Exec.constN w₁ 60011 1 hW), by omega, by config_simp; exact x12,
-      by config_simp; exact x13, by config_simp; rw [if_pos (Or.inl hz)]⟩
+      by config_simp; exact x13, by config_simp; rw [ite_eq_left (Or.inl hz)]⟩
   · have ht' : c₁.nreg 120012 < c₁.nreg 60010 := by
       rw [R₁ _ (by decide) (by decide) (by decide) (by decide), R₁ _ (by decide) (by decide)
         (by decide) (by decide), h0, ht]; omega
@@ -119,7 +119,7 @@ theorem dBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
       · config_simp; rw [a7, a10, a11, a5, hmem, hM.s_eq _ (by omega)]; omega
       · refine ⟨rfl, ?_⟩
         config_simp; rw [a7, a10, a11, a4, a5, hmem, hM.s_eq _ (by omega), hM.p1 _ hs', hM.p2 _ hs']
-        funext r; simp only [upd]; split_ifs <;> first | omega | rfl
+        funext r; simp only [upd]; split_ifs <;> first | omega
     have w₂ := e₂.wb_right
     have y12 : c₂.nreg 60012 = P1 (s t) := by rw [n₂]; config_simp; exact x12
     have y13 : c₂.nreg 60013 = P2 (s t) := by rw [n₂]; config_simp; exact x13
@@ -132,20 +132,20 @@ theorem dBody_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
         exact ⟨_, _, .ifLtN_true ht' (.seq e₂ (ifEq_eq_exec q1 (ifEq_eq_exec q2
           (Exec.constN w₂ 60011 0 (Nat.zero_le _))))), by omega, by config_simp; exact y12,
           by config_simp; exact y13, by
-            config_simp; rw [if_neg (by rw [e1, e2]; simp [hz])]⟩
+            config_simp; rw [ite_eq_right (by rw [e1, e2]; simp [hz])]⟩
       · have q2 : c₂.nreg 60013 ≠ c₂.nreg 60019 := by rw [y13, y19]; exact e2
         obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (P := P) (W := W) (S := .instr (.constN 60011 0)) q2
           (Exec.constN w₂ 60011 1 hW)
         exact ⟨_, _, .ifLtN_true ht' (.seq e₂ (ifEq_eq_exec q1 e')), by omega,
           by config_simp; exact y12, by config_simp; exact y13, by
-            config_simp; rw [if_pos (Or.inr (fun h' => e2 (Prod.mk.inj h').2))]⟩
+            config_simp; rw [ite_eq_left (Or.inr (fun h' => e2 (Prod.mk.inj h').2))]⟩
     · have q1 : c₂.nreg 60012 ≠ c₂.nreg 60018 := by rw [y12, y18]; exact e1
       obtain ⟨k', e', hk'⟩ := ifEq_ne_exec (P := P) (W := W)
         (S := ifEq 60013 60019 (.instr (.constN 60011 0)) (.instr (.constN 60011 1))) q1
         (Exec.constN w₂ 60011 1 hW)
       exact ⟨_, _, .ifLtN_true ht' (.seq e₂ e'), by omega, by config_simp; exact y12,
         by config_simp; exact y13, by
-          config_simp; rw [if_pos (Or.inr (fun h' => e1 (Prod.mk.inj h').1))]⟩
+          config_simp; rw [ite_eq_left (Or.inr (fun h' => e1 (Prod.mk.inj h').1))]⟩
 
 /-! ## Saving the handles, the items, the sort -/
 
@@ -222,7 +222,7 @@ theorem dSort_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
       obtain ⟨d', k, e, hk, v1, v2⟩ : ∃ d' k, Exec P W (block [.addN 60016 30003 60020,
           .copyN 60017 60020]) d d' k ∧ k = 2 ∧ d'.nreg 60016 = A₀ + i ∧ d'.nreg 60017 = i := by
         exec_block
-        · config_simp; rw [g30, hri]; omega
+        · rw [g30, hri]; omega
         · exact ⟨rfl, by config_simp; rw [g30, hri], by config_simp; exact hri⟩
       exact ⟨d', k, e, by omega, exec_frameB e (by decide), v1, v2⟩)
     e₂.wb_right (JK.refl _ _ _) a6 a11 (by omega)
@@ -243,7 +243,7 @@ theorem dSort_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
   have hm₄ : c₄.nmem = c₃.nmem :=
     (exec_frameB e₄ (B := fun r => decide (r = 30004 ∨ 115000 ≤ r ∧ r ≤ 115005)) (by decide)).2.2.1
   have R₄ : ∀ r, r ≠ 30004 → (r < 115000 ∨ 115005 < r) → c₄.nreg r = c₃.nreg r := fun r a b => by
-    rw [n₄]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₄]; simp only [upd]; split_ifs <;> first | omega
   have g9 : c₄.nreg 9999 = A₀ + n := by
     rw [R₄ _ (by decide) (by decide), R₃ _ (by decide) (by decide) (by decide), n₂]; config_simp
   have g30 : c₄.nreg 30003 = A₀ := by
@@ -279,7 +279,7 @@ theorem dSort_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
   have v : ∀ r, 60001 ≤ r → r ≤ 60006 → c₆.nreg r = c₁.nreg r := fun r a b => by
     rw [hc₆]; config_simp; rw [upd_other _ _ _ (by omega), hF5 r (by unfold bandOf; omega),
       R₄ r (by omega) (by omega), R₃ r (by omega) (by omega) (by omega), n₂]
-    config_simp; rw [upd_other _ _ _ (by omega), upd_other _ _ _ (by omega)]
+    rw [upd_other _ _ _ (by omega), upd_other _ _ _ (by omega)]
   have v7 : c₆.nreg 60007 = c₅.nreg 30005 := by rw [hc₆]; config_simp
   have hm₆ : c₆.nmem = c₅.nmem := rfl
   -- the sorted sequence
@@ -301,7 +301,7 @@ theorem dSort_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
         ⟨fun r hr => ?_, fun r hr => ?_, fun a ha => ?_, fun a ha => ?_, ?_⟩ (fun r hr => ?_) ?_
       · simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
         rw [R₄ r (by omega) (by omega), R₃ r (by omega) (by omega) (by omega), n₂, n₁]
-        simp only [upd]; split_ifs <;> first | omega | rfl
+        simp only [upd]; split_ifs <;> first | omega
       · have := (exec_frameB e₄ (B := fun r => decide (r = 30004 ∨ 115000 ≤ r ∧ r ≤ 115005))
           (by decide)).2.1 r (by simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr ⊢; omega)
         rw [this, rr₃ r (by simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr ⊢; omega),
@@ -352,7 +352,7 @@ theorem dSort_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c)
     · have := List.pairwise_iff_getElem.1 hpw t t' (by omega) (by omega) h
       rw [← NFLoc.getD_of_lt 0 (by omega), ← NFLoc.getD_of_lt 0 (by omega)] at this
       unfold lexLe at this
-      rw [if_pos hA, if_pos hB] at this
+      rw [ite_eq_left hA, ite_eq_left hB] at this
       simp only [decide_eq_true_eq] at this
       rw [(hc4 _ hA).1, (hc4 _ hB).1, (hc4 _ hA).2, (hc4 _ hB).2] at this
       exact this

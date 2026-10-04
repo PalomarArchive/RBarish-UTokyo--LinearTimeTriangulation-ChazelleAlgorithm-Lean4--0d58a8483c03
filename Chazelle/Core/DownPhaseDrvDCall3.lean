@@ -270,7 +270,7 @@ theorem call_step {E : REnv} {c₀ : Config} (hE : RGood E c₀)
       q < 220000 → c₆.nreg q = c.nreg q := fun q h1 h2 h3 h4 h5 h6 => by
     rw [g56 q h4, g5 q h3, g₄ q h1, r3 q h2 h5 h6]
   have e40' : c₆.nreg 216040 = (endPos t 1).edge := by
-    rw [hc₆]; simp only [Config.nreg_mk, Machine.upd_same]
+    rw [hc₆]; simp only [Machine.upd_same]
     rw [g5 _ (by norm_num), g₄ _ (by decide), g₃ _ (by decide)]
     rfl
   have e41' : c₆.nreg 216041 = (endPos t 1).hgt := by

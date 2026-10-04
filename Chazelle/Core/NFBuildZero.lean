@@ -25,8 +25,8 @@ theorem Model.arcWt_self (M : Model) {lo hi : ℕ}
   have hset : {p : ℕ | p < M.W.n ∧ M.counted p ∧ ∃ t : ℝ, 0 < t ∧ t < 1 ∧
       sideInArc x x (p + t)} = ↑(Finset.Ico lo hi) := by
     ext p
-    simp only [mem_setOf_eq, Finset.coe_Ico, mem_Ico]
-    rw [Model.mem_arcEdges_iff, if_neg (lt_irrefl x)]
+    simp only [mem_ofPred_eq, Finset.coe_Ico, mem_Ico]
+    rw [Model.mem_arcEdges_iff, ite_eq_right (lt_irrefl x)]
     constructor
     · rintro ⟨hp, hcp, -⟩
       exact (hc p hp).1 hcp
@@ -34,7 +34,7 @@ theorem Model.arcWt_self (M : Model) {lo hi : ℕ}
       refine ⟨by omega, (hc p (by omega)).2 ⟨h1, h2⟩, ?_⟩
       by_cases h : (p : ℝ) < x
       · exact Or.inl h
-      · right; push_neg at h; linarith
+      · right; push Not at h; linarith
   rw [hset, ncard_coe_finset, Nat.card_Ico]
 
 namespace BuildRam

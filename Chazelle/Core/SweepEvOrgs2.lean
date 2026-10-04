@@ -205,7 +205,7 @@ theorem parDo_ok (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) {od : Stmt} {Kod 
   refine (odPair_irs E hod hst hI₂ inv2 vK2 hkn (by omega)).mono le_rfl ?_
   rintro c' ⟨inv', he', ha'⟩
   have hS : parS ci i = pairS (parOf ci i - 1) := by
-    ext j; simp only [parS, pairS, mem_setOf_eq]
+    ext j; simp only [parS, pairS, mem_ofPred_eq]
     constructor
     · rintro ⟨-, -, h⟩; exact h
     · intro h; exact ⟨hlt, hp, h⟩
@@ -287,7 +287,7 @@ theorem iter_eq (N : NF) (c : Config) :
       ({j | 1 < c.nreg gN ∧ j ∈ regO N (c.nreg (gR + 1))} ∪
       (parS c (c.nreg sP) ∪ parS c (c.nreg sP + 1))))))) = iterO N c := by
   ext j
-  simp only [iterO, parO, parS, mem_union, mem_setOf_eq]
+  simp only [iterO, parO, parS, mem_union, mem_ofPred_eq]
   constructor
   · rintro (⟨h, hj⟩ | ⟨h, hj⟩ | ⟨h, hj⟩ | ⟨h, hj⟩ | ⟨h, hj⟩ | ⟨h, hj⟩ | ⟨h1, h2, hj⟩ |
       ⟨h1, h2, hj⟩)

@@ -51,7 +51,7 @@ theorem clqCopy_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c
     (h13 : c.nreg 70113 = s) (h15 : c.nreg 70115 = t) (hA : c.nreg ALLOC = a)
     (h05 : c.nreg 70105 = 1) (h18 : c.nreg 70118 = 2) (h10 : c.nreg 70110 = K)
     (hs : s + 3 ≤ W) (ht : t + 1 ≤ W) (ha : a + 3 ≤ W) (hK : K + 1 ≤ W) (hsa : s + 3 < a)
-    (hta : t + 1 < a) :
+    (_hta : t + 1 < a) :
     ∃ c' k, Exec P W clqCopy c c' k ∧ k = 14 ∧ c'.nreg ALLOC = a + 3 ∧
       (∀ x, (x < a ∨ a + 3 ≤ x) → c'.nmem x = c.nmem x) ∧
       c'.nmem a = c.nmem (t + 1) - 1 ∧ c'.nmem (a + 1) = c.nmem (s + 2) ∧
@@ -61,14 +61,13 @@ theorem clqCopy_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c
   unfold clqCopy
   have hA' : c.nreg 9999 = a := hA
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h13, h15, hA', h05, h18, h10, ALLOC]; omega)
   refine ⟨rfl, ?_, fun x hx => ?_, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 => ?_, rfl, rfl, rfl⟩
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h13, h15, hA', h05, h18, h10, ALLOC])
-  all_goals try omega
   · have a4' : r ≠ 9999 := a4
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    simp (disch := omega) only [Machine.upd_other]
 
 /-- The invariant of the collection loop (`pre`: the triples written before the loop). -/
 structure CLQI (W : ℕ) (L : List (ℕ × ℕ × ℕ)) (R : List (ℕ × ℕ × ℕ × ℕ)) (QB RB LB : ℕ)
@@ -156,7 +155,7 @@ theorem clqBody_step {P : Polygon} {W : ℕ} {L : List (ℕ × ℕ × ℕ)} {R :
     have hA0 : c.nreg ALLOC = LB + 3 * C0.length := by rw [hI.alloc, hj]
     have h10 : c.nreg 70110 = C0.length := by rw [hI.cnt, hj]
     by_cases hf : r.1 = 1
-    · rw [if_pos hf] at hc0
+    · rw [ite_eq_left hf] at hc0
       have hlt1 : c₁.nreg 70108 < c₁.nreg 70114 := by
         rw [v14, q₁ _ (by decide), r08, hf]; omega
       have hlt2 : c₁.nreg 70114 < c₁.nreg 70118 := by
@@ -188,16 +187,16 @@ theorem clqBody_step {P : Polygon} {W : ℕ} {L : List (ℕ × ℕ × ℕ)} {R :
         · rw [m2, hmem 3 (by omega)]; exact q3
       · rw [R₂ x a1 a2 a3 a4]
         exact q₁ x a2
-    · rw [if_neg hf, List.append_nil] at hc0
+    · rw [ite_eq_right hf, List.append_nil] at hc0
       have hsk : Exec P W (.ifLtN 70108 70114 (.ifLtN 70114 70118 clqCopy .skip) .skip) c₁ c₁
           (if c₁.nreg 70108 < c₁.nreg 70114 then 0 + 2 + 1 else 0 + 2) := by
         by_cases hlt1 : c₁.nreg 70108 < c₁.nreg 70114
-        · rw [if_pos hlt1]
+        · rw [ite_eq_left hlt1]
           have hlt2 : ¬ c₁.nreg 70114 < c₁.nreg 70118 := by
             rw [v14, q₁ _ (by decide), r18]
             rw [v14, q₁ _ (by decide), r08] at hlt1; omega
           exact .ifLtN_true hlt1 (.ifLtN_false hlt2 (.skip hw₁))
-        · rw [if_neg hlt1]; exact .ifLtN_false hlt1 (.skip hw₁)
+        · rw [ite_eq_right hlt1]; exact .ifLtN_false hlt1 (.skip hw₁)
       refine ⟨c₁, _, hsk, by split_ifs <;> omega, ?_, ?_, fun x _ => rfl, ?_,
         fun x _ a2 _ _ => q₁ x a2, rfl, rfl, rfl⟩
       · rw [q₁ _ (by decide), hA0, hc0]
@@ -219,10 +218,10 @@ theorem clqBody_step {P : Polygon} {W : ℕ} {L : List (ℕ × ℕ × ℕ)} {R :
       (∀ r, r ≠ 70112 → r ≠ 70113 → r ≠ 70115 → c₃.nreg r = c₂.nreg r) ∧ c₃.nmem = c₂.nmem ∧
       c₃.rreg = c₂.rreg ∧ c₃.rmem = c₂.rmem ∧ c₃.output = c₂.output := by
     exec_block
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, r13, r15, r12, c205, c216, c217]; omega)
     refine ⟨rfl, ?_, ?_, ?_, fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
       r13, r15, r12, c205, c216, c217]
     all_goals ring
   have ex : Exec P W clqBody c c₃ ((1 + 0) + (k₂ + k₃)) :=

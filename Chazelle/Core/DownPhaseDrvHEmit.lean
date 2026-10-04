@@ -52,7 +52,7 @@ theorem qES_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n e : ℕ} (h
       refine spec_ifLtN_false (by rw [hK.zero, hK.li]; decide) ?_
       refine spec_seq ?_
       exec_block
-      · config_simp; rw [h64, hK.one]; omega
+      · rw [h64, hK.one]; omega
       by_cases hlt : e + 1 < n
       · refine spec_ifLtN_true (by config_simp; rw [h64, hK.one, hK.nn]; exact hlt) ?_
         exec_block
@@ -166,7 +166,7 @@ theorem atS_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n ee eh iv : 
     · refine spec_ifLtN_true (by config_simp; rw [h51, hK.one, h70]; omega) ?_
       refine spec_seq ?_
       exec_block
-      · config_simp; omega
+      · omega
       by_cases h0 : ee < 1
       · refine spec_ifLtN_true (by config_simp; rw [h50, hK.one]; omega) ?_
         exec_block
@@ -193,7 +193,7 @@ theorem rcS_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n ee se δ : 
     unfold rcS
     refine spec_seq ?_
     exec_block
-    · config_simp; rw [h50, h71]; omega
+    · rw [h50, h71]; omega
     · config_simp; rw [h50, h71, hK.nn]; omega
     by_cases hv : ee + δ + n - 1 - se < n
     · refine spec_ifLtN_true (by config_simp; rw [h50, h71, hK.nn, hK.one, h48]; exact hv) ?_
@@ -219,7 +219,7 @@ theorem rsS_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n se rc : ℕ
       refine spec_ifLtN_true (by rw [hK.zero, hK.li]; decide) ?_
       refine spec_seq ?_
       exec_block
-      · config_simp; rw [h48, hK.one]; omega
+      · rw [h48, hK.one]; omega
       by_cases hv : se + 1 < n
       · refine spec_ifLtN_true (by config_simp; rw [h48, hK.one, hK.nn]; exact hv) ?_
         refine spec_skip ‹_› ⟨by omega, ?_, rfl⟩
@@ -234,7 +234,7 @@ theorem rsS_exec (d : Config) (hw : WordsBounded W d) {li : Bool} {n se rc : ℕ
       refine spec_ifLtN_false (by rw [hK.zero, hK.li]; decide) ?_
       refine spec_seq ?_
       exec_block
-      · config_simp; rw [h48, h73]; omega
+      · rw [h48, h73]; omega
       refine spec_seq ?_
       by_cases hv : se + rc < n
       · refine spec_ifLtN_true (by config_simp; rw [h48, h73, hK.nn]; exact hv) ?_

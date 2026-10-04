@@ -52,7 +52,7 @@ theorem arcPts_eq (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple) (hm : NodeMem
   ext x
   rw [mem_scanSet_iff, scanLen_eq C Q N hN hP (by rw [← hm.A]; exact hpA)]
   unfold arcPts scanned
-  simp only [Set.mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   have hlen : scanLenR N (chainModel C).W.n N.arcs.length (arcPos m V j) = arcLenM m V j := by
     unfold scanLenR arcLenM lenOf
     rw [hsj, hnW, ← hm.A, arcSe_eq hm hj, arcEe_eq hm hj]
@@ -70,7 +70,7 @@ theorem nodePts_eq (hN : IsNF (chainModel C) Q N) (hP : C.P.Simple) (hm : NodeMe
   obtain ⟨reg, hR, hA, -⟩ := NFLoc.isNF_arcs hN
   have hsl := NFLoc.seq_length hN
   ext x
-  simp only [nodePts, nodeScan, Set.mem_setOf_eq]
+  simp only [nodePts, nodeScan, mem_ofPred_eq]
   rw [← hm.A]
   by_cases hv : v < V.A
   swap

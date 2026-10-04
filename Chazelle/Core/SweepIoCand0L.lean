@@ -144,11 +144,11 @@ theorem setL_val (m f : ℕ → ℕ) {md nf nr e t : ℕ} (hnf : OutL nf) (hnr :
     simp (disch := omega) only [setL, regB, regI, lMD, lCD, lNF, lE, lH, lD, lN, lT, K1, qH, qD,
       sw, Nat.reduceAdd, upd_same, upd_other]
 
-theorem setL_ok (m f : ℕ → ℕ) {md nf nr e t : ℕ} (hmd : OutL md) (hW : f md + 1 ≤ W)
+theorem setL_ok (m f : ℕ → ℕ) {md nf nr e t : ℕ} (_hmd : OutL md) (hW : f md + 1 ≤ W)
     (hk : f K1 = 1) (ht : t ≤ W) : okB W m (setL md nf nr e t) f := by
   have s : ∀ j, 1100 ≤ j → j ≤ 1107 → IScr (sw j) := fun j h1 h2 =>
     iscr_sw (by unfold sw; omega) (by unfold sw; omega)
-  unfold OutL at hmd
+  unfold OutL at _hmd
   simp only [setL, okB, okI, regI]
   refine ⟨s 1100 le_rfl (by norm_num), ⟨s 1101 (by norm_num) (by norm_num), ?_⟩,
     s 1102 (by norm_num) (by norm_num), s 1103 (by norm_num) (by norm_num),

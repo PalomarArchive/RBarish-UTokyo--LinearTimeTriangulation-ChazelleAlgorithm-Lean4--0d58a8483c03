@@ -45,8 +45,8 @@ def arcOfB (A b : ℕ) : ℕ := if b = 0 ∨ A ≤ b then A - 1 else b - 1
 theorem arcOfB_bktB {A j : ℕ} (hj : j < A) (t₂ : Bool) : arcOfB A (bktB A j t₂) = j := by
   unfold arcOfB bktB
   by_cases h : j + 1 < A
-  · rw [if_pos h, if_neg (by omega)]; omega
-  · rw [if_neg h]
+  · rw [ite_eq_left h, ite_eq_right (by omega)]; omega
+  · rw [ite_eq_right h]
     cases t₂ <;> simp <;> omega
 
 theorem bktB_le {A j : ℕ} (hj : j < A) (t₂ : Bool) : bktB A j t₂ ≤ A := by
@@ -59,18 +59,18 @@ theorem bkt_of_match (N : NF) {x : ℝ} {j : ℕ} (hj : j < N.arcs.length) {t₁
   unfold matchB at hm
   unfold bktB
   by_cases h : j + 1 < N.arcs.length
-  · rw [if_pos h] at hm ⊢
+  · rw [ite_eq_left h] at hm ⊢
     simp only [Bool.and_eq_true] at hm
     right; left
     exact ⟨by omega, h, by rw [Nat.add_sub_cancel]; exact h₁.1 hm.1,
       by rw [Nat.add_sub_cancel]; exact h₂.1 hm.2⟩
-  · rw [if_neg h] at hm ⊢
+  · rw [ite_eq_right h] at hm ⊢
     have hjA : j = N.arcs.length - 1 := by omega
     by_cases ht : t₂ = true
-    · rw [if_pos ht]
+    · rw [ite_eq_left ht]
       left
       exact ⟨rfl, by rw [← hjA]; exact h₂.1 ht⟩
-    · rw [if_neg ht]
+    · rw [ite_eq_right ht]
       have ht1 : t₁ = true := by
         simp only [Bool.or_eq_true] at hm
         rcases hm with h' | h'
@@ -98,7 +98,7 @@ variable {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
 
 /-- **In `buildNF`, an end on a closed arc matches.** -/
 theorem match_of_closedArc (hK : 0 < L.length) (hE : 0 < E.length) {j : ℕ}
-    (hj : j < (buildNF M Q L E).arcs.length) {x : ℝ}
+    (_hj : j < (buildNF M Q L E).arcs.length) {x : ℝ}
     (hc : Restore.ClosedArc (M.key Q ((buildNF M Q L E).arc j).s)
       (M.key Q ((buildNF M Q L E).arc j).e) x) {t₁ t₂ : Bool}
     (h₁ : t₁ = true ↔ M.key Q ((buildNF M Q L E).arc j).s ≤ x)
@@ -106,16 +106,16 @@ theorem match_of_closedArc (hK : 0 < L.length) (hE : 0 < E.length) {j : ℕ}
     matchB (buildNF M Q L E).arcs.length j t₁ t₂ = true := by
   unfold matchB
   by_cases h : j + 1 < (buildNF M Q L E).arcs.length
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hlt := key_s_lt_e (M := M) (Q := Q) hK hE (j := j) (by rw [← arcs_length hK]; exact h)
     simp only [Bool.and_eq_true]
     rcases hc with hc | hc | hc
     · unfold sideInArc at hc
-      rw [if_pos hlt] at hc
+      rw [ite_eq_left hlt] at hc
       exact ⟨h₁.2 hc.1.le, h₂.2 hc.2.le⟩
     · exact ⟨h₁.2 hc.ge, h₂.2 (hc ▸ hlt.le)⟩
     · exact ⟨h₁.2 (hc ▸ hlt.le), h₂.2 hc.le⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     simp only [Bool.or_eq_true]
     rcases hc with hc | hc | hc
     · unfold sideInArc at hc

@@ -42,9 +42,9 @@ theorem sig_next {li : Bool} {K i0 k : ℕ} (hk : k < K) (hn : kNext li k < K)
   rw [Nat.mod_add_mod]
   cases li
   · have := h0 rfl
-    simp only [Bool.false_eq_true, if_false] at hn ⊢
+    simp only [Bool.false_eq_true, ite_false] at hn ⊢
     congr 1; omega
-  · simp only [if_true]; congr 1
+  · simp only [ite_true]; congr 1
 
 /-- The previous host point along the inner side is the previous host key. -/
 theorem sig_prev {li : Bool} {K i0 k : ℕ} (hk : k < K) (hp : kPrev li k < K)
@@ -54,10 +54,10 @@ theorem sig_prev {li : Bool} {K i0 k : ℕ} (hk : k < K) (hp : kPrev li k < K)
   rw [show (i0 + (if li = true then k else K - 1 - k)) % K + K - 1 =
     (i0 + (if li = true then k else K - 1 - k)) % K + (K - 1) by omega, Nat.mod_add_mod]
   cases li
-  · simp only [Bool.false_eq_true, if_false] at hp ⊢
+  · simp only [Bool.false_eq_true, ite_false] at hp ⊢
     rw [show i0 + (K - 1 - k) + (K - 1) = i0 + (K - 1 - (k + 1)) + K by omega, Nat.add_mod_right]
   · have := h0 rfl
-    simp only [if_true] at hp ⊢
+    simp only [ite_true] at hp ⊢
     rw [show i0 + k + (K - 1) = i0 + (k - 1) + K by omega, Nat.add_mod_right]
 
 section
@@ -87,25 +87,27 @@ theorem hm : C.m = xK - 1 := by have := Y.X.hCm; have := Y.hn; omega
 
 theorem gSimple : (xG).Simple := hostPts_simple Y.X.hQ Y.X.hFam Y.X.hne Y.X.hR
 
-theorem gn : (xG).n = xK := hostPoly_n
+omit Y in
+theorem gn (_Y : XCtx P li L E reg r C NR i0 g) : (xG).n = xK := hostPoly_n
 
 theorem cpSimple : C.P.Simple := Y.hfacts.1
 
 /-- Host point `k` is the vertex `sig k` of the host polygon. -/
 theorem vtx_sig {k : ℕ} (hk : k < xK) : C.P.vtx k = (xG).vtx (sig li xK i0 k) := Y.hvtx k hk
 
+omit Y in
 /-- The tour edge `p` joins host points `tK p` and `kNext (tK p)` (in range). -/
-theorem kn_le {p : ℕ} :
+theorem kn_le (_Y : XCtx P li L E reg r C NR i0 g) {p : ℕ} :
     kNext (decide (tU C.m C.topIdx C.sideBeta p < C.m)) (tK C.m C.topIdx C.sideBeta p) ≤ C.m ∧
       (decide (tU C.m C.topIdx C.sideBeta p < C.m) = false → 1 ≤ tK C.m C.topIdx C.sideBeta p) := by
   have hm1 := C.one_le
   have hu := tU_lt (T := C.topIdx) C.sideBeta hm1 p
   unfold kNext
   by_cases h : tU C.m C.topIdx C.sideBeta p < C.m
-  · rw [decide_eq_true h, tK_eq_of_lt h]; simp only [if_true]
+  · rw [decide_eq_true h, tK_eq_of_lt h]; simp only [ite_true]
     exact ⟨by omega, fun h' => absurd h' (by decide)⟩
   · rw [decide_eq_false h, tK_eq_of_ge (not_lt.1 h)]
-    simp only [Bool.false_eq_true, if_false]; omega
+    simp only [Bool.false_eq_true, ite_false]; omega
 
 /-- **Inner position inside a tour edge**: a position of `G` with the same left half-plane. -/
 theorem inner_edge {p : ℕ} (h6 : 6 ≤ p) (hp : p < 2 * C.m + 6) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1)
@@ -185,14 +187,14 @@ theorem outer_edge {p : ℕ} (h6 : 6 ≤ p) (hp : p < 2 * C.m + 6) {t : ℝ} (ht
   have hback : kNext li (kNext (!li) kc) = kc := by
     unfold kNext
     cases li
-    · simp only [Bool.not_false, if_true, Bool.false_eq_true, if_false]; omega
-    · simp only [Bool.not_true, Bool.false_eq_true, if_false, if_true]
+    · simp only [Bool.not_false, ite_true, Bool.false_eq_true, ite_false]; omega
+    · simp only [Bool.not_true, Bool.false_eq_true, ite_false, ite_true]
       have := hk1 rfl; omega
   have hkn' : kNext (!li) kc < xK := by omega
   have hsn : sig li xK i0 kc = (sig li xK i0 (kNext (!li) kc) + 1) % xK := by
     conv_lhs => rw [← hback]
     refine sig_next hkn' (by rw [hback]; omega) (fun hl => ?_)
-    subst hl; unfold kNext; simp only [Bool.not_false, if_true]; omega
+    subst hl; unfold kNext; simp only [Bool.not_false, ite_true]; omega
   rw [Y.vtx_sig (by omega)] at hv0
   rw [Y.vtx_sig hkn'] at hv1
   have hne : (xG).vtx (sig li xK i0 (kNext (!li) kc)) ≠

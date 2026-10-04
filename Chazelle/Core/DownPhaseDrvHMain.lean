@@ -109,9 +109,9 @@ theorem setupS_exec (c : Config) (hw : WordsBounded W c) {B r A₀ : ℕ}
       d.nreg 215041 = 0 ∧ d.nreg 215002 = c.nreg 215002 ∧ d.nreg 9999 = A₀ ∧ d.nmem = c.nmem := by
     unfold setupS
     exec_block
-    all_goals try (config_simp; (try simp only [h00, h01, add_5, add_1_1, add_2_1]); omega)
+    all_goals try (config_simp; (try simp only [h00, h01, add_5, add_1_1]); omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩ <;>
-      config_simp <;> simp only [h00, h01, add_5, add_1_1, add_2_1, hA₀, show ALLOC = 9999 from rfl]
+      config_simp <;> simp only [h00, h01, add_5, add_1_1, hA₀]
   exact ⟨d, k, ex, hk, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16,
     h17, h18, h19, hm, exec_frameM ex wrM_setupS⟩
 
@@ -208,8 +208,8 @@ theorem hostRamSpec : DrvR.HostRamSpec := by
   refine ⟨_, _, ex, show _ ≤ 3000 by omega, ⟨fun q hq hq' => fA.1 q ?_,
     fun L' E' hLne' hL' hperm' hsort' hNA' => ?_⟩,
     ⟨fun q hq hqA => fA.1 q ?_, fun q _ => fR q rfl, hmem, fun a _ => by rw [fA.2.2.1],
-      fA.2.2.2, by simp only [Programs.Config.nreg_mk, hAL, a99]; omega,
-      by simp only [Programs.Config.nreg_mk, hAL, a99]; omega⟩⟩
+      fA.2.2.2, by simp only [hAL, a99]; omega,
+      by simp only [hAL, a99]; omega⟩⟩
   · simp only [bandOf, bDownDrv] at hq
     simp only [Ball, Bool.or_eq_false_iff, decide_eq_false_iff_not]; omega
   · have hrec := nfAt_recs hNA' hNW.nfAt
@@ -219,7 +219,7 @@ theorem hostRamSpec : DrvR.HostRamSpec := by
     dsimp only
     rw [hlidef, hH]
     have hl : (if li then xs else xs.reverse).length = xs.length := by split_ifs <;> simp
-    simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk, hAL, a99, a10, a11, a12, hl]
+    simp only [hAL, a99, a10, a11, a12, hl]
     refine ⟨by omega, by omega, hostAt_of (by rw [hHB, hl]) I₄, trivial, ?_⟩
     rw [hqn]
     split_ifs

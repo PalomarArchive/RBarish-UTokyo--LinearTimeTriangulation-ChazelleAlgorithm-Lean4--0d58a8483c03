@@ -77,7 +77,7 @@ theorem d0PtsB_exec {c : Config} (hw : WordsBounded W c) {s : ℕ}
     ⟨by config_simp, by config_simp; simp only [h16, h20]⟩, ⟨by config_simp, by config_simp⟩,
     fun r hr => ?_, rfl, rfl, rfl, rfl⟩
   unfold D0RG at hr
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 8000000 in
@@ -93,7 +93,7 @@ theorem d0BitB_exec {c : Config} (hw : WordsBounded W c) (hW : 1 ≤ W) :
   all_goals try (config_simp; omega)
   refine ⟨rfl, ‹_›, by config_simp, by config_simp, by config_simp, by config_simp,
     by config_simp, fun r a1 a2 a3 a4 a5 => ?_, rfl, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 8000000 in
@@ -120,9 +120,9 @@ theorem d0StoreB_exec {c : Config} (hw : WordsBounded W c) {TD hp s t b : ℕ}
   · config_simp; simp only [hA, h20, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [hA, h59, h20, Machine.upd_apply]; split_ifs <;> omega
   · config_simp; simp only [hA, h14, h20, Machine.upd_apply]; split_ifs <;> omega
-  · config_simp; simp only [hA, h20, Machine.upd_apply]; split_ifs <;> first | omega | rfl
+  · config_simp; simp only [hA, h20, Machine.upd_apply]; split_ifs <;> first | omega
   · unfold D0RG at h1
-    simp only [Config.nreg_mk]
+    simp only
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in

@@ -76,7 +76,7 @@ theorem qvx_of_eval (hQ : Q.Simple) (hDH : DistinctHeights Q) {s : SymPt} (hs : 
     have hx : edgeXAt Q e h' = (Q.vtx h').1 := by
       have := congrArg Prod.fst h; simpa [SymPt.eval] using this
     simp only [qvx]
-    rw [if_pos hx]
+    rw [ite_eq_left hx]
 
 /-! ## The corner test on the walk-order list -/
 
@@ -114,7 +114,7 @@ theorem farW_spec (hQ : Q.Simple) (hDH : DistinctHeights Q) (li : Bool) {i d : �
     obtain ⟨q, hc, -, ho⟩ := far_cand hQ hDH hi (sgnD_cases d) hdir
     exact ⟨qEi li Q.n q, qEi_lt li hc.1, by rw [qE_qEi li (by omega) hc.1]; exact ho⟩
   unfold farW
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 /-- **Any walk edge whose edge of `Q` carries the far end is `farW`.** -/
@@ -155,7 +155,7 @@ theorem mem_emIdx {l : List SymPt} {kd : ℕ × ℕ} :
     subst h
     exact ⟨hk, hd, hc.1, hc.2⟩
   · rintro ⟨h1, h2, h3, h4⟩
-    exact ⟨kd.1, h1, kd.2, h2, by rw [if_pos ⟨h3, h4⟩]⟩
+    exact ⟨kd.1, h1, kd.2, h2, by rw [ite_eq_left ⟨h3, h4⟩]⟩
 
 theorem emIdx_nodup (l : List SymPt) : (emIdx Q l).Nodup := by
   classical

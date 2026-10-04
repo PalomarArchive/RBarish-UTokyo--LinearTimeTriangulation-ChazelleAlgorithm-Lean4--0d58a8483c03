@@ -72,8 +72,8 @@ variable {P : Polygon} {W : ℕ} {O : OracleIface}
 theorem tenv_upd {s : TSt} {c : Config} (h : TEnv P W O s c) {r₀ : ℕ} (v : ℕ)
     (hr : r₀ < 170000 ∨ 170030 ≤ r₀) (hA : r₀ ≠ ALLOC) :
     TEnv P W O s { c with nreg := upd c.nreg r₀ v } :=
-  h.keep (fun r h1 h2 => by simp only [upd]; rw [if_neg (by omega)])
-    (fun _ _ => rfl) (by simp only [upd]; rw [if_neg (Ne.symm hA)])
+  h.keep (fun r h1 h2 => by simp only [upd]; rw [ite_eq_right (by omega)])
+    (fun _ _ => rfl) (by simp only [upd]; rw [ite_eq_right (Ne.symm hA)])
 
 theorem log_le_of_half {d μ : ℕ} (hμ : 1 ≤ μ) (hd : d ≤ 2 ^ (μ - 1)) :
     Nat.log 2 (2 * d) ≤ μ := by
@@ -170,7 +170,7 @@ theorem gTop_exec {s : TSt} (c : Config) (hw : WordsBounded W c) (hG : GoodEnv P
   have k₄' : ∀ r, (r < 170000 ∨ 170100 ≤ r) → (r < 10000 ∨ 10500 ≤ r) → c₄.nreg r = c.nreg r :=
     fun r h1 h2 => by
       rw [f₄ r (by omega) (by omega) h2, r₃]
-      simp only [upd, if_neg (show r ≠ 170059 by omega)]; exact r₂ r h1
+      simp only [upd, ite_eq_right (show r ≠ 170059 by omega)]; exact r₂ r h1
   have c470 : c₄.nreg 170070 = a + m := by
     rw [f₄ _ (by decide) (by decide) (by decide), r₃]; simp only [upd]; exact v70
   have c472 : c₄.nreg 170072 = a + m / 2 := by
@@ -195,7 +195,7 @@ theorem gTop_exec {s : TSt} (c : Config) (hw : WordsBounded W c) (hG : GoodEnv P
   have k₆' : ∀ r, (r < 170000 ∨ 170100 ≤ r) → (r < 10000 ∨ 10500 ≤ r) → c₆.nreg r = c.nreg r :=
     fun r h1 h2 => by
       rw [f₆ r (by omega) (by omega) h2, hc₅]
-      simp only [upd, if_neg (show r ≠ 170059 by omega)]; exact k₄' r h1 h2
+      simp only [upd, ite_eq_right (show r ≠ 170059 by omega)]; exact k₄' r h1 h2
   have c670 : c₆.nreg 170070 = a + m := by
     rw [f₆ _ (by decide) (by decide) (by decide), hc₅]; simp only [upd]; exact c470
   have c672 : c₆.nreg 170072 = a + m / 2 := by
@@ -233,7 +233,7 @@ theorem gTop_exec {s : TSt} (c : Config) (hw : WordsBounded W c) (hG : GoodEnv P
   have k₈' : ∀ r, (r < 170000 ∨ 170100 ≤ r) → (r < 10000 ∨ 10500 ≤ r) → c₈.nreg r = c.nreg r :=
     fun r h1 h2 => by
       rw [f₈ r (by omega) h2, r₇]
-      simp only [upd, if_neg (show r ≠ 170051 by omega), if_neg (show r ≠ 170050 by omega)]
+      simp only [upd, ite_eq_right (show r ≠ 170051 by omega), ite_eq_right (show r ≠ 170050 by omega)]
       exact k₆' r h1 h2
   have c870 : c₈.nreg 170070 = a + m := by
     rw [f₈ _ (by decide) (by decide), r₇]; simp only [upd]; exact c670
@@ -266,7 +266,7 @@ theorem gTop_exec {s : TSt} (c : Config) (hw : WordsBounded W c) (hG : GoodEnv P
   have k₁₀' : ∀ r, (r < 170000 ∨ 170100 ≤ r) → (r < 10000 ∨ 10500 ≤ r) →
       c₁₀.nreg r = c.nreg r := fun r h1 h2 => by
     rw [f₁₀ r (by omega) h2, r₉]
-    simp only [upd, if_neg (show r ≠ 170051 by omega), if_neg (show r ≠ 170050 by omega)]
+    simp only [upd, ite_eq_right (show r ≠ 170051 by omega), ite_eq_right (show r ≠ 170050 by omega)]
     exact k₈' r h1 h2
   set v₁₀ := c₁₀.nreg 170046 with hv₁₀
   have yv₈ : IOrc.Y P v₈ ≤ IOrc.Y P v₁₀ := by rw [← c946]; exact y₁₀

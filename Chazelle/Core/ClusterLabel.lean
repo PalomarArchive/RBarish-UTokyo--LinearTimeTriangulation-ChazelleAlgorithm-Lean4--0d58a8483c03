@@ -82,7 +82,7 @@ theorem LInv.skip {lab : ℕ → ℕ} {v : ℕ} (hI : G.LInv lab v)
 /-- The precondition of the search from an unblocked, unlabelled vertex: every vertex reachable
 from it is unlabelled. -/
 theorem LInv.fresh (hok : G.OK) (hs : G.Sym) {lab : ℕ → ℕ} {v : ℕ} (hI : G.LInv lab v)
-    (hv : v < G.nv) (hlv : lab v = G.nv) :
+    (_hv : v < G.nv) (hlv : lab v = G.nv) :
     ∀ w, w < G.nv → G.Reach v w → lab w = G.nv := by
   intro w hw hr
   by_contra hne

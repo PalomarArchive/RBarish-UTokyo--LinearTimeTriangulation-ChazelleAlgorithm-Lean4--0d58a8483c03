@@ -80,7 +80,7 @@ theorem p1Body_exec {c : Config} (hw : WordsBounded W c) (hR : DRegs A R K CB RB
     exec_block
     · config_simp; rw [b1, r1, h20]; omega
     · refine ⟨rfl, ?_⟩
-      config_simp; rw [b1, r1, h20, hr']
+      rw [b1, r1, h20, hr']
   have s1 : Same [60039, 60030, 60040] c c1 := by
     rw [hc1]; exact ((Same.upd1 (by simp)).trans (Same.upd1 (by simp))).trans (Same.upd1 (by simp))
   have m1 : c1.nmem = c.nmem := by rw [hc1]

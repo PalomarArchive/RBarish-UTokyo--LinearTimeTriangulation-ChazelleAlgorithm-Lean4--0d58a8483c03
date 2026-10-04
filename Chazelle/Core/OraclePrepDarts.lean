@@ -45,7 +45,7 @@ theorem getD_O {B : BookData} {j : ℕ} (hj : B.I.length ≤ j) :
   (List.getD_append_right _ _ _ _ hj).symm
 
 /-- **The even dart of an edge.** -/
-theorem view_even (B : BookData) (hV : B.Valid) {e : ℕ} (he : e < B.E) :
+theorem view_even (B : BookData) (_hV : B.Valid) {e : ℕ} (_he : e < B.E) :
     View.tail B.N (B.view (2 * e)) = eU B.N (B.I ++ B.O) e ∧
       View.key B.N (B.view (2 * e)) =
         dKey0 B.N (eKind B.N B.I.length e) (eU B.N (B.I ++ B.O) e) (eV B.N (B.I ++ B.O) e) := by
@@ -54,13 +54,13 @@ theorem view_even (B : BookData) (hV : B.Valid) {e : ℕ} (he : e < B.E) :
   unfold view
   rw [h2]
   by_cases a : e < B.N
-  · rw [if_pos a, if_pos h3]; simp [View.tail, View.key, eU, eV, eKind, dKey0, a]
-  · rw [if_neg a]
+  · rw [ite_eq_left a, ite_eq_left h3]; simp [View.tail, View.key, eU, eKind, dKey0, a]
+  · rw [ite_eq_right a]
     have hL : B.I.length ≤ e - B.N ∨ e - B.N < B.I.length := by omega
     by_cases b : e < B.N + B.I.length
-    · rw [if_pos b, if_pos h3, getD_I (by omega)]
+    · rw [ite_eq_left b, ite_eq_left h3, getD_I (by omega)]
       simp [View.tail, View.key, eU, eV, eKind, dKey0, a, show e - B.N < B.I.length by omega]
-    · rw [if_neg b, if_pos h3, show e - B.N - B.I.length = (e - B.N) - B.I.length by omega,
+    · rw [ite_eq_right b, ite_eq_left h3, show e - B.N - B.I.length = (e - B.N) - B.I.length by omega,
         getD_O (by omega)]
       simp [View.tail, View.key, eU, eV, eKind, dKey0, a, show ¬ e - B.N < B.I.length by omega]
 
@@ -74,31 +74,31 @@ theorem view_odd (B : BookData) (hV : B.Valid) {e : ℕ} (he : e < B.E) :
   unfold view
   rw [h2]
   by_cases a : e < B.N
-  · rw [if_pos a, if_neg h3]
+  · rw [ite_eq_left a, ite_eq_right h3]
     refine ⟨?_, ?_⟩
-    · simp only [View.tail, eV, if_pos a]
+    · simp only [View.tail, eV, ite_eq_left a]
       split_ifs with h
       · exact Nat.mod_eq_of_lt h
       · rw [show e + 1 = B.N by omega, Nat.mod_self]
-    · simp [View.key, eU, eV, eKind, dKey1, a]
-  · rw [if_neg a]
+    · simp [View.key, eKind, dKey1, a]
+  · rw [ite_eq_right a]
     by_cases b : e < B.N + B.I.length
-    · rw [if_pos b, if_neg h3, getD_I (by omega)]
-      simp only [View.tail, View.key, eU, eV, eKind, dKey1, if_neg a,
-        if_pos (show e - B.N < B.I.length by omega)]
+    · rw [ite_eq_left b, ite_eq_right h3, getD_I (by omega)]
+      simp only [View.tail, View.key, eU, eV, eKind, dKey1, ite_eq_right a,
+        ite_eq_left (show e - B.N < B.I.length by omega)]
       refine ⟨trivial, ?_⟩
       simp
-    · rw [if_neg b, if_neg h3, show e - B.N - B.I.length = (e - B.N) - B.I.length by omega,
+    · rw [ite_eq_right b, ite_eq_right h3, show e - B.N - B.I.length = (e - B.N) - B.I.length by omega,
         getD_O (by omega)]
-      simp only [View.tail, View.key, eU, eV, eKind, dKey1, if_neg a,
-        if_neg (show ¬ e - B.N < B.I.length by omega)]
+      simp only [View.tail, View.key, eU, eV, eKind, dKey1, ite_eq_right a,
+        ite_eq_right (show ¬ e - B.N < B.I.length by omega)]
       refine ⟨trivial, ?_⟩
       -- the outer chords have increasing ends
       have hmem : (B.I ++ B.O).getD (e - B.N) (0, 0) ∈ B.O := by
         rw [← getD_O (by omega)]
         exact getD_mem (by unfold E at he; omega)
       obtain ⟨h1, -, -⟩ := hV.2.2.2.2.1 _ hmem
-      simp only [show (2 = 0) = False from by decide, show (2 = 1) = False from by decide, if_false]
+      simp only [show (2 = 0) = False from by decide, show (2 = 1) = False from by decide, ite_false]
       omega
 
 /-! ## The ends of an edge on the RAM -/
@@ -152,10 +152,10 @@ theorem edgeS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) 
     · by_cases h' : e - N < nI
       · refine spec_ifLtN_true (by config_simp; rw [he, hN, hI]; exact h')
           (spec_instr (Exec.constN ‹_› _ _ (by omega)) fun _ => ⟨by omega, ?_, ?_, ?_⟩) <;>
-          config_simp <;> simp only [he, hN, h1, h2, p1, p2, if_neg hs, if_pos h']
+          config_simp <;> simp only [he, hN, h1, h2, p1, p2, ite_eq_right hs, ite_eq_left h']
       · refine spec_ifLtN_false (by config_simp; rw [he, hN, hI]; exact h')
           (spec_instr (Exec.constN ‹_› _ _ (by omega)) fun _ => ⟨by omega, ?_, ?_, ?_⟩) <;>
-          config_simp <;> simp only [he, hN, h1, h2, p1, p2, if_neg hs, if_neg h']
+          config_simp <;> simp only [he, hN, h1, h2, p1, p2, ite_eq_right hs, ite_eq_right h']
 
 /-! ## The values of the darts -/
 
@@ -204,17 +204,17 @@ theorem dvS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {k
     exact ⟨c', kk, ex, hkk, exec_frameB ex hwr, a, b⟩
   interval_cases k <;> simp only [dBase] at hb <;> norm_num at hb <;> unfold dvS dVal
   · exec_block
-    · config_simp; rw [he]; omega
+    · rw [he]; omega
     · config_simp; rw [he, hb]; omega
     · exact ⟨by omega, by config_simp; rw [he, hb]; ring, by config_simp; exact hu⟩
   · exec_block
-    · config_simp; rw [he]; omega
+    · rw [he]; omega
     · config_simp; rw [he, hb]; omega
     · config_simp; rw [he, hb, h1]; omega
     · exact ⟨by omega, by config_simp; rw [he, hb, h1]; ring, by config_simp; exact hv⟩
   · refine spec_seq ?_
     exec_block
-    · config_simp; rw [he]; omega
+    · rw [he]; omega
     · config_simp; rw [he, hb]; omega
     · simp only [dKey0]
       by_cases a0 : kd = 0
@@ -236,7 +236,7 @@ theorem dvS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {k
             · config_simp; rw [hN, h2, hu, hv]; simp [a0, a1]; omega
   · refine spec_seq ?_
     exec_block
-    · config_simp; rw [he]; omega
+    · rw [he]; omega
     · config_simp; rw [he, hb]; omega
     · config_simp; rw [he, hb, h1]; omega
     · simp only [dKey1]
@@ -252,7 +252,7 @@ theorem dvS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {k
           · config_simp; rw [hN, hv, hu]; omega
           · refine ⟨by omega, ?_, ?_⟩
             · config_simp; rw [he, hb, h1]; ring
-            · config_simp; rw [hN, hu, hv]; simp [a0, a1]
+            · config_simp; rw [hN, hu, hv]; simp [a1]
         · refine spec_ifLtN_false (by config_simp; rw [hkd, h2]; omega) ?_
           exec_block
           · config_simp; rw [hN, h2, hu, hv]; omega
@@ -260,13 +260,13 @@ theorem dvS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {k
             · config_simp; rw [he, hb, h1]; ring
             · config_simp; rw [hN, h2, hu, hv]; simp [a0, a1]
   · exec_block
-    · config_simp; rw [he]; omega
+    · rw [he]; omega
     · config_simp; rw [he, hb]; omega
     · config_simp; rw [he]; omega
     · config_simp; rw [he, h1]; omega
     · exact ⟨by omega, by config_simp; rw [he, hb]; ring, by config_simp; rw [he, h1]; simp; omega⟩
   · exec_block
-    · config_simp; rw [he]; omega
+    · rw [he]; omega
     · config_simp; rw [he, hb]; omega
     · config_simp; rw [he, hb, h1]; omega
     · config_simp; rw [he]; omega
@@ -405,7 +405,7 @@ theorem dAddr_ne {VT E k k' e e' : ℕ} (hk : k < 6) (hk' : k' < 6) (he : e < E)
   unfold dBaseV
   interval_cases k <;> interval_cases k' <;> simp <;> omega
 
-theorem dAddr_range {VT E k e : ℕ} (hk : k < 6) (he : e < E) :
+theorem dAddr_range {VT E k e : ℕ} (_hk : k < 6) (he : e < E) :
     VT ≤ dBaseV VT E k + 2 * e + k % 2 ∧ dBaseV VT E k + 2 * e + k % 2 < VT + 6 * E := by
   unfold dBaseV; split_ifs <;> omega
 
@@ -460,7 +460,7 @@ theorem darts_of (B : BookData) (hV : B.Valid) {VT : ℕ} {m : ℕ → ℕ}
     · rw [hd', a, ← x0]
     · rw [hd', b, ← x2]
     · rw [show VT + 4 * B.E + d = VT + 4 * B.E + 2 * (d / 2) by omega, x4]
-      unfold oppN; rw [if_pos h2]; omega
+      unfold oppN; rw [ite_eq_left h2]; omega
   · have hd' : d = 2 * (d / 2) + 1 := by omega
     obtain ⟨a, b⟩ := view_odd B hV he
     have x1 := h 1 (by omega) _ he
@@ -472,7 +472,7 @@ theorem darts_of (B : BookData) (hV : B.Valid) {VT : ℕ} {m : ℕ → ℕ}
     · rw [hd', a, ← x1]; congr 1
     · rw [hd', b, ← x3]; congr 1
     · rw [show VT + 4 * B.E + d = VT + 4 * B.E + 2 * (d / 2) + 1 by omega, x5]
-      unfold oppN; rw [if_neg (by omega)]; omega
+      unfold oppN; rw [ite_eq_right (by omega)]; omega
 
 end
 

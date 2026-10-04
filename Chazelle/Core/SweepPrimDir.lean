@@ -359,7 +359,7 @@ theorem turnNext_meets : Meets turnNext primBands (PrimPre TurnIn)
   have hlen := hE.hlen
   refine ⟨c₃, _, .seq e₁ (.seq e₂ e₃), by omega, ?_⟩
   rw [o₃, d₂, f₂.1 _ (by decide), hc₁]
-  simp only [ne_eq, Config.nreg_mk, show (50203 : ℕ) ≠ 50002 by decide, not_false_eq_true,
+  simp only [ne_eq, show (50203 : ℕ) ≠ 50002 by decide, not_false_eq_true,
     upd_other]
   rw [hinp 50203 (by norm_num) (by norm_num), sgnCode_turnNext]
 

@@ -89,7 +89,7 @@ theorem edge_pos {w hz : ℕ} {a b : Point} (ha : (chainModel C).W.vtx w = a)
       (((Qof P).vtx hz).2 - a.2) / (b.2 - a.2) := by
     unfold Model.param Model.wa Model.wb
     simp only
-    rw [ha, hb, if_neg hne]
+    rw [ha, hb, ite_eq_right hne]
   refine ⟨⟨by rw [hp]; exact ht0, by rw [hp]; exact ht1, by simp only; omega⟩, ?_, ?_⟩
   · unfold Model.pos Model.wa Model.wb; rw [hp, ha, hb]
   · unfold Model.key; rw [hp]
@@ -195,12 +195,12 @@ theorem fwd_bwd_pos (hT : TopOK P C V) {c : ℕ} (hc : c < C.m) {X : Point}
       unfold wAOf; rw [hv.m, hv.sS]
     by_cases h1 : V.hz = e1
     · have ht : τ = 1 := hy1.1 h1
-      rw [hw, if_pos h1]
+      rw [hw, ite_eq_left h1]
       obtain ⟨p1, p2, p3⟩ := vertex_pos (C := C) (P := P) (w := i + 6 + 1) (hz := V.hz) eb
         (by rw [h1]) hzn
       refine ⟨by omega, p1, by rw [p2, hXl, ht]; simp [Geometry.lerp], by rw [p3, ht]; push_cast; ring⟩
     · have ht : τ < 1 := lt_of_le_of_ne hτ1 (fun h => h1 (hy1.2 h))
-      rw [hw, if_neg h1, Nat.add_zero]
+      rw [hw, ite_eq_right h1, Nat.add_zero]
       obtain ⟨p1, p2, p3⟩ := edge_pos (C := C) (P := P) (w := i + 6) (hz := V.hz) ea
         (by rw [hnW, Nat.mod_eq_of_lt (by omega)]; exact eb) hne (by rw [← hτ]; exact hτ0)
         (by rw [← hτ]; exact ht) hzn
@@ -221,12 +221,12 @@ theorem fwd_bwd_pos (hT : TopOK P C V) {c : ℕ} (hc : c < C.m) {X : Point}
       unfold wBOf; rw [hv.m, hv.sS]
     by_cases h0 : V.hz = e
     · have ht : τ = 0 := hy0.1 h0
-      rw [hw, if_pos h0]
+      rw [hw, ite_eq_left h0]
       obtain ⟨p1, p2, p3⟩ := vertex_pos (C := C) (P := P) (w := i + 6 + 1) (hz := V.hz) eb
         (by rw [h0]) hzn
       refine ⟨by omega, p1, by rw [p2, hXl, ht]; simp [Geometry.lerp], by rw [p3, ht]; push_cast; ring⟩
     · have ht : 0 < τ := lt_of_le_of_ne hτ0 (fun h => h0 (hy0.2 h.symm))
-      rw [hw, if_neg h0, Nat.add_zero]
+      rw [hw, ite_eq_right h0, Nat.add_zero]
       obtain ⟨p1, p2, p3⟩ := edge_pos (C := C) (P := P) (w := i + 6) (hz := V.hz) ea
         (by rw [hnW, Nat.mod_eq_of_lt (by omega)]; exact eb) (Ne.symm hne)
         (by rw [← hτ']; linarith) (by rw [← hτ']; linarith) hzn
@@ -480,7 +480,7 @@ theorem stop_chain (hT : TopOK P C V) (hP : C.P.Simple) {c : ℕ} (hc : c < C.m)
   have hzn := hv.hz_lt
   refine ⟨fun k hk => ?_, fun p t hp ht0 ht1 hpt => ?_⟩
   · unfold posOf
-    simp only [if_true]
+    simp only [ite_true]
     rcases (by omega : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3) with rfl | rfl | rfl | rfl
     · exact ⟨wa, pa⟩
     · exact ⟨wb, pb⟩
@@ -498,10 +498,10 @@ theorem stop_chain (hT : TopOK P C V) (hP : C.P.Simple) {c : ℕ} (hc : c < C.m)
     · exact ⟨0, by omega, by unfold posOf; simpa [posK] using h⟩
     · exact ⟨1, by omega, by unfold posOf; simpa [posK] using h⟩
     · refine ⟨2, by omega, ?_⟩
-      unfold posOf; simp only [if_true, posK, if_pos he]
+      unfold posOf; simp only [ite_true, posK, ite_eq_left he]
       rw [(v6 _ he hzn).2]; exact h
     · refine ⟨3, by omega, ?_⟩
-      unfold posOf; simp only [if_true, posK, if_pos he]
+      unfold posOf; simp only [ite_true, posK, ite_eq_left he]
       rw [hv.m, (vl _ he hzn).2]; exact h
 
 /-- **The stopping point on a side of the box.** -/
@@ -515,7 +515,7 @@ theorem stop_box (hT : TopOK P C V) {w : ℕ} (hw : w = 1 ∨ w = 3) {X : Point}
   have hm1 := C.one_le
   have hnW : (chainModel C).W.n = 2 * C.m + 7 := walk_n C
   have hq : ∀ k, posK (posOf V P.n (1, w)) k = w := fun k => by
-    unfold posOf; simp only [show ¬ (1 : ℕ) = 0 by omega, if_false]
+    unfold posOf; simp only [show ¬ (1 : ℕ) = 0 by omega, ite_false]
     rcases k with _ | _ | _ | _ <;> rfl
   refine ⟨fun k hk => ?_, fun p t hp ht0 ht1 hpt => ?_⟩
   · rw [hq]
@@ -556,12 +556,12 @@ theorem near_stop (hv : QVOK P C V) {w h : ℕ} (hE : EndFacts P C V w h) (h1 : 
   rw [hpos] at hmem ⊢
   rcases pos_on_chain C hw hp0 hp1 hmem with ⟨h6, h6'⟩ | ⟨rfl, h0⟩
   · refine ⟨tci C (w - 6), tci_lt C _, ?_, ?_⟩
-    · unfold chordSel; rw [if_pos (by rw [hv.m]; omega)]
+    · unfold chordSel; rw [ite_eq_left (by rw [hv.m]; omega)]
     · obtain ⟨i, rfl⟩ : ∃ i, w = i + 6 := ⟨w - 6, by omega⟩
       rw [C.sidePt_tour C.sideBeta (by omega), show i + 6 - 6 = i by omega, ← tour_seg C i]
       exact ⟨_, hp0, hp1.le, rfl⟩
   · refine ⟨tci C (2 * C.m - 1), tci_lt C _, ?_, ?_⟩
-    · unfold chordSel; rw [if_neg (by rw [hv.m]; omega), if_pos (by rw [hv.m]), hv.m]
+    · unfold chordSel; rw [ite_eq_right (by rw [hv.m]; omega), ite_eq_left (by rw [hv.m]), hv.m]
     · rw [h0, Chazelle.Chain.sidePt_zero, ← tour_seg C (2 * C.m - 1),
         C.sideWalk_vtx_tour _ le_rfl, show 2 * C.m - 1 + 1 = 2 * C.m by omega]
       exact ⟨1, zero_le_one, le_rfl, by simp⟩

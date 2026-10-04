@@ -72,7 +72,7 @@ theorem beforeFaces_of_inArc {F : Set (Set Point)} {U : Set Point} {a b : ℝ}
     have hb : ¬ a < b := by
       intro hab
       unfold sideInArc at hin
-      rw [if_pos hab] at hin
+      rw [ite_eq_left hab] at hin
       push_cast at hin
       linarith [hin.1]
     have hnr : (0 : ℝ) < (M.W.n : ℝ) - a := by linarith
@@ -88,7 +88,7 @@ theorem beforeFaces_of_inArc {F : Set (Set Point)} {U : Set Point} {a b : ℝ}
       rw [Nat.cast_sub (by omega)]; push_cast; ring
     rw [e2]
     unfold sideInArc
-    rw [if_neg hb]
+    rw [ite_eq_right hb]
     left; linarith
   · refine ⟨min δ 1, lt_min hδ one_pos, fun h0 => absurd h0 (lt_irrefl 0), fun _ s hs0 hs1 => ?_⟩
     have h1 := min_le_left δ 1
@@ -110,7 +110,7 @@ theorem faces_of_empty {F : Set (Set Point)} {U : Set Point} {a b : ℝ} (harc :
   refine harc.2.2.2.2.2.2 p t hp ht0 ht1 ?_
   rw [hab.1, hab.2]
   unfold sideInArc
-  rw [if_neg (lt_irrefl 0)]
+  rw [ite_eq_right (lt_irrefl 0)]
   left
   have : (0 : ℝ) ≤ p := Nat.cast_nonneg p
   linarith
@@ -140,7 +140,7 @@ theorem key_eq_nat_iff {Q : Polygon} {n : ℕ} {x : WPos} (hx : ProperPos M Q n 
     have he : x.edge = fe := by omega
     refine ⟨he, ?_⟩
     have hpar : M.param Q x = 0 := by rw [he] at hk; linarith
-    unfold Restore.normOf; rw [if_pos hpar]
+    unfold Restore.normOf; rw [ite_eq_left hpar]
   · rintro ⟨he, hh⟩
     have hpar : M.param Q x = 0 := by
       unfold Restore.normOf at hh
@@ -224,8 +224,15 @@ theorem face_after_eq (hE : ek (chainModel C) (Qof P) N j = fe) :
   rwa [add_zero]
 
 include hl1 hl2 in
+omit hP hN hfe hj hl1 hl2 in
 /-- **Just after, the arc at `j` does not end at the vertex**: the region of the arc at `j`. -/
-theorem face_after_ne (hE : ek (chainModel C) (Qof P) N j ≠ fe) :
+theorem face_after_ne (_hP : C.P.Simple) (hN : IsNF (chainModel C) (Qof P) N)
+    (hfe : fe < (chainModel C).W.n) (hj : j < N.arcs.length)
+    (hl1 : ¬ (chainModel C).IsCut (N.F (chainModel C) (Qof P)) fe → N.F (chainModel C)
+    (Qof P) = ∅ ∨ sideInArc (sk (chainModel C) (Qof P) N j) (ek (chainModel C) (Qof P) N j) fe)
+    (hl2 : (chainModel C).IsCut (N.F (chainModel C) (Qof P)) fe → sk (chainModel C)
+    (Qof P) N j = fe ∨ ek (chainModel C) (Qof P) N j = fe) (hE : ek (chainModel C)
+    (Qof P) N j ≠ fe) :
     AfterFaces (chainModel C) fe 0 (regOf (chainModel C) (Qof P) N (N.arc (sj N j)).reg) := by
   obtain ⟨-, harc⟩ := arc_regOf hN hj
   by_cases hF : N.F (chainModel C) (Qof P) = ∅

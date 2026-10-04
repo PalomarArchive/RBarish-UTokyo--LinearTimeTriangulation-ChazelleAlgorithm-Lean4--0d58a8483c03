@@ -87,8 +87,8 @@ def MemCtx.ofRaw (raw : Polygon → (ℕ → ℕ) → ℕ → Prop) (cap : Polyg
     MemCtx where
   holds P m g A := Robust A m fun m' => raw P m' g
   cap := cap
-  local_ P m m' g A hmm' h := h.transport fun a ha => (hmm' a ha).symm
-  mono P m g A A' hA h := h.mono hA
+  local_ _P _m _m' _g _A hmm' h := h.transport fun a ha => (hmm' a ha).symm
+  mono _P _m _g _A _A' hA h := h.mono hA
 
 /-! ## WP-L: setup -/
 
@@ -303,8 +303,8 @@ chains of grade `≤ ⌈log₂ w⌉`, `Cost.dyadic_cover`). -/
 noncomputable def gradeCtx (O : OracleIface) : MemCtx where
   holds P m h A := Robust A m fun m' => GradeRaw O P m' h A
   cap _ m h := 2 ^ (m h - 1)
-  local_ P m m' g A hmm' h := h.transport fun a ha => (hmm' a ha).symm
-  mono P m g A A' hA h := fun m' hm' =>
+  local_ _P _m _m' _g _A hmm' h := h.transport fun a ha => (hmm' a ha).symm
+  mono _P _m _g _A _A' hA h := fun m' hm' =>
     (h m' fun a ha => hm' a (lt_of_lt_of_le ha hA)).mono hA
 
 /-! ### WP-H: Lemma 3.6 -/

@@ -247,7 +247,7 @@ theorem corr_right0 (hP : J.P.Simple) {S₂ : Set (Set Point)}
   · -- case Sh: the two boxes at the same offset
     have hss : s = s' := (right_box_eq J hsl).symm
     have hA := agree_Sh hT hR.symm hℓ.le hℓ' hss hsl
-    rw [if_pos hsl, if_pos hsl, if_pos hsl]
+    rw [ite_eq_left hsl, ite_eq_left hsl, ite_eq_left hsl]
     refine ⟨hM, hM₂, hFs, hFf, hS₂, hS₂f, hg, hg', by rw [hn]; omega,
       by rw [hn₂]; omega, fun _ => rfl, fun h => absurd h (lt_irrefl 0), hA, ?_,
       hnoV _ (fun h0 => absurd h0 (by omega)), htrans, hnest⟩
@@ -258,8 +258,8 @@ theorem corr_right0 (hP : J.P.Simple) {S₂ : Set (Set Point)}
   by_cases hsl' : ℓ ≤ s'
   · -- case N: no box inside the stretch
     have hA := agree_N hT hsl hsl'
-    rw [if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ s < ℓ by omega),
-      if_neg (show ¬ s < ℓ by omega), if_pos hsl', if_pos hsl', if_pos hsl']
+    rw [ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ s < ℓ by omega),
+      ite_eq_right (show ¬ s < ℓ by omega), ite_eq_left hsl', ite_eq_left hsl', ite_eq_left hsl']
     refine ⟨hM, hM₂, hFs, hFf, hS₂, hS₂f, hg, hg', by rw [hn]; omega,
       by rw [hn₂]; omega, fun _ => rfl, fun h => absurd h (lt_irrefl 0), hA, ?_,
       hnoV _ (fun _ => by push_cast; linarith), htrans, hnest⟩
@@ -271,9 +271,9 @@ theorem corr_right0 (hP : J.P.Simple) {S₂ : Set (Set Point)}
   have hA1 := agree_G1 hT hsl hsl'
   have hA2 := agree_G2 hT hℓ' hsl hsl'
   have hs'1 : 1 ≤ s' := by omega
-  rw [if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ s < ℓ by omega),
-    if_neg (show ¬ s < ℓ by omega), if_neg (show ¬ ℓ ≤ s' by omega),
-    if_neg (show ¬ ℓ ≤ s' by omega), if_neg (show ¬ ℓ ≤ s' by omega)]
+  rw [ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ s < ℓ by omega),
+    ite_eq_right (show ¬ s < ℓ by omega), ite_eq_right (show ¬ ℓ ≤ s' by omega),
+    ite_eq_right (show ¬ ℓ ≤ s' by omega), ite_eq_right (show ¬ ℓ ≤ s' by omega)]
   refine ⟨hM, hM₂, hFs, hFf, hS₂, hS₂f, hg, hg', by rw [hn]; omega,
     by rw [hn₂]; omega, fun h => absurd h (by norm_num), fun _ => by rw [hn₂]; omega, hA1, ?_,
     hnoV _ (fun h0 => absurd h0 (by omega)), htrans, hnest⟩
@@ -294,7 +294,7 @@ theorem caseG_consts (hδ : 0 < rδ J) : rL1 J = 2 * J.right.m - tpos J.right 0 
     2 * J.m₂ ≤ 2 * J.whole.m - tpos J.whole J.m₁ ∧
     2 * J.right.m - tpos J.right 0 < 2 * J.m₂ := by
   unfold rL1 rδ rL2 at *
-  split_ifs at * <;> first | omega | exact ⟨rfl, rfl, rfl, by omega, by omega⟩
+  split_ifs at * <;> first | omega
 
 /-- **Points of the stretch are points of `C₂`** in case G. -/
 theorem strPt_mem_right (hP : J.P.Simple) {S₂ : Set (Set Point)}
@@ -425,7 +425,7 @@ theorem split_facts (hδ : 0 < rδ J) :
     exact this
   have hprev : Chazelle.Chain.sidePrev W k₀ 0 = C₂.sideTour C₂.sideBeta (2 * C₂.m - 1) := by
     unfold Chazelle.Chain.sidePrev
-    rw [if_pos rfl, hk₀, mod_pred_mod (by omega) _ hs'1, hA1 (s' - 1) (by omega),
+    rw [ite_eq_left rfl, hk₀, mod_pred_mod (by omega) _ hs'1, hA1 (s' - 1) (by omega),
       show 6 + τ' + (s' - 1) = (2 * C₂.m - 1) + 6 by omega,
       Nat.mod_eq_of_lt (by rw [hn₂]; omega)]
     exact C₂.sideWalk_vtx_tour _ (by omega)

@@ -60,9 +60,9 @@ theorem hFix_irs {dsc nr : ℕ} (hdr : DR dsc) (hnr : DR nr) {C : Chain} (hI : I
       by rw [hE, k1]; omega⟩, trivial⟩).mono le_rfl (fun _ h => h)) ?_
   rintro c₁ hI₁ hA₁ hA₁' hc₁
   have q22 : c₁.nreg (sw 722) = e + 1 := by
-    rw [hc₁]; simp only [Programs.Config.nreg_mk, regB, regI, upd_same]; rw [hE, k1]
+    rw [hc₁]; simp only [regB, regI, upd_same]; rw [hE, k1]
   have q1 : ∀ r, r ≠ sw 722 → c₁.nreg r = c.nreg r := fun r hr => by
-    rw [hc₁]; simp only [Programs.Config.nreg_mk, regB, regI]; exact upd_other _ _ _ hr
+    rw [hc₁]; simp only [regB, regI]; exact upd_other _ _ _ hr
   have qm1 : c₁.nmem = c.nmem := by rw [hc₁]
   have qN : c₁.nreg nr = 2 * C.m + 7 := by rw [q1 _ (by unfold DR at hnr; (try unfold sw); omega)]; exact hn
   -- 2. the edge `e'`
@@ -76,19 +76,19 @@ theorem hFix_irs {dsc nr : ℕ} (hdr : DR dsc) (hnr : DR nr) {C : Chain} (hI : I
       rintro c' rfl
       rw [q22, qN] at hlt
       refine ⟨e, ?_, h6, by omega, rfl, fun r hr => ?_, rfl⟩
-      · simp only [regI, Programs.Config.nreg_mk, upd_same]
+      · simp only [regI, upd_same]
         rw [q1 _ (by unfold lE sw; omega)]; exact hE
-      · simp only [regI, Programs.Config.nreg_mk]; exact upd_other _ _ _ hr
+      · simp only [regI]; exact upd_other _ _ _ hr
     · refine (IRS.instr1 hI₁ (i := .copyN (sw 723) K6) (iscr_sw (by unfold sw; omega)
         (by unfold sw; omega))).mono (by omega) ?_
       rintro c' rfl
       rw [q22, qN] at hlt
       have he' : e = 2 * C.m + 6 := by omega
       refine ⟨6, ?_, le_rfl, by have := C.one_le; omega, ?_, fun r hr => ?_, rfl⟩
-      · simp only [regI, Programs.Config.nreg_mk, upd_same]
+      · simp only [regI, upd_same]
         rw [q1 _ (by unfold K6 sw; omega)]; exact k6
       · rw [he', pos_top_copies]
-      · simp only [regI, Programs.Config.nreg_mk]; exact upd_other _ _ _ hr
+      · simp only [regI]; exact upd_other _ _ _ hr
   refine IRS.seq (K₁ := 3) (K₂ := 31009) hstep2 ?_
   rintro c₂ hI₂ hA₂ hA₂' ⟨e', q23, he6, he', hpe, q2, qm2⟩
   have hH₂ : c₂.nreg lH = 0 := by
@@ -100,7 +100,7 @@ theorem hFix_irs {dsc nr : ℕ} (hdr : DR dsc) (hnr : DR nr) {C : Chain} (hI : I
     rw [q2 _ (by unfold ALLOC sw; omega), q1 _ (by unfold ALLOC sw; omega)]
   -- 3. the symbolic point
   refine IRS.seq (K₁ := 31006) (K₂ := 3) (callSym_irs (o := sw 724) hI₂ hctx₂
-    ⟨by unfold DR at hdr; (try unfold sw); omega, by unfold DR at hdr; (try unfold sw); omega, by unfold sw; omega, by unfold sw; omega,
+    ⟨by unfold DR at hdr; omega, by unfold DR at hdr; omega, by unfold sw; omega, by unfold sw; omega,
       by unfold lH sw; omega, by unfold lH sw; omega⟩ ⟨by unfold sw; omega, by unfold sw; omega⟩
     (by rw [q23]; exact he6) (by rw [q23]; exact he')
     (by rw [q23, hH₂]; exact ⟨le_rfl, zero_lt_one, Nat.zero_le _⟩)
@@ -123,20 +123,20 @@ theorem hFix_irs {dsc nr : ℕ} (hdr : DR dsc) (hnr : DR nr) {C : Chain} (hI : I
       (by unfold lH sw; omega), by rw [hjk, k1₃]; omega⟩).mono le_rfl ?_
     rintro c' rfl
     refine ⟨k, ?_, hkl, hkh, fun r hr1 hr2 hr3 hr4 => ?_, ?_, fun a ha => ?_⟩
-    · simp only [regI, Programs.Config.nreg_mk, upd_same]; rw [hjk, k1₃]
-    · simp only [regI, Programs.Config.nreg_mk]
+    · simp only [regI, upd_same]; rw [hjk, k1₃]
+    · simp only [regI]
       rw [upd_other _ _ _ hr2, q3 r hr1 (by unfold sw at hr3 ⊢; omega) hr4,
         q2 _ (by unfold sw at hr3 ⊢; omega), q1 _ (by unfold sw at hr3 ⊢; omega)]
-    · simp only [regI, Programs.Config.nreg_mk]
+    · simp only [regI]
       rw [upd_other _ _ _ (show ALLOC ≠ lH by unfold lH ALLOC sw; omega)]
       rw [← hA₂e]; exact hA₃''
-    · simp only [Programs.Config.nmem_mk]
+    · simp only
       rw [qm3 a (by rw [hA₂e]; exact ha), qm2, qm1]
   refine (IRS.ite (K := 1) (fun hlt => ?_) (fun hlt => ?_)).mono (by omega) (fun _ h => h)
   · have h0 : c₃.nreg (sw 724) = 0 := by rw [k1₃] at hlt; omega
-    exact hfin (sw 724 + 1) (Or.inl rfl) (by rw [hkd, if_pos h0])
+    exact hfin (sw 724 + 1) (Or.inl rfl) (by rw [hkd, ite_eq_left h0])
   · have h0 : c₃.nreg (sw 724) ≠ 0 := by rw [k1₃] at hlt; omega
-    exact hfin (sw 724 + 2) (Or.inr rfl) (by rw [hkd, if_neg h0])
+    exact hfin (sw 724 + 2) (Or.inr rfl) (by rw [hkd, ite_eq_right h0])
 
 set_option maxRecDepth 20000 in
 /-- **A positive height code** naming the height of the arrival position, with the same
@@ -161,7 +161,7 @@ theorem hHgt_irs {dsc nr : ℕ} (hdr : DR dsc) (hnr : DR nr) {C : Chain} (hI : I
   have hxw : (⟨c.nreg lE, c.nreg lH⟩ : WPos) = x := by rw [hE, hH]
   -- 1. normalise
   refine IRS.seq (K₁ := 11015) (K₂ := 31015) (normS_irs hI hKc hctx
-    ⟨by unfold DR at hdr; (try unfold sw); omega, by unfold DR at hdr; (try unfold sw); omega, by unfold lE sw; omega,
+    ⟨by unfold DR at hdr; omega, by unfold DR at hdr; omega, by unfold lE sw; omega,
       by unfold lE sw; omega, by unfold lH sw; omega, by unfold lH sw; omega⟩
     ⟨by unfold sw; omega, by unfold sw; omega, by unfold lE sw; omega, by unfold lH sw; omega,
       by unfold lE sw; omega, by unfold lH sw; omega, by unfold lE lH sw; omega⟩

@@ -177,11 +177,11 @@ theorem symHgt {P : Polygon} {c : Config} {o : ℕ} {s : SymPt} (hs : SymPtIn c 
   cases s with
   | vtx i =>
     obtain ⟨h0, h1⟩ := hs
-    rw [if_pos h0, h1]
+    rw [ite_eq_left h0, h1]
     exact ⟨hl, rfl⟩
   | onEdge e h =>
     obtain ⟨h0, -, h2⟩ := hs
-    rw [if_neg (by omega), h2]
+    rw [ite_eq_right (by omega), h2]
     exact ⟨hl.2, rfl⟩
 
 /-! ## Region bounds -/

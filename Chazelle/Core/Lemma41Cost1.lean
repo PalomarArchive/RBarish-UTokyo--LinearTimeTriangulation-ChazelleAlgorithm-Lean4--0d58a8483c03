@@ -129,14 +129,15 @@ theorem nonleaf_le (G0 : ℕ) : ∀ ns : List Shp, (∀ x ∈ ns, leafP G0 x = f
   | a :: l, h => by
     have ih := nonleaf_le G0 l fun x hx => h x (List.mem_cons_of_mem _ hx)
     rw [List.filter_cons, List.map_cons, List.sum_cons]
-    have hsplit := Nat.add_div_le_add_div (60 * (2 * a.2.1 + 7))
-      ((l.map fun x => 60 * (2 * x.2.1 + 7)).sum) (G0 + 1)
+    have hsplit : 60 * (2 * a.2.1 + 7) / (G0 + 1) + (l.map fun x => 60 * (2 * x.2.1 + 7)).sum / (G0 + 1)
+        ≤ (60 * (2 * a.2.1 + 7) + (l.map fun x => 60 * (2 * x.2.1 + 7)).sum) / (G0 + 1) :=
+      Nat.div_add_div_le_add_div
     cases hl : leafP G0 a
-    · simp only [Bool.not_false, if_true, List.map_cons, List.sum_cons]
+    · simp only [Bool.not_false, ite_true, List.map_cons, List.sum_cons]
       have ha := h a List.mem_cons_self hl
       have hk : kb a ≤ 60 * (2 * a.2.1 + 7) / (G0 + 1) := Nat.div_le_div_left ha (by omega)
       omega
-    · simp only [Bool.not_true, Bool.false_eq_true, if_false]
+    · simp only [Bool.not_true, Bool.false_eq_true, ite_false]
       have : (l.map fun x => 60 * (2 * x.2.1 + 7)).sum / (G0 + 1) ≤
           (60 * (2 * a.2.1 + 7) + (l.map fun x => 60 * (2 * x.2.1 + 7)).sum) / (G0 + 1) :=
         Nat.div_le_div_right (by omega)
@@ -151,7 +152,7 @@ theorem leaves_pairUp_sublist {G0 t : ℕ} (ht : G0 < t) : ∀ ns : List Shp,
     have ih := leaves_pairUp_sublist ht rest
     have hm : leafP G0 (a.1, a.2.1 + b.2.1, t) = false := by
       unfold leafP; simp only [decide_eq_false_iff_not]; omega
-    simp only [pairUp, List.filter_cons, hm, Bool.false_eq_true, if_false]
+    simp only [pairUp, List.filter_cons, hm, Bool.false_eq_true, ite_false]
     refine ih.trans ?_
     have h1 : rest.Sublist (a :: b :: rest) :=
       (List.sublist_cons_self b rest).trans (List.sublist_cons_self a _)
@@ -187,13 +188,13 @@ theorem totCost_le (κ F G H : ℕ → ℕ) (hF : Monotone F) (hG : Monotone G) 
     intro ns γ₀ hf h
     obtain ⟨h1, hJ, hL, hcl, hG0, hLS, hnl⟩ := h
     by_cases hlen : ns.length ≤ 1
-    · rw [totCost, if_pos hlen]; exact Nat.zero_le _
+    · rw [totCost, ite_eq_left hlen]; exact Nat.zero_le _
     · have hj2 : 2 ≤ ns.length := by omega
       set t := lvTgt Gl ns.length γ₀ with ht
       have hcl2 := clog_half hj2
       have hfl : fuseLoss = 1 := rfl
       have htγ : γ₀ + 1 ≤ t := by rw [ht]; unfold lvTgt; split_ifs <;> omega
-      rw [totCost, if_neg hlen]
+      rw [totCost, ite_eq_right hlen]
       rw [← ht]
       -- this level
       have hlv := lvCost_le κ F G H hF hG hH ns (γ₀ := γ₀) (Gl := Gl) (by omega)

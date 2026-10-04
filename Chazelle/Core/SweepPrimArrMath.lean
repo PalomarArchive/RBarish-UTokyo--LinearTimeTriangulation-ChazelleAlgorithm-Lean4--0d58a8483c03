@@ -49,7 +49,7 @@ theorem sideIdx_candIdx (C : Chain) (β : Bool) {j : ℕ} (hj : j ≤ 2 * C.m) :
   · obtain ⟨h1, h2⟩ := candIdx_mod (m := C.m) hS hj
     exact ⟨h2.le, by rw [C.sideIdx_eq, h1]⟩
   · unfold candIdx
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     refine ⟨by omega, ?_⟩
     rw [C.sideIdx_eq, show C.sideS β + (2 * C.m - C.sideS β) = 2 * C.m by omega, Nat.mod_self]
     unfold sideE; split_ifs <;> omega
@@ -65,7 +65,7 @@ theorem cand_vertex (C : Chain) (β : Bool) {k : ℕ} (hk : k ≤ C.m) :
   obtain ⟨a1, a2⟩ := sideIdx_candIdx C β (j := k) (by omega)
   obtain ⟨b1, b2⟩ := sideIdx_candIdx C β (j := 2 * C.m - k) (by omega)
   refine ⟨⟨a1, ?_⟩, ⟨b1, ?_⟩⟩
-  · rw [a2]; unfold sideE; split_ifs <;> omega
+  · rw [a2]; unfold sideE; split_ifs; omega
   · rw [b2, sideE_rev hk]
 
 /-- **Every tour step of a chain vertex is a candidate.** -/
@@ -82,9 +82,9 @@ theorem cand_complete (C : Chain) (β : Bool) {i k : ℕ} (hi : i ≤ 2 * C.m)
       unfold candIdx
       by_cases h : C.sideS β + i < 2 * C.m
       · rw [Nat.mod_eq_of_lt h] at hjdef
-        rw [if_neg (by omega)]; omega
+        rw [ite_eq_right (by omega)]; omega
       · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)] at hjdef
-        rw [if_pos (by omega)]; omega
+        rw [ite_eq_left (by omega)]; omega
     have hjk : j = k ∨ j = 2 * C.m - k := by
       rw [← hk]; unfold sideE; split_ifs <;> omega
     rcases hjk with h | h
@@ -105,7 +105,7 @@ theorem twin_pos_param (M : Model) (Q : Polygon) {p p' h : ℕ} (hh : 1 ≤ h)
   have hpar : M.param Q ⟨p', h' + 1⟩ = 1 - M.param Q ⟨p, h' + 1⟩ := by
     unfold Model.param
     simp only
-    rw [h1, h2, if_neg (Ne.symm hne), if_neg hne]
+    rw [h1, h2, ite_eq_right (Ne.symm hne), ite_eq_right hne]
     field_simp
     ring
   refine ⟨?_, hpar⟩

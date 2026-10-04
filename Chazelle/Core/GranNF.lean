@@ -224,7 +224,7 @@ variable {reg : ℕ → Set Point}
 
 omit hN in
 /-- The degree of region `r` is the length of its chord list. -/
-theorem deg_region (hNF : IsNF M Q N) (hRC : RegionCorr M Q N reg)
+theorem deg_region (hNF : IsNF M Q N) (_hRC : RegionCorr M Q N reg)
     (hRO : RegionsOK M Q N reg) {r : ℕ} (hr : r < N.nRegions) :
     M.deg (N.F M Q) (reg r) = (N.region r).chords.length := by
   obtain ⟨hmem, hnd, -, -⟩ := hRO r hr

@@ -39,7 +39,7 @@ theorem unionB_exec {c : Config} (hw : WordsBounded W c) {TD : ℕ} (hA : c.nreg
   all_goals try (config_simp; (try simp only [hA, h23]); omega)
   refine ⟨rfl, ‹_›, by config_simp; simp only [hA], by config_simp; simp only [hA, h23],
     by config_simp, fun r a1 a2 a3 => ?_, rfl, rfl, rfl, rfl⟩
-  simp only [Config.nreg_mk]
+  simp only
   repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 set_option maxHeartbeats 16000000 in

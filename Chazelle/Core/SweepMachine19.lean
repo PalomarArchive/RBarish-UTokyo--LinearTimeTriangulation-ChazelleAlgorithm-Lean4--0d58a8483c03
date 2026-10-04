@@ -64,16 +64,16 @@ theorem right_pos_cases {d : ℕ} (hd : d < rL1 J + rL2 J) :
   by_cases hA : 2 * J.whole.m - tpos J.whole J.m₁ < 2 * J.m₂
   · exact Or.inr hA
   · left
-    simp only [if_neg hA] at hd ⊢
+    simp only [ite_eq_right hA] at hd ⊢
     rw [hn₂]
     by_cases hN : 2 * J.m₂ ≤ 2 * J.right.m - tpos J.right 0
-    · simp only [if_pos hN] at hd ⊢
+    · simp only [ite_eq_left hN] at hd ⊢
       rw [hm2] at hN
       have hτ0 : tpos J.right 0 = 0 := by omega
       refine ⟨d, by omega, ?_⟩
       rw [hτ0]
       split_ifs <;> (rw [Nat.mod_eq_of_lt (by omega)]; ring)
-    · simp only [if_neg hN] at hd ⊢
+    · simp only [ite_eq_right hN] at hd ⊢
       rw [hm2] at hN hd ⊢
       split_ifs with hdl
       · exact ⟨tpos J.right 0 + d, by omega, by rw [Nat.mod_eq_of_lt (by omega)]; ring⟩

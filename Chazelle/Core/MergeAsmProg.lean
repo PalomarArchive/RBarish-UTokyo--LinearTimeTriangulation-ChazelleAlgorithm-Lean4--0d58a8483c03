@@ -179,14 +179,14 @@ theorem gamS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c)
       ∀ r, r < 100040 → c₁.nreg r = c.nreg r := by
     exec_block
     all_goals try omega
-    all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-      Machine.upd_other, h20, hg', hm']; omega)
+    all_goals try (simp (disch := omega) only [Machine.upd_same,
+      Machine.upd_other, hg', hm']; omega)
     refine ⟨rfl, ?_, ?_, fun r hr => ?_⟩
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hg']
-    · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-        Machine.upd_other, hm']
+    · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hg']
+    · simp (disch := omega) only [Machine.upd_same,
+        hm']
       ring
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    · simp (disch := omega) only [Machine.upd_other]
   have hw₁ := e₁.wb_right
   have tail : ∀ c₂ : Config, WordsBounded W c₂ → c₂.nreg 100045 = min g (2 * m) →
       c₂.nreg 100020 = 1 → ∃ c₃, Exec P W (block [.addN 100045 100045 100020]) c₂ c₃ 1 ∧

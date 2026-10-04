@@ -63,8 +63,8 @@ theorem sideOK_left (hP : J.P.Simple) (hgen : SharedGeneric J) {Q : Polygon}
     SideOK J J.left Q S₁ (J.fusion S₁ S₂ ∪ glueChords J) where
   simple := hP
   fam := hS₁
-  endm := fun c hc => fuse_endm J hP hS₁.2.1 hS₂.2.1 (Or.inl hc)
-  ends := fun c hc => ⟨(J.ends_left (hS₁.2.1 hc)).2.1, (J.ends_left (hS₁.2.1 hc)).2.2.2⟩
+  endm := fun _c hc => fuse_endm J hP hS₁.2.1 hS₂.2.1 (Or.inl hc)
+  ends := fun _c hc => ⟨(J.ends_left (hS₁.2.1 hc)).2.1, (J.ends_left (hS₁.2.1 hc)).2.2.2⟩
   shared := fun _ hc => Or.inl (Or.inr hc)
   adm := fuse_adm J hgen hS₁.2.1 hS₂.2.1
   fin := fuse_fin J hS₁.1 hS₂.1
@@ -75,14 +75,14 @@ theorem sideOK_right (hP : J.P.Simple) (hgen : SharedGeneric J) {Q : Polygon}
     SideOK J J.right Q S₂ (J.fusion S₁ S₂ ∪ glueChords J) where
   simple := hP
   fam := hS₂
-  endm := fun c hc => fuse_endm J hP hS₁.2.1 hS₂.2.1 (Or.inr hc)
-  ends := fun c hc => ⟨(J.ends_right (hS₂.2.1 hc)).2.1, (J.ends_right (hS₂.2.1 hc)).2.2.2⟩
+  endm := fun _c hc => fuse_endm J hP hS₁.2.1 hS₂.2.1 (Or.inr hc)
+  ends := fun _c hc => ⟨(J.ends_right (hS₂.2.1 hc)).2.1, (J.ends_right (hS₂.2.1 hc)).2.2.2⟩
   shared := fun _ hc => Or.inl (Or.inr hc)
   adm := fuse_adm J hgen hS₁.2.1 hS₂.2.1
   fin := fuse_fin J hS₁.1 hS₂.1
 
 /-- An end of a chord of the other side lying on this side chain is the shared vertex. -/
-theorem jend (hP : J.P.Simple) {C' C'' : Chain} (hR : C'.radius = C''.radius)
+theorem jend (_hP : J.P.Simple) {C' C'' : Chain} (hR : C'.radius = C''.radius)
     (hinter : C'.set ∩ C''.set ⊆ {J.shared}) {Sj : Set (Set Point)}
     (hj : Sj ⊆ Merge.augChords C'') :
     ∀ c ∈ Sj, ∀ q : Point, (q = Merge.lend c ∨ q = Merge.rend c) → q ∈ C'.set → q = J.shared := by

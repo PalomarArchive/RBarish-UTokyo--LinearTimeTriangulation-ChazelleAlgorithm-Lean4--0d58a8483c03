@@ -70,7 +70,7 @@ theorem Bcp_BsA {r : ℕ} (h : Bcp r = true) : BsA r = true := by
   simp only [Bcp, BsA, Bool.or_eq_true, decide_eq_true_eq] at h ⊢; omega
 
 theorem FrameM.of_cp {c c' : Config} (h : FrameM Bcp c c') : FrameM BsA c c' :=
-  h.mono fun r hr => Bcp_BsA hr
+  h.mono fun _r hr => Bcp_BsA hr
 
 section exec
 
@@ -100,10 +100,10 @@ theorem splA_exec (c : Config) (hw : WordsBounded W c) {B K B₂ K₂ : ℕ}
       c₁.nreg 210061 = 3 * K ∧ c₁.nreg 210062 = B ∧ c₁.nreg 210063 = A₀ ∧ c₁.nmem = c.nmem := by
     unfold spl0
     exec_block
-    all_goals try (config_simp; (try simp only [h02, h03, h20, h21, show c.nreg 9999 = A₀ from rfl]); omega)
+    all_goals try (config_simp; (try simp only [h02, h03, h21, show c.nreg 9999 = A₀ from rfl]); omega)
     refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩ <;>
       (try simp only [show ALLOC = 9999 from rfl]) <;> config_simp <;>
-      (try simp only [h02, h03, h20, h21, show c.nreg 9999 = A₀ from rfl]) <;> omega
+      (try simp only [h02, h03, h21, show c.nreg 9999 = A₀ from rfl]) <;> omega
   have f₁ := exec_frameM e₁ wrM_spl0
   -- copy `L`
   obtain ⟨c₂, k₂, e₂, hk₂, w₂, hs₂, hm₂, f₂⟩ := cpS_exec (P := P) e₁.wb_right v61 v62 v63 v34
@@ -120,7 +120,7 @@ theorem splA_exec (c : Config) (hw : WordsBounded W c) {B K B₂ K₂ : ℕ}
     unfold spl1
     exec_block
     all_goals try (config_simp; (try simp only [h21', h20', h26', h67']); omega)
-    refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> config_simp <;> (try simp only [h21', h20', h26', h67']) <;>
+    refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> config_simp <;> (try simp only [h21', h20', h26', h67']);
       omega
   have f₃ := exec_frameM e₃ wrM_spl1
   have g₃ : ∀ r, Bs1 r = false → c₃.nreg r = c₂.nreg r := f₃.1

@@ -27,6 +27,7 @@ section primal
 variable {μ N : ℕ} {F : Type} [Fintype F] [DecidableEq F] {M : CombMap (Fin μ) F (Fin N)}
   {G : Env}
 
+omit [Fintype F] [DecidableEq F] in
 /-- With no flags, a connected map is reachable from every vertex. -/
 theorem reach_all (hM : M.Connected) (hG : EnvEnc G M (fun v => (v : ℕ)) (fun d => (d : ℕ)))
     (hdb : ∀ d, d < N → G.db d ≠ 1) (hvb : ∀ v, v < μ → G.vb v ≠ 1) (u w : Fin μ) :
@@ -39,6 +40,7 @@ theorem reach_all (hM : M.Connected) (hG : EnvEnc G M (fun v => (v : ℕ)) (fun 
     obtain ⟨-, d, hd1, hd2⟩ := hadj
     exact Relation.ReflTransGen.head ⟨d, hdb _ d.2, hd1, hd2, hvb _ a.2, hvb _ b.2⟩ ih
 
+omit [Fintype F] [DecidableEq F] in
 /-- **The primal breadth-first tree.** -/
 theorem primal_tree (hM : M.Connected) (hμ : 0 < μ) (hGN : G.N = N)
     (hG : EnvEnc G M (fun v => (v : ℕ)) (fun d => (d : ℕ)))
@@ -222,7 +224,7 @@ theorem dual_cotree (hM : M.Connected) (hN : 0 < N) (hGN : G.N = 3 * N) (hGnv : 
     if hg : g ≠ r0 then Classical.choose (hdec g hg) else .inl r0
   have hfp : ∀ g : Fin N, g ≠ r0 → enc N (fp g) = par g := by
     intro g hg
-    simp only [fp, dif_pos hg]
+    simp only [fp, dite_eq_left hg]
     exact Classical.choose_spec (hdec g hg)
   have hmem : ∀ g : Fin N, g ≠ r0 → fp g ∈ TS.coDarts := by
     intro g hg
@@ -258,7 +260,7 @@ theorem dual_cotree (hM : M.Connected) (hN : 0 < N) (hGN : G.N = 3 * N) (hGnv : 
       simp [CoTree.parent]
       intro h; exact absurd rfl h
     · have hg0 := hne g hg
-      rw [if_neg hg0, CoTree.parent_of_ne _ hg, ← hfp g hg, hG.vert]
+      rw [ite_eq_right hg0, CoTree.parent_of_ne _ hg, ← hfp g hg, hG.vert]
       rfl
 
 end dual

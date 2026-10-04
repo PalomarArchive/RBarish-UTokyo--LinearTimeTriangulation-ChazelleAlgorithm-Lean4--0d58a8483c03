@@ -125,7 +125,7 @@ theorem end_xpos {h : ℕ} {A B : ℝ} (hAB : A < B) {p : ℕ} {t : ℝ}
       · refine ⟨κ' - ⌊κ⌋₊, by linarith, ?_, ?_, fun x hx1 hx2 => ⟨by linarith [hb.1], by linarith [hb'.2], ?_⟩⟩
         · have := Nat.lt_floor_add_one κ'; rw [hfl] at this; linarith
         · unfold hostPt; rw [hfl]
-        · unfold sideInArc; rw [if_pos hlt]; constructor <;> linarith
+        · unfold sideInArc; rw [ite_eq_left hlt]; constructor <;> linarith
       · have hq1 : ((⌊κ⌋₊ : ℝ) + 1) ≤ (Qof P).n := by exact_mod_cast hq0
         refine ⟨1, by linarith, le_rfl, ?_, fun x hx1 hx2 => ⟨by linarith [hb.1], by linarith, ?_⟩⟩
         · rw [hyv]; unfold hostPt
@@ -133,10 +133,10 @@ theorem end_xpos {h : ℕ} {A B : ℝ} (hAB : A < B) {p : ℕ} {t : ℝ}
         · by_cases hq1' : ⌊κ⌋₊ + 1 < (Qof P).n
           · rw [hyv, Nat.mod_eq_of_lt hq1']
             have hκ1 : κ < (⌊κ⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one κ
-            unfold sideInArc; rw [if_pos (by push_cast; linarith)]
+            unfold sideInArc; rw [ite_eq_left (by push_cast; linarith)]
             push_cast; constructor <;> linarith
           · rw [hyv, show ⌊κ⌋₊ + 1 = (Qof P).n by omega, Nat.mod_self]
-            unfold sideInArc; rw [if_neg (by push_cast; linarith [hb.1])]
+            unfold sideInArc; rw [ite_eq_right (by push_cast; linarith [hb.1])]
             left; linarith
     -- the end
     have hτ0 : 0 < t * (f' - (κ - ⌊κ⌋₊)) := mul_pos ht0' (by linarith)

@@ -150,12 +150,12 @@ theorem stB_irs {lsS : Stmt} {κL : ℕ} (hls : LSBody lsS κL)
     (by unfold ipX sw; omega), by rw [k4X, k1]; have := hI₄.hw.1 ALLOC; omega⟩).mono le_rfl ?_
   rintro c' rfl
   refine ⟨?_, fun r hr => ?_, ?_, ?_⟩
-  · simp only [regI, Config.nreg_mk, upd_same]; rw [k4X, k1]
+  · simp only [regI, upd_same]; rw [k4X, k1]
   · have hx' : r ≠ ipX := by
       rcases hr with rfl | rfl | rfl | rfl | rfl <;> simp [ipX, ipB, ipM6, ipM5, ipJ, ipKc, sw]
     have hT : r ≠ ipT := by
       rcases hr with rfl | rfl | rfl | rfl | rfl <;> simp [ipT, ipB, ipM6, ipM5, ipJ, ipKc, sw]
-    simp only [regI, Config.nreg_mk]
+    simp only [regI]
     rw [upd_other _ _ _ hx', w2 r hT]
     rcases hr with rfl | rfl | rfl | rfl | rfl <;>
       exact keep _ (by simp [ipB, ipM6, ipM5, ipJ, ipKc, sw])
@@ -167,10 +167,10 @@ theorem stB_irs {lsS : Stmt} {κL : ℕ} (hls : LSBody lsS κL)
         (by simp [ipB, ipM6, ipM5, ipJ, ipKc, ipS, sw])
         (by simp [ipB, ipM6, ipM5, ipJ, ipKc, ipE, sw])
         (by simp [ipB, ipM6, ipM5, ipJ, ipKc, ipH, sw])
-  · simp only [regI, Config.nreg_mk]
+  · simp only [regI]
     rw [upd_other _ _ _ (by unfold ALLOC ipX sw; omega)]
     omega
-  · simp only [Config.nmem_mk]
+  · simp only
     rw [w1]
     -- the invariant at the memory before the write
     have m3 : ∀ a, a < B + 6 * E → c₃.nmem a = c.nmem a := fun a ha => by

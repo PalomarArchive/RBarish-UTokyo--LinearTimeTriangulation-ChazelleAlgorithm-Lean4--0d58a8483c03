@@ -79,7 +79,7 @@ variable {P : Polygon} {W : ℕ}
 set_option maxHeartbeats 2000000 in
 /-- **The record.** -/
 theorem recS_exec (c : Config) (hw : WordsBounded W c) {li : Bool} {n i d w : ℕ}
-    (hn : c.nreg 212010 = n) (hi : c.nreg 212070 = i) (hin : i < n) (hd : c.nreg 212086 = d)
+    (hn : c.nreg 212010 = n) (hi : c.nreg 212070 = i) (_hin : i < n) (hd : c.nreg 212086 = d)
     (hd1 : d ≤ 1) (hw97 : c.nreg 212097 = w) (hli : c.nreg 212011 = if li then 1 else 0)
     (c0 : c.nreg 212000 = 1) (c1 : c.nreg 212001 = 0) :
     ∃ c' k, Exec P W recS c c' k ∧ k ≤ 9 ∧ c'.nreg 81008 = (vtrip li n i d w).1 ∧
@@ -138,7 +138,7 @@ theorem vtrip_fst (li : Bool) (n i d w : ℕ) : (vtrip li n i d w).1 = i := by
 set_option maxHeartbeats 8000000 in
 /-- **Appending an emitted chord**: the record `x = vtrip li n i d w` is appended at
 `B₂ + 3 |T|`, the buckets of its ends at `BK + 2 |T|`, `BK + 2 |T| + 1` (`BK = B₂ + 3 Kmax`). -/
-theorem emitS_exec (hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (c : Config)
+theorem emitS_exec (_hG : GoodEnv P) (hWh : hostWords P.n ≤ W) (c : Config)
     (hw : WordsBounded W c) {li : Bool} {i d w r K MD H A₀ B₂ Kmax : ℕ} {m₀ : ℕ → ℕ}
     {N : NF} {T : List (ℕ × (ℕ × ℕ × ℕ))}
     (hi : c.nreg 212070 = i) (hin : i < P.n) (hd : c.nreg 212086 = d) (hd1 : d ≤ 1)

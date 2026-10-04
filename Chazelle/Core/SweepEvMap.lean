@@ -67,7 +67,7 @@ theorem vtx_tpos' (C : Chain) {k : ℕ} (hk : k ≤ C.m) :
   rw [this]
   unfold tourV
   rw [Nat.add_zero, Nat.mod_eq_of_lt (by omega)]
-  unfold Chazelle.Chain.sideE; rw [if_pos hk]
+  unfold Chazelle.Chain.sideE; rw [ite_eq_left hk]
 
 theorem Lst_rlen : Lst J = rlen J := rL1_add_rL2 J
 
@@ -99,10 +99,10 @@ theorem nvt_left (hP : J.P.Simple) (hv : ¬ VNotTop J) :
       omega
     · rw [h, Nat.mod_self]; omega
   refine ⟨hτ, ?_, ?_, ?_, ?_⟩
-  · unfold lδ; rw [if_neg hA, if_pos (by rw [hτ, hm1]; omega)]
-  · unfold lL1; rw [if_neg hA, if_pos (by rw [hτ, hm1]; omega)]
-  · unfold lL2; rw [if_neg hA, if_pos (by rw [hτ, hm1]; omega)]
-  · unfold llen; rw [if_neg hA]
+  · unfold lδ; rw [ite_eq_right hA, ite_eq_left (by rw [hτ, hm1]; omega)]
+  · unfold lL1; rw [ite_eq_right hA, ite_eq_left (by rw [hτ, hm1]; omega)]
+  · unfold lL2; rw [ite_eq_right hA, ite_eq_left (by rw [hτ, hm1]; omega)]
+  · unfold llen; rw [ite_eq_right hA]
 
 /-- Case b: the box block of `M` precedes the left stretch. -/
 theorem caseB_facts (hlt : Lst J < lOff J) :

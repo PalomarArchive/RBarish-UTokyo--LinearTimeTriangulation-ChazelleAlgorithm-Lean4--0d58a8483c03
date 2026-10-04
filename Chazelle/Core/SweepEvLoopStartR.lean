@@ -72,7 +72,7 @@ theorem stLoad_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) :
     regB m lsStLoad f zE = m (f sB + 5 * f sP) ∧ regB m lsStLoad f zH = m (f sB + 5 * f sP + 1) := by
   have e1 : f 240611 = 1 := hk1
   simp only [lsStLoad, regB, regI, upd, zX, zE, zH, sP, sB, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   exact ⟨congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem stLoad_other (m f : ℕ → ℕ) {q : ℕ} (h1 : q ≠ zX) (h2 : q ≠ zE) (h3 : q ≠ zH) :
@@ -89,7 +89,7 @@ theorem stLoad_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb : f sB + 5 * f sP + 1
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [lsStLoad, okB, okI, regI, upd, zX, zE, zH, sP, sB, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   exact ⟨⟨s 2485 (by norm_num) (by norm_num), by omega⟩, ⟨s 2485 (by norm_num) (by norm_num),
     by omega⟩, ⟨s 2485 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 2485 (by norm_num) (by norm_num), by omega⟩, s 2480 (by norm_num) (by norm_num),
@@ -100,7 +100,7 @@ theorem stAux_val (m f : ℕ → ℕ) (hk1 : f K1 = 1) :
     regB m stAux f zL = m (f aB + 5 * f sP + 2) ∧ regB m stAux f zM = m (f aB + 5 * f sP + 3) := by
   have e1 : f 240611 = 1 := hk1
   simp only [stAux, regB, regI, upd, zX, zA, zN, zL, zM, sP, aB, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   exact ⟨congrArg m (by ring), congrArg m (by ring), congrArg m (by ring), congrArg m (by ring)⟩
 
 theorem stAux_other (m f : ℕ → ℕ) {q : ℕ} (h1 : q ≠ zX) (h2 : q ≠ zA) (h3 : q ≠ zN)
@@ -117,7 +117,7 @@ theorem stAux_ok (m f : ℕ → ℕ) (hk1 : f K1 = 1) (hb : f aB + 5 * f sP + 3 
   have s : ∀ j, 700 ≤ j → j < 10000 → IScr (240000 + j) := fun j h1 h2 =>
     iscr_sw (by omega) (by omega)
   simp only [stAux, okB, okI, regI, upd, zX, zA, zN, zL, zM, sP, aB, K1, sw]
-  simp only [Nat.reduceAdd, Nat.reduceEqDiff, if_true, if_false, e1]
+  simp only [Nat.reduceAdd, Nat.reduceEqDiff, ite_true, ite_false, e1]
   exact ⟨⟨s 2485 (by norm_num) (by norm_num), by omega⟩, ⟨s 2485 (by norm_num) (by norm_num),
     by omega⟩, ⟨s 2485 (by norm_num) (by norm_num), by omega⟩,
     ⟨s 2485 (by norm_num) (by norm_num), by omega⟩, s 2486 (by norm_num) (by norm_num),
@@ -163,19 +163,19 @@ theorem labAdd_mem {l : List ℕ} {n a b x : ℕ} (h : x ∈ labAdd l n a b) :
     x ∈ l ∨ (0 < n ∧ x = a) ∨ (1 < n ∧ x = b) := by
   unfold labAdd at h
   by_cases h1 : 1 < n
-  · rw [if_pos h1, if_pos (by omega)] at h
+  · rw [ite_eq_left h1, ite_eq_left (by omega)] at h
     rcases mem_addL h with h | h
     · rcases mem_addL h with h | h
       · exact Or.inl h
       · exact Or.inr (Or.inl ⟨by omega, h⟩)
     · exact Or.inr (Or.inr ⟨h1, h⟩)
-  · rw [if_neg h1] at h
+  · rw [ite_eq_right h1] at h
     by_cases h0 : 0 < n
-    · rw [if_pos h0] at h
+    · rw [ite_eq_left h0] at h
       rcases mem_addL h with h | h
       · exact Or.inl h
       · exact Or.inr (Or.inl ⟨h0, h⟩)
-    · rw [if_neg h0] at h
+    · rw [ite_eq_right h0] at h
       exact Or.inl h
 
 theorem labAdd_new {l : List ℕ} (hl : l.length ≤ 2) {n a b x : ℕ}
@@ -183,11 +183,11 @@ theorem labAdd_new {l : List ℕ} (hl : l.length ≤ 2) {n a b x : ℕ}
   unfold labAdd
   have hla := st_addL_len l a
   rcases h with ⟨h1, rfl⟩ | ⟨h1, rfl⟩
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     split_ifs
     · exact mem_addL_of_mem (st_addL_self (by omega) x)
     · exact st_addL_self (by omega) x
-  · rw [if_pos h1, if_pos (by omega)]
+  · rw [ite_eq_left h1, ite_eq_left (by omega)]
     exact st_addL_self (by omega) x
 
 theorem lblR_facts : IScr kN ∧ (∀ i, i < 4 → IScr (kL + i)) ∧ (∀ i, i < 4 → kN ≠ kL + i) ∧
@@ -209,8 +209,8 @@ theorem condLab_irs (hI : IInv W c₀ c) (hK : Consts c₀) (hN : c.nreg kN ≤ 
   refine IRS.ite (K := 30) (fun h => ?_) (fun h => ?_)
   · refine (addLab_irs hI (hK.fix hI) hsN hsL hNL hrN hrL hKN hN hW).mono le_rfl ?_
     rintro c' ⟨h1, h2, h3, h4⟩
-    exact ⟨h1, by rw [if_pos h]; exact h2, h3, h4⟩
-  · exact IRS.skip hI ⟨hN, by rw [if_neg h], fun _ _ => rfl, rfl⟩
+    exact ⟨h1, by rw [ite_eq_left h]; exact h2, h3, h4⟩
+  · exact IRS.skip hI ⟨hN, by rw [ite_eq_right h], fun _ _ => rfl, rfl⟩
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
@@ -227,11 +227,11 @@ theorem stLabs_irs (hI : IInv W c₀ c) (hK : Consts c₀) (hN : c.nreg kN ≤ 4
   by_cases hz : c.nreg zA < c.nreg K1
   · refine (IRS.ifT hz (IRS.skip (K := 68) hI ⟨hN, ?_, ?_, fun _ _ _ => rfl, rfl⟩)).mono
       (by omega) (fun _ h => h)
-    · rw [if_neg (by rw [k1] at hz; omega)]
-    · rw [if_neg (by rw [k1] at hz; omega)]
+    · rw [ite_eq_right (by rw [k1] at hz; omega)]
+    · rw [ite_eq_right (by rw [k1] at hz; omega)]
   · have hz1 : c.nreg zA = 1 := by rw [k1] at hz; omega
     refine (IRS.ifF hz ?_).mono (K := 68 + 2) le_rfl (fun _ h => h)
-    simp only [hz1, if_true]
+    simp only [hz1, ite_true]
     -- set the flag
     refine IRS.seq (K₁ := 1) (K₂ := 67) (IRS.instr1 (i := .constN aF 1) hI
       ⟨iscr_sw (by unfold aF sw; norm_num) (by unfold aF sw; norm_num), by omega⟩) ?_

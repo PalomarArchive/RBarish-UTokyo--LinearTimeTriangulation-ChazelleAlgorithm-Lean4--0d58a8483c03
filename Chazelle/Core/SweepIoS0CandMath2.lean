@@ -174,10 +174,10 @@ theorem tab_cand (J : Merge.Junction) {Q : Polygon} {N : NF} {T : ℕ → Option
     have hc := chord_mem_F (M := chainModel J.right) (Q := Q) hk
     unfold endOrigin endDir at hfree ⊢
     by_cases h : j % 2 = 0
-    · simp only [h, if_true] at hfree ⊢
+    · simp only [h, ite_true] at hfree ⊢
       left; left
       exact ⟨_, Or.inr hc, hfree, rfl⟩
-    · simp only [h, if_false] at hfree ⊢
+    · simp only [h, ite_false] at hfree ⊢
       left; right
       exact ⟨_, Or.inr hc, hfree, rfl⟩
 

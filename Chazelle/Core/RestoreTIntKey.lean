@@ -66,8 +66,8 @@ theorem interior_wa {bit : ℕ} (hbit : bit = 1 ↔ Mountain.LeftInside (Qof P))
   rw [interiorWalk_vtx _ (by rw [hn]; exact he), hn]
   unfold iIdx
   by_cases h : bit = 1
-  · rw [if_pos (hbit.1 h), if_pos h]
-  · rw [if_neg (fun h' => h (hbit.2 h')), if_neg h]
+  · rw [ite_eq_left (hbit.1 h), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h (hbit.2 h')), ite_eq_right h]
 
 theorem interior_hgtY {bit : ℕ} (hbit : bit = 1 ↔ Mountain.LeftInside (Qof P)) {x : WPos}
     (he : x.edge < P.n) :
@@ -100,10 +100,10 @@ theorem interior_wb {bit : ℕ} (hbit : bit = 1 ↔ Mountain.LeftInside (Qof P))
   exact this
 
 theorem dirOf_one {a b : ℝ} : NFLoc.dirOf a b = 1 ↔ a < b := by
-  unfold NFLoc.dirOf; split_ifs with h1 h2 <;> simp_all <;> linarith
+  unfold NFLoc.dirOf; split_ifs with h1 h2 <;> simp_all
 
 theorem dirOf_two {a b : ℝ} : NFLoc.dirOf a b = 2 ↔ b < a := by
-  unfold NFLoc.dirOf; split_ifs with h1 h2 <;> simp_all <;> linarith
+  unfold NFLoc.dirOf; split_ifs with h1 h2 <;> simp_all; linarith
 
 theorem dirOf_le (a b : ℝ) : NFLoc.dirOf a b ≤ 2 := by
   unfold NFLoc.dirOf; split_ifs <;> omega
@@ -133,7 +133,7 @@ def iEdge (a : ℕ) : Stmt :=
       (block [.copyN 50120 10502, .constN 50032 1]))))
 
 /-- The comparison of two positions on one edge. -/
-def iSame (a b d e : ℕ) : Stmt :=
+def iSame (a b _d e : ℕ) : Stmt :=
   .seq (iEdge a) (.seq (hSel b 50122) (.seq (hSel e 50123)
     (.seq (block [.constN 50040 0, .copyN 50041 50122, .constN 50043 0, .copyN 50044 50123])
       (.seq dirTail (.seq (.instr (.constN 50032 1)) iDecide)))))
@@ -224,8 +224,8 @@ theorem iDecide_exec {c : Config} (hw : WordsBounded W c) (hW : 1 ≤ W)
       | (refine spec_ifLtN_false (by omega) ?_))
   all_goals first
     | exact spec_skip hw ⟨by omega, by omega, by omega, by simp [h10, d, v], by simp [h11, d, v]⟩
-    | exact spec_instr (Exec.constN hw _ _ hW) fun _ => ⟨by omega, by simp [upd, h10, h11],
-        by simp [upd, h10, h11], by simp [upd, h10, h11, d, v], by simp [upd, h10, h11, d, v]⟩
+    | exact spec_instr (Exec.constN hw _ _ hW) fun _ => ⟨by omega, by simp [upd, h10],
+        by simp [upd, h11], by simp [upd, h10, d, v], by simp [upd, h11, d, v]⟩
 
 
 /-- The registers `iEdge` writes. -/
@@ -239,17 +239,17 @@ theorem wr_iEdge (a : ℕ) : wr BiE (iEdge a) = true := by
 
 /-- The height index selection. -/
 theorem hSel_exec {c : Config} (hw : WordsBounded W c) {src dst : ℕ} (h32 : c.nreg 50032 = 1)
-    (hdst : dst ≠ src) :
+    (_hdst : dst ≠ src) :
     ∃ c' k, Exec P W (hSel src dst) c c' k ∧ k ≤ 3 ∧
       c'.nreg dst = (if c.nreg src = 0 then c.nreg 50121 else c.nreg src - 1) ∧
       ∀ r, r ≠ dst → c'.nreg r = c.nreg r := by
   unfold hSel
   by_cases h : c.nreg src < c.nreg 50032
   · refine spec_ifLtN_true h (spec_instr (Exec.copyN hw _ _) fun _ => ⟨by omega, ?_, ?_⟩)
-    · simp only [upd_eq]; rw [if_pos (by omega)]
+    · simp only [upd_eq]; rw [ite_eq_left (by omega)]
     · intro r hr; exact upd_ne hr
   · refine spec_ifLtN_false h (spec_instr (Exec.subN hw _ _ _) fun _ => ⟨by omega, ?_, ?_⟩)
-    · simp only [upd_eq]; rw [if_neg (by omega), h32]
+    · simp only [upd_eq]; rw [ite_eq_right (by omega), h32]
     · intro r hr; exact upd_ne hr
 
 /-- **The comparison on one edge** (interior model). -/
@@ -360,7 +360,7 @@ theorem iKey_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) {c : Config} (hw : Words
     (h8 : ∀ r ∈ [a, b, d, e], 80000 ≤ r ∧ r < 90000)
     (hx : ProperPos (interiorModel (Qof P)) (Qof P) P.n ⟨c.nreg a, c.nreg b⟩)
     (hy : ProperPos (interiorModel (Qof P)) (Qof P) P.n ⟨c.nreg d, c.nreg e⟩)
-    (hxe : c.nreg a < P.n) (hye : c.nreg d < P.n) :
+    (hxe : c.nreg a < P.n) (_hye : c.nreg d < P.n) :
     ∃ c' k, Exec P W (iKey a b d e) c c' k ∧ k ≤ 2210 ∧
       BitIs c' 50210 ((interiorModel (Qof P)).key (Qof P) ⟨c.nreg a, c.nreg b⟩ <
         (interiorModel (Qof P)).key (Qof P) ⟨c.nreg d, c.nreg e⟩) ∧
@@ -384,7 +384,7 @@ theorem iKey_exec (hG : GoodEnv P) (hW : P.n + 3 ≤ W) {c : Config} (hw : Words
   have eb := (g₁ b hb8.1 hb8.2).symm
   have ed := (g₁ d hd8.1 hd8.2).symm
   have ee := (g₁ e he8.1 he8.2).symm
-  simp only [ea, eb, ed, ee] at hx hy hxe hye ⊢
+  simp only [ea, eb, ed, ee] at hx hy hxe _hye ⊢
   have hmd' : c₁.nmem (c₁.nreg 83000 + 1) = bit := by
     rw [hm₁, g₁ 83000 (by norm_num) (by norm_num)]; exact hmd
   have hD' : c₁.nreg 83000 + 1 ≤ W := by rw [g₁ 83000 (by norm_num) (by norm_num)]; exact hD

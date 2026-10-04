@@ -70,7 +70,7 @@ theorem hit_exact {W : ℕ} {c₀ c' : Config} (hE : TGood P W M N c₀) (hTF : 
       exact attach_far_simple hWs hatt hw' hpe hpp.1 hpp.2.1 hposf'
 
 /-- **The chord triple of the test** describes the chord of the hit and is attached. -/
-theorem record_ok {Q : Polygon} {x f : WPos} {h σb lp rp : ℕ} {T : ℝ} (hσb : σb ≤ 1)
+theorem record_ok {Q : Polygon} {x f : WPos} {h σb lp rp : ℕ} {T : ℝ} (_hσb : σb ≤ 1)
     (hT : 0 < T) (hy : (M.pos Q x).2 = (Q.vtx h).2)
     (hf : M.pos Q f = rayPt (M.pos Q x) (dirOf σb) T)
     (hA : SideAttach M.W (chordOf (M.pos Q x) (dirOf σb) T) x.edge (M.param Q x))
@@ -96,7 +96,7 @@ theorem record_ok {Q : Polygon} {x f : WPos} {h σb lp rp : ℕ} {T : ℝ} (hσb
     · show SideAttach M.W _ f.edge (M.param Q ⟨f.edge, h + 1⟩)
       rw [qf, e]; exact hB
   · obtain ⟨rfl, rfl⟩ := hlr.2 h1
-    have hd : dirOf σb = -1 := by unfold dirOf; rw [if_neg h1]
+    have hd : dirOf σb = -1 := by unfold dirOf; rw [ite_eq_right h1]
     have e : (recOf (h, f.edge, x.edge)).toSet M Q = chordOf (M.pos Q x) (dirOf σb) T := by
       show Visibility.hseg (Q.vtx h).2 (M.pos Q ⟨f.edge, h + 1⟩).1 (M.pos Q ⟨x.edge, h + 1⟩).1 = _
       rw [px, pf, chordOf, hfx, hd, hy, min_eq_right (by linarith), max_eq_left (by linarith)]

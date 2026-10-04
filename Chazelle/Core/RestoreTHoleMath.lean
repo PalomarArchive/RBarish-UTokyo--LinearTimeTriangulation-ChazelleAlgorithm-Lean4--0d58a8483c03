@@ -155,10 +155,10 @@ theorem eHole_mem {n p : ℕ} (hp : p < n) {t : ℝ} (ht : 0 < t) (ht1 : t < 1) 
   rcases Nat.lt_or_ge (p + 1) n with h | h
   · rw [Nat.mod_eq_of_lt h]
     push_cast
-    rw [if_pos (by linarith)]; constructor <;> linarith
+    rw [ite_eq_left (by linarith)]; constructor <;> linarith
   · rw [show p + 1 = n by omega, Nat.mod_self]
     push_cast
-    rw [if_neg (by have : (0 : ℝ) ≤ p := Nat.cast_nonneg _; linarith)]
+    rw [ite_eq_right (by have : (0 : ℝ) ≤ p := Nat.cast_nonneg _; linarith)]
     left; linarith
 
 /-- **A vertex hole contains the key of the vertex.** -/
@@ -170,15 +170,15 @@ theorem vHole_mem {n q : ℕ} (hn : 3 ≤ n) (hq : q < n) :
   · subst h0
     rw [show 0 + n - 1 = n - 1 by omega, Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)]
     push_cast
-    rw [if_neg (by norm_num; omega)]
+    rw [ite_eq_right (by norm_num; omega)]
     right; norm_num
   · rw [show q + n - 1 = (q - 1) + n by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
     rcases Nat.lt_or_ge (q + 1) n with h | h
     · rw [Nat.mod_eq_of_lt h]
-      rw [if_pos (by exact_mod_cast (show q - 1 < q + 1 by omega))]
+      rw [ite_eq_left (by exact_mod_cast (show q - 1 < q + 1 by omega))]
       constructor <;> exact_mod_cast (by omega)
     · rw [show q + 1 = n by omega, Nat.mod_self]
-      rw [if_neg (by push_cast; norm_num)]
+      rw [ite_eq_right (by push_cast; norm_num)]
       left; exact_mod_cast (show q - 1 < q by omega)
 
 /-- A key `0` inside an interval with ends below `n` means the key `n` is inside it too. -/

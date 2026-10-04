@@ -108,9 +108,9 @@ theorem normS_irs {dsc pe ph o : ℕ} {C : Chain} (hI : IInv W c₀ c) (hK : Con
       refine (IRS.reg hI (iscr_sw hr.2.2.2.2.1 hr.2.2.2.2.2)
         (Exec.constN hI.hw ph 0 (Nat.zero_le _))).mono le_rfl ?_
       rintro c' rfl
-      simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk]
+      simp only
       refine ⟨by rw [upd_other _ _ _ ho.2.2.2.2.2.2], by
-        rw [upd_same]; unfold nhgt Restore.normOf; rw [if_pos hpar], fun r hr1 hr2 hr3 hr4 hr5 => ?_,
+        rw [upd_same]; unfold nhgt Restore.normOf; rw [ite_eq_left hpar], fun r hr1 hr2 hr3 hr4 hr5 => ?_,
         by rw [upd_other _ _ _ (by unfold ALLOC; omega)], fun _ _ => by simp⟩
       rw [upd_other _ _ _ hr2]
     -- the other box edges: the code is kept
@@ -125,7 +125,7 @@ theorem normS_irs {dsc pe ph o : ℕ} {C : Chain} (hI : IInv W c₀ c) (hK : Con
       have hpos := ShootCut.box_param_pos' C (Qof P) hbox hpp.1
         (hy hbox (by omega) (by omega) (by omega))
       unfold nhgt Restore.normOf
-      rw [if_neg hpos.ne']
+      rw [ite_eq_right hpos.ne']
     unfold normBox
     rcases (by omega : c.nreg pe = 0 ∨ c.nreg pe = 1 ∨ c.nreg pe = 2 ∨ c.nreg pe = 3 ∨
       c.nreg pe = 4 ∨ c.nreg pe = 5) with h | h | h | h | h | h
@@ -180,7 +180,7 @@ theorem normS_irs {dsc pe ph o : ℕ} {C : Chain} (hI : IInv W c₀ c) (hK : Con
         · exact absurd hp (lt_irrefl _)
         · exact hp
       refine ⟨hpe1, ?_, fun r hr1 hr2 hr3 hr4 hr5 => hk1 r hr1 hr3 hr4 hr5, hA₁, hm1⟩
-      rw [hph1]; unfold nhgt Restore.normOf; rw [if_neg hpar.ne']
+      rw [hph1]; unfold nhgt Restore.normOf; rw [ite_eq_right hpar.ne']
     · refine IRS.mono (K := 1 + 2) (IRS.ifF hb ?_) (by omega) (fun _ h => h)
       rw [h10] at hb
       have hbit : c₁.nreg o ≠ 1 := by omega
@@ -190,9 +190,9 @@ theorem normS_irs {dsc pe ph o : ℕ} {C : Chain} (hI : IInv W c₀ c) (hK : Con
       refine (IRS.reg hI₁ (iscr_sw hr.2.2.2.2.1 hr.2.2.2.2.2)
         (Exec.constN hI₁.hw ph 0 (Nat.zero_le _))).mono le_rfl ?_
       rintro c' rfl
-      simp only [Programs.Config.nreg_mk, Programs.Config.nmem_mk]
+      simp only
       refine ⟨by rw [upd_other _ _ _ ho.2.2.2.2.2.2]; exact hpe1, by
-        rw [upd_same]; unfold nhgt Restore.normOf; rw [if_pos hpar], fun r hr1 hr2 hr3 hr4 hr5 => ?_,
+        rw [upd_same]; unfold nhgt Restore.normOf; rw [ite_eq_left hpar], fun r hr1 hr2 hr3 hr4 hr5 => ?_,
         by rw [upd_other _ _ _ (by unfold ALLOC; omega)]; exact hA₁, hm1⟩
       rw [upd_other _ _ _ hr2]; exact hk1 r hr1 hr3 hr4 hr5
 /-! ## Double identification with the spine position -/
@@ -259,7 +259,7 @@ theorem locJ_irs {md nf pe ph o : ℕ} {C : Chain} {N : NF} (hI : IInv W c₀ c)
     (hAB : c.nmem (c.nreg nf + 4) + 5 * N.arcs.length ≤ c.nreg TBR)
     (hSB : c.nmem (c.nreg nf + 6) + N.arcs.length ≤ c.nreg TBR)
     (hTW : c.nreg TBR + c.nreg TLR ≤ W)
-    (hroom : c.nreg ALLOC + (5500 * (c.nreg TLR + 1) + 9) ≤ W) :
+    (_hroom : c.nreg ALLOC + (5500 * (c.nreg TLR + 1) + 9) ≤ W) :
     IRS P W c₀ (locJ md nf pe ph o) c (5500 * (c.nreg TLR + 1) + 9)
       (fun c' => c'.nreg o < N.arcs.length ∧
         (¬ (chainModel C).IsCut (N.F (chainModel C) (Qof P))
@@ -321,8 +321,8 @@ theorem locJ_irs {md nf pe ph o : ℕ} {C : Chain} {N : NF} (hI : IInv W c₀ c)
       (240600 : ℕ) ≠ 50003 := by omega
     have h6 : (240601 : ℕ) ≠ 50000 ∧ (240601 : ℕ) ≠ 50001 ∧ (240601 : ℕ) ≠ 50002 ∧
       (240601 : ℕ) ≠ 50003 ∧ (240601 : ℕ) ≠ 120041 := by omega
-    simp only [TBR, TLR, sw, if_neg h1, if_neg h2.1, if_neg h2.2, if_neg h3.1, if_neg h3.2.1,
-      if_neg h3.2.2, if_neg h4.1, if_neg h4.2.1, if_neg h4.2.2.1, if_neg h4.2.2.2]
+    simp only [TBR, TLR, sw, ite_eq_right h2.1, ite_eq_right h3.1, ite_eq_right h3.2.1,
+      ite_eq_right h4.1, ite_eq_right h4.2.1, ite_eq_right h4.2.2.1]
     split_ifs <;> first | rfl | omega
   have r00 : c₁.nreg 50000 = c.nreg md := by rw [hreg]; simp
   have r01 : c₁.nreg 50001 = c.nreg nf := by rw [hreg]; simp
@@ -372,13 +372,13 @@ theorem locJ_irs {md nf pe ph o : ℕ} {C : Chain} {N : NF} (hI : IInv W c₀ c)
   refine IRS.mono (IRS.reg (r := o) hI₃ (iscr_sw ho.1 ho.2)
     (Exec.copyN hI₃.hw o 120170)) le_rfl ?_
   rintro c' rfl
-  simp only [upd, if_pos rfl]
+  simp only [upd]
   rw [r02, r03] at hl1 hl2
   refine ⟨hj₂, fun h => ?_, fun h => ?_, fun r hr hro hra => ?_, ?_, fr₂.2.2.1.trans hm₁⟩
   · exact hl1 h
   · exact hl2 h
-  · rw [if_neg hro, hfo r hr, rother r hr]
-  · rw [if_neg (show ALLOC ≠ o from fun h => absurd ho.1 (by rw [← h]; decide)),
+  · rw [ite_eq_right hro, hfo r hr, rother r hr]
+  · rw [ite_eq_right (show ALLOC ≠ o from fun h => absurd ho.1 (by rw [← h]; decide)),
       hfo ALLOC (by decide), hA1]
 
 end

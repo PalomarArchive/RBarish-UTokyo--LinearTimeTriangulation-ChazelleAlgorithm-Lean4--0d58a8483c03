@@ -157,17 +157,17 @@ theorem finCon_execH {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ}
     have hacc : (e₂.nreg 219222 = 0 ∧ pos = 0 ∧ (if pos = 0 then R.γ₀ else γ) = R.γ₀) ∨
         (0 < pos ∧ AccOK P R e₂ pos (if pos = 0 then R.γ₀ else γ)) := by
       rcases hst with ⟨-, hp0, h22⟩ | ⟨-, hp0, A, -⟩
-      · left; refine ⟨?_, hp0, by rw [if_pos hp0]⟩
+      · left; refine ⟨?_, hp0, by rw [ite_eq_left hp0]⟩
         rw [u₂ _ (by omega), h22]
       · right; refine ⟨hp0, ?_⟩
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
         exact A.keep fr₂ fun q hq => u₂ q (by omega)
     have hK60 := leaves_length_le hF
     have hγb : R.γ₀ ≤ (if pos = 0 then R.γ₀ else γ) ∧
         (if pos = 0 then R.γ₀ else γ) + 1 ≤ R.γ₀ + 2 * (R.leaves P).length + 1 := by
       rcases hst with ⟨-, hp0, -⟩ | ⟨hi0, hp0, -, h1, h2, -⟩
-      · rw [if_pos hp0]; omega
-      · rw [if_neg (by omega)]; omega
+      · rw [ite_eq_left hp0]; omega
+      · rw [ite_eq_right (by omega)]; omega
     obtain ⟨e₃, k₃, L₃, ex₃, hk₃, E₃, A₃, u₃, fr₃, hlog₃⟩ := pcS_execH (P := P) (W := W) hTL hsp hSt
       hM hF e₂ ex₂.wb_right E₂ w40 w41 w42 w43 hacc hγb.1 (by omega) (by omega) (by omega)
       (by omega) (fun h => absurd h (by norm_num)) (fun _ => by omega)
@@ -186,8 +186,8 @@ theorem finCon_execH {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ}
       fun T hT st hst' => ?_⟩
     · split_ifs <;> omega
     · rcases hst with ⟨hi0, hp0, -⟩ | ⟨-, hp0, -, -, h2, -⟩
-      · rw [if_pos hp0]; omega
-      · rw [if_neg (by omega)]; omega
+      · rw [ite_eq_left hp0]; omega
+      · rw [ite_eq_right (by omega)]; omega
     · have := fr₂.trans fr₃
       rw [Finset.union_self] at this
       exact this.mono (le_refl _) (by omega)
@@ -197,7 +197,7 @@ theorem finCon_execH {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ}
       obtain ⟨evs, st', hdec, hstep, hst₃⟩ := hlog₃ T hT st hst₂
       rw [show pos + (R.NP - 1 - pos) = R.NP - 1 by omega] at hst₃
       refine ⟨evs, st', by simpa [Function.comp_def] using hdec, ?_, hst₃⟩
-      rw [piecesFrom_nil, if_pos hlt]
+      rw [piecesFrom_nil, ite_eq_left hlt]
       exact Alg.AccSteps.single (by simpa [pieceOf] using hstep)
   · have heq : pos = R.NP - 1 := by omega
     rcases hst with ⟨-, hp0, -⟩ | ⟨hi0, hp0, A, h1, h2, -⟩
@@ -205,7 +205,7 @@ theorem finCon_execH {sp sM : Stmt} {κP κs : ℕ} {κ : ℕ → ℕ}
     refine ⟨e, 0 + 2, [], γ, ExecH.ifLtN_false (by rw [hpos, E.r223]; exact hlt) (.skip hw),
       by omega, hw, E, by rw [← heq]; exact A, h1, by omega, fun q _ _ => rfl, frame_refl _ _ _,
       fun T _ st hst' => ⟨[], st, List.Forall₂.nil, ?_, by rw [← heq, ← hpos]; exact hst'⟩⟩
-    rw [piecesFrom_nil, if_neg (by rw [hpos]; exact hlt)]
+    rw [piecesFrom_nil, ite_eq_right (by rw [hpos]; exact hlt)]
     exact Alg.AccSteps.nil _
 
 theorem noHook_rgInit0 : NoHook rgInit0 := NoHook.of_hookFreeB (by decide)

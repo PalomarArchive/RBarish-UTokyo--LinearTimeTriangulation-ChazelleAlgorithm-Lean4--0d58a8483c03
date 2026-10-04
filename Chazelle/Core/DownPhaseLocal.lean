@@ -274,7 +274,7 @@ theorem weight_other {M : Model} (hM : WalkAx M) {S F : Set (Set Point)} (hF : F
       have hGF : G ⊆ F := union_subset hSF (insert_subset hcF fun d hd => (hKsub hd).1)
       have hG : G \ {c} = S ∪ K := by
         ext d
-        simp only [G, mem_diff, mem_union, mem_insert_iff, mem_singleton_iff]
+        simp only [G, Set.mem_sdiff, mem_union, mem_insert_iff, mem_singleton_iff]
         constructor
         · rintro ⟨h1 | rfl | h1, h2⟩
           · exact Or.inl h1

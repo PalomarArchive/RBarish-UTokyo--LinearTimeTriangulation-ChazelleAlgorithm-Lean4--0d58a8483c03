@@ -98,7 +98,7 @@ theorem tposS_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) 
     all_goals try (config_simp; rw [hc]; omega)
     refine ⟨rfl, ?_, fun r a1 a2 => ?_, rfl, rfl, rfl, rfl⟩
     · config_simp; rw [hc]; ring
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+    · simp (disch := omega) only [Machine.upd_other]
   have ex : Exec P W tposS c c₅ ((1 + 0) + (k₂ + ((1 + 0) + (k₄ + k₅)))) :=
     .seq (.seq e₁ (.skip w₁)) (.seq e₂ (.seq (.seq e₃ (.skip w₃)) (.seq e₄ e₅)))
   exact ⟨c₅, _, ex, by omega, q01, exec_frameB ex wr_tposS⟩
@@ -160,14 +160,11 @@ theorem ptQ_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) (h
         c₂.rreg = c₁.rreg ∧ c₂.rmem = c₁.rmem ∧ c₂.output = c₁.output) := by
       unfold ptApp
       exec_block
-      all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk,
-        Machine.upd_same, Machine.upd_other, hA₁, r05, r24, r28, ALLOC]; omega)
+      all_goals try (simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA₁, r05, r24, r28, ALLOC]; omega)
       refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, fun x hx => ?_, fun r a1 a2 a3 => ?_, rfl, rfl, rfl⟩
-      all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk,
-        Machine.upd_same, Machine.upd_other, hA₁, r05, r24, r28, r03, ALLOC])
-      all_goals try omega
+      all_goals try (simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hA₁, r05, r24, r28, r03, ALLOC])
       · have a3' : r ≠ 9999 := a3
-        simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+        simp (disch := omega) only [Machine.upd_other]
     obtain ⟨q9, q28, qa, qb, qc, qm, qr, qrr, qrm, qo⟩ := q
     have ex : Exec P W ptQ c c₂ (k₁ + (k₂ + 1)) := .seq e₁ (.ifLtN_true hlt e₂)
     refine ⟨c₂, _, [(c₁.nreg 50211, c.nreg 70124 + 1, c.nreg 50203)], ex, by omega,

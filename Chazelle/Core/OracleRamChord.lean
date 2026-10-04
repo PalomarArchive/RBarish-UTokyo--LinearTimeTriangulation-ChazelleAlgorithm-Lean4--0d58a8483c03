@@ -57,7 +57,7 @@ theorem chordSearch_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n 
         ∀ r, r ≠ 50103 → r ≠ 50104 → c₁.nreg r = c.nreg r) ∧ c₁.nmem = c.nmem := by
     exec_block
     exact ⟨rfl, ⟨by config_simp; exact hq.CH, by config_simp; exact hq.K,
-      fun r h1 h2 => by config_simp <;> upd_solve⟩, rfl⟩
+      fun r h1 h2 => by config_simp; upd_solve⟩, rfl⟩
   obtain ⟨x103, x104, r₁⟩ := v₁.1
   have m₁ := v₁.2
   have hq₁ : QConst P V c₁ := hq.congr fun r h1 h2 => r₁ r (by omega) (by omega)
@@ -168,13 +168,13 @@ theorem foundPos_exec {P : Polygon} {W : ℕ} {V : QV} (c : Config) (hw : WordsB
       c'.nreg 120120 = chL c.nmem V i ∧ c'.nreg 120121 = V.hz ∧
       (∀ r, r ≠ 120140 → r ≠ 120146 → r ≠ 120141 → r ≠ 120142 → r ≠ 120120 → r ≠ 120121 →
         c'.nreg r = c.nreg r) ∧ c'.nmem = c.nmem := by
-  first | unfold foundPos | unfold foundNeg
+  first | unfold foundPos
   exec_block
   · omega
   · config_simp; rw [h46, hone]; omega
   · config_simp; rw [h46, hone]; omega
   · refine ⟨rfl, by config_simp, ?_, ?_, ?_, by config_simp; exact hhz,
-      fun r h1 h2 h3 h4 h5 h6 => by config_simp <;> upd_solve, rfl⟩
+      fun r h1 h2 h3 h4 h5 h6 => by config_simp; upd_solve, rfl⟩
     · config_simp; rw [h46, hone]; rfl
     · config_simp; rw [h46, hone]; rfl
     · config_simp; rw [h46, hone]; rfl
@@ -194,7 +194,7 @@ theorem foundNeg_exec {P : Polygon} {W : ℕ} {V : QV} (c : Config) (hw : WordsB
   · config_simp; rw [h46, hone]; omega
   · config_simp; rw [h46, hone]; omega
   · refine ⟨rfl, by config_simp, ?_, ?_, ?_, by config_simp; exact hhz,
-      fun r h1 h2 h3 h4 h5 h6 => by config_simp <;> upd_solve, rfl⟩
+      fun r h1 h2 h3 h4 h5 h6 => by config_simp; upd_solve, rfl⟩
     · config_simp; rw [h46, hone]; rfl
     · config_simp; rw [h46, hone]; rfl
     · config_simp; rw [h46, hone]; rfl
@@ -259,13 +259,13 @@ theorem chordPost_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 
             d₁ e₁.wb_right hq₁.one hq₁.hz v146 hrec
           rw [hmd₁] at a2 a3 a4
           refine ⟨d₂, k₂, e₂, hk₂, a1, ?_, ?_, ?_, a5, a6, a7⟩ <;>
-            simp only [nearC, farC, if_neg hσ, hjc] <;> assumption
+            simp only [nearC, farC, ite_eq_right hσ, hjc] <;> assumption
         · have hσ : V.σb = 1 := hpos.1 rfl
           obtain ⟨d₂, k₂, e₂, hk₂, a1, a2, a3, a4, a5, a6, a7⟩ := foundPos_exec (P := P) (V := V)
             d₁ e₁.wb_right hq₁.one hq₁.hz v146 hrec
           rw [hmd₁] at a2 a3 a4
           refine ⟨d₂, k₂, e₂, hk₂, a1, ?_, ?_, ?_, a5, a6, a7⟩ <;>
-            simp only [nearC, farC, if_pos hσ, hjc] <;> assumption
+            simp only [nearC, farC, ite_eq_left hσ, hjc] <;> assumption
       have hq₂ : QConst P V d₂ := hq₁.congr fun r h1 h2 => r₂ r (by omega) (by omega) (by omega)
         (by omega) (by omega) (by omega)
       -- the comparison
@@ -278,18 +278,18 @@ theorem chordPost_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 
           obtain ⟨d₃, k₃, e₃, hk₃, f₃, b₃, g₃⟩ := ltZS_exec (P := P) hG (by omega) hv htv d₂
             e₂.wb_right hq₂ (by rw [a121]; exact hv.hz_lt)
           rw [a120, a121] at g₃
-          exact ⟨d₃, k₃, e₃, hk₃, f₃, b₃, by rw [if_neg hσ]; exact g₃⟩
+          exact ⟨d₃, k₃, e₃, hk₃, f₃, b₃, by rw [ite_eq_right hσ]; exact g₃⟩
         · have hσ : V.σb = 1 := hpos.1 rfl
           obtain ⟨d₃, k₃, e₃, hk₃, f₃, b₃, g₃⟩ := gtZS_exec (P := P) hG (by omega) hv htv d₂
             e₂.wb_right hq₂ (by rw [a121]; exact hv.hz_lt)
           rw [a120, a121] at g₃
-          exact ⟨d₃, k₃, e₃, hk₃, f₃, b₃, by rw [if_pos hσ]; exact g₃⟩
+          exact ⟨d₃, k₃, e₃, hk₃, f₃, b₃, by rw [ite_eq_left hσ]; exact g₃⟩
       have one₃ : d₃.nreg 120011 = 1 := (f₃.1 _ (by decide)).trans hq₂.one
       have w₃ := e₃.wb_right
       obtain ⟨d₄, e₄, v₄, v₄'⟩ : ∃ d₄, Exec P W (.instr (.subN 120143 120011 120128)) d₃ d₄ 1 ∧
           d₄.nreg 120143 = d₃.nreg 120011 - d₃.nreg 120128 ∧
           ∀ r, r ≠ 120143 → d₄.nreg r = d₃.nreg r :=
-        ⟨_, Exec.subN w₃ _ _ _, by config_simp, fun r hr => by config_simp <;> upd_solve⟩
+        ⟨_, Exec.subN w₃ _ _ _, by config_simp, fun r hr => by config_simp; upd_solve⟩
       have R₄ : ∀ r, r ≠ 120143 → BX2 r = false → d₄.nreg r = d₂.nreg r := fun r h1 h2 => by
         rw [v₄' r h1, f₃.1 r h2]
       refine ⟨d₄, _, .seq e₁ (ifEq_eq_exec hq12 (.seq e₂ (.seq e₃ e₄))), by omega, ?_, ?_, fun _ => ?_⟩
@@ -314,7 +314,7 @@ theorem chordPost_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 
   by_cases hσ : V.σb < 1
   · -- leftwards
     have hσ' : V.σb ≠ 1 := by omega
-    have hjc : jCOf V t = t - 1 := by unfold jCOf; rw [if_neg hσ']
+    have hjc : jCOf V t = t - 1 := by unfold jCOf; rw [ite_eq_right hσ']
     by_cases ht0 : 0 < t
     · obtain ⟨d, k, e, hk, v⟩ : ∃ d k, Exec P W (block [.subN 120148 50105 120011,
           .addN 120144 120038 120148, .loadN 120145 120144]) c₀ d k ∧ k = 3 ∧
@@ -322,7 +322,7 @@ theorem chordPost_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 
             (∀ r, r ≠ 120148 → r ≠ 120144 → r ≠ 120145 → d.nreg r = c₀.nreg r) ∧ d.nmem = c₀.nmem) := by
         exec_block
         · config_simp; rw [hq₀.CH, t₀, hq₀.one]; omega
-        · refine ⟨rfl, ?_, fun r h1 h2 h3 => by config_simp <;> upd_solve, rfl⟩
+        · refine ⟨rfl, ?_, fun r h1 h2 h3 => by config_simp; upd_solve, rfl⟩
           config_simp; rw [hq₀.CH, t₀, hq₀.one, m₀]; rfl
       obtain ⟨v145, rd, md⟩ := v
       have hqd : QConst P V d := hq₀.congr fun r h1 h2 => rd r (by omega) (by omega) (by omega)
@@ -331,24 +331,24 @@ theorem chordPost_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 
         (by rw [rd _ (by decide) (by decide) (by decide), v₀]) v145
       refine ⟨d', _, .seq e₀ (.ifLtN_true (by rw [hq₀.σb, hq₀.one]; exact hσ)
         (.ifLtN_true (by rw [hq₀.zero, t₀]; exact ht0) (.seq e e'))), by omega, b', ?_, ?_⟩
-      · rw [f']; unfold FoundC; rw [if_neg hσ', hjc]; simp [ht0]
-      · intro hF; unfold FoundC at hF; rw [if_neg hσ', hjc] at hF; exact g' hF.2
+      · rw [f']; unfold FoundC; rw [ite_eq_right hσ', hjc]; simp [ht0]
+      · intro hF; unfold FoundC at hF; rw [ite_eq_right hσ', hjc] at hF; exact g' hF.2
     · refine ⟨c₀, _, .seq e₀ (.ifLtN_true (by rw [hq₀.σb, hq₀.one]; exact hσ)
         (.ifLtN_false (by rw [hq₀.zero, t₀]; exact ht0) (.skip w₀))), by omega,
         by rw [v₀]; omega, ?_, ?_⟩
-      · rw [v₀]; unfold FoundC; rw [if_neg hσ']; simp [ht0]
-      · intro hF; unfold FoundC at hF; rw [if_neg hσ'] at hF; exact absurd hF.1 ht0
+      · rw [v₀]; unfold FoundC; rw [ite_eq_right hσ']; simp [ht0]
+      · intro hF; unfold FoundC at hF; rw [ite_eq_right hσ'] at hF; exact absurd hF.1 ht0
   · -- rightwards
     have hσ' : V.σb = 1 := by have := hv.σb_le; omega
-    have hjc : jCOf V t = t := by unfold jCOf; rw [if_pos hσ']
+    have hjc : jCOf V t = t := by unfold jCOf; rw [ite_eq_left hσ']
     by_cases htK : t < V.K
     · obtain ⟨d, k, e, hk, v⟩ : ∃ d k, Exec P W (block [.addN 120144 120038 50105,
           .loadN 120145 120144]) c₀ d k ∧ k = 2 ∧
           (d.nreg 120145 = chAt c.nmem V t ∧
             (∀ r, r ≠ 120144 → r ≠ 120145 → d.nreg r = c₀.nreg r) ∧ d.nmem = c₀.nmem) := by
         exec_block
-        · config_simp; rw [hq₀.CH, t₀]; omega
-        · refine ⟨rfl, ?_, fun r h1 h2 => by config_simp <;> upd_solve, rfl⟩
+        · rw [hq₀.CH, t₀]; omega
+        · refine ⟨rfl, ?_, fun r h1 h2 => by config_simp; upd_solve, rfl⟩
           config_simp; rw [hq₀.CH, t₀, m₀]; rfl
       obtain ⟨v145, rd, md⟩ := v
       have hqd : QConst P V d := hq₀.congr fun r h1 h2 => rd r (by omega) (by omega)
@@ -357,13 +357,13 @@ theorem chordPost_exec {P : Polygon} {W : ℕ} (hG : GoodEnv P) (hW : 8 * P.n + 
         (by rw [rd _ (by decide) (by decide), v₀]) v145
       refine ⟨d', _, .seq e₀ (.ifLtN_false (by rw [hq₀.σb, hq₀.one]; exact hσ)
         (.ifLtN_true (by rw [hq₀.K, t₀]; exact htK) (.seq e e'))), by omega, b', ?_, ?_⟩
-      · rw [f']; unfold FoundC; rw [if_pos hσ', hjc]; simp [htK]
-      · intro hF; unfold FoundC at hF; rw [if_pos hσ', hjc] at hF; exact g' hF.2
+      · rw [f']; unfold FoundC; rw [ite_eq_left hσ', hjc]; simp [htK]
+      · intro hF; unfold FoundC at hF; rw [ite_eq_left hσ', hjc] at hF; exact g' hF.2
     · refine ⟨c₀, _, .seq e₀ (.ifLtN_false (by rw [hq₀.σb, hq₀.one]; exact hσ)
         (.ifLtN_false (by rw [hq₀.K, t₀]; exact htK) (.skip w₀))), by omega,
         by rw [v₀]; omega, ?_, ?_⟩
-      · rw [v₀]; unfold FoundC; rw [if_pos hσ']; simp [htK]
-      · intro hF; unfold FoundC at hF; rw [if_pos hσ'] at hF; exact absurd hF.1 htK
+      · rw [v₀]; unfold FoundC; rw [ite_eq_left hσ']; simp [htK]
+      · intro hF; unfold FoundC at hF; rw [ite_eq_left hσ'] at hF; exact absurd hF.1 htK
 
 end
 

@@ -48,26 +48,26 @@ theorem frChk_irs {dst ye yh src : ℕ} (hI : IInv W c₀ c) (hk0 : c.nreg K0 = 
   by_cases h0 : c.nreg K0 < c.nreg frGH
   · refine (IRS.ifT h0 (IRS.skip (K := 0) hI ⟨?_, fun _ _ => rfl, rfl⟩)).mono (by omega)
       (fun _ h => h)
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   by_cases h1 : c.nreg ye < c.nreg frGE
   · refine (IRS.ifF h0 (IRS.ifT h1 (IRS.skip (K := 0) hI ⟨?_, fun _ _ => rfl, rfl⟩))).mono
       (by omega) (fun _ h => h)
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   by_cases h2 : c.nreg frGE < c.nreg ye
   · refine (IRS.ifF h0 (IRS.ifF h1 (IRS.ifT h2 (IRS.skip (K := 0) hI ⟨?_, fun _ _ => rfl, rfl⟩))))
       |>.mono (by omega) (fun _ h => h)
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   by_cases h3 : c.nreg K0 < c.nreg yh
   · refine (IRS.ifF h0 (IRS.ifF h1 (IRS.ifF h2 (IRS.ifT h3
       (IRS.skip (K := 0) hI ⟨?_, fun _ _ => rfl, rfl⟩))))) |>.mono (by omega) (fun _ h => h)
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   · refine (IRS.ifF h0 (IRS.ifF h1 (IRS.ifF h2 (IRS.ifF h3 (IRS.block [.copyN dst src] hI
       ⟨iscr_sw hd.1 hd.2, trivial⟩))))).mono (by simp) ?_
     rintro c' rfl
     refine ⟨?_, fun r hr => ?_, rfl⟩
-    · simp only [regB, regI, upd, if_true]
-      rw [if_pos ⟨by omega, by omega, by omega⟩]
-    · simp only [regB, regI, upd, if_neg hr]
+    · simp only [regB, regI, upd, ite_true]
+      rw [ite_eq_left ⟨by omega, by omega, by omega⟩]
+    · simp only [regB, regI, upd, ite_eq_right hr]
 
 /-- `nhgt` vanishes exactly at parameter `0`. -/
 theorem nhgt_zero_iff {M : Model} {Q : Polygon} (x : WPos) :
@@ -143,10 +143,10 @@ theorem frTail_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
   refine IRS.seq (IRS.block [.copyN dst lR1] hI₁ ⟨iscr_sw hd.1 hd.2, trivial⟩) ?_
   rintro c₂ hI₂ hA₂ hA₂' hc2
   have v2 : c₂.nreg dst = c.nreg lR1 := by
-    rw [hc2]; simp only [regB, regI, upd, if_true]
+    rw [hc2]; simp only [regB, regI, upd, ite_true]
     exact kq _ (Or.inr (Or.inr (by unfold lR1 sw; omega)))
   have k2 : ∀ r, r ≠ dst → c₂.nreg r = c₁.nreg r := fun r hr => by
-    rw [hc2]; simp only [regB, regI, upd, if_neg hr]
+    rw [hc2]; simp only [regB, regI, upd, ite_eq_right hr]
   have hm2 : c₂.nmem = c₁.nmem := by rw [hc2]
   have hdpe : pe ≠ dst := by rcases hdst with rfl | rfl <;> unfold sw at hpe ⊢ <;> omega
   have hdph : ph ≠ dst := by rcases hdst with rfl | rfl <;> unfold sw at hph ⊢ <;> omega
@@ -161,7 +161,7 @@ theorem frTail_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
   · -- a box position: the default
     refine (IRS.ifT hb (IRS.skip (K := 0) hI₂ ⟨?_, hframe2, ?_, ?_⟩)).mono (by omega)
       (fun _ h => h)
-    · rw [v2, if_neg (by rw [e2pe, e2K6] at hb; omega)]
+    · rw [v2, ite_eq_right (by rw [e2pe, e2K6] at hb; omega)]
     · omega
     · intro a ha; rw [hm2, hm1 a ha]
   refine IRS.mono (IRS.ifF hb ?_) (K := 2 + (11015 + 9) + 2) (by omega) (fun _ h => h)
@@ -173,13 +173,12 @@ theorem frTail_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
   rintro c₃ hI₃ hA₃ hA₃' hc3
   have hfrGEph : frGE ≠ ph := by rw [hfrGE]; unfold sw at hph ⊢; omega
   have v3E : c₃.nreg frGE = c.nreg pe := by
-    rw [hc3]; simp only [regB, regI, upd, if_neg (show frGH ≠ frGE by rw [hfrGE, hfrGH]; unfold sw; omega),
-      if_true]; exact e2pe
+    rw [hc3]; simp only [regB, regI, upd, ite_true]; exact e2pe
   have v3H : c₃.nreg frGH = c.nreg ph := by
-    rw [hc3]; simp only [regB, regI, upd, if_true]
-    rw [if_neg (show ph ≠ frGE from fun h => hfrGEph h.symm)]; exact e2ph
+    rw [hc3]; simp only [regB, regI, upd, ite_true]
+    rw [ite_eq_right (show ph ≠ frGE from fun h => hfrGEph h.symm)]; exact e2ph
   have k3 : ∀ r, r ≠ frGE → r ≠ frGH → c₃.nreg r = c₂.nreg r := fun r h1 h2 => by
-    rw [hc3]; simp only [regB, regI, upd, if_neg h1, if_neg h2]
+    rw [hc3]; simp only [regB, regI, upd, ite_eq_right h1, ite_eq_right h2]
   have hm3 : c₃.nmem = c₂.nmem := by rw [hc3]
   refine IRS.seq (normS_irs (dsc := sw 21) (pe := frGE) (ph := frGH) (o := fO) (C := J.right) hI₃
     (E.hK.fix hI₃) (E.ctx2' hI₃)
@@ -233,8 +232,8 @@ theorem frTail_irs (E : EvEnv sh Bs F X Ok P W c₀ J N₁ N₂) (hI : IInv W c�
   · rw [v5, v4H, r4ye, r4yh, v4E, r4src, r4dst]
     by_cases hc : nhgt (chainModel J.right) (Qof P) ⟨c.nreg pe, c.nreg ph⟩ = 0 ∧
         Y.edge = c.nreg pe ∧ nhgt (chainModel J.right) (Qof P) Y = 0
-    · rw [if_pos hc, if_pos ⟨by omega, hc⟩]
-    · rw [if_neg hc, if_neg (fun h => hc h.2)]
+    · rw [ite_eq_left hc, ite_eq_left ⟨by omega, hc⟩]
+    · rw [ite_eq_right hc, ite_eq_right (fun h => hc h.2)]
   · rw [k5 r h2, nO r (by unfold sw at h3 ⊢; omega) (by rw [hfrGE]; unfold sw at h3 ⊢; omega)
       (by rw [hfrGH]; unfold sw at h3 ⊢; omega) h1 h4]
     exact hframe2 r h1 h2 h3 h4

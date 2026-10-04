@@ -140,7 +140,8 @@ theorem hQ : E.Q.Simple := (shearInvariance (epsOf E.P) E.P).1 hE.hG.1
 
 theorem hDH : DistinctHeights E.Q := (goodShear_epsOf hE.hG.2).2.1
 
-theorem hQn : E.Q.n = E.P.n := shear_n _ _
+omit hE in
+theorem hQn (_hE : BGood E) : E.Q.n = E.P.n := shear_n _ _
 
 theorem hn3 : 3 ≤ E.P.n := hE.hG.1.1
 
@@ -152,7 +153,8 @@ theorem hli : E.li = true ↔ Mountain.LeftInside E.Q := by
     omega
   · simp only [decide_eq_true_eq]; exact h1
 
-theorem nRegions : E.N.nRegions = E.K + 1 := by
+omit hE in
+theorem nRegions (_hE : BGood E) : E.N.nRegions = E.K + 1 := by
   simp [NF.nRegions, BuildNF.buildNF]
 
 /-- The context of the base case (`K > 0`). -/

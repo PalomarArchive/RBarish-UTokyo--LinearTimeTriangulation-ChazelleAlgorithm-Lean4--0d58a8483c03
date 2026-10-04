@@ -56,9 +56,9 @@ theorem base_leftL (hv : VNotTopM J) :
   unfold llen
   rw [hm] at h1 hv2 ⊢
   by_cases hc : tpos J.whole (J.m₁ + 2 * J.m₂) + 2 * J.m₁ < 2 * (J.m₁ + J.m₂)
-  · rw [Nat.mod_eq_of_lt hc, if_neg (by omega), Nat.mod_eq_of_lt (by omega)]; ring
+  · rw [Nat.mod_eq_of_lt hc, ite_eq_right (by omega), Nat.mod_eq_of_lt (by omega)]; ring
   · have hc' : 2 * (J.m₁ + J.m₂) < tpos J.whole (J.m₁ + 2 * J.m₂) + 2 * J.m₁ := by omega
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     rw [show tpos J.whole (J.m₁ + 2 * J.m₂) + 2 * J.m₁ = (tpos J.whole (J.m₁ + 2 * J.m₂) + 2 * J.m₁ -
       2 * (J.m₁ + J.m₂)) + 2 * (J.m₁ + J.m₂) by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt (show tpos J.whole (J.m₁ + 2 * J.m₂) + 2 * J.m₁ - 2 * (J.m₁ + J.m₂) < 2 * (J.m₁ + J.m₂)
@@ -136,7 +136,7 @@ theorem fused_of_genuineL {S₁ : Set (Set Point)} (hS₁ : S₁ ⊆ Merge.augCh
       have hτc : 0 < τc := by linarith
       have hτc' : τc ≠ 0 := hτc.ne'
       have : rayPt a σ τ = lerp a (rayPt a σ τc) (τ / τc) := by
-        apply point_ext <;> simp [rayPt, lerp] <;> field_simp
+        apply point_ext <;> simp [rayPt, lerp]; field_simp
       rw [this]
       exact hsub _ _ hac hc' (Geometry.lerp_mem_segment _ _ (div_nonneg hτ0.le hτc.le)
         (by rw [div_le_one hτc]; exact hτ.le))
@@ -196,7 +196,7 @@ theorem genuine_of_attachL (hP : J.P.Simple) {a : Point}
       rw [← hT, rayPt_back]
       have hT' : T ≠ 0 := hT0.ne'
       have e : rayPt a σ (T - s) = lerp a (rayPt a σ T) ((T - s) / T) := by
-        apply point_ext <;> simp [rayPt, lerp] <;> field_simp
+        apply point_ext <;> simp [rayPt, lerp]; field_simp
       rw [e]
       exact Geometry.lerp_mem_segment _ _ (by apply div_nonneg <;> linarith)
         (by rw [div_le_one hT0]; linarith)

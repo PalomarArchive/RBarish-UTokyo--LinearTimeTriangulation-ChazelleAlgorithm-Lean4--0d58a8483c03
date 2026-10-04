@@ -59,7 +59,7 @@ theorem wr_gRec (a b : ℕ) : wr BgK (gRec a b) = true := by
     simp only [BiR, decide_eq_true_eq] at h
     simp only [BgK, Bprim, Bool.or_eq_true, decide_eq_true_eq]; omega)
   simp only [gRec, cRec, cRecL, copies, wr, block, wrOK, h1, h2, List.map_cons, List.map_nil,
-    Bool.and_true, Bool.true_and]
+    Bool.and_true]
   decide
 
 theorem wr_xcR (a b d e : ℕ) : wr BxR (xcR a b d e) = true := by

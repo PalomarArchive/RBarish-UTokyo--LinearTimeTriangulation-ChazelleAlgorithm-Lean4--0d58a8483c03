@@ -80,17 +80,17 @@ theorem cpS_exec {d : Config} (hw : WordsBounded W d) {S D len : ℕ}
         by omega⟩
       rw [hm', Machine.upd_apply]
       by_cases ha : a = D + i
-      · rw [if_pos ha, hm (S + i), if_neg (by omega), if_pos (by omega),
+      · rw [ite_eq_left ha, hm (S + i), ite_eq_right (by omega), ite_eq_left (by omega),
           show a - D = i by omega]
-      · rw [if_neg ha, hm a]; split_ifs <;> first | rfl | omega)
+      · rw [ite_eq_right ha, hm a]; split_ifs <;> first | rfl | omega)
     (j := 0) ⟨e₀.wb_right, by rw [hd₀]; simp, by rw [g₀ _ (by decide), h61],
       by rw [g₀ _ (by decide), h62], by rw [g₀ _ (by decide), h63], by rw [g₀ _ (by decide), h34],
-      f₀, fun a => by rw [if_neg (by omega)]⟩ (Nat.zero_le _)
+      f₀, fun a => by rw [ite_eq_right (by omega)]⟩ (Nat.zero_le _)
   refine ⟨d', 1 + k, .seq e₀ ex, by omega, w', ?_, fun a ha => ?_, hf'⟩
   · unfold seg; apply List.map_congr_left; intro i hi
     rw [List.mem_range] at hi
-    rw [hm', if_pos (by omega), show D + i - D = i by omega]
-  · rw [hm', if_neg (by omega)]
+    rw [hm', ite_eq_left (by omega), show D + i - D = i by omega]
+  · rw [hm', ite_eq_right (by omega)]
 
 end exec
 

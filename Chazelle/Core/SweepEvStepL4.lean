@@ -75,7 +75,7 @@ theorem stp_curLab_eq {P : Polygon} {J : Merge.Junction} {N₂ : NF} {c : Config
   unfold curLab labSet
   congr 1
   ext l
-  simp only [mem_setOf_eq, lblOf, List.mem_map, List.mem_range]
+  simp only [mem_ofPred_eq, lblOf, List.mem_map, List.mem_range]
   constructor
   · rintro (⟨h, rfl⟩ | ⟨h, rfl⟩ | ⟨h, rfl⟩ | ⟨h, rfl⟩)
     · exact ⟨0, by omega, by rw [add_zero]⟩

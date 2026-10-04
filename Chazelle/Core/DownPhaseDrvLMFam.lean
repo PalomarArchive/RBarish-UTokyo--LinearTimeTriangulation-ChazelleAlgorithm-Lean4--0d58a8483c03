@@ -38,7 +38,7 @@ theorem ncard_lset {α β : Type*} {l : List α} {f : α → β} (hnd : (l.map f
   classical
   have : {x | ∃ y ∈ l, x = f y} = ↑(l.map f).toFinset := by
     ext x
-    simp only [Set.mem_setOf_eq, Finset.mem_coe, List.mem_toFinset, List.mem_map]
+    simp only [mem_ofPred_eq, Finset.mem_coe, List.mem_toFinset, List.mem_map]
     constructor <;> rintro ⟨y, hy, h⟩ <;> exact ⟨y, hy, h.symm⟩
   rw [this, Set.ncard_coe_finset, List.toFinset_card_of_nodup hnd, List.length_map]
 
@@ -75,7 +75,7 @@ theorem rOf_spec {R : ℕ} {reg : ℕ → Set Point} {U : Set Point} (h : ∃ r,
     rOf R reg U < R ∧ reg (rOf R reg U) = U := by
   classical
   unfold rOf
-  simp only [dif_pos h]
+  simp only [dite_eq_left h]
   exact h.choose_spec
 
 theorem rOf_reg {R : ℕ} {reg : ℕ → Set Point}

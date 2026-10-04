@@ -151,7 +151,7 @@ theorem mgTop_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     exec_block
     refine ⟨rfl, NFLoc.symPtIn_copy in₁ (by config_simp) (by config_simp) (by config_simp),
       by config_simp; exact q21, fun r h1 h2 => ?_, rfl⟩
-    simp only [Config.nreg_mk, Machine.upd_apply]
+    simp only [Machine.upd_apply]
     split_ifs <;> first | rfl | omega
   have E₃ : NFLoc.HostEnv W HB H.length c.nmem c₃ :=
     ⟨e₃.wb_right, by rw [g₃ _ (by omega) (by omega), E₂.h60], by rw [g₃ _ (by omega) (by omega), E₂.h61],
@@ -173,7 +173,7 @@ theorem mgTop_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
     exec_block
     refine ⟨rfl, NFLoc.symPtIn_copy a₄ (by config_simp) (by config_simp) (by config_simp),
       NFLoc.symPtIn_copy in₂ (by config_simp) (by config_simp) (by config_simp), fun r h1 => ?_, rfl⟩
-    simp only [Config.nreg_mk, Machine.upd_apply]
+    simp only [Machine.upd_apply]
     split_ifs <;> first | rfl | omega
   -- the comparison
   have l₁ : sp₁.Lt P.n := hLt _ (List.mem_of_getElem? hsp₁)
@@ -222,8 +222,8 @@ theorem mgTop_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
         exec_block
         refine ⟨rfl, ?_, ?_⟩ <;> config_simp <;> (try simp only [q20, q23])
       have ex7 : Exec P W mgSel c₆ c₇ (k₇ + 1) := .ifLtN_true h0 e₇
-      refine ⟨c₇, k₇ + 1, ex7, by omega, by rw [w38, if_pos hc],
-        by rw [w39, if_pos hc], exec_frameB ex7 (by decide)⟩
+      refine ⟨c₇, k₇ + 1, ex7, by omega, by rw [w38, ite_eq_left hc],
+        by rw [w39, ite_eq_left hc], exec_frameB ex7 (by decide)⟩
     · have h0 : ¬ c₆.nreg 219136 < c₆.nreg 219141 := by
         rw [q41]; have := hbit.2 hc; omega
       obtain ⟨c₇, k₇, e₇, hk₇, w38, w39⟩ : ∃ c₇ k₇, Exec P W
@@ -232,8 +232,8 @@ theorem mgTop_exec (hG : GoodEnv P) (hWn : hostWords P.n ≤ W) (c : Config)
         exec_block
         refine ⟨rfl, ?_, ?_⟩ <;> config_simp <;> (try simp only [q21, q25])
       have ex7 : Exec P W mgSel c₆ c₇ (k₇ + 2) := .ifLtN_false h0 e₇
-      refine ⟨c₇, k₇ + 2, ex7, by omega, by rw [w38, if_neg hc, hm1],
-        by rw [w39, if_neg hc], exec_frameB ex7 (by decide)⟩
+      refine ⟨c₇, k₇ + 2, ex7, by omega, by rw [w38, ite_eq_right hc, hm1],
+        by rw [w39, ite_eq_right hc], exec_frameB ex7 (by decide)⟩
   refine ⟨c₇, k₁ + (k₂ + (k₃ + (k₄ + k₅)) + (k₆ + k₇)), ?_, ?_, o38, o39, ?_⟩
   · exact .seq e₁ (.seq (.seq e₂ (.seq e₃ (.seq e₄ e₅))) (.seq e₆ e₇))
   · omega

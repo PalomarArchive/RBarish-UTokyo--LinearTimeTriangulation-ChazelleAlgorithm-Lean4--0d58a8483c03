@@ -38,17 +38,17 @@ theorem arcCnt_le_wt {M : Model} {Q : Polygon} {n0 : ℕ}
   have hb : 0 ≤ b ∧ b < n := by constructor <;> linarith [he.1, he.2.1, (Nat.cast_nonneg e.edge : (0:ℝ) ≤ _)]
   have hpe : 0 ≤ (e.edge : ℝ) ∧ (e.edge : ℝ) < n := ⟨Nat.cast_nonneg _, by linarith⟩
   by_cases h1 : s.edge = e.edge ∧ a < b
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     unfold arcCnt
-    rw [if_neg (by omega), h1.1, show e.edge + n - e.edge = n by omega, Nat.mod_self]
+    rw [ite_eq_right (by omega), h1.1, show e.edge + n - e.edge = n by omega, Nat.mod_self]
     omega
-  rw [if_neg h1]
+  rw [ite_eq_right h1]
   -- the end vertex is on the closed arc
   have hcl : ClosedArc a b (e.edge : ℝ) := by
     rcases lt_trichotomy s.edge e.edge with hlt | heq | hgt
     · have hle : (s.edge : ℝ) + 1 ≤ e.edge := by exact_mod_cast hlt
-      have hu1 : unwrapK n a (e.edge : ℝ) = e.edge := by unfold unwrapK; rw [if_pos (by linarith [hs.2.1])]
-      have hu2 : unwrapK n a b = b := by unfold unwrapK; rw [if_pos (by linarith [hs.2.1, he.1])]
+      have hu1 : unwrapK n a (e.edge : ℝ) = e.edge := by unfold unwrapK; rw [ite_eq_left (by linarith [hs.2.1])]
+      have hu2 : unwrapK n a b = b := by unfold unwrapK; rw [ite_eq_left (by linarith [hs.2.1, he.1])]
       exact (closedArc_unwrap ha hb hpe hne).2 ⟨by rw [hu1]; linarith [hs.2.1], by
         rw [hu1, hu2]; linarith [he.1]⟩
     · have hba : b < a := by
@@ -56,15 +56,15 @@ theorem arcCnt_le_wt {M : Model} {Q : Polygon} {n0 : ℕ}
         · exact absurd ⟨heq, h⟩ h1
         · exact h
       have hu1 : unwrapK n a (e.edge : ℝ) = e.edge + n := by
-        unfold unwrapK; rw [if_neg (by linarith [he.1])]
-      have hu2 : unwrapK n a b = b + n := by unfold unwrapK; rw [if_neg (by linarith)]
+        unfold unwrapK; rw [ite_eq_right (by linarith [he.1])]
+      have hu2 : unwrapK n a b = b + n := by unfold unwrapK; rw [ite_eq_right (by linarith)]
       exact (closedArc_unwrap ha hb hpe hne).2 ⟨by rw [hu1]; linarith, by
         rw [hu1, hu2]; linarith [he.1]⟩
     · have hle : (e.edge : ℝ) + 1 ≤ s.edge := by exact_mod_cast hgt
       have hu1 : unwrapK n a (e.edge : ℝ) = e.edge + n := by
-        unfold unwrapK; rw [if_neg (by linarith [hs.1])]
+        unfold unwrapK; rw [ite_eq_right (by linarith [hs.1])]
       have hu2 : unwrapK n a b = b + n := by
-        unfold unwrapK; rw [if_neg (by linarith [hs.1, he.2.1])]
+        unfold unwrapK; rw [ite_eq_right (by linarith [hs.1, he.2.1])]
       exact (closedArc_unwrap ha hb hpe hne).2 ⟨by rw [hu1]; linarith [hs.2.1], by
         rw [hu1, hu2]; linarith [he.1]⟩
   obtain ⟨t, ht, -, htu⟩ := steps_le (w := M.arcWt a b) hunc hs hse hb hne le_rfl hee hcl
@@ -74,27 +74,27 @@ theorem arcCnt_le_wt {M : Model} {Q : Polygon} {n0 : ℕ}
     rcases lt_trichotomy s.edge e.edge with hlt | heq | hgt
     · have hu1 : unwrapK n a (e.edge : ℝ) = e.edge := by
         have hle : (s.edge : ℝ) + 1 ≤ e.edge := by exact_mod_cast hlt
-        unfold unwrapK; rw [if_pos (by linarith [hs.2.1])]
+        unfold unwrapK; rw [ite_eq_left (by linarith [hs.2.1])]
       rw [hu1] at htu
       have h2 : s.edge + t = e.edge := by exact_mod_cast htu
       have h3 : e.edge + n - s.edge = t + n := by omega
-      rw [if_neg (by omega), h3, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+      rw [ite_eq_right (by omega), h3, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
     · have hba : b < a := by
         rcases lt_or_gt_of_ne hne with h | h
         · exact absurd ⟨heq, h⟩ h1
         · exact h
       have hu1 : unwrapK n a (e.edge : ℝ) = e.edge + n := by
-        unfold unwrapK; rw [if_neg (by linarith [he.1])]
+        unfold unwrapK; rw [ite_eq_right (by linarith [he.1])]
       rw [hu1] at htu
       have : s.edge + t = e.edge + n := by exact_mod_cast htu
-      rw [if_pos ⟨heq, rfl⟩, heq, show e.edge + n - e.edge = n by omega, Nat.mod_self]; omega
+      rw [ite_eq_left ⟨heq, rfl⟩, heq, show e.edge + n - e.edge = n by omega, Nat.mod_self]; omega
     · have hu1 : unwrapK n a (e.edge : ℝ) = e.edge + n := by
         have hle : (e.edge : ℝ) + 1 ≤ s.edge := by exact_mod_cast hgt
-        unfold unwrapK; rw [if_neg (by linarith [hs.1])]
+        unfold unwrapK; rw [ite_eq_right (by linarith [hs.1])]
       rw [hu1] at htu
       have h2 : s.edge + t = e.edge + n := by exact_mod_cast htu
       have h3 : e.edge + n - s.edge = t := by omega
-      rw [if_neg (by omega), h3, Nat.mod_eq_of_lt (by omega)]
+      rw [ite_eq_right (by omega), h3, Nat.mod_eq_of_lt (by omega)]
   rw [hcnt]; omega
 
 
@@ -106,7 +106,7 @@ theorem chain_uncounted_le (C : Chain) :
       (([0, 1, 2, 3, 4, 5, 2 * C.m + 6].toFinset : Finset ℕ) : Set ℕ) := by
     rintro p ⟨hp, hc⟩
     simp only [chainModel, not_and, not_lt] at hc
-    simp only [List.coe_toFinset, List.mem_cons, List.not_mem_nil, or_false, Set.mem_setOf_eq]
+    simp only [List.coe_toFinset, List.mem_cons, List.not_mem_nil, or_false, Set.mem_ofPred_eq]
     by_cases h6 : 6 ≤ p
     · have := hc h6; omega
     · omega
@@ -120,12 +120,12 @@ theorem arcWt_zero_zero (C : Chain) : (chainModel C).arcWt 0 0 = 2 * C.m := by
   unfold Model.arcWt Model.size
   congr 1
   ext p
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨h1, h2, -⟩; exact ⟨h1, h2⟩
   · rintro ⟨h1, h2⟩
     refine ⟨h1, h2, 1 / 2, by norm_num, by norm_num, ?_⟩
-    unfold sideInArc; rw [if_neg (lt_irrefl _)]
+    unfold sideInArc; rw [ite_eq_right (lt_irrefl _)]
     left; have : (0 : ℝ) ≤ p := Nat.cast_nonneg p; linarith
 
 /-- **The vertex count of an arc of a granular normal form of a chain model.** -/
@@ -176,8 +176,8 @@ theorem lcnt_le {Cα : Chain} {Q : Polygon} {N : NF} {γ' : ℕ}
       unfold wBit
       by_cases h : (N.arc j).s.edge = (N.arc j).e.edge ∧
           (chainModel Cα).key Q (N.arc j).s < (chainModel Cα).key Q (N.arc j).e
-      · rw [if_pos ⟨hnc, h⟩, if_pos h]
-      · rw [if_neg (fun h' => h ⟨h'.2.1, h'.2.2⟩), if_neg h]
+      · rw [ite_eq_left ⟨hnc, h⟩, ite_eq_left h]
+      · rw [ite_eq_right (fun h' => h ⟨h'.2.1, h'.2.2⟩), ite_eq_right h]
     rw [hw]
     have := arcCnt_le_wt (chain_uncounted_le Cα) hps hpe hse hee hne
     omega
@@ -197,13 +197,13 @@ theorem lcnt_le {Cα : Chain} {Q : Polygon} {N : NF} {γ' : ℕ}
     have hw : wBit Cα Q N.nChords (N.arc j).s.edge (N.arc j).s.hgt (N.arc j).e.edge
         (N.arc j).e.hgt = 0 := by
       unfold wBit
-      rw [if_neg]; rintro ⟨h0, -⟩
+      rw [ite_eq_right]; rintro ⟨h0, -⟩
       have h1 := Gran.ncard_F hnf
       rw [hF, Set.ncard_empty] at h1; omega
     rw [hw, hs0, he0]
     rw [ha, hb, arcWt_zero_zero] at hwt
     unfold arcCnt
-    rw [if_pos ⟨rfl, rfl⟩, hn, show 0 + (2 * Cα.m + 7) - 0 = 2 * Cα.m + 7 by omega, Nat.mod_self]
+    rw [ite_eq_left ⟨rfl, rfl⟩, hn, show 0 + (2 * Cα.m + 7) - 0 = 2 * Cα.m + 7 by omega, Nat.mod_self]
     omega
 
 /-- **The steps of a leaf.** -/

@@ -56,29 +56,29 @@ theorem ChordRecOK.facts (h : ChordRecOK P C V m N) {i : ℕ} (hi : i < V.K) :
   exact chord_facts h.hT h.hN (by rw [← h.K]; exact hi)
 
 theorem xv_c0 {w h : ℕ} (hc : xpClass w = 0) : xv P C V w h = -C.radius := by
-  unfold xv; rw [if_pos hc]
+  unfold xv; rw [ite_eq_left hc]
 theorem xv_c1 {w h : ℕ} (hc : xpClass w = 1) : xv P C V w h = xpX P C V w h := by
-  unfold xv; rw [if_neg (by omega), if_neg (by omega)]
+  unfold xv; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 theorem xv_c2 {w h : ℕ} (hc : xpClass w = 2) : xv P C V w h = C.radius := by
-  unfold xv; rw [if_neg (by omega), if_pos hc]
+  unfold xv; rw [ite_eq_right (by omega), ite_eq_left hc]
 
 theorem xv_ge (P : Polygon) (C : Chain) (V : QV) {w h : ℕ} (he : EndGood P C V w h) :
     -C.radius ≤ xv P C V w h := by
   have hR := C.radius_pos
   unfold xv
   rcases xpClass_cases w with h0 | h1 | h2
-  · rw [if_pos h0]
-  · rw [if_neg (by omega), if_neg (by omega)]; exact (abs_lt.1 (he h1)).1.le
-  · rw [if_neg (by omega), if_pos h2]; linarith
+  · rw [ite_eq_left h0]
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega)]; exact (abs_lt.1 (he h1)).1.le
+  · rw [ite_eq_right (by omega), ite_eq_left h2]; linarith
 
 theorem xv_le (P : Polygon) (C : Chain) (V : QV) {w h : ℕ} (he : EndGood P C V w h) :
     xv P C V w h ≤ C.radius := by
   have hR := C.radius_pos
   unfold xv
   rcases xpClass_cases w with h0 | h1 | h2
-  · rw [if_pos h0]; linarith
-  · rw [if_neg (by omega), if_neg (by omega)]; exact (abs_lt.1 (he h1)).2.le
-  · rw [if_neg (by omega), if_pos h2]
+  · rw [ite_eq_left h0]; linarith
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega)]; exact (abs_lt.1 (he h1)).2.le
+  · rw [ite_eq_right (by omega), ite_eq_left h2]
 
 /-- The order of the table on the left ends is the order of their abscissae. -/
 theorem chLe_xv {a b : ℕ} (ha : EndGood P C V (chL m V a) (chH m V a))
@@ -140,11 +140,11 @@ theorem endGtZ_mono {w h w' h' : ℕ} (he : EndGood P C V w h) (he' : EndGood P 
     (hle : xv P C V w h ≤ xv P C V w' h') (hg : EndGtZ P C V w h) : EndGtZ P C V w' h' := by
   have hR := C.radius_pos
   have c1 : ∀ {u k : ℕ}, xpClass u = 1 → xv P C V u k = xpX P C V u k := fun hc => by
-    unfold xv; rw [if_neg (by omega), if_neg (by omega)]
+    unfold xv; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   have c2 : ∀ {u k : ℕ}, xpClass u = 2 → xv P C V u k = C.radius := fun hc => by
-    unfold xv; rw [if_neg (by omega), if_pos hc]
+    unfold xv; rw [ite_eq_right (by omega), ite_eq_left hc]
   have c0 : ∀ {u k : ℕ}, xpClass u = 0 → xv P C V u k = -C.radius := fun hc => by
-    unfold xv; rw [if_pos hc]
+    unfold xv; rw [ite_eq_left hc]
   unfold EndGtZ at hg ⊢
   rcases xpClass_cases w' with h0 | h1 | h2
   · exfalso
@@ -166,11 +166,11 @@ theorem endLtZ_mono {w h w' h' : ℕ} (he : EndGood P C V w h) (he' : EndGood P 
     (hle : xv P C V w h ≤ xv P C V w' h') (hg : EndLtZ P C V w' h') : EndLtZ P C V w h := by
   have hR := C.radius_pos
   have c1 : ∀ {u k : ℕ}, xpClass u = 1 → xv P C V u k = xpX P C V u k := fun hc => by
-    unfold xv; rw [if_neg (by omega), if_neg (by omega)]
+    unfold xv; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   have c2 : ∀ {u k : ℕ}, xpClass u = 2 → xv P C V u k = C.radius := fun hc => by
-    unfold xv; rw [if_neg (by omega), if_pos hc]
+    unfold xv; rw [ite_eq_right (by omega), ite_eq_left hc]
   have c0 : ∀ {u k : ℕ}, xpClass u = 0 → xv P C V u k = -C.radius := fun hc => by
-    unfold xv; rw [if_pos hc]
+    unfold xv; rw [ite_eq_left hc]
   unfold EndLtZ at hg ⊢
   rcases xpClass_cases w with h0 | h1 | h2
   · exact Or.inl h0
@@ -195,8 +195,8 @@ theorem chPr_iff (x : ℕ) : chPr P C V m x = true ↔ (x < V.K ∧ (chH m V x <
   unfold chPr
   rw [decide_eq_true_iff]
   by_cases hσ : V.σb = 1
-  · simp only [hσ, if_true]; tauto
-  · rw [if_neg hσ]
+  · simp only [hσ, ite_true]; tauto
+  · rw [ite_eq_right hσ]
     constructor
     · rintro ⟨h1, h2 | ⟨h3, h4⟩⟩
       · exact ⟨h1, Or.inl h2⟩

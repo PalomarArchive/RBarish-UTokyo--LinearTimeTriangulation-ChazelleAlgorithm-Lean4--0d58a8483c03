@@ -39,7 +39,7 @@ theorem k0_of (hE : FGood E c₀) (hI : FInv E.W c₀ c) : c.nreg 81011 = 0 := b
   rw [hI.hin _ (by unfold FFix; omega), hE.k0]
 
 theorem side3_fs (hE : FGood E c₀) {B : Finset ℕ} (hB : dBands ⊆ B) (hI : FInv E.W c₀ c)
-    {r i j k : ℕ} (hr : SReg r) (hri : r ≠ i) (hrj : r ≠ j) (hrk : r ≠ k) (hr11 : r ≠ 81011)
+    {r i j k : ℕ} (hr : SReg r) (hri : r ≠ i) (hrj : r ≠ j) (hrk : r ≠ k) (_hr11 : r ≠ 81011)
     {p q s : Prop} (hi : BitIs c i p) (hj : BitIs c j q) (hk : BitIs c k s) :
     FRS B E.P E.W c₀ (side3 r i j k) c 8 (fun c' =>
       BitIs c' r ((p ∧ (q ∧ s)) ∨ (¬ p ∧ (q ∨ s))) ∧ BitFr r c c') := by

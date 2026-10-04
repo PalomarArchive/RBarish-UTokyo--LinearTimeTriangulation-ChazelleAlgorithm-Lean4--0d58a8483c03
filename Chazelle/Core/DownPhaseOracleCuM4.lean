@@ -198,7 +198,7 @@ theorem slotsOf_rec {c c' : Config} {k : ℕ} (hk : k < 4)
     (hf : c'.nreg (170200 + 5 * k) = 1) :
     slotsOf c' 4 = slotsOf c 4 ++ [slotAt c' k] := by
   rw [slotsOf_free (k := k + 1) (by omega) hfree', slotsOf_free (k := k) (by omega) hfree]
-  simp only [slotsOf, hf, if_true]
+  simp only [slotsOf, hf, ite_true]
   rw [slotsOf_congr (fun j f hj hf => hr _ (by omega))]
 
 theorem mem_slotsOf {c : Config} {sl : Slot} : ∀ {k : ℕ}, sl ∈ slotsOf c k →
@@ -276,7 +276,7 @@ theorem ee_bound {Q : Polygon} {e₁ h₁ e₂ h₂ : ℕ} (hn : 1 ≤ Q.n)
   split_ifs with h0 h1
   · push_cast; have : (1 : ℝ) ≤ Q.n := by exact_mod_cast hn
     linarith
-  · push Not at h1; push_cast; linarith
+  · push Not at h1; linarith
   · have hd : WalkEmbed.dOf Q.n e₁ e₂ < Q.n := by
       unfold WalkEmbed.dOf; exact Nat.mod_lt _ (by omega)
     have : ((WalkEmbed.dOf Q.n e₁ e₂ : ℕ) : ℝ) + 1 ≤ Q.n := by exact_mod_cast hd

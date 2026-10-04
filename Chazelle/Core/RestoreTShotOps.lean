@@ -76,7 +76,7 @@ theorem wr_gKey (a b d e : ℕ) : wr BgK (gKey a b d e) = true := by
       · omega
     simp [BgK, this])
   simp only [gKey, keyCmp, kcL, copies, wr, block, wrOK, h1, h2, List.map_cons, List.map_nil,
-    Bool.and_true, Bool.true_and]
+    Bool.and_true]
   decide
 
 /-- **The key comparison of the test is a key comparison of the wrapper.** -/

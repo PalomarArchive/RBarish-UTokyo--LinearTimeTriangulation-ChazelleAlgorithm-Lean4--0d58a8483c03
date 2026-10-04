@@ -115,7 +115,7 @@ theorem collectQ_spec (J : Merge.Junction) (Q : Polygon) (i : ℕ) (L : List (�
     · rw [getD_lt hj, getD_lt hjR]
   refine ⟨?_, fun t ht => ?_⟩
   · ext d
-    simp only [shots, geoQ, Set.mem_setOf_eq]
+    simp only [shots, geoQ, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨t, ht, rfl⟩
       obtain ⟨j, hj, h1, rfl⟩ := key t ht

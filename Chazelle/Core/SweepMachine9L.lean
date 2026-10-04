@@ -48,7 +48,7 @@ theorem stretch_decompL (hP : J.P.Simple) (hT1 : TopStrict J.left) {S₁ : Set (
 /-- **The rule for a fused chord**: the chord seen from an endpoint `a` of `c ∈ S₁` (on `C₁`, not
 the shared vertex, not the top of `C₁`) has on the side `ρ` the side label of the region of `S₁` on
 the side `ρ` of `c`. -/
-theorem sideLabel_pieceL (hP : J.P.Simple) (hT2 : TopStrict J.right) (hT1 : TopStrict J.left)
+theorem sideLabel_pieceL (hP : J.P.Simple) (_hT2 : TopStrict J.right) (hT1 : TopStrict J.left)
     {Q : Polygon} {S₁ : Set (Set Point)}
     (hS₁ : (chainModel J.left).ChordFamily Q S₁)
     (hF : (chainModel J.whole).ChordFamily Q (F₁plus J S₁)) {c : Set Point} (hc : c ∈ S₁)

@@ -40,9 +40,9 @@ theorem ccw_half {B A : Point} (hB : B ≠ 0) (hA : A ≠ 0)
   unfold sideCcw sideCross sideDot at *
   simp only at hE hW
   have hB' : B.1 ≠ 0 ∨ B.2 ≠ 0 := by
-    by_contra h; push_neg at h; exact hB (Prod.ext h.1 h.2)
+    by_contra h; push Not at h; exact hB (Prod.ext h.1 h.2)
   have hA' : A.1 ≠ 0 ∨ A.2 ≠ 0 := by
-    by_contra h; push_neg at h; exact hA (Prod.ext h.1 h.2)
+    by_contra h; push Not at h; exact hA (Prod.ext h.1 h.2)
   rcases lt_trichotomy (B.1 * A.2 - B.2 * A.1) 0 with hc | hc | hc
   · -- a reflex sector
     have e1 : B.2 < 0 ∨ 0 < A.2 := by
@@ -69,7 +69,7 @@ theorem ccw_half {B A : Point} (hB : B ≠ 0) (hA : A ≠ 0)
       right; left
       refine ⟨hc, ?_⟩
       by_contra hn
-      push_neg at hn
+      push Not at hn
       nlinarith [hn.1, hn.2]
     · -- both edges point up: the lower half-plane is in the sector
       right
@@ -77,7 +77,7 @@ theorem ccw_half {B A : Point} (hB : B ≠ 0) (hA : A ≠ 0)
       right; left
       refine ⟨hc, ?_⟩
       by_contra hn
-      push_neg at hn
+      push Not at hn
       nlinarith [hn.1, hn.2]
     · linarith
   · -- a straight or full sector
@@ -120,7 +120,7 @@ theorem ccw_half {B A : Point} (hB : B ≠ 0) (hA : A ≠ 0)
           rcases hb.lt_or_eq with hb | hb
           · have : B.2 * (X.1 ^ 2 + X.2 ^ 2) < 0 :=
               mul_neg_of_neg_of_pos hb (by positivity)
-            by_contra hn; push_neg at hn; nlinarith
+            by_contra hn; push Not at hn; nlinarith
           · rw [hb] at hx ⊢
             have hB1 : B.1 ≠ 0 := by rcases hB' with h | h; exact h; exact absurd hb h
             have : X.2 = 0 := by
@@ -138,7 +138,7 @@ theorem ccw_half {B A : Point} (hB : B ≠ 0) (hA : A ≠ 0)
             linear_combination X.1 * hx
           have : 0 < B.2 * (X.1 ^ 2 + X.2 ^ 2) :=
             mul_pos hb (by nlinarith [sq_nonneg X.1, mul_pos (neg_pos.2 hX) (neg_pos.2 hX)])
-          by_contra hn; push_neg at hn; nlinarith
+          by_contra hn; push Not at hn; nlinarith
         · left; exact hx
   · -- a convex sector cannot contain both horizontal directions
     exfalso
@@ -234,7 +234,7 @@ theorem lerp_near (w o : Point) {r : ℝ} (hr : 0 < r) :
   exact ⟨hs.2, hd⟩
 
 /-- **The direction of an attached chord is in the left sector at its attachment.** -/
-theorem attach_ccw (hM : WalkAx M) {c : Set Point} {p : ℕ} {t : ℝ}
+theorem attach_ccw (_hM : WalkAx M) {c : Set Point} {p : ℕ} {t : ℝ}
     (hA : SideAttach M.W c p t) {o : Point} (ho : o ≠ sidePt M.W p t)
     (hco : c = Chazelle.segment (sidePt M.W p t) o) :
     sideCcw (sideNext M.W p - sidePt M.W p t) (o - sidePt M.W p t)
@@ -398,7 +398,7 @@ theorem attach_closedArc (hM : WalkAx M) {S : Set (Set Point)} (hS : S ⊆ M.Adm
       rw [hc'c, hcs] at hxc'
       obtain ⟨s, -, -, rfl⟩ := Geometry.mem_segment_iff_lerp.1 hxc'
       have := hx.2
-      simp only [mem_setOf_eq, lerp_snd, hoc2, sub_self, mul_zero, add_zero] at this
+      simp only [mem_ofPred_eq, lerp_snd, hoc2, sub_self, mul_zero, add_zero] at this
       simp at this
     have hx1 : ∀ s : ℝ, ∀ o : Point, o.2 = w.2 → dist (lerp w o s) w < r₁ →
         |(lerp w o s).1 - w.1| < r₁ := by

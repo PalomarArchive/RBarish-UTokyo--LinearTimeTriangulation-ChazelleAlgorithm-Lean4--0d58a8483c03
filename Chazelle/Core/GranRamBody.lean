@@ -137,7 +137,7 @@ theorem xy_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : Config
   have hb := hD.base
   unfold xyStmt
   exec_block
-  · config_simp; rw [hC.bS0, h62]; dm_simp; omega
+  · rw [hC.bS0, h62]; dm_simp; omega
   · config_simp; rw [hC.bS1, h62]; dm_simp; omega
   · config_simp; rw [hC.bS0, h62, e1, hC.bDeg]; dm_simp; omega
   · config_simp; rw [hC.bS1, h62, e2, hC.bDeg]; dm_simp; omega
@@ -204,7 +204,7 @@ theorem nd_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : Config
         c₁.nreg 90070 = st.cnt (st.nd0 cc) ∧ c₁.nreg 90071 = st.cnt (st.nd1 cc) ∧
         c₁.nreg 90021 = 2) := by
     exec_block
-    · config_simp; rw [hC.bNd0, h62]; dm_simp; omega
+    · rw [hC.bNd0, h62]; dm_simp; omega
     · config_simp; rw [hC.bNd1, h62]; dm_simp; omega
     · config_simp; rw [hC.bNd0, h62, e1, hC.bCnt]; dm_simp; omega
     · config_simp; rw [hC.bNd1, h62, e2, hC.bCnt]; dm_simp; omega
@@ -293,9 +293,9 @@ theorem mu_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : Config
   by_cases h1 : st.nlive = 1
   · refine spec_ifLtN_false (by rw [hC.one, h51]; omega)
       (spec_instr (Exec.copyN hw _ _) fun _ => ⟨by omega, ?_⟩)
-    config_simp; rw [if_pos h1, hC.sz]; rfl
+    config_simp; rw [ite_eq_left h1, hC.sz]; rfl
   refine spec_ifLtN_true (by rw [hC.one, h51]; omega) ?_
-  rw [if_neg h1]
+  rw [ite_eq_right h1]
   obtain ⟨hX, hY, -, -⟩ := hI.sides cc hc
   rw [← hD.R] at hX hY
   have e1 : c.nmem (d.b0 + d.oWt + st.s0 cc) = st.wt (st.s0 cc) := henc.wt _ hX
@@ -308,7 +308,7 @@ theorem mu_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : Config
         (∀ r, r ≠ 90061 → r ≠ 90074 → r ≠ 90075 → r ≠ 90086 → r ≠ 90087 →
           c₁.nreg r = c.nreg r) ∧ c₁.nmem = c.nmem) := by
     exec_block
-    · config_simp; rw [hC.bWt, h64]; dm_simp; omega
+    · rw [hC.bWt, h64]; dm_simp; omega
     · config_simp; rw [hC.bWt, h65]; dm_simp; omega
     · refine ⟨rfl, ?_, ?_, ?_, ?_, fun r a1 a2 a3 a4 a5 => by simp [upd, a1, a2, a3, a4, a5],
         rfl⟩ <;> config_simp
@@ -389,7 +389,7 @@ theorem mu_exec {P : Polygon} {W : ℕ} {E : Env} {d : Dm} {st : St} {c : Config
     rw [f₅.1 _ (by decide), qr' _ (by decide) (by decide), q3r _ (by decide),
       g₂ _ (by decide), q75]
   rw [v74, v75, v76, j₅]
-  simp only [if_false]
+  simp only [ite_false]
 
 end
 

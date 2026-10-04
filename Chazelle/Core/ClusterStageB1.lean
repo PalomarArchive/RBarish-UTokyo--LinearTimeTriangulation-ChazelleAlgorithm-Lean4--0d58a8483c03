@@ -83,7 +83,7 @@ theorem arrB_exec {c : Config} (hw : WordsBounded W c) {rOut rOff rIn rA o f i a
   exec_block
   · rw [hO, hf]; exact hwo
   · refine ⟨rfl, ‹_›, rfl, ?_, ?_, ?_, ?_, fun r hr => ?_, rfl, rfl, rfl⟩
-    all_goals simp only [Config.nreg_mk, Machine.upd_apply]
+    all_goals simp only [Machine.upd_apply]
     all_goals split_ifs <;> omega
 
 theorem affP_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1)
@@ -314,7 +314,7 @@ theorem copyBlockFP {c : Config} (hw : WordsBounded W c) {g : GV} (hG : GR g c) 
   · config_simp; exact hG.rO
   · config_simp; exact hG.rbase 7 (by omega)
   · config_simp; exact hG.rN
-  · simp only [Config.nreg_mk]; repeat (rw [Machine.upd_other _ _ _ (by omega)])
+  · simp only; repeat (rw [Machine.upd_other _ _ _ (by omega)])
 
 theorem fpP_exec {g : GV} {F : Type} {M : CombMap (Fin g.μ) F (Fin g.N)} {c : Config}
     (hw : WordsBounded W c) (hG : GR g c) (hmap : MapArrays c.nmem g.bO g.bR g.bV g.μ g.N M)
@@ -355,7 +355,7 @@ theorem fpiP_exec {g : GV} {F : Type} {M : CombMap (Fin g.μ) F (Fin g.N)} {c : 
     · config_simp; exact hG.rbase 8 (by omega)
     · config_simp; exact hG.rN
     · config_simp; exact hG.one
-    · simp only [Config.nreg_mk]; unfold StBRG at hr
+    · simp only; unfold StBRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hfp1 : ∀ i (hi : i < g.N), c1.nmem (g.base 7 + i) = M.fperm ⟨i, hi⟩ := fun i hi => by
     rw [hm1]; exact hfp ⟨i, hi⟩
@@ -391,7 +391,7 @@ theorem attP_exec {g : GV} {F : Type} {M : CombMap (Fin g.μ) F (Fin g.N)} {c : 
     · config_simp; exact hG.rN
     · config_simp; exact hG.one
     · config_simp; exact hG.zero
-    · simp only [Config.nreg_mk]; unfold StBRG at hr
+    · simp only; unfold StBRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hinj : InjOn (fun y => c.nmem (g.base 7 + y)) g.N := fp_injOn (fun d => hfp d)
   obtain ⟨c', k, e, hk, hw', hf', hv⟩ := attStmt_exec (P := P) hw1 hone1 hzero1 r0 r1 r2 hinj
@@ -454,7 +454,7 @@ theorem teP_exec {g : GV} {F : Type} {M : CombMap (Fin g.μ) F (Fin g.N)} {T : S
     · config_simp; exact hG.rN
     · config_simp; exact hG.one
     · config_simp; exact hG.zero
-    · simp only [Config.nreg_mk]; unfold StBRG at hr
+    · simp only; unfold StBRG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
   have hvr : ∀ v (_ : 1 ≤ v) (h2 : v < g.μ), (⟨v, h2⟩ : Fin g.μ) ≠ T.root := by
     intro v h1 h2 e; have := congrArg Fin.val e; rw [hA.root] at this; simp at this; omega
@@ -615,8 +615,8 @@ theorem stageB1_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
         show g.base 21 + (g.N + d) = g.base 21 + g.N + d by omega, e, hatt4 d,
         starTree_isTreeDart_inl_inr]
       by_cases hd : ((a (M.face d) : Fin g.N) : ℕ) = d
-      · rw [if_pos hd]; exact ⟨fun _ => (Fin.ext hd).symm, fun _ => rfl⟩
-      · rw [if_neg hd]
+      · rw [ite_eq_left hd]; exact ⟨fun _ => (Fin.ext hd).symm, fun _ => rfl⟩
+      · rw [ite_eq_right hd]
         constructor
         · intro h; omega
         · intro h; exact absurd (congrArg Fin.val h).symm hd
@@ -625,8 +625,8 @@ theorem stageB1_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
         show g.base 21 + (2 * g.N + d) = g.base 21 + 2 * g.N + d by omega, e, hatt4 d,
         starTree_isTreeDart_inr_inr]
       by_cases hd : ((a (M.face d) : Fin g.N) : ℕ) = d
-      · rw [if_pos hd]; exact ⟨fun _ => (Fin.ext hd).symm, fun _ => rfl⟩
-      · rw [if_neg hd]
+      · rw [ite_eq_left hd]; exact ⟨fun _ => (Fin.ext hd).symm, fun _ => rfl⟩
+      · rw [ite_eq_right hd]
         constructor
         · intro h; omega
         · intro h; exact absurd (congrArg Fin.val h).symm hd

@@ -184,7 +184,7 @@ theorem wr_scanBody : wr Bscan scanBody = true := by
   simp only [scanBody, wr, BuildRam.wr_mono bldArc_scan wr_ldArc, BuildRam.wr_mono b53_scan wr_decS,
     wr_halfS_scan (dd := 42106) (dst := 42107) (by norm_num) (by norm_num),
     wr_halfS_scan (dd := 42108) (dst := 42109) (by norm_num) (by norm_num),
-    Bool.and_true, Bool.true_and]
+    Bool.true_and]
   decide
 
 theorem wr_scanS : wr Bscan scanS = true := by

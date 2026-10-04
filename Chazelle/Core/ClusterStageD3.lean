@@ -59,7 +59,7 @@ theorem placeS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
   have e1 := Exec.constN (P := P) hw 130860 0 (by omega)
   set c1 := { c with nreg := upd c.nreg 130860 0 } with hc1
   have f1 : PFr StDRG (PlMem g) c c1 :=
-    ⟨fun r hr => by simp only [c1, Config.nreg_mk, Machine.upd_other _ _ _ (show r ≠ 130860 by
+    ⟨fun r hr => by simp only [c1, Machine.upd_other _ _ _ (show r ≠ 130860 by
         unfold StDRG at hr; omega)], rfl, rfl, rfl, fun a _ => rfl⟩
   have hG1 : GR g c1 := hG.frame (fun r hr => f1.1 r (by unfold GRReg at hr; unfold StDRG; omega))
   obtain ⟨c', k, e, hk', hw', hi', hn', hf', hm'⟩ := forN (P := P) (W := W)
@@ -88,7 +88,7 @@ theorem placeS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
         (fun _ => by rw [keep _ (by omega)]; exact hblk _ hlv) (fun _ h => hblt _ hlv h)
         (fun _ => rfl) (fun hf hh => by
           have hkv : key v = j := hk2 j hj hf
-          have hbv : bo v = b := by simp only [hbo, blkOf, if_neg hh, hb]
+          have hbv : bo v = b := by simp only [hbo, blkOf, ite_eq_right hh, hb]
           have hbμ : b < g.μ := hblt _ hlv hh
           rw [hI3.cnt b hbμ, ← hbv, ← hkv, ← rk_eq_cB]
           have := rk_lt (bo := bo) (key := key) hvμ
@@ -101,7 +101,7 @@ theorem placeS_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
       rw [hm4]
       split_ifs with hc
       · have hkv : key v = j := hk2 j hj hc.1
-        have hbv : bo v = b := by simp only [hbo, blkOf, if_neg hc.2, hb]
+        have hbv : bo v = b := by simp only [hbo, blkOf, ite_eq_right hc.2, hb]
         have hbμ : bo v < g.μ := (hbo_lt v hvμ).2 hc.2
         have hq : c3.nmem (g.base 42 + b) = plPos g.μ bo key v := by
           rw [← hbv, hI3.cnt _ hbμ]; unfold plPos; rw [rk_eq_cB, hkv]

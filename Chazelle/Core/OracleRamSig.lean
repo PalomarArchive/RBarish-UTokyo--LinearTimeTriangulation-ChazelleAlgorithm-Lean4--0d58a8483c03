@@ -133,7 +133,6 @@ theorem load_exec {P : Polygon} {W : ℕ} (t : ℕ) (hW : 1 ≤ W) (s : SymSrc) 
     · cases p with
       | vtx i =>
         simp only [SymPtIn] at hp ⊢
-        config_simp
         obtain ⟨hp1, hp2⟩ := hp
         refine ⟨?_, ?_⟩ <;> upd_solve
       | onEdge e h =>

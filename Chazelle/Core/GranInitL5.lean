@@ -46,7 +46,7 @@ theorem exec_natOnly {P : Polygon} {W : ℕ} {s : Stmt} {c c' : Config} {k : ℕ
     simp only [natOnly] at hs
     cases ins <;> simp only [natOK, Bool.false_eq_true] at hs <;>
       simp only [Instr.effect, Option.some.injEq] at he <;>
-      (try split at he) <;> (try simp only [Option.some.injEq, reduceCtorEq] at he) <;> subst he <;>
+      subst he <;>
       exact ⟨rfl, rfl, rfl⟩
   | seq _ _ ih₁ ih₂ =>
     simp only [natOnly, Bool.and_eq_true] at hs
@@ -187,18 +187,17 @@ theorem srchStore_exec {P : Polygon} {W MD NFH b0 : ℕ} {M : Model} {N : NF} {x
         ∀ r, r ≠ 90072 → r ≠ 90092 → r ≠ 90093 → c₂.nreg r = c₁.nreg r) := by
     unfold ndStore
     exec_block
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, cbs, c70]
+    · simp (disch := omega) only [Machine.upd_other, cbs, c70]
       omega
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, c38, c19]
+    · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, c38, c19]
       omega
-    · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    · simp (disch := omega) only [Machine.upd_same,
         Machine.upd_other, cbs, c70, c38, c19]
       rw [fm _ (by omega)]
       exact hcntW _ tlt
     · refine ⟨rfl, ?_, fun r a1 a2 a3 => ?_⟩
-      · simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
-          Machine.upd_other, cbs, c70, c38, c19]
-      · simp (disch := omega) only [Config.nreg_mk, Machine.upd_other]
+      · simp (disch := omega) only [Machine.upd_other, cbs, c70, c38, c19]
+      · simp (disch := omega) only [Machine.upd_other]
   obtain ⟨q1, q2⟩ := q
   have NO := exec_natOnly e₂ (by simp [ndStore, natOnly, natOK, block])
   have a2' : c₂.nreg ALLOC = c₁.nreg ALLOC :=
@@ -229,10 +228,10 @@ theorem ndA_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {M
         r ≠ 90074 → c'.nreg r = c.nreg r) := by
   unfold ndA
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h00, h01, h71, h19, hh]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, rfl, fun r a1 a2 a3 a4 a5 a6 a7 => ?_⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, h00, h01, h71, h19, hh, hlp]
 
 theorem ndC_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {MD NFH p rp : ℕ}
@@ -244,10 +243,10 @@ theorem ndC_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {M
         c'.nreg r = c.nreg r) := by
   unfold ndC
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h00, h01, h71, h21]; omega)
   refine ⟨rfl, ?_, ?_, ?_, ?_, rfl, fun r a1 a2 a3 a4 a5 => ?_⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+    simp (disch := omega) only [Machine.upd_same,
       Machine.upd_other, h00, h01, h71, h21, hrp]
 
 theorem ndE_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {p i : ℕ}
@@ -257,10 +256,10 @@ theorem ndE_exec {P : Polygon} {W : ℕ} (c : Config) (hw : WordsBounded W c) {p
       c'.nmem = c.nmem ∧ (∀ r, r ≠ 90070 → r ≠ 90071 → c'.nreg r = c.nreg r) := by
   unfold ndE
   exec_block
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, h71, h70, h76, h19]; omega)
   refine ⟨rfl, ?_, ?_, rfl, fun r a1 a2 => ?_⟩ <;>
-    simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, h71, h70,
+    simp (disch := omega) only [Machine.upd_same, Machine.upd_other, h71, h70,
       h76, h19]
 
 /-! ## The loop -/
@@ -571,12 +570,12 @@ theorem ndBody_exec {P : Polygon} {W MD NFH CB : ℕ} {d : Dm} {M : Model} {N : 
     · subst e1
       by_cases e0 : x0 = x1
       · subst e0
-        simp (disch := omega) only [Machine.upd_same, Machine.upd_other, ite_true]
+        simp (disch := omega) only [Machine.upd_same, ite_true]
       · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, ite_true, e0, ite_false]
     · by_cases e0 : x0 = j
       · subst e0
         simp (disch := omega) only [Machine.upd_same, Machine.upd_other, ite_true, e1, ite_false]
-      · simp (disch := omega) only [Machine.upd_same, Machine.upd_other, e1, e0, ite_false,
+      · simp (disch := omega) only [Machine.upd_other, e1, e0, ite_false,
           Nat.add_zero]
   · rw [M5 _ ha, Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega), hm1,
       Machine.upd_other _ _ _ (by omega), Machine.upd_other _ _ _ (by omega)]
@@ -609,7 +608,7 @@ theorem ndLoop_exec {P : Polygon} {W MD NFH CB : ℕ} {d : Dm} {M : Model} {N : 
       · config_simp; simp only [upd, ALLOC]; simp
       · simp [upd] at hu
       · simp [upd] at hu
-      · config_simp; rw [hE.cnt0 j hj]; simp [cntInit, upd]
+      · config_simp; rw [hE.cnt0 j hj]; simp [cntInit]
       · config_simp
   obtain ⟨c', k, e, I', hx, hk, hA'⟩ := SortR.whileLtN_potential_lb (P := P) (W := W)
     (a := 90070) (b := 90010) (body := ndBody) (NdI P W d M N c₀)

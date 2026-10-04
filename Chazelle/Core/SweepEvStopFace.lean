@@ -32,7 +32,7 @@ variable {M : Model} {Q : Polygon} {N : NF}
 
 /-- **A non-cut position faces the region of the arc at `j` just after it.** -/
 theorem frc_after (hN : IsNF M Q N) {j : ℕ} (hj : j < N.arcs.length) {e : ℕ} {t : ℝ}
-    (he : e < M.W.n) (ht0 : 0 ≤ t) (ht1 : t < 1)
+    (he : e < M.W.n) (ht0 : 0 ≤ t) (_ht1 : t < 1)
     (hl1 : N.F M Q = ∅ ∨ sideInArc (sk M Q N j) (ek M Q N j) ((e : ℝ) + t)) :
     AfterFaces M e t (regOf M Q N (N.arc (sj N j)).reg) := by
   obtain ⟨-, harc⟩ := arc_regOf hN hj

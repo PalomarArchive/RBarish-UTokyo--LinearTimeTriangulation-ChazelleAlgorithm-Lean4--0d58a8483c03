@@ -95,7 +95,7 @@ theorem phaseAS_exec (hWn : hostWords P.n ≤ W) (c : Config)
     { i_le := by rw [r9]; omega, rK := r2, r0 := r3, r1 := r4, a21 := by rw [r10, r9]; omega,
       a22 := by rw [r11, r9]; omega, a23 := by rw [r12, r9]; omega, a24 := by rw [r13, r9],
       fr := fun _ _ => rfl, rr := rfl, rm := rfl, out := rfl,
-      mem := fun a => by rw [m₁, r9]; unfold recMem; rw [if_neg (by omega), if_neg (by omega)] }
+      mem := fun a => by rw [m₁, r9]; unfold recMem; rw [ite_eq_right (by omega), ite_eq_right (by omega)] }
   have hhW : ∀ x ∈ L, x.1 + 1 ≤ W := fun x hx => by
     have := hL.2.2.2 x hx
     have hn : (Qof P).n = P.n := shear_n _ _
@@ -124,7 +124,7 @@ theorem phaseAS_exec (hWn : hostWords P.n ≤ W) (c : Config)
         (by omega) (by omega) hra' (by omega) (by omega) (by omega) (by omega) (by omega)
   · rw [rr₃, I₂.rr, rr₁]
   · have ha' : a < A₀ := ha
-    rw [m₃, I₂.mem, i₂]; unfold recMem; rw [if_neg (by omega), if_neg (by omega)]
+    rw [m₃, I₂.mem, i₂]; unfold recMem; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   · rw [rm₃, I₂.rm, rm₁]
   · rw [out₃, I₂.out, out₁]
   · show A₀ ≤ c₃.nreg 9999; omega
@@ -138,7 +138,7 @@ theorem phaseAS_exec (hWn : hostWords P.n ≤ W) (c : Config)
   · rw [e₃ _ (by norm_num), I₂.r0]
   · rw [e₃ _ (by norm_num), I₂.r1]
   · refine recsAt_of fun q hq => ?_
-    rw [m₃, I₂.mem, i₂]; unfold recMem; rw [if_pos (by omega), show A₀ + q - A₀ = q by omega]
+    rw [m₃, I₂.mem, i₂]; unfold recMem; rw [ite_eq_left (by omega), show A₀ + q - A₀ = q by omega]
   · rw [s₃, hc₂ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num), hSE]
 
@@ -212,7 +212,7 @@ theorem buildNFSorted : BuildNFSortedSpec := by
       exact ⟨by rw [h40003]; omega, by rw [h40003]; exact hNFW, hNF⟩
     · refine ⟨fun r hr hra => ?_, fun r hr => ?_, fun a ha => ?_, fun a ha => ?_, ?_, ?_, ?_⟩
       · rw [F₂.1 r (BphaseB_false hr hra), F₁.1 r hr hra, g₀ r (by
-          intro h; subst h; simp [bandOf, bBuild, bSort, bSign] at hr)]
+          intro h; subst h; simp [bandOf, bSort, bSign] at hr)]
       · rw [exec_frameM2 x₂ wrM2_phaseB r (BRb_false hr), F₁.2.1 r hr]
       · rw [hlow a (by omega), hlow₁ a ha]
       · rw [F₂.2.2.1, F₁.2.2.2.1 a (by rw [hc0A]; exact ha)]

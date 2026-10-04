@@ -33,7 +33,7 @@ theorem uncounted_le (hE : FGood E c₀) : {p | p < E.M.W.n ∧ ¬ E.M.counted p
       rw [hM] at hc
       simp only [chainModel, not_and, not_lt] at hc
       simp only [List.coe_toFinset, List.mem_cons, List.not_mem_nil, or_false,
-        Set.mem_setOf_eq]
+        mem_ofPred_eq]
       by_cases h6 : 6 ≤ p
       · have := hc h6; omega
       · omega
@@ -41,7 +41,7 @@ theorem uncounted_le (hE : FGood E c₀) : {p | p < E.M.W.n ∧ ¬ E.M.counted p
           Set.ncard_le_ncard hsub (Finset.finite_toSet _)
       _ ≤ 7 := by rw [Set.ncard_coe_finset]; exact List.toFinset_card_le _
   · have : {p | p < E.M.W.n ∧ ¬ E.M.counted p} = ∅ := by
-      ext p; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      ext p; simp only [mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       intro _ h; apply h; rw [hM]; trivial
     rw [this, Set.ncard_empty]; omega
 
@@ -221,7 +221,7 @@ theorem find_complete (hE : FGood E c₀) {f : ℕ}
     (hregs : NFRegs E.M (Qof E.P) E.N reg) (hfull : E.M.FullDegLe (Qof E.P) E.D)
     (hdeg : E.D < E.M.deg (E.N.F E.M (Qof E.P)) (reg E.r)) : f = 1 := by
   obtain ⟨X, σ, T, po, tq, ti, tj, hG⟩ := good_set hE hregs hfull hdeg
-  have hk : kOf E = (E.N.region E.r).arcs.length := by unfold kOf; rw [if_neg hG.hch]
+  have hk : kOf E = (E.N.region E.r).arcs.length := by unfold kOf; rw [ite_eq_right hG.hch]
   exact pair_complete hE hregs hG (hpd ti (by rw [hk]; exact hG.hti) tj (by rw [hk]; exact hG.htj))
 
 end

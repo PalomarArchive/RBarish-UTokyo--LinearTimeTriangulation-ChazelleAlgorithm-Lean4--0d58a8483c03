@@ -34,19 +34,19 @@ variable {P : Polygon} {W : ℕ}
 
 theorem fillWith_exec {c : Config} (hw : WordsBounded W c) (hone : c.nreg 130001 = 1)
     {rb rn rv b n x : ℕ} (hb : c.nreg rb = b) (hn : c.nreg rn = n) (hx : c.nreg rv = x)
-    (hrb : ¬ FillRG rb) (hrn : ¬ FillRG rn) (hrv : ¬ FillRG rv)
+    (_hrb : ¬ FillRG rb) (hrn : ¬ FillRG rn) (hrv : ¬ FillRG rv)
     (hwb : b + n ≤ W) (hwn : n + 1 ≤ W) :
     ∃ c' k, Exec P W (fillWith rb rn rv) c c' k ∧ k ≤ 5 * n + 6 ∧ WordsBounded W c' ∧
       PFr FillRG (fun a => b ≤ a ∧ a < b + n) c c' ∧ ∀ i, i < n → c'.nmem (b + i) = x := by
   unfold fillWith
-  unfold FillRG at hrb hrn hrv
+  unfold FillRG at _hrb hrn hrv
   obtain ⟨c3, k3, e3, hk3, hw3, r150, r151, r152, hone3, hf3⟩ : ∃ c3 k3, Exec P W
       (block [.copyN 130150 rb, .copyN 130151 rn, .copyN 130152 rv]) c c3 k3 ∧ k3 = 3 ∧
       WordsBounded W c3 ∧ c3.nreg 130150 = b ∧ c3.nreg 130151 = n ∧ c3.nreg 130152 = x ∧
       c3.nreg 130001 = 1 ∧ PFr FillRG (fun a => b ≤ a ∧ a < b + n) c c3 := by
     exec_block
     refine ⟨rfl, ‹_›, ?_, ?_, ?_, ?_, ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩⟩
-    all_goals (simp only [Config.nreg_mk, Machine.upd_apply]; (try unfold FillRG at hr); split_ifs <;> omega)
+    all_goals (simp only [Machine.upd_apply]; (try unfold FillRG at hr); split_ifs <;> omega)
   obtain ⟨c', k, e, hk, hf', hv⟩ := fillStmt_exec (P := P) hw3 hone3
     (by rw [r150, r151]; exact hwb) (by rw [r151]; exact hwn)
   rw [r150, r151] at hf'
@@ -143,7 +143,7 @@ theorem firstP_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c)
     · config_simp; exact hb00
     · config_simp; exact hG.rN
     · config_simp; exact hG.one
-    · simp only [Config.nreg_mk, Machine.upd_apply]; unfold StARG at hr; split_ifs <;> omega
+    · simp only [Machine.upd_apply]; unfold StARG at hr; split_ifs <;> omega
   obtain ⟨c', k, e, hk, hf', hI⟩ := firstStmt_exec (P := P) hw1 hone1 (bV := g.bV)
     (bF := g.base 0) (N := g.N) r1 r2 r3
     (nv := g.μ) (fun d hd => by rw [hf1.2.2.2.2 _ (by omega)]; exact hvlt d hd)
@@ -173,7 +173,7 @@ theorem primalLay_good {g : GV} (hμ : g.μ ≤ g.N) (hO : g.bO + g.N ≤ g.A0)
   all_goals simp only [primalLay, Disj] at *
   · rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
       refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
-  all_goals first | omega | (refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega)
+  all_goals first | omega
 
 open Classical in
 theorem bfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
@@ -211,7 +211,7 @@ theorem bfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
     refine ⟨rfl, ‹_›, rfl, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
       ⟨fun r hr => ?fr, rfl, rfl, rfl, fun a _ => rfl⟩⟩
     case fr =>
-      simp only [Config.nreg_mk]
+      simp only
       unfold StARG at hr
       repeat (rw [Machine.upd_other _ _ _ (by omega)])
     all_goals try (config_simp <;>
@@ -227,8 +227,7 @@ theorem bfsP_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
                    | exact hG.rbase 2 (by omega)
                    | exact hG.rbase 3 (by omega)
                    | exact hG.rbase 4 (by omega)
-                   | exact hG.rbase 5 (by omega)
-                   | rfl)
+                   | exact hG.rbase 5 (by omega))
   have hm1' : MapArrays c1.nmem g.bO g.bR g.bV g.μ g.N M := by rw [hm1]; exact hmap
   have henv : Y.env c1.nmem = primalEnv c1.nmem g.bO g.bR g.bV (g.base 0) (g.base 1) (g.base 1)
       g.μ g.N := rfl
@@ -294,7 +293,7 @@ theorem parP_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) (h
       PFr StARG (fun a => g.base 6 ≤ a ∧ a < g.base 6 + g.μ) c c1 := by
     exec_block
     refine ⟨rfl, ‹_›, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩⟩
-    all_goals try (config_simp <;>
+    all_goals try (config_simp;
                    first
                    | exact hG.one
                    | exact hG.zero
@@ -302,7 +301,7 @@ theorem parP_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) (h
                    | exact hG.rμ
                    | exact hG.rbase 4 (by omega)
                    | exact hG.rbase 6 (by omega))
-    simp only [Config.nreg_mk]
+    simp only
     unfold StARG at hr
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨c', k, e, hk, hw', hf', h0, hx⟩ := parStmt_exec (P := P) hw1 hone1 hzero1 r0 r1 r2 r3
@@ -333,14 +332,14 @@ theorem upP_exec {g : GV} {c : Config} (hw : WordsBounded W c) (hG : GR g c) (h�
       PFr StARG (fun a => g.A0 + 54 * g.U ≤ a ∧ a < g.A0 + 54 * g.U + g.L * g.μ) c c1 := by
     exec_block
     refine ⟨rfl, ‹_›, rfl, ?_, ?_, ?_, ?_, ?_, ⟨fun r hr => ?_, rfl, rfl, rfl, fun a _ => rfl⟩⟩
-    all_goals try (config_simp <;>
+    all_goals try (config_simp;
                    first
                    | exact hG.one
                    | exact hG.rL
                    | exact hG.rμ
                    | exact hG.rbase 6 (by omega)
                    | (rw [hG.rbase 54 (by omega)]; rfl))
-    simp only [Config.nreg_mk]
+    simp only
     unfold StARG at hr
     repeat (rw [Machine.upd_other _ _ _ (by omega)])
   obtain ⟨c', k, e, hk, hw', hf', htab⟩ := upStmt_exec (P := P) hw1 hone1 r0 r1 r2 r3 hL
@@ -361,7 +360,7 @@ theorem iterate_congr_lt {f f' : ℕ → ℕ} {n : ℕ} (h : ∀ x, x < n → f 
 
 theorem upTf_lt {μ N : ℕ} {F : Type} {M : CombMap (Fin μ) F (Fin N)} (T : SpanTree M) {x : ℕ}
     (hx : x < μ) : upTf T x < μ := by
-  unfold upTf; rw [dif_pos hx]; exact Fin.isLt _
+  unfold upTf; rw [dite_eq_left hx]; exact Fin.isLt _
 
 /-- **The facts of stage A.** -/
 structure AF (g : GV) {F : Type} (M : CombMap (Fin g.μ) F (Fin g.N)) (T : SpanTree M)
@@ -538,7 +537,7 @@ theorem stageA_exec {g : GV} {F : Type} [Fintype F] [DecidableEq F]
   · rw [ht6 j hj x hx]
     have hagree : ∀ y, y < g.μ → c5.nmem (g.base 6 + y) = upTf T y := by
       intro y hy
-      rw [hpv5 ⟨y, hy⟩]; unfold upTf; rw [dif_pos hy]
+      rw [hpv5 ⟨y, hy⟩]; unfold upTf; rw [dite_eq_left hy]
     exact (iterate_congr_lt (n := g.μ) hagree (fun y hy => upTf_lt T hy) (2 ^ j) x hx).1
 
 end phases

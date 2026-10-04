@@ -118,14 +118,14 @@ theorem guardS_exec (n₀ : ℕ) (c : Config) (hw : WordsBounded W c) (hn₀ : n
   · refine spec_ifLtN_true (by config_simp; omega) ?_
     refine spec_skip ‹_› ?_
     refine ⟨by omega, ?_, ?_, fun r hr => ?_, fun r h1 h2 => ?_, ?_, rfl, rfl, rfl, rfl⟩
-    · simp only [Config.nreg_mk, Machine.upd_same, if_neg (show ¬ n₀ ≤ P.n by omega)]
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    · simp only [Machine.upd_same, ite_eq_right (show ¬ n₀ ≤ P.n by omega)]
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
   · refine spec_ifLtN_false (by config_simp; omega) ?_
     refine spec_instr (Exec.copyN ‹_› 210007 210000) fun _ => ?_
     refine ⟨by omega, ?_, ?_, fun r hr => ?_, fun r h1 h2 => ?_, ?_, rfl, rfl, rfl, rfl⟩
-    · simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other,
-        if_pos (show n₀ ≤ P.n by omega)]
-    all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other]
+    · simp (disch := omega) only [Machine.upd_same, Machine.upd_other,
+        ite_eq_left (show n₀ ≤ P.n by omega)]
+    all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other]
 
 set_option maxHeartbeats 4000000 in
 /-- **`λ := p`.** -/
@@ -138,10 +138,10 @@ theorem lamP_exec (c : Config) (hw : WordsBounded W c) {S : ℕ} (hS : c.nreg 23
   unfold lamP
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hS]; omega)
   refine ⟨rfl, ?_, fun r hr => ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Machine.upd_same, Machine.upd_other, hS]
+  all_goals simp (disch := omega) only [Machine.upd_same, Machine.upd_other, hS]
 
 set_option maxHeartbeats 4000000 in
 /-- **`λ := ⌈λ/5⌉ + 11`** from the setup table. -/
@@ -156,10 +156,10 @@ theorem lamNext_exec (c : Config) (hw : WordsBounded W c) {S p lam : ℕ}
   unfold lamNext
   exec_block
   all_goals try omega
-  all_goals try (simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals try (simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hS, hp, hl]; omega)
   refine ⟨rfl, ?_, fun r hr => ?_, fun r h1 h2 => ?_, rfl, rfl, rfl, rfl⟩
-  all_goals simp (disch := omega) only [Config.nreg_mk, Config.nmem_mk, Machine.upd_same,
+  all_goals simp (disch := omega) only [Machine.upd_same,
     Machine.upd_other, hS, hp, hl]
 
 end exec

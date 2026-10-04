@@ -242,7 +242,7 @@ theorem lkTo_exec {H : Host} {m₀ : ℕ → ℕ} {HB : ℕ} (E : ScE P W H m₀
       c₁.nmem = c.nmem := by
     exec_block
     refine ⟨rfl, by config_simp; exact hsrc, fun r hr => ?_, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg hr]
+    simp only [Config.nreg_mk, upd, ite_eq_right hr]
   have E₁ : HostEnv W HB H.length m₀ c₁ := ⟨e₁.wb_right, by rw [r₁ _ (by decide)]; exact hE.h60,
     by rw [r₁ _ (by decide)]; exact hE.h61, by rw [r₁ _ (by decide)]; exact hE.h67,
     by rw [r₁ _ (by decide)]; exact hE.h68, by rw [r₁ _ (by decide)]; exact hE.h69,
@@ -258,7 +258,7 @@ theorem lkTo_exec {H : Host} {m₀ : ℕ → ℕ} {HB : ℕ} (E : ScE P W H m₀
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
     · simp only [Config.nreg_mk, upd]; split_ifs <;> first | rfl | omega
-    · simp only [Config.nreg_mk, upd, if_neg h1, if_neg h2, if_neg h3]
+    · simp only [Config.nreg_mk, upd, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]
   have ex : Exec P W (lkTo src d) c c₃ (k₁ + (k₂ + k₃)) := .seq e₁ (.seq e₂ e₃)
   refine ⟨c₃, _, ex, by omega, ⟨e₃.wb_right, ?_, ?_, ?_, ?_, ?_, by rw [m₃]; exact E₂.mem⟩, s₃,
     fun r h0 h1 h2 h3 => ?_, by rw [m₃, F₂.2.2.1, m₁]⟩
@@ -273,7 +273,7 @@ theorem lkTo_exec {H : Host} {m₀ : ℕ → ℕ} {HB : ℕ} (E : ScE P W H m₀
 /-- The indices of the neighbours of the top. -/
 theorem nbrS_exec (c : Config) (hw : WordsBounded W c) {s T N : ℕ} (h01 : c.nreg 218001 = s)
     (h13 : c.nreg 218013 = T) (h21 : c.nreg 218021 = 1) (h12 : c.nreg 218012 = N)
-    (hT : 1 ≤ T) (hsT : s + T < N) (hNW : N ≤ W) :
+    (_hT : 1 ≤ T) (hsT : s + T < N) (hNW : N ≤ W) :
     ∃ c' k, Exec P W nbrS c c' k ∧ k ≤ 6 ∧ c'.nreg 218050 = s + T ∧
       c'.nreg 218051 = s + T - 1 ∧ c'.nreg 218052 = (s + T + 1) % N ∧
       (∀ r, r ≠ 218050 → r ≠ 218051 → r ≠ 218052 → c'.nreg r = c.nreg r) ∧
@@ -288,7 +288,7 @@ theorem nbrS_exec (c : Config) (hw : WordsBounded W c) {s T N : ℕ} (h01 : c.nr
     · config_simp; rw [h01, h13, h21]; omega
     refine ⟨rfl, by config_simp; rw [h01, h13], by config_simp; rw [h01, h13, h21],
       by config_simp; rw [h01, h13, h21], fun r a b d => ?_, rfl⟩
-    simp only [Config.nreg_mk, upd, if_neg a, if_neg b, if_neg d]
+    simp only [Config.nreg_mk, upd, ite_eq_right a, ite_eq_right b, ite_eq_right d]
   have w₁ := e₁.wb_right
   have n₁ : c₁.nreg 218012 = N := by rw [r₁ _ (by norm_num) (by norm_num) (by norm_num), h12]
   by_cases hc : c₁.nreg 218052 < c₁.nreg 218012
@@ -302,7 +302,7 @@ theorem nbrS_exec (c : Config) (hw : WordsBounded W c) {s T N : ℕ} (h01 : c.nr
     · config_simp
       rw [v52, n₁] at hc
       rw [show s + T + 1 = N by omega, Nat.mod_self]
-    · simp only [Config.nreg_mk, upd, if_neg d]; exact r₁ r a b d
+    · simp only [Config.nreg_mk, upd, ite_eq_right d]; exact r₁ r a b d
 
 theorem bkb_ne {r d : ℕ} (h : r < 10000 ∨ 10500 ≤ r) (hd : r ≠ d) : SweepPrim.Bkb d r = false := by
   simp only [SweepPrim.Bkb, Bk, Bool.or_eq_false_iff, decide_eq_false_iff_not,
@@ -466,7 +466,7 @@ theorem betaS_exec {H : Host} {m₀ : ℕ → ℕ} {HB : ℕ} (E : ScE P W H m�
     exact ⟨rfl, by config_simp, rfl⟩
   have w₆ := e₆.wb_right
   have bit6 : ∀ {r : ℕ} {p : Prop}, BitIs c₅ r p → r ≠ 170012 → BitIs c₆ r p :=
-    fun h hr => h.of_eq (by rw [r₆]; simp only [upd, if_neg hr])
+    fun h hr => h.of_eq (by rw [r₆]; simp only [upd, ite_eq_right hr])
   obtain ⟨c₇, k₇, e₇, hk₇, b, hb, rfl, hbit⟩ := IOrc.logI_exec (P := P) c₆ w₆ v12 (by omega)
     (bit6 bpp (by decide)) (bit6 bp0 (by decide)) (bit6 bbx (by decide)) (bit6 bax (by decide))
     (bit6 bby (by decide)) (bit6 bby' (by decide)) (fun h0 hp => by rw [h0] at hp; exact lt_irrefl _ hp)

@@ -36,7 +36,7 @@ theorem topR_eq (E : List ℕ) (m : ℕ) :
   rcases S with _ | ⟨y, S⟩
   · rfl
   · simp only [head?_cons, ridx, reverse_cons, length_append, length_reverse, length_cons,
-      length_nil, Nat.add_eq_zero_iff, one_ne_zero, and_false, if_false, Nat.add_sub_cancel]
+      length_nil, Nat.add_eq_zero_iff, one_ne_zero, and_false, ite_false, Nat.add_sub_cancel]
     rw [getD_eq_getElem?_getD, getElem?_append_right (by simp), length_reverse, Nat.sub_self]
     rfl
 
@@ -47,7 +47,7 @@ theorem cw_getElem {E : List ℕ} {m : ℕ} (hm : m < E.length) :
 theorem run_succ {E : List ℕ} {m : ℕ} (hm : m < E.length) :
     BuildStack.run ((cw E).take (m + 1)) =
       BuildStack.step (BuildStack.run ((cw E).take m)) (E.getD m 0 / 2) := by
-  rw [take_succ, getElem?_eq_getElem (by simp [cw, hm]), Option.toList_some,
+  rw [take_add_one, getElem?_eq_getElem (by simp [cw, hm]), Option.toList_some,
     BuildStack.run_snoc, cw_getElem hm]
 
 /-- A pop. -/
@@ -57,7 +57,7 @@ theorem stk_pop {E : List ℕ} {m : ℕ} (hm : m < E.length)
   unfold stk
   rw [run_succ hm]
   unfold BuildStack.step
-  rw [if_pos hh]
+  rw [ite_eq_left hh]
   generalize BuildStack.run ((cw E).take m) = S at hh ⊢
   rcases S with _ | ⟨y, S⟩
   · simp at hh
@@ -70,7 +70,7 @@ theorem stk_push {E : List ℕ} {m : ℕ} (hm : m < E.length)
   unfold stk
   rw [run_succ hm]
   unfold BuildStack.step
-  rw [if_neg hh, reverse_cons]
+  rw [ite_eq_right hh, reverse_cons]
 
 /-- The label is `x + 1` iff the stack top is `x`. -/
 theorem topR_eq_succ_iff (E : List ℕ) (m x : ℕ) :
@@ -151,7 +151,7 @@ theorem cw_get {E : List ℕ} {m : ℕ} (hm : m < E.length) :
 
 theorem take_succ_cw {E : List ℕ} {m : ℕ} (hm : m < E.length) :
     (cw E).take (m + 1) = (cw E).take m ++ [E.getD m 0 / 2] := by
-  rw [take_succ, getElem?_eq_getElem (by simp [cw, hm]), Option.toList_some, cw_getElem hm]
+  rw [take_add_one, getElem?_eq_getElem (by simp [cw, hm]), Option.toList_some, cw_getElem hm]
 
 /-- **The pass pops** at `m` iff the chord occurred before. -/
 theorem Input.pop_iff {M : Model} {Q : Polygon} {L : List (ℕ × ℕ × ℕ)} {E : List ℕ}
@@ -179,8 +179,8 @@ theorem Input.chordRec_new {M : Model} {Q : Polygon} {L : List (ℕ × ℕ × �
   rw [h.chordRec_eq hx, hidx]
   unfold topR cw
   by_cases hp : E.getD m 0 % 2 = 0
-  · rw [if_pos hp, if_pos hp, if_pos (by omega), if_pos (by omega)]
-  · rw [if_neg hp, if_neg hp, if_neg (by omega), if_neg (by omega)]
+  · rw [ite_eq_left hp, ite_eq_left hp, ite_eq_left (by omega), ite_eq_left (by omega)]
+  · rw [ite_eq_right hp, ite_eq_right hp, ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-- The arc record of a gap start. -/
 theorem arcRec_eq (M : Model) (Q : Polygon) (L : List (ℕ × ℕ × ℕ)) (E : List ℕ) (m : ℕ) :

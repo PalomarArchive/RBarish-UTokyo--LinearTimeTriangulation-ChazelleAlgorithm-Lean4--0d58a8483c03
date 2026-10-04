@@ -35,7 +35,7 @@ open DownHost
 
 /-- **An arc edge lies on one walk edge, in the walk direction.** -/
 theorem arcEdge_pair (W : Polygon) {a b : ℝ} (ha0 : 0 ≤ a) (han : a < W.n) (hb0 : 0 ≤ b)
-    (hbn : b < W.n) (hab : a ≠ b) (hnv : ∀ k : ℕ, k < W.n → ¬ sideInArc a b k) :
+    (hbn : b < W.n) (_hab : a ≠ b) (hnv : ∀ k : ℕ, k < W.n → ¬ sideInArc a b k) :
     ∃ p, p < W.n ∧ ∃ t'' : ℝ, a - p < t'' ∧ t'' ≤ 1 ∧ 0 ≤ a - p ∧
       hostPt W a = sidePt W p (a - p) ∧ hostPt W b = sidePt W p t'' := by
   set p := ⌊a⌋₊ with hpdef
@@ -49,12 +49,12 @@ theorem arcEdge_pair (W : Polygon) {a b : ℝ} (ha0 : 0 ≤ a) (han : a < W.n) (
   by_cases hlt : a < b
   · have hbp : b ≤ p + 1 := by
       by_contra h
-      push_neg at h
+      push Not at h
       have hk : p + 1 < W.n := by
         have : ((p + 1 : ℕ) : ℝ) < W.n := by push_cast; linarith
         exact_mod_cast this
       apply hnv (p + 1) hk
-      unfold sideInArc; rw [if_pos hlt]; push_cast; exact ⟨hp1, h⟩
+      unfold sideInArc; rw [ite_eq_left hlt]; push_cast; exact ⟨hp1, h⟩
     refine ⟨b - p, by linarith, by linarith, by linarith, hA, ?_⟩
     rcases hbp.lt_or_eq with hbp | hbp
     · have := hostPt_eq W (p := p) (t := b - p) (by linarith) (by linarith)
@@ -70,12 +70,12 @@ theorem arcEdge_pair (W : Polygon) {a b : ℝ} (ha0 : 0 ≤ a) (han : a < W.n) (
       by_contra h
       have hbpos : 0 < b := lt_of_le_of_ne hb0 (Ne.symm h)
       apply hnv 0 (by omega)
-      unfold sideInArc; rw [if_neg hlt]; right; simpa using hbpos
+      unfold sideInArc; rw [ite_eq_right hlt]; right; simpa using hbpos
     have hpn1 : p + 1 = W.n := by
       by_contra h
       have hk : p + 1 < W.n := by omega
       apply hnv (p + 1) hk
-      unfold sideInArc; rw [if_neg hlt]; left; push_cast; exact hp1
+      unfold sideInArc; rw [ite_eq_right hlt]; left; push_cast; exact hp1
     refine ⟨1, by linarith, le_rfl, by linarith, hA, ?_⟩
     rw [hb0', show (0 : ℝ) = ((0 : ℕ) : ℝ) + 0 by simp, hostPt_eq W le_rfl one_pos,
       Chazelle.Chain.sidePt_zero, sidePt_one, hpn1, Nat.mod_self]
@@ -204,10 +204,10 @@ theorem interiorWalk_hostPoly (hQ : Q.Simple) (hFam : (interiorModel Q).ChordFam
   have hL : Mountain.LeftInside (hostPoly Q S R) := by
     by_contra hL
     unfold Mountain.orient at h
-    rw [if_neg hL] at h
+    rw [ite_eq_right hL] at h
     norm_num at h
   unfold interiorWalk
-  rw [if_pos hL]
+  rw [ite_eq_left hL]
 
 
 /-- **X-R1: the kept test on the host polygon.**  A horizontal chord of the host chain's domain

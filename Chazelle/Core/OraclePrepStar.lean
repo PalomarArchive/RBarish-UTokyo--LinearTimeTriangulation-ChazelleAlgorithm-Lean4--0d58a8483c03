@@ -66,7 +66,7 @@ theorem mem_starList {ρ : ℕ → ℕ} {A : ℕ} {c : ℕ × ℕ} :
   · rintro ⟨h1, h2, h3⟩
     refine ⟨c.2, h1, ?_⟩
     unfold starOf
-    rw [if_pos h3, ← h2]
+    rw [ite_eq_left h3, ← h2]
 
 /-- Emitted pairs whose second component is the index have no repetition. -/
 theorem emitted_nodup {φ : ℕ → Option (ℕ × ℕ)} (h : ∀ i x, φ i = some x → x.2 = i) (n : ℕ) :
@@ -117,7 +117,7 @@ theorem rgS_exec {P : Polygon} {W : ℕ} {d : Config} (hwd : WordsBounded W d) {
   obtain ⟨d', k, e, hk, v⟩ : ∃ d' k, Exec P W rgS d d' k ∧ k = 7 ∧ d'.nreg 110065 = rg (σ p) := by
     unfold rgS
     exec_block
-    · config_simp; rw [hSB, hp]; omega
+    · rw [hSB, hp]; omega
     · config_simp; rw [hSB, hp, hs]; omega
     · config_simp; rw [hSB, hp, hs]; omega
     · config_simp; rw [hSB, hp, hs]; omega
@@ -157,13 +157,13 @@ theorem frS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {N
       c₁.nreg = upd (upd (upd (upd c.nreg 110062 (NB + 2)) 110061 R) 110060 A₀) 9999 (A₀ + R) ∧
       c₁.nmem = c.nmem ∧ c₁.rreg = c.rreg ∧ c₁.rmem = c.rmem ∧ c₁.output = c.output := by
     exec_block
-    · config_simp; rw [hNB, h2]; omega
+    · rw [hNB, h2]; omega
     · config_simp; rw [hNB, h2, hR, hAl]; omega
     · refine ⟨rfl, ?_, rfl, rfl, rfl, rfl⟩
       config_simp; rw [hNB, h2, hR, hAl]
   have hr₁ : ∀ r, BFR r = false → c₁.nreg r = c.nreg r := fun r hr => by
     simp only [BFR, Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
-    rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have v60 : c₁.nreg 110060 = A₀ := by rw [n₁]; config_simp
   have v44 : c₁.nreg 120044 = AB := by rw [hr₁ _ (by decide), hAB]
   have v46 : c₁.nreg 120046 = SB := by rw [hr₁ _ (by decide), hSB]
@@ -212,7 +212,7 @@ theorem frS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {N
         have a63 : d₂.nreg 110063 = A - 1 - i := by rw [f₂'.1 _ (by decide), n₁']; config_simp
         have w₂ := e₂'.wb_right
         exec_block
-        · config_simp; rw [a60, v₂']; omega
+        · rw [a60, v₂']; omega
         · refine ⟨rfl, ?_, ?_⟩
           · config_simp; rw [a60, v₂']
           · config_simp; rw [a63]
@@ -296,10 +296,10 @@ theorem iS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {AB
     · omega
     · refine ⟨rfl, ?_, rfl, rfl, rfl, rfl⟩
       config_simp; rw [hA, hAl]
-      funext r; simp only [upd]; split_ifs <;> first | omega | rfl
+      funext r; simp only [upd]; split_ifs <;> first | omega
   have hr₁ : ∀ r, BIS r = false → c₁.nreg r = c.nreg r := fun r hr => by
     simp only [BIS, Bool.or_eq_false_iff, decide_eq_false_iff_not] at hr
-    rw [n₁]; simp only [upd]; split_ifs <;> first | omega | rfl
+    rw [n₁]; simp only [upd]; split_ifs <;> first | omega
   have v72 : c₁.nreg 110072 = A₀ := by rw [n₁]; config_simp
   have v73 : c₁.nreg 110073 = A₀ + chCap A := by rw [n₁]; config_simp
   have v74 : c₁.nreg 110074 = 0 := by rw [n₁]; config_simp
@@ -355,7 +355,7 @@ theorem iS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {AB
           d₃.nreg 110076 = fpos ρ i ∧ d₃.nreg 110077 = i ∧ d₃.nreg 110071 = fpos ρ i + 1 ∧
           d₃.nreg 110063 = i := by
         exec_block
-        · config_simp; rw [a60, v₂']; omega
+        · rw [a60, v₂']; omega
         · config_simp; rw [a60, v₂', hfp, a11]; omega
         · refine ⟨rfl, ?_, ?_, ?_, ?_⟩
           · config_simp; rw [a60, v₂', hfp]
@@ -370,20 +370,20 @@ theorem iS_exec {P : Polygon} {W : ℕ} {c : Config} (hw : WordsBounded W c) {AB
         by_cases h : fpos ρ i + 2 ≤ i
         · have ht : d₃.nreg 110071 < d₃.nreg 110063 := by rw [v71, v63]; omega
           exact ⟨_, _, .ifLtN_true ht (Exec.constN w₃ 110078 1 (by omega)), by omega,
-            by rw [if_pos h]; config_simp, fun r hr => by config_simp; rw [upd_other _ _ _ hr]⟩
+            by rw [ite_eq_left h]; config_simp, fun r hr => by config_simp; rw [upd_other _ _ _ hr]⟩
         · have ht : ¬ d₃.nreg 110071 < d₃.nreg 110063 := by rw [v71, v63]; omega
           exact ⟨_, _, .ifLtN_false ht (Exec.constN w₃ 110078 0 (Nat.zero_le _)), by omega,
-            by rw [if_neg h]; config_simp, fun r hr => by config_simp; rw [upd_other _ _ _ hr]⟩
+            by rw [ite_eq_right h]; config_simp, fun r hr => by config_simp; rw [upd_other _ _ _ hr]⟩
       obtain ⟨d₄, k₄', e₄', hk₄', v78, r₄⟩ := hcase
       have ex : Exec P W iBody d d₄ _ := .seq e₀ (.seq e₂' (.seq e₃' e₄'))
       refine ⟨d₄, _, ex, by omega, exec_frameB ex (by decide), fun hn => ?_, fun x hx => ?_⟩
       · unfold starOf at hn
         split_ifs at hn with h
-        rw [v78, if_neg h]
+        rw [v78, ite_eq_right h]
       · unfold starOf at hx
         split_ifs at hx with h
         cases hx
-        exact ⟨by rw [v78, if_pos h], by rw [r₄ _ (by decide), v76],
+        exact ⟨by rw [v78, ite_eq_left h], by rw [r₄ _ (by decide), v76],
           by rw [r₄ _ (by decide), v77]⟩)
     e₁.wb_right (JK.refl _ _ _) v30 v11 v72 v73 v74
     (by unfold chCap; omega) (by unfold chCap at hW ⊢; omega)

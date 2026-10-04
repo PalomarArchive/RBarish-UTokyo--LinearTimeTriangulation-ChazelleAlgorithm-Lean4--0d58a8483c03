@@ -94,7 +94,7 @@ theorem recR_step (m₁ : ℕ → ℕ) {RT FA R : ℕ} (cA cC wR : ℕ → ℕ) 
         | (rw [show RT + 5 * n + 4 - RT = 5 * n + 4 by omega, rtv_eq _ _ _ _ _ (by norm_num)];
            rfl)
   · rcases hq with h' | h' | rfl | h' | h' | rfl | h' <;> ifs_omega <;>
-      first | rfl | omega | (congr 1; omega) | (congr 1 <;> congr 1 <;> omega)
+      first | rfl | omega
   · rcases hq with h' | h' | rfl | h' | h' | rfl | h' <;> ifs_omega <;>
       first | rfl | omega | (congr 1; omega) | (congr 1 <;> congr 1 <;> omega)
 
@@ -166,14 +166,14 @@ theorem regRecLoop_exec (d : Config) (hw : WordsBounded W d) {m₀ : ℕ → ℕ
       rw [hne, r2] at htest
       have ma : e.nmem (CA + n) = cA n := by
         rw [hme]; unfold recRMem
-        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), regMem_rdA _ _ _ _ _ _ htest]
+        rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), regMem_rdA _ _ _ _ _ _ htest]
       have mc : e.nmem (CA + n + R) = cC n := by
         rw [hme]; unfold recRMem
-        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega),
+        rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
           show CA + n + R = CA + R + n by omega, regMem_rdC _ _ _ _ _ _ htest]
       have mw : e.nmem (CA + n + R + R) = wR n := by
         rw [hme]; unfold recRMem
-        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega),
+        rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
           show CA + n + R + R = CA + 2 * R + n by omega, regMem_rdW _ _ _ _ _ _ htest]
       have ho1 := offF_succ cA cC n
       have ho2 := offF_mono cA cC (show n + 1 ≤ R by omega)
@@ -209,8 +209,8 @@ theorem regRecLoop_exec (d : Config) (hw : WordsBounded W d) {m₀ : ℕ → ℕ
         hfe.trans (exec_frameM x (by decide)), hm'⟩, by rw [hn', hne]; omega,
         by rw [hn', hne]; omega⟩)
     ⟨hw, 0, hi, Nat.zero_le _, by rw [hP]; rfl, FrameM.refl _ _, by
-      rw [hm]; funext a; unfold recRMem; rw [if_neg (by omega), if_neg (by omega),
-        if_neg (by omega)]⟩
+      rw [hm]; funext a; unfold recRMem; rw [ite_eq_right (by omega), ite_eq_right (by omega),
+        ite_eq_right (by omega)]⟩
   have hnR' : n = R := by
     rw [hn', hf.1 _ (by decide), hR] at htest; omega
   subst hnR'

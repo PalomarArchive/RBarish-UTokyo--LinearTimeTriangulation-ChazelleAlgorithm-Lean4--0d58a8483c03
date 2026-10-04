@@ -465,7 +465,8 @@ This section maps the paper to the Lean development as it stands when the main t
 (`Chazelle.Core.linearTimeTriangulation`, `Chazelle/Core/MainTheorem.lean`).  Every name below was
 checked to exist in the environment of `import Chazelle`.  The formal target accepts
 any linear-time program (see `docs/hardening/contract.md` §5); this table documents that the
-program actually built and proved is Chazelle's algorithm, stage by stage.  "Spec" is the `Prop`
+program actually built and proved follows Chazelle's algorithm, stage by stage (its departures
+from the paper: `docs/hardening/refinement-design.md` §7).  "Spec" is the `Prop`
 a stage must satisfy (a structured RAM program with a cost bound, `Meets`/`Exec` contracts of
 `Chazelle/Core/SpecRam.lean`); "proof" is the theorem establishing it.  Sections 1–6 above
 remain the reference for the paper's text.  The merge-level refinement theorem

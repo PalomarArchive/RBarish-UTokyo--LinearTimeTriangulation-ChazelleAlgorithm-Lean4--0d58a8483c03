@@ -109,8 +109,11 @@ linear-time real-RAM program; an alternative deterministic linear-time triangula
 if one were proved correct and linear on this machine, would also prove it.  The statement does
 not, and cannot reasonably, say "this program is Chazelle's algorithm".
 
-That the submitted program *is* Chazelle's algorithm is a documented, inspectable claim outside
-the compared statement:
+That the submitted program follows Chazelle's algorithm is a documented, inspectable claim
+outside the compared statement.  It is not the paper's algorithm verbatim; the departures are
+listed in `refinement-design.md` §7, the largest being that the down phase recurses only for
+`n ≥ 2^30 + 2`.  The running-time bound is proved for this program and does not transfer to the
+algorithm as the paper describes it.  The evidence:
 
 * the named program and constants with the specification theorem about them
   (`Chazelle.Hardening.Program.chazelleProgram`, `chazelleC`, `chazelleK`,

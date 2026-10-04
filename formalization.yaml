@@ -13,11 +13,15 @@ project:
     simple polygon with n vertices the run, with natural-number words at most
     K(n+1), halts within C(n+1) steps and outputs a conforming triangulation
     with exactly n - 2 triangles on the input vertices.  No general-position
-    assumption is made.  The proof formalizes Chazelle's algorithm: visibility
-    maps of polygonal chains, merging with conformality restoration and
-    granularity enforcement, ray-shooting and arc-cutting oracles built with
-    planar separators, the up phase and the down phase, and the final stage
-    from the visibility map to the triangulation.  The program is also given
+    assumption is made.  The proof is a verified RAM program that follows the
+    structure of Chazelle's algorithm: visibility maps of polygonal chains,
+    merging with conformality restoration and granularity enforcement,
+    ray-shooting and arc-cutting oracles built with planar separators, the up
+    phase and the down phase, and the final stage from the visibility map to
+    the triangulation.  It departs from the paper's algorithm in documented
+    ways; in particular its down phase recurses only for n >= 2^30 + 2.  The
+    running-time bound is proved for this program, not for the algorithm as
+    the paper describes it.  The program is also given
     by name with explicit (very large) constants, and a merge-level refinement
     theorem shows that its run follows an abstract model of the algorithm
     written from the paper.
@@ -44,10 +48,13 @@ sources:
     note: >-
       The target is the triangulation conclusion of Theorem 4.3 (p. 521), for a
       closed simple polygon, on an explicit exact real RAM; it is proved.  The
-      proof follows the paper's algorithm (sections 2-4), with a subchain
-      model (a box with a vertical slit) in place of the paper's spherical
-      plane and documented deviations where the paper is informal
-      (docs/hardening/refinement-design.md section 7).  Paper-to-Lean map:
+      proof is a program that follows the paper's algorithm (sections 2-4),
+      with a subchain model (a box with a vertical slit) in place of the
+      paper's spherical plane and documented departures, among them a down
+      phase that recurses only for n >= 2^30 + 2
+      (docs/hardening/refinement-design.md section 7).  The running-time
+      bound is proved for this program, not for the paper's algorithm as
+      written.  Paper-to-Lean map:
       docs/paper-lemma-map.md.
     author_endorsement: not-contacted
   - title: "Triangulating a simple polygon in linear time"
@@ -103,9 +110,9 @@ status:
     Formalized and proved: the specification (simple polygons with all
     degeneracies, filled region, conforming triangulations, an exact real RAM
     with bounded natural words and unit cost per instruction) and the main
-    theorem Chazelle.linear_time_triangulation, whose proof formalizes
-    Chazelle's linear-time algorithm as a verified RAM program with explicit
-    cost bounds.  Also proved: the program given by name
+    theorem Chazelle.linear_time_triangulation, whose proof is a verified RAM
+    program following Chazelle's algorithm, with explicit cost bounds for that
+    program (the departures from the paper are documented).  Also proved: the program given by name
     (Chazelle.Hardening.Program.chazelleProgram) with explicit constants and
     certified bounds on their size; safety of every run on a valid input; a
     merge-level refinement theorem

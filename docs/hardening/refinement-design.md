@@ -9,8 +9,10 @@ the division of the work.
 
 The main theorem says that `chazelleProgram` triangulates every simple polygon in linear time.
 Any correct linear-time program would satisfy that statement. The refinement theorem adds a second
-claim: **the run of `chazelleProgram` is a run of Chazelle's algorithm, at the granularity of
-merges.**
+claim: **the run of `chazelleProgram` is, at the granularity of merges, a run of `Alg`, a model of
+Chazelle's algorithm written from the paper with the departures of §7 built in.**  The claim has
+no cost content: the running-time bound is a theorem about the program, not about `Alg` or the
+paper's algorithm.
 
 * There is a mathematical model `Alg`, written from the paper (§§3–4), that knows nothing about
   the machine. It says which merges the algorithm performs (which chains, in which order, with

@@ -124,7 +124,7 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["<model identifiers>"]  # to be filled in by the author
+      models: [claude-fable-5-1, claude-opus-5-5]
       framework: "Claude (Anthropic) AI coding agents"
       tool_setup: >-
         AI coding agents (Claude, by Anthropic), directed by the human author,

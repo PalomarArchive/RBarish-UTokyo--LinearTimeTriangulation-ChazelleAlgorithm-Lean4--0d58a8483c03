@@ -31,8 +31,9 @@ These departures are listed in
 bound is proved for this program only.  Nothing here proves a running time for the algorithm as
 the paper describes it.**
 
-Author: Robert D. Barish.  The development was produced with AI coding agents (Claude, by
-Anthropic) under the author's direction; see `formalization.yaml` (`automation`, `review`).
+Author: Robert D. Barish.  The development was produced with AI coding agents under the
+author's direction, mainly Claude (Anthropic); some of the very earliest work may have come from
+an OpenAI model.  See `formalization.yaml` (`automation`, `review`).
 
 ## What is proved
 

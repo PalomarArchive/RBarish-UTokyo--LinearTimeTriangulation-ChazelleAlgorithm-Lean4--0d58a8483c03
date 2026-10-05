@@ -141,17 +141,20 @@ automation:
   methods:
     - method: agent
       models: [claude-fable-5-1, claude-opus-5-5]
-      framework: "Claude (Anthropic) AI coding agents"
+      framework: "AI coding agents: Claude (Anthropic); possibly an OpenAI model in the earliest work"
       tool_setup: >-
-        AI coding agents (Claude, by Anthropic), directed by the human author,
-        designed the specification and wrote the Lean definitions, statements
-        and proofs, the RAM programs, the verification scripts and the
-        documentation.  Two stages: an earlier stage, with partial involvement
-        of an additional Claude model, produced the initial body of the
-        development (127 modules, about 61,000 lines: the specification, and
-        the Jordan-curve, chain-model, visibility, mountain, ear-clipping and
-        separator libraries); all later work, the whole of the recorded git
-        history, was done by a single Claude model.  Tools: Lean v4.35.0-rc2
+        AI coding agents, directed by the human author, designed the
+        specification and wrote the Lean definitions, statements and proofs,
+        the RAM programs, the verification scripts and the documentation;
+        the agents were mainly Claude (Anthropic).  Two stages: an earlier
+        stage, with partial involvement of an additional Claude model,
+        produced the initial body of the development (127 modules, about
+        61,000 lines: the specification, and the Jordan-curve, chain-model,
+        visibility, mountain, ear-clipping and separator libraries).  An audit
+        by the author found that some of the very earliest work of that stage
+        may have come from an OpenAI model; which parts is not known, and they
+        have not been re-examined separately.  All later work, the whole of
+        the recorded git history, was done by a single Claude model.  Tools: Lean v4.35.0-rc2
         and Lake, Mathlib, the toolchain's lake comparator, leanexport,
         nanoda, con-ron, leanchecker, lean4lean and con-leche.  No human has
         reviewed the proofs line by line; correctness rests on the Lean kernel

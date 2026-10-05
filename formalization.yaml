@@ -140,7 +140,7 @@ status:
 automation:
   methods:
     - method: agent
-      models: [claude-fable-5-1, claude-opus-5-5]
+      models: [claude-fable-5-1, claude-opus-5-5, openai-gpt-6-astra]
       framework: "AI coding agents: Claude (Anthropic); possibly an OpenAI model in the earliest work"
       tool_setup: >-
         AI coding agents, directed by the human author, designed the

@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "ChazelleTriangulation"
+  name: "Linear-Time Triangulation of Simple Polygons (Chazelle's Algorithm) in Lean 4"
   description: >-
     A formalization and provably correct implementation of a linear-time
     algorithm for triangulating a simple polygon.  The implementation is a

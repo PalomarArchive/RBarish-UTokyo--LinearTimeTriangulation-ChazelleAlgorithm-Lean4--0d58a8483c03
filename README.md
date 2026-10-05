@@ -1,4 +1,4 @@
-# ChazelleTriangulation
+# Linear-Time Triangulation of Simple Polygons (Chazelle's Algorithm) in Lean 4
 
 **A formalization and provably correct implementation of a linear-time algorithm for
 triangulating a simple polygon**, in Lean 4 with Mathlib.
@@ -161,9 +161,10 @@ lake build                            # default targets: Chazelle, Challenge, So
 lake build Validation                 # the organizer-side checks (fails unless all pass)
 ```
 
-A build from scratch takes several hours on a 4-core machine, and some modules need up to about
-10 GB of memory.  The build prints exactly one warning: the deliberate `sorry` of
-`Challenge.lean`, which states the theorem without proof for the comparator.
+A build of this project from scratch, with Mathlib from its cache, took about 65 minutes on a
+4-core machine; some modules need up to about 10 GB of memory.  The build prints exactly one
+warning: the deliberate `sorry` of `Challenge.lean`, which states the theorem without proof for
+the comparator.
 
 The acceptance procedure is [`scripts/validate.sh`](scripts/validate.sh) (`--help` lists the
 steps): pins, the generator check, Palomar's source rules, the build, the Spec/Challenge
